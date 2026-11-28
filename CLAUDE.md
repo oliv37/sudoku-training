@@ -12,8 +12,8 @@ Today's exercise type: find which candidate of the green start cell must be elim
 
 - Do not make design, product or code-structure choices on your own (naming, where state lives, how to split a component…): when something is ambiguous, several options are reasonable, or you are unsure what the user prefers, ask first.
 - Commits: Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`…), subject line only. Commit only when the user explicitly asks, for that change: the user reviews all the code first. A plan that mentions commits, or a "go" on that plan, is not a commit request.
-- Linting and tests: run `pnpm lint` and `pnpm test` before each commit, or when the user asks; not after every edit. Fix what they report (ask first if a fix changes behavior or a rule seems wrong).
-- Formatting: run Prettier (`pnpm exec prettier --write <files>`) on every file you create or edit, before finishing. The user's editor formats on save with the project's `.prettierrc`, so unformatted files show up as unexpected changes. `.prettierignore` excludes the exercise data and the reference HTML.
+- Hooks run the checks (see Commands): fix what lint or tests report (ask first if a fix changes behavior or a rule seems wrong). Never bypass a git hook (`--no-verify`).
+- Edit files with the Edit / Write tools, not with shell commands (`sed`, heredoc…): only those trigger the formatting hook.
 
 ## Code readability (priority)
 
@@ -35,6 +35,8 @@ The code must be easy to understand for a human reading it. Prefer more lines of
 - `pnpm build` — production build with prerendering (static output in `dist/sudoku-training/browser`)
 - `pnpm test` — unit tests (Vitest)
 - `pnpm lint` — ESLint (angular-eslint, typed rules, template accessibility; config in `eslint.config.js`)
+- Git hooks (`.githooks/`, enabled by `pnpm install` through the `prepare` script): `pnpm lint` before each commit, `pnpm test` before each push.
+- Claude Code hook (`.claude/settings.json`): Prettier formats every file after an Edit / Write, as the user's editor does on save (`.prettierignore` excludes the exercise data and the reference HTML).
 - CI (`.github/workflows/ci.yml`): GitHub Actions runs `pnpm lint`, `pnpm test` and `pnpm build` on every push, on any branch.
 
 ## Architecture

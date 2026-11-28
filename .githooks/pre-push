@@ -1,0 +1,4 @@
+#!/bin/sh
+# Tests take longer: run once before pushing rather than on every commit.
+# --watch=false: otherwise Vitest waits for changes and the push never ends.
+pnpm test --watch=false
