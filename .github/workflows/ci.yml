@@ -1,11 +1,11 @@
-# Checks every push to main and every pull request: lint, unit tests (snapshots included), and the
-# production build with prerendering. The same commands as before a commit (see CLAUDE.md).
+# Checks every push, on any branch: lint, unit tests (snapshots included), and the production
+# build with prerendering. The same commands as before a commit (see CLAUDE.md).
+# No `pull_request` trigger: a pull request shows the result of its last pushed commit, and both
+# triggers would run the same checks twice.
 name: CI
 
 on:
   push:
-    branches: [main]
-  pull_request:
 
 permissions:
   contents: read
