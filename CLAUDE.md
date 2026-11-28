@@ -5,7 +5,7 @@ Web app for anyone who wants to train and improve at sudoku. It offers exercises
 Today's exercise type: find which candidate of the green start cell must be eliminated to empty the red zone. The exercises come as JSON files, one per grid (format in `docs/SPEC.md`); the tool that produces them is outside this project.
 
 - Specification: `docs/SPEC.md` (in French). Read it before working on a feature; it says what is in scope now and what is deliberately postponed ("Plus tard").
-- Progress: the "État d'avancement" section at the top of `docs/SPEC.md` lists what is done, the next steps and the open points. Read it at the start of a session, and update it at the end of each feature. Keep it short: the current state only, no dated log of changes (that is the git history).
+- Progress: `docs/PROGRESS.md` (in French) lists what is done, the next steps and the open points. Read it at the start of a session, and update it at the end of each feature. Keep it short: the current state only, no dated log of changes (that is the git history).
 - Visual/computation reference: `docs/sudoku-training-modele.html` (`renderCard`). It is a reference to port, not code to call.
 
 ## Working agreement
@@ -14,6 +14,8 @@ Today's exercise type: find which candidate of the green start cell must be elim
 - Commits: Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`…), subject line only. Commit only when the user explicitly asks, for that change: the user reviews all the code first. A plan that mentions commits, or a "go" on that plan, is not a commit request.
 - Hooks run the checks (see Commands): fix what lint or tests report (ask first if a fix changes behavior or a rule seems wrong). Never bypass a git hook (`--no-verify`).
 - Edit files with the Edit / Write tools, not with shell commands (`sed`, heredoc…): only those trigger the formatting hook.
+- While working on a feature, run only the related specs (`pnpm test --include=src/app/board`, `--filter=<regex>` for test names); the pre-push hook runs them all.
+- Never read the large files whole: a snapshot (`__snapshots__/`), read its `git diff`; an exercise file (`public/data/`), query it with `jq`; the reference `docs/sudoku-training-modele.html`, search it for what you need.
 
 ## Code readability (priority)
 
@@ -46,11 +48,8 @@ The code must be easy to understand for a human reading it. Prefer more lines of
 - Naming: every file, folder, class and selector of a domain starts with its name (`exercise…`, `board…`), so a search for it lists the whole domain. A component subfolder has the same name as its files; a sub-subject folder (`exercise-solution/`) prefixes its files with its own name. Names inside the code (`candidateShapes`…) are not prefixed. Exception: the store files go in `store/`, its features named after their function (`with-answer.ts`).
 - Types: a `-model.ts` file holds only types, no functions. Every type, internal ones included, goes in the `-model.ts` next to the file that uses it (`x.ts` → `x-model.ts`), never in a computation file.
 - `src/app/pages/<page>/` — components loaded by a route, each lazy-loaded with `loadComponent`. Pages only load data: `Home` loads one grid file (read into the app model by `parseExerciseFile`) and renders `<app-exercise [exercise]>`.
-- `src/app/exercise/` — an exercise is the sequence of questions of one grid. `Exercise` lays out the screen (CSS grid on its host), connects its presentational children to `ExerciseStore` (`store/`, one `signalStoreFeature` per concern) and moves the focus; `exercise.html` holds every condition that shows or hides a part. Vocabulary: a "question" is one item of the exercise; "step" is reserved for the steps of a solution chain. Its board: `exercise-board/exercise-board-drawing.ts` turns a question and its shown solution into a `BoardDrawing` (elements of the steps not shown yet are `hidden`); reading the solution (frames, branches, involved cells) is in `exercise-solution/`.
-- `src/app/board/` — generic SVG board: knows nothing about exercises, solutions or steps (its tests neither). Inputs: `drawing` (`BoardDrawing`, in sudoku terms: digits, candidates and their marks — underlined, greyed, struck, circled, framed —, zones, arrows) and `label`. An element with `hidden` keeps its place (still an obstacle for the arrows) but is not drawn. A new kind of mark, zone or color is a new property or tone of `BoardDrawing`, not a new input. `Board` has no store: it holds no state.
-  - Geometry: pure functions (`geometry/`, `board-arrows/geometry/`) compute the scene, the templates render it with `@for` / `@if`; no `ElementRef`, no imperative DOM. It is a port of `renderCard`: keep the algorithm as is (same constants, same operations in the same order). The arrows snapshot (`exercise-board-arrows.spec.ts`, from a question to the board scene) proves it: never regenerate it to make a test pass.
-  - Rendering snapshots: `board.spec.ts` fixes the SVG rendered for a drawing using every kind of element (DOM order, so the painting order too); `exercise-board-drawing.spec.ts` fixes the drawing of real questions. Update them only for an intended visual change, after reading the diff; a change in a refactor is a regression.
-  - SVG layers: `board.html` lists them in drawing order (later elements are painted on top), one presentational component per layer. SVG has no `z-index` (and no `mix-blend-mode`, not reliable everywhere): a background is drawn in a layer before what it must leave visible, even if its outline is a later layer (`BoardZoneBackgrounds` under the grid lines, `BoardZoneOutlines` over them). A custom element is not drawn inside an `<svg>`, so a layer is an attribute selector on a `<g>` (`g[appBoardGridLines]`, allowed by ESLint in `src/app/board/` only), and its template prefixes its top-level elements with `svg:` (otherwise Angular creates HTML elements, silently not drawn).
+- `src/app/exercise/` — the sequence of questions of one grid, its layout, its store and the translation of a question into a `BoardDrawing`. Rules: `src/app/exercise/CLAUDE.md`.
+- `src/app/board/` — generic SVG board that draws a `BoardDrawing`, a port of `renderCard`. Rules: `src/app/board/CLAUDE.md`.
 - Test data shared between spec files goes in `<domain>/testing/<domain>-fixtures.ts`, excluded from the app build (`tsconfig.app.json`).
 - Vocabulary: "grid" means a magazine puzzle (a JSON file with its questions, route `/grid/:nom`); "board" means the 9×9 drawing.
 
@@ -58,14 +57,13 @@ The code must be easy to understand for a human reading it. Prefer more lines of
 
 - One file per grid: `public/data/exercices-YYYY-MM-DD.json`, served at `/data/…` and loaded on demand with `httpResource` (never load them all at once).
 - Internal coordinates are 0..8 `[row, col]`; displayed as `RxCy` (1..9).
-- The JSON field names are a French/English mix (`depart`, `arrivee`, `exos`, `under`…): they stay in `src/app/exercise/exercise-file/` (the file types and `parseExerciseFile`, called by `httpResource` when the file loads; ESLint forbids importing `exercise-file-model` anywhere else). The rest of the app uses the English model of `exercise-model.ts` and `exercise-solution/exercise-solution-model.ts`.
+- The JSON field names (French/English mix) stay in `src/app/exercise/exercise-file/`; the rest of the app uses an English model.
 
 ## UI
 
 - Interface texts in English.
 - Light theme only, white background. Theme colors and fonts are Tailwind tokens in `src/styles.css` (`navy`, `hyp` green, `bad` red, `chain` blue; Barlow / Barlow Condensed / IBM Plex Mono from Google Fonts).
-- Header height is the CSS variable `--header-height`. The home exercise fits in `100dvh - header` with a minimum height (page scrolls below it); this constraint is local to the home page, not site-wide.
-- Responsive: stacked on phones and portrait tablets (question navigation, board, question); side by side on `md:landscape:` (board filling the height on the left; on the right, everything aligned to the top: question navigation, then the question, candidates and result), via a CSS grid on the `Exercise` host.
+- Header height is the CSS variable `--header-height`.
 - Colored text must keep WCAG AA contrast: use colored backgrounds/borders (badges) rather than green/red text.
 
 # Angular guidelines
@@ -76,10 +74,8 @@ Project choices on top of current Angular practice (Angular 22, signals, standal
 
 - Do NOT set `standalone: true` nor `changeDetection: ChangeDetectionStrategy.OnPush`: both are the default.
 - Lazy-load every route, including the home page (`loadComponent`).
-- Host bindings in the `host` object of the decorator, not `@HostBinding` / `@HostListener`.
-- `input()`, `output()`, `model()` (for `[(prop)]`), `computed()`; no decorators for inputs/outputs.
-- `class` / `style` bindings, not `ngClass` / `ngStyle`; never import `CommonModule`.
-- `NgOptimizedImage` for static images (not for inline base64).
+- `model()` for `[(prop)]`, `computed()` for derived values.
+- Never import `CommonModule`.
 - Services: each designed around a single responsibility; new singleton services use `@Service`, not `@Injectable({ providedIn: 'root' })`.
 - Async data with `httpResource` and signals; an unavoidable Observable goes through `toSignal()`.
 
@@ -117,4 +113,4 @@ Project choices on top of current Angular practice (Angular 22, signals, standal
 ## Styling
 
 - Tailwind utility classes in templates; no per-component CSS files.
-- Theme tokens from `src/styles.css` (colors, fonts) instead of hard-coded values; the SVG board keeps its colors in `THEME` and the named tones `TONE_COLORS` / `TONE_BACKGROUNDS` (`board/board-theme.ts`).
+- Theme tokens from `src/styles.css` (colors, fonts) instead of hard-coded values (the SVG board has its own, see `src/app/board/CLAUDE.md`).

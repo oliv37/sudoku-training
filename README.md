@@ -6,8 +6,6 @@ It offers exercises taken from real sudoku grids: at key moments of a solve, you
 deduction, then the app shows the reasoning behind it, so that you learn to spot these patterns
 on your own.
 
-What is planned, what is done and what comes next: see [docs/SPEC.md](docs/SPEC.md).
-
 ## Tech stack
 
 - [Angular](https://angular.dev) 22 (standalone components, signals, zoneless, `httpResource`)
@@ -47,15 +45,11 @@ src/
   app/
     app.ts, app.routes.ts       shell (header) and routes (all lazy-loaded)
     pages/                      components loaded by a route
-    exercise/                   an exercise: the moves of one grid, navigation between them
-      move/                     one move: question, answer, solution
+    exercise/                   an exercise: the questions of one grid, navigation between them
     board/                      reusable SVG sudoku board (knows nothing about exercises)
-      geometry/                 pure functions computing what to draw
 public/
-  data/                         exercise files, one per grid (format in docs/SPEC.md)
-docs/
-  SPEC.md                       specification and progress (in French)
-  sudoku-training-modele.html   reference renderer the board was ported from
+  data/                         exercise files, one per grid
+docs/                           reference documentation
 ```
 
 Project conventions (architecture, accessibility, styling, prerendering pitfalls) are in [CLAUDE.md](CLAUDE.md).
