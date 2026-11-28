@@ -15,7 +15,7 @@ Textes de l'interface **en anglais**. Coordonnées affichées **RxCy** (ligne x,
 - **Grille SVG** (`Board`) : composant générique, sans notion d'exercice, de solution ni d'étape. Il dessine un `BoardDrawing` : chiffres, candidats (soulignés, grisés, barrés, cerclés, encadrés), zones (verte, rouge hachurée), flèches avec pastille ; un élément `hidden` garde sa place sans être dessiné. Rendu porté de `renderCard`. L'exercice traduit une question et sa solution en dessin (`exercise-board-drawing.ts`), en masquant les étapes pas encore montrées.
 - **Exercice** : question avec badges vert/rouge, boutons des candidats, « Found! » / « Lost », explication + piste, « ↺ Reset », « Next move → », question masquée après la réponse, focus et annonces pour les lecteurs d'écran.
 - **Pas à pas** : animation des étapes du schéma (0,6 s par étape) et ronds numérotés cliquables pour n'afficher la solution que jusqu'à une étape.
-- **Outillage** : Prettier (tout le projet, `.prettierignore`), ESLint avec angular-eslint (`pnpm lint`, règles d'accessibilité des templates et conventions du `CLAUDE.md`).
+- **Outillage** : Prettier (tout le projet, `.prettierignore`), ESLint avec angular-eslint (`pnpm lint`, règles d'accessibilité des templates et conventions du `CLAUDE.md`), CI GitHub Actions (lint, tests et build à chaque push sur `main` et à chaque pull request).
 - **Mise en page** : l'exercice tient dans la hauteur de l'écran moins l'en-tête (minimum 30rem) ; empilé sur téléphone et tablette en portrait, côte à côte en `md:landscape` (grille sur toute la hauteur à gauche ; à droite, tout aligné en haut : navigation entre les coups, puis question et résultat).
 
 ### Revue du code (règles : « Code readability » et « State Management » du `CLAUDE.md`)

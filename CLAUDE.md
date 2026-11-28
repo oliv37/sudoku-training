@@ -35,6 +35,7 @@ The code must be easy to understand for a human reading it. Prefer more lines of
 - `pnpm build` — production build with prerendering (static output in `dist/sudoku-training/browser`)
 - `pnpm test` — unit tests (Vitest)
 - `pnpm lint` — ESLint (angular-eslint, typed rules, template accessibility; config in `eslint.config.js`)
+- CI (`.github/workflows/ci.yml`): GitHub Actions runs `pnpm lint`, `pnpm test` and `pnpm build` on every push to `main` and every pull request.
 
 ## Architecture
 
