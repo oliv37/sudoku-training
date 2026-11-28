@@ -5,7 +5,8 @@ import { THEME, TONE_BACKGROUNDS, toneColor } from './board-theme';
 import { BoardDrawing } from './board-model';
 import { arrowsSceneOf } from './board-arrows/geometry/board-arrows-scene';
 import { BoardGridLines } from './board-grid-lines/board-grid-lines';
-import { BoardZones } from './board-zones/board-zones';
+import { BoardZoneBackgrounds } from './board-zone-backgrounds/board-zone-backgrounds';
+import { BoardZoneOutlines } from './board-zone-outlines/board-zone-outlines';
 import { BoardDigits } from './board-digits/board-digits';
 import { BoardCandidates } from './board-candidates/board-candidates';
 import { BoardArrows } from './board-arrows/board-arrows';
@@ -19,7 +20,14 @@ let nextId = 0;
 @Component({
   selector: 'app-board',
   host: { class: 'block' },
-  imports: [BoardGridLines, BoardZones, BoardDigits, BoardCandidates, BoardArrows],
+  imports: [
+    BoardZoneBackgrounds,
+    BoardGridLines,
+    BoardZoneOutlines,
+    BoardDigits,
+    BoardCandidates,
+    BoardArrows,
+  ],
   templateUrl: './board.html',
 })
 export class Board {

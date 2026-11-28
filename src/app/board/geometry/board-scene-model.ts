@@ -73,7 +73,7 @@ export interface CandidateCircleShape {
   bold: boolean;
 }
 
-/** A colored cell or unit: its background, then its outline. */
+/** A colored cell or unit: its background (under the grid lines) and its outline (over them). */
 export interface ZoneShape {
   key: string;
   fill: Rect;

@@ -29,9 +29,10 @@
     [attr.fill]="theme.background"
   />
 
+  <!-- Zone backgrounds under the grid lines, so the lines stay visible; outlines over them -->
+  <g appBoardZoneBackgrounds [zones]="boardScene().zones" [hatchUrl]="hatchUrl"></g>
   <g appBoardGridLines [lines]="boardScene().lines"></g>
-  <!-- Zones, drawn over the grid lines (their backgrounds keep the lines visible) -->
-  <g appBoardZones [zones]="boardScene().zones" [hatchUrl]="hatchUrl"></g>
+  <g appBoardZoneOutlines [zones]="boardScene().zones"></g>
   <g appBoardDigits [digits]="boardScene().digits"></g>
   <g appBoardCandidates [candidates]="boardScene().candidates"></g>
   <g appBoardArrows [arrows]="arrowsScene().arrows" [badges]="arrowsScene().badges"></g>

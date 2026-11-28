@@ -3,8 +3,8 @@ import { CandidateShape } from '../geometry/board-scene-model';
 import { THEME } from '../board-theme';
 
 /**
- * Candidates (small digits) of the empty cells, each with its underline and its marks: frame,
- * strike, then circle.
+ * Candidates (small digits) of the empty cells, each with its marks: frame (under the digit),
+ * underline, strike, then circle.
  */
 @Component({
   selector: 'g[appBoardCandidates]',

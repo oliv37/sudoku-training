@@ -1,17 +1,15 @@
 import { Component, computed, input } from '@angular/core';
 import { ZoneShape } from '../geometry/board-scene-model';
-import { ZoneView } from './board-zones-model';
+import { ZoneView } from './board-zone-backgrounds-model';
 
 /**
- * Colored cells and units: for each zone, its background, then its outline. Drawn over the grid
- * lines, in list order.
+ * Backgrounds of the colored cells and units, in list order. Drawn before the grid lines, so the
+ * lines stay visible over them; the outlines are a later layer (`BoardZoneOutlines`).
  */
 @Component({
-  selector: 'g[appBoardZones]',
+  selector: 'g[appBoardZoneBackgrounds]',
   // Elements prefixed with `svg:`: this template has no <svg> ancestor, so without the prefix
   // Angular would create HTML elements, which the browser does not draw.
-  // `mix-blend-multiply` on the background: it is drawn over the grid lines, and multiplying its
-  // colors with what lies under it keeps the lines dark and visible instead of covering them.
   template: `
     @for (zone of zoneViews(); track zone.key) {
       <svg:rect
@@ -20,22 +18,11 @@ import { ZoneView } from './board-zones-model';
         [attr.width]="zone.fill.width"
         [attr.height]="zone.fill.height"
         [attr.fill]="zone.backgroundPaint"
-        class="mix-blend-multiply"
-      />
-      <svg:rect
-        [attr.x]="zone.outline.x"
-        [attr.y]="zone.outline.y"
-        [attr.width]="zone.outline.width"
-        [attr.height]="zone.outline.height"
-        fill="none"
-        [attr.stroke]="zone.outlineColor"
-        [attr.stroke-width]="zone.outlineWidth"
-        [attr.stroke-dasharray]="zone.outlineDashes"
       />
     }
   `,
 })
-export class BoardZones {
+export class BoardZoneBackgrounds {
   readonly zones = input.required<ZoneShape[]>();
   /** `url(#…)` of the hatch pattern defined by the board. */
   readonly hatchUrl = input.required<string>();
