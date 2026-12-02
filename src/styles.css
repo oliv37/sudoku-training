@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Sudoku Training visual identity (SPEC § Identité visuelle). Light theme only for now. */
+/* Sudoku Training visual identity. Light theme only for now. */
 @theme {
   --color-navy: #123a66;
   --color-hyp: #15924f;

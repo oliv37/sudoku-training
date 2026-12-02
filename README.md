@@ -49,10 +49,10 @@ src/
     board/                      reusable SVG sudoku board (knows nothing about exercises)
 public/
   data/                         exercise files, one per grid
-docs/                           reference documentation
+docs/                           spec, decisions (ADR), open points
 ```
 
-Project conventions (architecture, accessibility, styling, prerendering pitfalls) are in [CLAUDE.md](CLAUDE.md).
+Documentation map: [CLAUDE.md](CLAUDE.md). Code conventions: [.claude/rules/](.claude/rules/).
 
 ## Deployment
 

@@ -1,6 +1,6 @@
 /**
  * Colors of the SVG board. The board does not use the Tailwind tokens: its colors come from the
- * "Ciel" theme of the reference renderer (THEMES.sky in docs/sudoku-training-modele.html).
+ * "Ciel" theme of the reference renderer `renderCard` (THEMES.sky, see docs/decisions/0004).
  */
 import { BackgroundTone, Tone } from './board-model';
 

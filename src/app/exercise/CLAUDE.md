@@ -1,8 +1,25 @@
 # Exercise domain
 
-- An exercise is the sequence of questions of one grid. Vocabulary: a "question" is one item of the exercise; "step" is reserved for the steps of a solution chain.
-- `Exercise` lays out the screen (CSS grid on its host), connects its presentational children to `ExerciseStore` (`store/`, one `signalStoreFeature` per concern) and moves the focus; `exercise.html` holds every condition that shows or hides a part.
-- Layout: the home exercise fits in `100dvh - header` with a minimum height (page scrolls below it); this constraint is local to the home page, not site-wide. Responsive: stacked on phones and portrait tablets (question navigation, board, question); side by side on `md:landscape:` (board filling the height on the left; on the right, everything aligned to the top: question navigation, then the question, candidates and result), via the CSS grid on the `Exercise` host.
-- Its board: `exercise-board/exercise-board-drawing.ts` turns a question and its shown solution into a `BoardDrawing` (elements of the steps not shown yet are `hidden`); reading the solution (frames, branches, involved cells) is in `exercise-solution/`.
-- Snapshots: the arrows snapshot (`exercise-board-arrows.spec.ts`, from a question to the board scene) proves the placement is still that of `renderCard`: never regenerate it to make a test pass. `exercise-board-drawing.spec.ts` fixes the drawing of real questions: update it only for an intended visual change, after reading the diff; a change in a refactor is a regression.
-- Grid file: the JSON field names are a French/English mix (`depart`, `arrivee`, `exos`, `under`…): they stay in `exercise-file/` (the file types and `parseExerciseFile`, called by `httpResource` when the file loads; ESLint forbids importing `exercise-file-model` anywhere else). The rest of the app uses the English model of `exercise-model.ts` and `exercise-solution/exercise-solution-model.ts`.
+An exercise is the sequence of questions of one grid. Vocabulary: a "question" is one item of the exercise; a "step" is one step of a solution chain.
+
+- `Exercise` lays out the screen, connects its presentational children to `ExerciseStore` (`store/`, one `signalStoreFeature` per concern) and moves the focus.
+- `exercise.html` holds every condition that shows or hides a part.
+
+## Layout
+
+The CSS grid on the `Exercise` host places the parts:
+
+- Height: the home exercise fits in `100dvh - header`, with a minimum height (the page scrolls below it). This constraint is local to the home page, not site-wide.
+- Phones and portrait tablets: stacked (question navigation, board, question).
+- `md:landscape:`: side by side. The board fills the height on the left; on the right, aligned to the top: question navigation, then the question, candidates and result.
+
+## Board
+
+- `exercise-board/exercise-board-drawing.ts` turns a question and its shown solution into a `BoardDrawing`; the elements of the steps not shown yet are `hidden`.
+- Reading the solution (frames, branches, involved cells): `exercise-solution/`.
+- `exercise-board-arrows.spec.ts` snapshots the arrows from a question to the board scene: it proves the placement is still that of `renderCard`. Never regenerate it to make a test pass.
+- `exercise-board-drawing.spec.ts` snapshots the drawing of real questions. Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.
+
+## Grid file
+
+The French/English field names (`depart`, `arrivee`, `exos`…) stay in `exercise-file/` (the file types and `parseExerciseFile`, called by `httpResource` when the file loads). The rest of the app uses `exercise-model.ts` and `exercise-solution/exercise-solution-model.ts`. Why: `docs/decisions/0005-grid-file-format-isolated.md`.

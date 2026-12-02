@@ -1,7 +1,24 @@
 # Board domain
 
-- Generic SVG board: knows nothing about exercises, solutions or steps (its tests neither). Inputs: `drawing` (`BoardDrawing`, in sudoku terms: digits, candidates and their marks — underlined, greyed, struck, circled, framed —, zones, arrows) and `label`. An element with `hidden` keeps its place (still an obstacle for the arrows) but is not drawn. A new kind of mark, zone or color is a new property or tone of `BoardDrawing`, not a new input. `Board` has no store: it holds no state.
-- Geometry: pure functions (`geometry/`, `board-arrows/geometry/`) compute the scene, the templates render it with `@for` / `@if`; no `ElementRef`, no imperative DOM. It is a port of `renderCard`: keep the algorithm as is (same constants, same operations in the same order). The arrows snapshot (`exercise/exercise-board/exercise-board-arrows.spec.ts`, from a question to the board scene) proves it: never regenerate it to make a test pass.
-- Rendering snapshot: `board.spec.ts` fixes the SVG rendered for a drawing using every kind of element (DOM order, so the painting order too). Update it only for an intended visual change, after reading the diff; a change in a refactor is a regression.
-- SVG layers: `board.html` lists them in drawing order (later elements are painted on top), one presentational component per layer. SVG has no `z-index` (and no `mix-blend-mode`, not reliable everywhere): a background is drawn in a layer before what it must leave visible, even if its outline is a later layer (`BoardZoneBackgrounds` under the grid lines, `BoardZoneOutlines` over them). A custom element is not drawn inside an `<svg>`, so a layer is an attribute selector on a `<g>` (`g[appBoardGridLines]`, allowed by ESLint in `src/app/board/` only), and its template prefixes its top-level elements with `svg:` (otherwise Angular creates HTML elements, silently not drawn).
-- Colors: the SVG board keeps its colors in `THEME` and the named tones `TONE_COLORS` / `TONE_BACKGROUNDS` (`board-theme.ts`), not in the Tailwind tokens.
+Generic SVG board: it draws a `BoardDrawing` and knows nothing about exercises, solutions or steps, nor do its tests. Why: `docs/decisions/0003-generic-board.md`.
+
+- Inputs: `drawing` (digits, candidates and their marks, zones, arrows) and `label`. A new kind of mark, zone or color is a new property or tone of `BoardDrawing`, not a new input.
+- An element with `hidden` keeps its place (still an obstacle for the arrows) but is not drawn.
+- `Board` has no store: it holds no state.
+
+## Geometry
+
+- Pure functions (`geometry/`, `board-arrows/geometry/`) compute the scene; the templates render it with `@for` / `@if`. No `ElementRef`, no imperative DOM.
+- It is a port of `renderCard` (`docs/decisions/0004-declarative-port-of-render-card.md`): keep the same constants and the same operations in the same order. The arrows snapshot checks it (see `src/app/exercise/CLAUDE.md`).
+
+## SVG layers
+
+- `board.html` lists the layers in drawing order (later elements are painted on top), one presentational component per layer.
+- SVG has no `z-index`, and `mix-blend-mode` is not reliable everywhere: a background goes in a layer drawn before what it must leave visible, even if its outline is a later layer (`BoardZoneBackgrounds` under the grid lines, `BoardZoneOutlines` over them).
+- A custom element is not drawn inside an `<svg>`: a layer is an attribute selector on a `<g>` (`g[appBoardGridLines]`, allowed by ESLint in `src/app/board/` only).
+- A layer template prefixes its top-level elements with `svg:`; otherwise Angular creates HTML elements, silently not drawn.
+
+## Colors and tests
+
+- Colors: `THEME` and the named tones `TONE_COLORS` / `TONE_BACKGROUNDS` in `board-theme.ts`, not the Tailwind tokens.
+- `board.spec.ts` snapshots the SVG of a drawing that uses every kind of element (DOM order, so painting order too). Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.

@@ -35,7 +35,7 @@ module.exports = defineConfig([
         'error',
         { type: 'element', prefix: 'app', style: 'kebab-case' },
       ],
-      // Project conventions (CLAUDE.md), not enabled by the recommended presets:
+      // Project conventions (.claude/rules/), not enabled by the recommended presets:
       // signals for state, `input()`/`output()`/`model()`, readonly outputs.
       '@angular-eslint/prefer-signals': 'error',
       '@angular-eslint/prefer-output-readonly': 'error',
@@ -102,7 +102,7 @@ module.exports = defineConfig([
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
     rules: {
-      // Project conventions (CLAUDE.md), not enabled by the recommended presets.
+      // Project conventions (.claude/rules/), not enabled by the recommended presets.
       '@angular-eslint/template/prefer-ngsrc': 'error',
       '@angular-eslint/template/prefer-class-binding': 'error',
       '@angular-eslint/template/prefer-style-binding': 'error',

@@ -1,6 +1,6 @@
 /**
  * The grid file exactly as exported by the Python script (`public/data/exercices-YYYY-MM-DD.json`,
- * format in docs/SPEC.md), French field names included. Read only by `parseExerciseFile`
+ * format in docs/spec/data-format.md), French field names included. Read only by `parseExerciseFile`
  * (exercise-file.ts): the rest of the app uses the model of exercise-model.ts.
  */
 import { Cell, CellDigit } from '../../board/board-model';

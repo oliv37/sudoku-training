@@ -3,8 +3,8 @@
  * avoids what is already drawn: placed digits, circles, struck candidates, and the arrows and
  * badges placed before it.
  *
- * Port of the arrow routing of `renderCard` (docs/sudoku-training-modele.html): same constants and
- * same operations in the same order, so the curves come out exactly the same.
+ * Port of the arrow routing of the reference renderer `renderCard` (docs/decisions/0004): same
+ * constants and same operations in the same order, so the curves come out exactly the same.
  */
 import { Cell, CellDigit } from '../../board-model';
 import { GRID_SIZE, candidateCenter, cellCenter } from '../../geometry/board-coordinates';
