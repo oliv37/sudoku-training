@@ -1,10 +1,11 @@
-import { computed } from '@angular/core';
+import { computed, linkedSignal } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import {
   patchState,
   signalMethod,
   signalStoreFeature,
   withComputed,
+  withLinkedState,
   withMethods,
   withProps,
   withState,
@@ -32,8 +33,16 @@ export function withExerciseFile() {
       }),
     })),
 
+    withLinkedState(({ _exerciseResource }) => ({
+      /** The previous exercise stays shown while the next one loads. */
+      exercise: linkedSignal<ExerciseData | undefined, ExerciseData | null>({
+        source: _exerciseResource.value,
+        computation: (newExercise, previous) => getExercise(newExercise, previous?.value),
+      }),
+    })),
+
     withComputed(({ _exerciseResource }) => ({
-      exercise: computed((): ExerciseData | null => _exerciseResource.value() ?? null),
+      isLoading: computed(() => _exerciseResource.isLoading()),
       hasLoadError: computed(() => _exerciseResource.error() !== undefined),
     })),
 
@@ -43,6 +52,23 @@ export function withExerciseFile() {
       }),
     })),
   );
+}
+
+/**
+ * `newExercise`: undefined while a file is loading.
+ * `previousExercise`: the exercise shown so far; undefined on the very first load.
+ */
+function getExercise(
+  newExercise: ExerciseData | undefined,
+  previousExercise: ExerciseData | null | undefined,
+): ExerciseData | null {
+  if (newExercise !== undefined) {
+    return newExercise;
+  }
+  if (previousExercise !== undefined) {
+    return previousExercise;
+  }
+  return null;
 }
 
 function findExerciseFileUrl(date: string | null): string | undefined {

@@ -35,6 +35,12 @@
   --header-height: 3rem;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   @apply bg-white font-sans text-navy;
 }

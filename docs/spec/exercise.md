@@ -1,6 +1,6 @@
 # Exercise screen (shared component)
 
-- Given a date, it loads the exercise file of that date (`public/data/exercices-YYYY-MM-DD.json`) and starts from its first move. While loading: "Loading…" (after 500 ms); if the file cannot be loaded: "Could not load the exercise."
+- Given a date, it loads the exercise file of that date (`public/data/exercices-YYYY-MM-DD.json`) and starts from its first move. While loading: "Loading…" (after 500 ms), or the previous exercise dimmed and disabled when the date changes; if the file cannot be loaded: "Could not load the exercise."
 
 - 9×9 board with every candidate (small digits), underlined digits, placed digits in black.
 - **Start cell in green**, **end zone in red**.

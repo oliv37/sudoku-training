@@ -1,4 +1,4 @@
-import { Signal, computed, linkedSignal } from '@angular/core';
+import { computed, linkedSignal } from '@angular/core';
 import {
   patchState,
   signalStoreFeature,
@@ -12,7 +12,7 @@ import { ExerciseData, ExerciseQuestionData } from '../exercise-model';
 /** Part of `ExerciseStore`: the current question of the exercise, previous / next question. */
 export function withNavigation() {
   return signalStoreFeature(
-    { props: type<{ exercise: Signal<ExerciseData | null> }>() },
+    { state: type<{ exercise: ExerciseData | null }>() },
 
     withLinkedState(({ exercise }) => ({
       /** Index of the current question in `exercise.questions`. Back to 0 for every new exercise. */
