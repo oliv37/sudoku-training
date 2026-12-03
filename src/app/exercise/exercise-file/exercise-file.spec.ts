@@ -34,7 +34,7 @@ function forcedFrameFile(why: string): DomFrameFile {
 }
 
 describe('exercise file', () => {
-  it('reads the name, the title and the questions of the grid', () => {
+  it('reads the name and the questions of the grid', () => {
     const file: ExerciseFile = {
       nom: '2026-01-01',
       titre: 'January 1 grid',
@@ -42,7 +42,6 @@ describe('exercise file', () => {
     };
     const exercise = parseExerciseFile(file);
     expect(exercise.name).toBe('2026-01-01');
-    expect(exercise.title).toBe('January 1 grid');
     expect(exercise.questions.length).toBe(2);
   });
 

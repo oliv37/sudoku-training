@@ -1,0 +1,24 @@
+import { Component, input } from '@angular/core';
+import { Exercise } from '../../exercise/exercise';
+import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
+
+@Component({
+  selector: 'app-puzzle',
+  imports: [Exercise, PuzzleLinks],
+  host: { class: 'block' },
+  template: `
+    <!-- Exercise screen: never taller than the viewport minus the header (the board shrinks to fit),
+         but never shorter than 30rem — below that the page scrolls instead of shrinking the board. -->
+    <section
+      aria-label="Exercise"
+      class="mx-auto flex h-[calc(100dvh-var(--header-height))] min-h-120 w-full max-w-xl flex-col justify-center px-4 py-4 md:landscape:max-w-none md:landscape:pb-10"
+    >
+      <app-exercise [date]="date()" class="min-h-0 shrink" />
+    </section>
+
+    <app-puzzle-links [currentPuzzleDate]="date()" class="px-4 py-8" />
+  `,
+})
+export class Puzzle {
+  readonly date = input.required<string>();
+}

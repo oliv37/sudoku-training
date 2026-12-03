@@ -18,17 +18,17 @@ export type BackgroundTone = 'green' | 'red';
 /** Everything the board draws. */
 export interface BoardDrawing {
   /** Large digits of the filled cells. */
-  digits: DrawnDigit[];
+  digits?: DrawnDigit[];
   /** Small digits of the empty cells, with their marks. */
-  candidates: DrawnCandidate[];
+  candidates?: DrawnCandidate[];
   /** Colored cells or units, drawn under the digits, in list order. */
-  zones: DrawnZone[];
+  zones?: DrawnZone[];
   /**
    * Arrows from a candidate to another, placed in list order: each arrow avoids the digits, the
    * marks and the arrows placed before it (hidden ones included), so the order changes how they
    * bend.
    */
-  arrows: DrawnArrow[];
+  arrows?: DrawnArrow[];
 }
 
 /** A large digit, placed in its cell. */

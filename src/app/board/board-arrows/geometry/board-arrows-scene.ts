@@ -14,14 +14,16 @@ const BADGE_BASELINE_OFFSET = 6;
 
 /** Each arrow and its badge (when it has a label); no arrow from a candidate to itself. */
 export function arrowsSceneOf(drawing: BoardDrawing): ArrowsScene {
+  const candidates = drawing.candidates ?? [];
   const obstacles = obstaclesOf(
-    digitCellsOf(drawing.digits),
-    circledCandidatesOf(drawing.candidates),
-    struckCandidatesOf(drawing.candidates),
+    digitCellsOf(drawing.digits ?? []),
+    circledCandidatesOf(candidates),
+    struckCandidatesOf(candidates),
   );
   const arrows: ArrowShape[] = [];
   const badges: BadgeShape[] = [];
-  drawing.arrows.forEach(({ from, to, tone, label, hidden = false }, index) => {
+  const drawnArrows = drawing.arrows ?? [];
+  drawnArrows.forEach(({ from, to, tone, label, hidden = false }, index) => {
     const arrow = placeArrow(from, to, obstacles);
     if (arrow === null) {
       return;

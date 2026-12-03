@@ -1,33 +1,26 @@
-import { computed } from '@angular/core';
+import { Signal, computed, linkedSignal } from '@angular/core';
 import {
   patchState,
-  signalMethod,
   signalStoreFeature,
+  type,
   withComputed,
+  withLinkedState,
   withMethods,
-  withState,
 } from '@ngrx/signals';
 import { ExerciseData, ExerciseQuestionData } from '../exercise-model';
 
-interface NavigationState {
-  /**
-   * The exercise shown. Null only until the component passes its input to the store
-   * (the store is created before Angular sets the inputs).
-   */
-  exercise: ExerciseData | null;
-  /** Index of the current question in `exercise.questions` (0 = first question). */
-  questionIndex: number;
-}
-
-const initialState: NavigationState = {
-  exercise: null,
-  questionIndex: 0,
-};
-
-/** Part of `ExerciseStore`: the exercise shown, its current question, previous / next question. */
+/** Part of `ExerciseStore`: the current question of the exercise, previous / next question. */
 export function withNavigation() {
   return signalStoreFeature(
-    withState(initialState),
+    { props: type<{ exercise: Signal<ExerciseData | null> }>() },
+
+    withLinkedState(({ exercise }) => ({
+      /** Index of the current question in `exercise.questions`. Back to 0 for every new exercise. */
+      questionIndex: linkedSignal<ExerciseData | null, number>({
+        source: exercise,
+        computation: () => 0,
+      }),
+    })),
 
     withComputed(({ exercise, questionIndex }) => {
       const questionCount = computed(() => {
@@ -65,11 +58,6 @@ export function withNavigation() {
     }),
 
     withMethods((store) => ({
-      /** Shows an exercise, starting from its first question. Accepts a value or a signal. */
-      setExercise: signalMethod<ExerciseData>((exercise) => {
-        patchState(store, { exercise, questionIndex: 0 });
-      }),
-
       previous(): void {
         if (!store.hasPrevious()) {
           return;

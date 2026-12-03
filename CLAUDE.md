@@ -28,5 +28,5 @@ Angular web app to train at sudoku with exercises taken from real grids already 
 
 ## Vocabulary
 
-- "grid": a magazine puzzle (one JSON file with its questions); "board": the 9×9 drawing.
+- "puzzle": a magazine puzzle, the problem to solve (one JSON file with its questions); "board": the 9×9 drawing. Older code and docs still say "grid" for a puzzle (to rename, `docs/open-points/README.md`).
 - Coordinates: 0..8 `[row, col]` internally, displayed as `RxCy` (1..9).

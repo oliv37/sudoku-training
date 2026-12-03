@@ -8,7 +8,6 @@ import { Frame } from './exercise-solution/exercise-solution-model';
 export interface ExerciseData {
   /** The grid date, "2026-11-14". */
   name: string;
-  title: string;
   questions: ExerciseQuestionData[];
 }
 

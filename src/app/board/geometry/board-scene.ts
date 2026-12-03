@@ -48,9 +48,9 @@ const DASHED_OUTLINE: ZoneOutlineStyle = { inset: 3, width: 4, dashes: '12 7' };
 export function boardSceneOf(drawing: BoardDrawing): BoardScene {
   return {
     lines: gridLineShapes(),
-    zones: zoneShapes(drawing.zones),
-    digits: digitShapes(drawing.digits),
-    candidates: candidateShapes(drawing.candidates),
+    zones: zoneShapes(drawing.zones ?? []),
+    digits: digitShapes(drawing.digits ?? []),
+    candidates: candidateShapes(drawing.candidates ?? []),
   };
 }
 

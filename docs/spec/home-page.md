@@ -1,4 +1,4 @@
 # Home (`/`)
 
-- An exercise shows at once, without a click: the November 14 grid (`public/data/exercices-2026-11-14.json`, hard-coded), from its first move.
-- The screen is the exercise screen ([exercise.md](exercise.md)); the user moves between the questions with its navigation.
+- For now, close to the puzzle page ([puzzle-page.md](puzzle-page.md)), with its own code (the home page will change): the exercise of the newest puzzle of `public/data/`, from its first move, then the links to every puzzle.
+- No link is marked as current: the home page is not the page of the latest puzzle.

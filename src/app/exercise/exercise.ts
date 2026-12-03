@@ -1,5 +1,4 @@
 import { Component, Injector, afterNextRender, inject, input, viewChild } from '@angular/core';
-import { ExerciseData } from './exercise-model';
 import { ExerciseStore } from './store/exercise-store';
 import { ExerciseBoard } from './exercise-board/exercise-board';
 import { ExerciseCandidates } from './exercise-candidates/exercise-candidates';
@@ -43,7 +42,7 @@ let nextId = 0;
   templateUrl: './exercise.html',
 })
 export class Exercise {
-  readonly exercise = input.required<ExerciseData>();
+  readonly date = input.required<string>();
 
   protected readonly store = inject(ExerciseStore);
 
@@ -57,8 +56,7 @@ export class Exercise {
   private readonly actions = viewChild(ExerciseNextActions);
 
   constructor() {
-    // Keep the store in sync with the input: a new exercise starts again from its first question.
-    this.store.setExercise(this.exercise);
+    this.store.setDate(this.date);
   }
 
   /**

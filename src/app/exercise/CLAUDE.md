@@ -9,7 +9,7 @@ An exercise is the sequence of questions of one grid. Vocabulary: a "question" i
 
 The CSS grid on the `Exercise` host places the parts:
 
-- Height: the home exercise fits in `100dvh - header`, with a minimum height (the page scrolls below it). This constraint is local to the home page, not site-wide.
+- Height: the exercise of the home and puzzle pages fits in `100dvh - header`, with a minimum height (the page scrolls below it). This constraint is local to the home and puzzle pages (`pages/`), not site-wide.
 - Phones and portrait tablets: stacked (question navigation, board, question).
 - `md:landscape:`: side by side. The board fills the height on the left; on the right, aligned to the top: question navigation, then the question, candidates and result.
 
@@ -20,6 +20,6 @@ The CSS grid on the `Exercise` host places the parts:
 - `exercise-board-arrows.spec.ts` snapshots the arrows from a question to the board scene: it proves the placement is still that of `renderCard`. Never regenerate it to make a test pass.
 - `exercise-board-drawing.spec.ts` snapshots the drawing of real questions. Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.
 
-## Grid file
+## Exercice file
 
-The French/English field names (`depart`, `arrivee`, `exos`…) stay in `exercise-file/` (the file types and `parseExerciseFile`, called by `httpResource` when the file loads). The rest of the app uses `exercise-model.ts` and `exercise-solution/exercise-solution-model.ts`. Why: `docs/decisions/0005-grid-file-format-isolated.md`.
+The French/English field names (`depart`, `arrivee`, `exos`…) stay in `exercise-file/` (the file types, `getExerciseFileUrl` and `parseExerciseFile`). The rest of the app uses `exercise-model.ts` and `exercise-solution/exercise-solution-model.ts`. Why: `docs/decisions/0005-grid-file-format-isolated.md`.

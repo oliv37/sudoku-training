@@ -1,5 +1,7 @@
 # Exercise screen (shared component)
 
+- Given a date, it loads the exercise file of that date (`public/data/exercices-YYYY-MM-DD.json`) and starts from its first move. While loading: "Loading…" (after 500 ms); if the file cannot be loaded: "Could not load the exercise."
+
 - 9×9 board with every candidate (small digits), underlined digits, placed digits in black.
 - **Start cell in green**, **end zone in red**.
 - Question: "Which candidate of RxCy must be eliminated to empty the red zone?" (when `arrivee.type == "cell"`: "…to leave RxCy without candidates"). The number of steps ("2-STEP CHAIN") is shown under it.

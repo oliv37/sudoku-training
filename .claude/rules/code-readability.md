@@ -15,6 +15,13 @@ The code must be easy to understand for a human reading it. Prefer more lines of
 - Functions returning a boolean: when the cases have different reasons (each deserving its own comment), a series of `if (condition) { return true; }` ending with `return false;`. When the conditions read naturally as one sentence (e.g. `target instanceof Element && target.closest(…) !== null`), a single `return` with `&&` is clearer.
 - Break long expressions and conditions into named intermediate variables or helper functions (e.g. `isExpectedAnswer(digit)` rather than a raw comparison inside a bigger condition).
 - Avoid dense one-liners (`flatMap` + ternary + spread in one expression…) when a short loop or two steps read better.
-- Comments explain _why_ (intent, constraints, non-obvious choices), not what the code already says.
-- Functions are named as actions or relations (`boardDrawingOf`, `toCandidateButton`), values as nouns (`greyedCells`). Never use a leading `_` just to avoid a name clash (`_` means private or unused).
+- Comments ONLY when they really add something the code cannot say (e.g. a data format that cannot be guessed: `initDigits` = 81 digits row by row, 0 = empty cell). No comment by default: no doc comment that restates a name, a signature or a template, no explanation of an ordinary choice.
+- Function and method names start with a verb that says what they do:
+  - `get…` returns a value that always exists (`getExerciseFileUrl`);
+  - `find…` searches and may return `undefined` (`findPuzzleSummary`);
+  - `to…` turns one thing into another, typically in a `map` (`toCandidateButton`);
+  - `is…` / `has…` return a boolean (`isExpectedAnswer`);
+  - another action verb when it does something (`readPuzzleSummary`, `placeArrow`).
+  - Not `xxxOf` (`puzzleSummaryOf`, `boardDrawingOf`): the existing ones will be renamed (`docs/open-points/README.md`).
+- Values are named as nouns that say exactly what they hold (`greyedCells`, `puzzleSummaries` rather than `puzzles`). Never use a leading `_` just to avoid a name clash (`_` means private or unused).
 - No special value whose meaning must be guessed (e.g. `null` meaning "everything"): group the value with what it depends on (`ShownSolution` = frames + `shownStep`).

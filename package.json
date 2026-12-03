@@ -8,6 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
+    "generate-puzzle-summaries": "node scripts/generate-puzzle-summaries.mts",
     "prepare": "git config core.hooksPath .githooks"
   },
   "private": true,

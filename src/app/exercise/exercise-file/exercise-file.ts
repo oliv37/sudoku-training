@@ -23,6 +23,10 @@ const UNIT_KINDS: Record<string, Unit['kind']> = {
   bloc: 'box',
 };
 
+export function getExerciseFileUrl(date: string): string {
+  return `/data/exercices-${date}.json`;
+}
+
 /**
  * The exercise of a grid file, as received from the server. The file comes from our own export,
  * so it is trusted and not validated.
@@ -34,7 +38,6 @@ export function parseExerciseFile(file: unknown): ExerciseData {
 function exerciseOf(file: ExerciseFile): ExerciseData {
   return {
     name: file.nom,
-    title: file.titre,
     questions: file.exos.map(questionOf),
   };
 }

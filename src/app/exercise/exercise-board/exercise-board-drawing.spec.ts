@@ -46,7 +46,7 @@ function recordedSolutionsOf(question: ExerciseQuestionData): [string, ShownSolu
 }
 
 /** The drawing, one line per element and in list order (the order changes how arrows bend). */
-function drawingLinesOf(drawing: BoardDrawing): string {
+function drawingLinesOf(drawing: Required<BoardDrawing>): string {
   const lines: string[] = [];
   for (const { cell, digit } of drawing.digits) {
     lines.push(`digit ${cellName(cell)} ${digit}`);

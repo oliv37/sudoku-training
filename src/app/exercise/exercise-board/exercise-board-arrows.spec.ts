@@ -14,7 +14,7 @@ import { boardDrawingOf } from './exercise-board-drawing';
 const questions = parseExerciseFile(gridFile).questions;
 
 /** The drawing of a question with its whole solution shown. */
-function wholeSolutionDrawingOf(question: ExerciseQuestionData): BoardDrawing {
+function wholeSolutionDrawingOf(question: ExerciseQuestionData): Required<BoardDrawing> {
   return boardDrawingOf(question, {
     frames: question.solution,
     shownStep: lastStep(question.solution),

@@ -1,8 +1,8 @@
 # Data format
 
-The exercises are produced by `python3 sudoku_training.py grille-YYYY-MM-DD.json export` (outside this project), one file per grid. To add a grid, drop its file in `public/data/`.
+The exercises are produced by `python3 sudoku_training.py grille-YYYY-MM-DD.json export` (outside this project), one file per puzzle. To add a puzzle, drop its file in `public/data/`, then run `pnpm generate-puzzle-summaries` (why: ADR 0006) and commit the updated `puzzle-summaries.json`.
 
-## Grid file
+## Exercice file
 
 `exercices-YYYY-MM-DD.json`, loaded on demand (never all at once):
 

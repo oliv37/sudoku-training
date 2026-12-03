@@ -25,7 +25,7 @@ import {
 export function boardDrawingOf(
   question: ExerciseQuestionData,
   solution: ShownSolution | null,
-): BoardDrawing {
+): Required<BoardDrawing> {
   const greyedCells = greyedCellsOf(question, solution);
   const solutionMarks = solutionMarksOf(question, solution);
   return {
