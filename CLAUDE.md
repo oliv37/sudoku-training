@@ -13,6 +13,7 @@ Angular web app to train at sudoku with exercises taken from real grids already 
 
 - Do not make design, product or code-structure choices on your own (naming, where state lives, how to split a component…): when something is ambiguous, several options are reasonable, or you are unsure what the user prefers, ask first.
 - Commits: Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`…), subject line only, plus the `Co-Authored-By` trailer (keep it). Commit only when the user explicitly asks, for that change: the user reviews all the code first. A plan that mentions commits, or a "go" on that plan, is not a commit request.
+- Small steps: the user reviews every change, so a commit stays under ~20 changed files. Before a refactor, a big task or any change that will touch many files, stop and propose splitting it into small tasks (one commit each), even if the user did not ask; start only once they agree.
 - After a feature, update the spec files it changes.
 - Hooks run the checks: fix what lint or tests report (ask first if a fix changes behavior or a rule seems wrong). Never bypass a git hook (`--no-verify`).
 - Edit files with the Edit / Write tools, not with shell commands (`sed`, heredoc…): only those trigger the formatting hook.
