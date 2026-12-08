@@ -3,13 +3,13 @@ import { GRID_SIZE, VIEW_BOX } from './geometry/board-coordinates';
 import { boardSceneOf } from './geometry/board-scene';
 import { THEME, TONE_BACKGROUNDS, toneColor } from './board-theme';
 import { BoardDrawing } from './board-model';
-import { arrowsSceneOf } from './board-arrows/geometry/board-arrows-scene';
+import { arrowsSceneOf } from '../grid/grid-arrows/geometry/grid-arrows-scene';
 import { GridLines } from '../grid/grid-lines/grid-lines';
 import { GridZoneBackgrounds } from '../grid/grid-zone-backgrounds/grid-zone-backgrounds';
 import { GridZoneOutlines } from '../grid/grid-zone-outlines/grid-zone-outlines';
 import { GridDigits } from '../grid/grid-digits/grid-digits';
 import { GridCandidates } from '../grid/grid-candidates/grid-candidates';
-import { BoardArrows } from './board-arrows/board-arrows';
+import { GridArrows } from '../grid/grid-arrows/grid-arrows';
 
 let nextId = 0;
 
@@ -26,7 +26,7 @@ let nextId = 0;
     GridZoneOutlines,
     GridDigits,
     GridCandidates,
-    BoardArrows,
+    GridArrows,
   ],
   templateUrl: './board.html',
 })

@@ -1,6 +1,6 @@
 /**
  * Builds the scene of the grid that the board layers draw from a `BoardDrawing`: lines, zones,
- * placed digits, and candidates with their marks. The arrows are built in board-arrows/.
+ * placed digits, and candidates with their marks. The arrows are built in grid/grid-arrows/.
  */
 import {
   BoardDrawing,

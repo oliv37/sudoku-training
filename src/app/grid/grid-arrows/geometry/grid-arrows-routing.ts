@@ -6,10 +6,10 @@
  * Port of the arrow routing of the reference renderer `renderCard` (docs/decisions/0004): same
  * constants and same operations in the same order, so the curves come out exactly the same.
  */
-import { Cell, CellDigit } from '../../board-model';
-import { GRID_SIZE, candidateCenter, cellCenter } from '../../geometry/board-coordinates';
-import { Point } from '../../geometry/board-coordinates-model';
-import { RoutedArrow, Curve, Obstacle } from './board-arrows-routing-model';
+import { Cell, CellDigit } from '../../../board/board-model';
+import { GRID_SIZE, candidateCenter, cellCenter } from '../../../board/geometry/board-coordinates';
+import { Point } from '../../../board/geometry/board-coordinates-model';
+import { RoutedArrow, Curve, Obstacle } from './grid-arrows-routing-model';
 
 /** Size and weight of each kind of obstacle. */
 const DIGIT_OBSTACLE = { radius: 32, weight: 1 };

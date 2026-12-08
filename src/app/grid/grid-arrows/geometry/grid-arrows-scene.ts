@@ -1,13 +1,19 @@
 /**
  * Builds the scene of the arrows of a drawing and of their badges. The arrows are routed in list
- * order (board-arrows-routing.ts): each one avoids the digits, the marks, and the arrows and badges
+ * order (grid-arrows-routing.ts): each one avoids the digits, the marks, and the arrows and badges
  * placed before it. Hidden marks and arrows are routed and avoided like the others, so nothing
  * moves when they are shown.
  */
-import { BoardDrawing, Cell, CellDigit, DrawnCandidate, DrawnDigit } from '../../board-model';
-import { toneColor } from '../../board-theme';
-import { obstaclesOf, placeArrow } from './board-arrows-routing';
-import { ArrowShape, ArrowsScene, BadgeShape } from './board-arrows-scene-model';
+import {
+  BoardDrawing,
+  Cell,
+  CellDigit,
+  DrawnCandidate,
+  DrawnDigit,
+} from '../../../board/board-model';
+import { toneColor } from '../../../board/board-theme';
+import { obstaclesOf, placeArrow } from './grid-arrows-routing';
+import { ArrowShape, ArrowsScene, BadgeShape } from './grid-arrows-scene-model';
 
 /** `y` of a badge label is the baseline of its text: this far below the centre of the badge. */
 const BADGE_BASELINE_OFFSET = 6;

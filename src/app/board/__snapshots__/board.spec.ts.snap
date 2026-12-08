@@ -32,7 +32,7 @@ exports[`board > renders an empty drawing as the grid alone 1`] = `
   g appGridZoneOutlines=""
   g appGridDigits=""
   g appGridCandidates=""
-  g appBoardArrows="""
+  g appGridArrows="""
 `;
 
 exports[`board > renders every kind of element as before 1`] = `
@@ -97,7 +97,7 @@ exports[`board > renders every kind of element as before 1`] = `
     line stroke-linecap="round" stroke-width="3" stroke="#e0342a" x1="779" x2="797" y1="318" y2="300"
     rect display="none" fill="#d2f2df" height="28" rx="5" stroke-width="1.5" stroke="#15924f" width="28" x="802" y="295"
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="816" y="317" | 2
-  g appBoardArrows=""
+  g appGridArrows=""
     path d="M133 171 Q125 181.08 117 171" fill="none" stroke-width="3.2" stroke="#1f6fd6"
     path d="M110.1617635447959 162.38382206644283 L122.09137786982924 166.95922391283395 L111.90862213017076 175.04077608716605 Z" fill="#1f6fd6"
     path d="M160.62264103931597 174.56199450842485 Q455.590987929613 264.71235455634564 761.5993348199099 303.3427146042664" fill="none" stroke-width="3.2" stroke="#e07800"

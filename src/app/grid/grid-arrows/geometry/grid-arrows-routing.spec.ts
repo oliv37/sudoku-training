@@ -1,7 +1,7 @@
-import { CellDigit } from '../../board-model';
-import { Point } from '../../geometry/board-coordinates-model';
-import { obstaclesOf, placeArrow } from './board-arrows-routing';
-import { RoutedArrow, Obstacle } from './board-arrows-routing-model';
+import { CellDigit } from '../../../board/board-model';
+import { Point } from '../../../board/geometry/board-coordinates-model';
+import { obstaclesOf, placeArrow } from './grid-arrows-routing';
+import { RoutedArrow, Obstacle } from './grid-arrows-routing-model';
 
 /** Start, control point and end of the curve, read from its SVG path ("M x y Q x y x y"). */
 function curveOf(path: string): { start: Point; control: Point; end: Point } {
@@ -13,7 +13,7 @@ function curveOf(path: string): { start: Point; control: Point; end: Point } {
   };
 }
 
-describe('board arrows routing', () => {
+describe('grid arrows routing', () => {
   // A long horizontal arrow on row 5: from the 5 of R5C2 (centre [144, 432]) to the 5 of R5C7
   // (centre [624, 432]), 480 units apart.
   const from: CellDigit = [4, 1, 5];

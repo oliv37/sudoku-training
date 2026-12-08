@@ -1,13 +1,13 @@
-import { BoardDrawing, DrawnArrow } from '../../board-model';
-import { toneColor } from '../../board-theme';
-import { arrowsSceneOf } from './board-arrows-scene';
+import { BoardDrawing, DrawnArrow } from '../../../board/board-model';
+import { toneColor } from '../../../board/board-theme';
+import { arrowsSceneOf } from './grid-arrows-scene';
 
 /** A drawing with only these arrows (no digit, no candidate in the way). */
 function drawingWithArrows(arrows: DrawnArrow[]): BoardDrawing {
   return { digits: [], candidates: [], zones: [], arrows };
 }
 
-describe('board arrows scene', () => {
+describe('grid arrows scene', () => {
   it('draws each arrow in the color of its tone, hidden or not', () => {
     const { arrows } = arrowsSceneOf(
       drawingWithArrows([
