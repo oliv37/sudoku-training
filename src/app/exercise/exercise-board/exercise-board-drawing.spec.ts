@@ -8,7 +8,7 @@ import {
   DrawnZone,
 } from '../../grid/grid-model';
 import { cellName } from '../../grid/grid-cells';
-import { rowCells } from '../../board/testing/board-fixtures';
+import { rowCells } from '../../grid/testing/grid-fixtures';
 import { lastStep } from '../exercise-solution/exercise-solution';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { questionWith } from '../testing/exercise-fixtures';

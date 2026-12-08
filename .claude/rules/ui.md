@@ -9,10 +9,10 @@ paths:
 
 - Interface texts in English.
 - Light theme only, white background. Theme colors and fonts are Tailwind tokens in `src/styles.css` (`navy`, `hyp` green, `bad` red, `chain` blue; Barlow / Barlow Condensed / IBM Plex Mono from Google Fonts).
-- Tailwind utility classes in templates; no per-component CSS files. Use the theme tokens instead of hard-coded values (the SVG board has its own, see `src/app/board/CLAUDE.md`).
+- Tailwind utility classes in templates; no per-component CSS files. Use the theme tokens instead of hard-coded values (the SVG grid has its own, see `src/app/grid/CLAUDE.md`).
 - Header height is the CSS variable `--header-height`.
 - Logo: `public/sudoku-training-logo.svg`.
-- Usable on a phone: full-width board, candidate buttons large enough.
+- Usable on a phone: full-width grid, candidate buttons large enough.
 
 ## Accessibility
 

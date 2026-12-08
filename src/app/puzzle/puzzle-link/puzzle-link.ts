@@ -1,12 +1,12 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Board } from '../../board/board';
+import { Grid } from '../../grid/grid';
 import { GridDrawing, DrawnDigit } from '../../grid/grid-model';
 import { PuzzleSummary } from '../puzzle-summary/puzzle-summary-model';
 
 @Component({
   selector: 'app-puzzle-link',
-  imports: [RouterLink, Board],
+  imports: [RouterLink, Grid],
   host: { class: 'block' },
   template: `
     <a
@@ -16,7 +16,7 @@ import { PuzzleSummary } from '../puzzle-summary/puzzle-summary-model';
       [class.ring-2]="current()"
       [class.ring-navy]="current()"
     >
-      <app-board [drawing]="thumbnail()" aria-hidden="true" class="mb-2" />
+      <app-grid [drawing]="thumbnail()" aria-hidden="true" class="mb-2" />
       <span class="block font-semibold">{{ puzzleSummary().title }}</span>
       <span class="block text-sm text-muted">{{ moveCountLabel() }}</span>
     </a>

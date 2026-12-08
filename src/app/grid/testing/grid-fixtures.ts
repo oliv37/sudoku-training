@@ -1,8 +1,8 @@
 /**
- * Cells and units written by hand, shared by the board tests (and the tests of the domains that
- * draw a board). Used by the `*.spec.ts` files only.
+ * Cells and units written by hand, shared by the grid tests (and the tests of the domains that
+ * draw a grid). Used by the `*.spec.ts` files only.
  */
-import { Cell } from '../../grid/grid-model';
+import { Cell } from '../grid-model';
 
 /** The 9 cells of row `r` (0..8). */
 export function rowCells(r: number): Cell[] {

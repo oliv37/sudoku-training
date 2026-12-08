@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { Board } from '../../board/board';
+import { Grid } from '../../grid/grid';
 import { cellName } from '../../grid/grid-cells';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData } from '../exercise-model';
@@ -11,12 +11,12 @@ import { boardDrawingOf } from './exercise-board-drawing';
  */
 @Component({
   selector: 'app-exercise-board',
-  imports: [Board],
+  imports: [Grid],
   template: `
     <!-- Square by default (height = width), shrinks when the height runs out;
          the board is the largest square fitting this box. -->
     <div class="aspect-square min-h-0 w-full shrink @container-size">
-      <app-board
+      <app-grid
         [drawing]="drawing()"
         [label]="label()"
         class="mx-auto aspect-square w-[min(100cqw,100cqh)] overflow-hidden rounded-lg shadow-[0_1px_0_var(--color-line),0_6px_18px_color-mix(in_srgb,var(--color-navy)_12%,transparent)]"

@@ -1,12 +1,12 @@
 /**
- * The SVG the board renders for a drawing that uses everything a `GridDrawing` can hold. The
+ * The SVG the grid renders for a drawing that uses everything a `GridDrawing` can hold. The
  * snapshot keeps the DOM order, so it also fixes the painting order (SVG has no z-index).
  * Update it only for an intended visual change, after reading the diff.
  */
 import { TestBed } from '@angular/core/testing';
-import { Board } from './board';
-import { GridDrawing } from '../grid/grid-model';
-import { rowCells } from './testing/board-fixtures';
+import { Grid } from './grid';
+import { GridDrawing } from './grid-model';
+import { rowCells } from './testing/grid-fixtures';
 
 /** Every kind of element, visible and hidden, in a few cells. */
 const fullDrawing: GridDrawing = {
@@ -40,12 +40,12 @@ const fullDrawing: GridDrawing = {
 };
 
 async function renderedSvgOf(drawing: GridDrawing): Promise<SVGSVGElement> {
-  const fixture = TestBed.createComponent(Board);
+  const fixture = TestBed.createComponent(Grid);
   fixture.componentRef.setInput('drawing', drawing);
   await fixture.whenStable();
   const svg = (fixture.nativeElement as HTMLElement).querySelector('svg');
   if (svg === null) {
-    throw new Error('The board drew no <svg>');
+    throw new Error('The grid drew no <svg>');
   }
   return svg;
 }
@@ -80,12 +80,12 @@ function isAngularAttribute(name: string): boolean {
   return name.startsWith('_ng') || name.startsWith('ng-');
 }
 
-/** The hatch pattern id is numbered per board instance (`hatch-3`): keep only its name. */
+/** The hatch pattern id is numbered per grid instance (`hatch-3`): keep only its name. */
 function withoutGeneratedId(value: string): string {
   return value.replace(/hatch-\d+/g, 'hatch');
 }
 
-describe('board', () => {
+describe('grid', () => {
   it('renders every kind of element as before', async () => {
     const svg = await renderedSvgOf(fullDrawing);
     expect(markupOf(svg).join('\n')).toMatchSnapshot();

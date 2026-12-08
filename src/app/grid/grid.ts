@@ -1,0 +1,51 @@
+import { Component, computed, input } from '@angular/core';
+import { GRID_SIZE, VIEW_BOX } from './geometry/grid-coordinates';
+import { gridSceneOf } from './geometry/grid-scene';
+import { THEME, TONE_BACKGROUNDS, toneColor } from './grid-theme';
+import { GridDrawing } from './grid-model';
+import { arrowsSceneOf } from './grid-arrows/geometry/grid-arrows-scene';
+import { GridLines } from './grid-lines/grid-lines';
+import { GridZoneBackgrounds } from './grid-zone-backgrounds/grid-zone-backgrounds';
+import { GridZoneOutlines } from './grid-zone-outlines/grid-zone-outlines';
+import { GridDigits } from './grid-digits/grid-digits';
+import { GridCandidates } from './grid-candidates/grid-candidates';
+import { GridArrows } from './grid-arrows/grid-arrows';
+
+let nextId = 0;
+
+/**
+ * Declarative SVG rendering of a sudoku grid: lines, zones, digits, candidates and their marks,
+ * arrows. Knows nothing about exercises: callers map their data to a `GridDrawing`.
+ */
+@Component({
+  selector: 'app-grid',
+  host: { class: 'block' },
+  imports: [
+    GridZoneBackgrounds,
+    GridLines,
+    GridZoneOutlines,
+    GridDigits,
+    GridCandidates,
+    GridArrows,
+  ],
+  templateUrl: './grid.html',
+})
+export class Grid {
+  /** What the grid draws. */
+  readonly drawing = input.required<GridDrawing>();
+  /** Accessible description of the grid (role="img"). */
+  readonly label = input('Sudoku grid');
+
+  protected readonly theme = THEME;
+  protected readonly viewBox = VIEW_BOX;
+  protected readonly gridSize = GRID_SIZE;
+  protected readonly hatchId = `hatch-${nextId++}`;
+  protected readonly hatchUrl = `url(#${this.hatchId})`;
+  /** The hatch pattern of the 'red-hatched' zones. */
+  protected readonly hatchBackground = TONE_BACKGROUNDS.red;
+  protected readonly hatchLine = toneColor('red');
+
+  /** Lines, zones, digits, and candidates with their marks. */
+  protected readonly gridScene = computed(() => gridSceneOf(this.drawing()));
+  protected readonly arrowsScene = computed(() => arrowsSceneOf(this.drawing()));
+}

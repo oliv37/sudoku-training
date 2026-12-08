@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`board > renders an empty drawing as the grid alone 1`] = `
+exports[`grid > renders an empty drawing as the grid alone 1`] = `
 "svg aria-label="Sudoku grid" class="block h-auto w-full" role="img" viewBox="-4 -4 872 872"
   defs
     pattern height="14" id="hatch" patternTransform="rotate(45)" patternUnits="userSpaceOnUse" width="14"
@@ -35,7 +35,7 @@ exports[`board > renders an empty drawing as the grid alone 1`] = `
   g appGridArrows="""
 `;
 
-exports[`board > renders every kind of element as before 1`] = `
+exports[`grid > renders every kind of element as before 1`] = `
 "svg aria-label="Sudoku grid" class="block h-auto w-full" role="img" viewBox="-4 -4 872 872"
   defs
     pattern height="14" id="hatch" patternTransform="rotate(45)" patternUnits="userSpaceOnUse" width="14"

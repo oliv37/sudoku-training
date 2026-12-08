@@ -5,8 +5,8 @@ paths:
 
 # File structure and naming
 
-- Organized by domain, then by subject, then by nature; no type-based folders, no `shared/` unless really needed. File names in kebab-case, without a dotted type suffix (`board.ts`, `board-model.ts`, `exercise-store.ts`); only the Angular CLI files keep their usual names (`app.config.ts`, `main.server.ts`…). A file that holds only functions (and constants), not a component, ends with `-utils.ts` (`puzzle-summary-utils.ts`, its tests `puzzle-summary-utils.spec.ts`), so it is not mistaken for a component.
-- Every file, folder, class and selector of a domain starts with its name (`exercise…`, `board…`), so a search for it lists the whole domain. A component subfolder has the same name as its files; a sub-subject folder (`exercise-solution/`) prefixes its files with its own name. Names inside the code (`candidateShapes`…) are not prefixed. Exception: the store files go in `store/`, its features named after their function (`with-answer.ts`).
+- Organized by domain, then by subject, then by nature; no type-based folders, no `shared/` unless really needed. File names in kebab-case, without a dotted type suffix (`grid.ts`, `grid-model.ts`, `exercise-store.ts`); only the Angular CLI files keep their usual names (`app.config.ts`, `main.server.ts`…). A file that holds only functions (and constants), not a component, ends with `-utils.ts` (`puzzle-summary-utils.ts`, its tests `puzzle-summary-utils.spec.ts`), so it is not mistaken for a component.
+- Every file, folder, class and selector of a domain starts with its name (`exercise…`, `grid…`), so a search for it lists the whole domain. A component subfolder has the same name as its files; a sub-subject folder (`exercise-solution/`) prefixes its files with its own name. Names inside the code (`candidateShapes`…) are not prefixed. Exception: the store files go in `store/`, its features named after their function (`with-answer.ts`).
 - Types: a `-model.ts` file holds only types, no functions. Every type, internal ones included, goes in the `-model.ts` next to the file that uses it (`x.ts` / `x-utils.ts` → `x-model.ts`), never in a computation file.
 - Test data shared between spec files goes in `<domain>/testing/<domain>-fixtures.ts`, excluded from the app build (`tsconfig.app.json`).
 
@@ -15,4 +15,4 @@ paths:
 - `src/app/pages/<page>/`: components loaded by a route, each lazy-loaded with `loadComponent`. Pages choose what to show: `Home` (latest puzzle) and `Puzzle` (`/puzzle/:date`) render `<app-exercise [date]>`, which loads its file, and the puzzle links. Their code is duplicated on purpose: the home page will change.
 - `src/app/puzzle/`: what is known about the puzzles without loading their files (their summaries) and the links to them.
 - `src/app/exercise/`: the sequence of questions of one puzzle, its layout, its store and the translation of a question into a `GridDrawing`.
-- `src/app/board/`: generic SVG board that draws a `GridDrawing`, a port of `renderCard`.
+- `src/app/grid/`: generic SVG grid that draws a `GridDrawing`, a port of `renderCard`.

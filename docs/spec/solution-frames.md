@@ -1,6 +1,6 @@
 # Solution diagram (`frames`)
 
-Drawn by `Board` (see `src/app/board/CLAUDE.md`). Ordered list; the steps are numbered continuously.
+Drawn by `Grid` (see `src/app/grid/CLAUDE.md`). Ordered list; the steps are numbered continuously.
 
 - `frames[0]`: `{"kind": "hyp", "circle": [r, c, v], "strikes": [[r, c, d], …]}`, the hypothesis: suppose `v` in `(r, c)` (green circle); `strikes` = candidates struck by this placement.
 - `frames[1..n]`: `{"kind": "dom", "circle": [r, c, v], "strikes": […], "cause": k, "why": "nu" | "caché ligne 3" | …}`, step i: `v` is forced in `(r, c)` (blue circle numbered i); **arrow** from the circle of `frames[k]` to this circle; `why` = naked or hidden single (unit in French).

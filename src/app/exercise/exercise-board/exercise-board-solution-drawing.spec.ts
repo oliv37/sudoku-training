@@ -1,6 +1,6 @@
 import { CellDigit } from '../../grid/grid-model';
 import { candidateKey } from '../../grid/grid-cells';
-import { rowCells } from '../../board/testing/board-fixtures';
+import { rowCells } from '../../grid/testing/grid-fixtures';
 import { Frame, ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { contradiction, forced, hypothesis, questionWith } from '../testing/exercise-fixtures';
 import { RedZone } from '../exercise-model';

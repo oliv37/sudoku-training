@@ -52,7 +52,7 @@ module.exports = defineConfig([
   {
     // The exercise file format (French field names) stays in exercise-file/: the rest of the app
     // uses the model of exercise-model.ts, read from the file by parseExerciseFile.
-    // (The board block below has its own no-restricted-imports, which also forbids this import.)
+    // (The grid block below has its own no-restricted-imports, which also forbids this import.)
     files: ['src/app/**/*.ts'],
     ignores: ['src/app/exercise/exercise-file/**'],
     rules: {
@@ -71,10 +71,10 @@ module.exports = defineConfig([
     },
   },
   {
-    // Rules of the board domain, being renamed grid (src/app/grid/ holds the layers moved so far).
-    files: ['src/app/board/**/*.ts', 'src/app/grid/**/*.ts'],
+    // Rules of the grid domain.
+    files: ['src/app/grid/**/*.ts'],
     rules: {
-      // The board is generic: it draws a GridDrawing and knows nothing about exercises or pages.
+      // The grid is generic: it draws a GridDrawing and knows nothing about exercises or pages.
       'no-restricted-imports': [
         'error',
         {
@@ -82,12 +82,12 @@ module.exports = defineConfig([
             {
               group: ['**/exercise', '**/exercise/**', '**/pages', '**/pages/**'],
               message:
-                'The board is generic: it must not depend on the exercise or the pages (callers build a GridDrawing).',
+                'The grid is generic: it must not depend on the exercise or the pages (callers build a GridDrawing).',
             },
           ],
         },
       ],
-      // The board layers: inside an <svg>, a custom element is not drawn, so a layer is an
+      // The grid layers: inside an <svg>, a custom element is not drawn, so a layer is an
       // attribute on a <g> (g[appGridLines]). Everywhere else, components are elements.
       '@angular-eslint/component-selector': [
         'error',

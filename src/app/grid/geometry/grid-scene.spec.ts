@@ -1,6 +1,6 @@
 import { DrawnZone } from '../grid-model';
 import { TONE_BACKGROUNDS, toneColor } from '../grid-theme';
-import { rowCells } from '../../board/testing/board-fixtures';
+import { rowCells } from '../testing/grid-fixtures';
 import { candidateShapes, gridLineShapes, digitShapes, zoneShapes } from './grid-scene';
 
 describe('grid scene', () => {

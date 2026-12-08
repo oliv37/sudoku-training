@@ -30,10 +30,10 @@
   />
 
   <!-- Zone backgrounds under the grid lines, so the lines stay visible; outlines over them -->
-  <g appGridZoneBackgrounds [zones]="boardScene().zones" [hatchUrl]="hatchUrl"></g>
-  <g appGridLines [lines]="boardScene().lines"></g>
-  <g appGridZoneOutlines [zones]="boardScene().zones"></g>
-  <g appGridDigits [digits]="boardScene().digits"></g>
-  <g appGridCandidates [candidates]="boardScene().candidates"></g>
+  <g appGridZoneBackgrounds [zones]="gridScene().zones" [hatchUrl]="hatchUrl"></g>
+  <g appGridLines [lines]="gridScene().lines"></g>
+  <g appGridZoneOutlines [zones]="gridScene().zones"></g>
+  <g appGridDigits [digits]="gridScene().digits"></g>
+  <g appGridCandidates [candidates]="gridScene().candidates"></g>
   <g appGridArrows [arrows]="arrowsScene().arrows" [badges]="arrowsScene().badges"></g>
 </svg>

@@ -9,7 +9,7 @@ import {
   cellTop,
   cellsRect,
 } from './grid-coordinates';
-import { boxCells, rowCells } from '../../board/testing/board-fixtures';
+import { boxCells, rowCells } from '../testing/grid-fixtures';
 
 describe('grid coordinates', () => {
   describe('grid', () => {

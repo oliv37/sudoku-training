@@ -1,6 +1,6 @@
 # Sudoku Training
 
-Angular web app to train at sudoku with exercises taken from real grids already solved (level 13, magazine): at key moments of a solve, the user looks for the right deduction, then the app shows the reasoning. Today's exercise: find which candidate of the green start cell must be eliminated to empty the red zone. The exercise files (one JSON per grid) come from a tool outside this project.
+Angular web app to train at sudoku with exercises taken from real puzzles already solved (level 13, magazine): at key moments of a solve, the user looks for the right deduction, then the app shows the reasoning. Today's exercise: find which candidate of the green start cell must be eliminated to empty the red zone. The exercise files (one JSON per puzzle) come from a tool outside this project.
 
 ## Where to look
 
@@ -17,7 +17,7 @@ Angular web app to train at sudoku with exercises taken from real grids already 
 - After a feature, update the spec files it changes.
 - Hooks run the checks: fix what lint or tests report (ask first if a fix changes behavior or a rule seems wrong). Never bypass a git hook (`--no-verify`).
 - Edit files with the Edit / Write tools, not with shell commands (`sed`, heredoc…): only those trigger the formatting hook.
-- While working on a feature, run only the related specs (`pnpm test --include=src/app/board`, `--filter=<regex>` for test names); the pre-push hook runs them all.
+- While working on a feature, run only the related specs (`pnpm test --include=src/app/grid`, `--filter=<regex>` for test names); the pre-push hook runs them all.
 - Never read the large files whole: a snapshot (`__snapshots__/`), read its `git diff`; an exercise file (`public/data/`), query it with `jq`.
 
 ## Commands
@@ -29,5 +29,5 @@ Angular web app to train at sudoku with exercises taken from real grids already 
 
 ## Vocabulary
 
-- "puzzle": a magazine puzzle, the problem to solve; its exercise file (`public/data/exercices-*.json`) holds the questions taken from it. "board": the 9×9 drawing. Older code and docs still say "grid" for a puzzle (to rename, `docs/open-points/README.md`).
+- "puzzle": a magazine puzzle, the problem to solve; its exercise file (`public/data/exercices-*.json`) holds the questions taken from it. "grid": the 9×9 drawing (`src/app/grid/`). The ADRs and part of the exercise domain still say "board" (to rename, `docs/open-points/README.md`).
 - Coordinates: 0..8 `[row, col]` internally, displayed as `RxCy` (1..9).
