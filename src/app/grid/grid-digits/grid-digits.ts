@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { DigitShape } from '../geometry/grid-scene-model';
-import { THEME } from '../../board/board-theme';
+import { THEME } from '../grid-theme';
 
 /** Placed digits (large digits of the filled cells). */
 @Component({

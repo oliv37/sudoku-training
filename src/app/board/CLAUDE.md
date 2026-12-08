@@ -16,10 +16,10 @@ Generic SVG board: it draws a `BoardDrawing` and knows nothing about exercises, 
 - `board.html` lists the layers in drawing order (later elements are painted on top), one presentational component per layer.
 - SVG has no `z-index`, and `mix-blend-mode` is not reliable everywhere: a background goes in a layer drawn before what it must leave visible, even if its outline is a later layer (`GridZoneBackgrounds` under the grid lines, `GridZoneOutlines` over them).
 - A custom element is not drawn inside an `<svg>`: a layer is an attribute selector on a `<g>` (`g[appGridLines]`, allowed by ESLint in `src/app/board/` and `src/app/grid/` only).
-- Being renamed `grid`, step by step: the layers moved so far are in `src/app/grid/` (`grid-lines/`, `grid-digits/`, `grid-zone-backgrounds/`, `grid-zone-outlines/`, `grid-candidates/`, `grid-arrows/`) and the geometry (`geometry/`); these rules apply to them too.
+- Being renamed `grid`, step by step: the layers moved so far are in `src/app/grid/` (`grid-lines/`, `grid-digits/`, `grid-zone-backgrounds/`, `grid-zone-outlines/`, `grid-candidates/`, `grid-arrows/`) the geometry (`geometry/`) and the colors (`grid-theme.ts`); these rules apply to them too.
 - A layer template prefixes its top-level elements with `svg:`; otherwise Angular creates HTML elements, silently not drawn.
 
 ## Colors and tests
 
-- Colors: `THEME` and the named tones `TONE_COLORS` / `TONE_BACKGROUNDS` in `board-theme.ts`, not the Tailwind tokens.
+- Colors: `THEME` and the named tones `TONE_COLORS` / `TONE_BACKGROUNDS` in `grid/grid-theme.ts`, not the Tailwind tokens.
 - `board.spec.ts` snapshots the SVG of a drawing that uses every kind of element (DOM order, so painting order too). Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.

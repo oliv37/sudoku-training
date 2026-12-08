@@ -11,7 +11,7 @@ import {
   DrawnCandidate,
   DrawnDigit,
 } from '../../../board/board-model';
-import { toneColor } from '../../../board/board-theme';
+import { toneColor } from '../../grid-theme';
 import { obstaclesOf, placeArrow } from './grid-arrows-routing';
 import { ArrowShape, ArrowsScene, BadgeShape } from './grid-arrows-scene-model';
 

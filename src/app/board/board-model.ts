@@ -9,10 +9,10 @@ export type CellDigit = [number, number, number];
  * about what the marks mean, nor why some are hidden.
  */
 
-/** Named colors of the board: each has its color in `TONE_COLORS` (board-theme.ts). */
+/** Named colors of the board: each has its color in `TONE_COLORS` (grid/grid-theme.ts). */
 export type Tone = 'green' | 'red' | 'blue' | 'violet' | 'orange' | 'teal';
 
-/** Tones that also have a light background color (`TONE_BACKGROUNDS` in board-theme.ts). */
+/** Tones that also have a light background color (`TONE_BACKGROUNDS` in grid/grid-theme.ts). */
 export type BackgroundTone = 'green' | 'red';
 
 /** Everything the board draws. */

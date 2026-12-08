@@ -1,5 +1,5 @@
 import { Cell } from '../../board/board-model';
-import { toneColor } from '../../board/board-theme';
+import { toneColor } from '../../grid/grid-theme';
 import {
   contradiction,
   forced,

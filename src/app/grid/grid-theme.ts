@@ -2,7 +2,7 @@
  * Colors of the SVG board. The board does not use the Tailwind tokens: its colors come from the
  * "Ciel" theme of the reference renderer `renderCard` (THEMES.sky, see docs/decisions/0004).
  */
-import { BackgroundTone, Tone } from './board-model';
+import { BackgroundTone, Tone } from '../board/board-model';
 
 export const THEME = {
   thinLine: '#2b2d30',

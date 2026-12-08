@@ -1,5 +1,5 @@
 import { DrawnZone } from '../../board/board-model';
-import { TONE_BACKGROUNDS, toneColor } from '../../board/board-theme';
+import { TONE_BACKGROUNDS, toneColor } from '../grid-theme';
 import { rowCells } from '../../board/testing/board-fixtures';
 import { candidateShapes, gridLineShapes, digitShapes, zoneShapes } from './grid-scene';
 

@@ -11,7 +11,7 @@ import {
   ZoneOutline,
 } from '../../board/board-model';
 import { candidateKey, cellKey } from '../../board/board-cells';
-import { TONE_BACKGROUNDS, toneColor } from '../../board/board-theme';
+import { TONE_BACKGROUNDS, toneColor } from '../grid-theme';
 import {
   GridScene,
   CandidateCircleShape,

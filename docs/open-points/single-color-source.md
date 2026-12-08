@@ -2,7 +2,7 @@
 
 ## Single source
 
-The green and red exist as Tailwind tokens (`src/styles.css`) and in `TONE_COLORS` (`board/board-theme.ts`); the numbered step dots get the board's hex colors (`toneColor`).
+The green and red exist as Tailwind tokens (`src/styles.css`) and in `TONE_COLORS` (`grid/grid-theme.ts`); the numbered step dots get the board's hex colors (`toneColor`).
 
 Goal: one source, the `@theme` tokens of `src/styles.css` (adding the board's own colors there). Options:
 

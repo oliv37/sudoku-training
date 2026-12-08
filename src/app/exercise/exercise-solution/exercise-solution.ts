@@ -4,7 +4,7 @@
  */
 import { Cell, Tone } from '../../board/board-model';
 import { cellKey } from '../../board/board-cells';
-import { toneColor } from '../../board/board-theme';
+import { toneColor } from '../../grid/grid-theme';
 import { candidatesOf } from '../exercise-cells';
 import { ExerciseQuestionData } from '../exercise-model';
 import { Frame, Unit } from './exercise-solution-model';

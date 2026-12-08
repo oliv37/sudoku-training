@@ -4,7 +4,7 @@ Undecided questions and known gaps. One short entry each; a point that needs mor
 
 ## To decide
 
-- [Single color source and branch contrast](single-color-source.md): the board colors exist both in Tailwind tokens and in `board-theme.ts`; white on the 3rd and 4th branch colors is below WCAG AA.
+- [Single color source and branch contrast](single-color-source.md): the board colors exist both in Tailwind tokens and in `grid-theme.ts`; white on the 3rd and 4th branch colors is below WCAG AA.
 - Visual tests: the SVG snapshots (`board.spec.ts`) compare code, not images, and break on every refactor with no visible change. Options: screenshot comparison (Vitest browser mode + `toMatchScreenshot`, local fonts, references generated in the same environment as the CI), or a one-off before / after comparison for a single migration.
 
 ## To do

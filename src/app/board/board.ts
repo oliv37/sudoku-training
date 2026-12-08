@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { GRID_SIZE, VIEW_BOX } from '../grid/geometry/grid-coordinates';
 import { gridSceneOf } from '../grid/geometry/grid-scene';
-import { THEME, TONE_BACKGROUNDS, toneColor } from './board-theme';
+import { THEME, TONE_BACKGROUNDS, toneColor } from '../grid/grid-theme';
 import { BoardDrawing } from './board-model';
 import { arrowsSceneOf } from '../grid/grid-arrows/geometry/grid-arrows-scene';
 import { GridLines } from '../grid/grid-lines/grid-lines';

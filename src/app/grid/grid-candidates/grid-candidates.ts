@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { CandidateShape } from '../geometry/grid-scene-model';
-import { THEME } from '../../board/board-theme';
+import { THEME } from '../grid-theme';
 
 /**
  * Candidates (small digits) of the empty cells, each with its marks: frame (under the digit),

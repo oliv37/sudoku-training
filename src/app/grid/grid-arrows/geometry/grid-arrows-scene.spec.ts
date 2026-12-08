@@ -1,5 +1,5 @@
 import { BoardDrawing, DrawnArrow } from '../../../board/board-model';
-import { toneColor } from '../../../board/board-theme';
+import { toneColor } from '../../grid-theme';
 import { arrowsSceneOf } from './grid-arrows-scene';
 
 /** A drawing with only these arrows (no digit, no candidate in the way). */

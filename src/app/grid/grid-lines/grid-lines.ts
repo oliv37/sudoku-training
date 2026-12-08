@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { GridLineShape } from '../geometry/grid-scene-model';
-import { THEME } from '../../board/board-theme';
+import { THEME } from '../grid-theme';
 
 /** Thin cell lines and thick box lines of the grid. */
 @Component({
