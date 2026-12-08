@@ -1,7 +1,7 @@
 @if (store.hasLoadError()) {
   <p role="alert" class="text-center text-bad">Could not load the exercise.</p>
 } @else if (store.question(); as question) {
-  <!-- Above the board on phones, top of the right column on wide landscape screens -->
+  <!-- Above the sudoku grid on phones, top of the right column on wide landscape screens -->
   <app-exercise-nav
     class="flex-none md:landscape:col-start-2 md:landscape:row-start-1"
     [name]="store.exerciseName()"

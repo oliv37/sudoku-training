@@ -8,8 +8,8 @@ import { getLatestPuzzleSummary } from '../../puzzle/puzzle-summary/puzzle-summa
   imports: [Exercise, PuzzleLinks],
   host: { class: 'block' },
   template: `
-    <!-- Exercise screen: never taller than the viewport minus the header (the board shrinks to fit),
-         but never shorter than 30rem — below that the page scrolls instead of shrinking the board. -->
+    <!-- Exercise screen: never taller than the viewport minus the header (the grid shrinks to fit),
+         but never shorter than 30rem — below that the page scrolls instead of shrinking the grid. -->
     <section
       aria-label="Exercise"
       class="mx-auto flex h-[calc(100dvh-var(--header-height))] min-h-120 w-full max-w-xl flex-col justify-center px-4 py-4 md:landscape:max-w-none md:landscape:pb-10"

@@ -42,7 +42,7 @@ export interface ContradictionFrame {
 /** One moment of the solution chain: the hypothesis, the forced placements, then the contradiction. */
 export type Frame = HypothesisFrame | ForcedFrame | ContradictionFrame;
 
-/** A solution shown on the board, and how much of it is drawn. */
+/** A solution shown on the grid, and how much of it is drawn. */
 export interface ShownSolution {
   frames: Frame[];
   /**

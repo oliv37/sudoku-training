@@ -15,7 +15,7 @@ import { lastStep, solutionSteps } from '../exercise-solution/exercise-solution'
 const STEP_DELAY_MS = 600;
 
 interface SolutionStepsState {
-  /** Last step drawn on the board (0 = hypothesis only); null = no solution shown. */
+  /** Last step drawn on the grid (0 = hypothesis only); null = no solution shown. */
   shownStep: number | null;
   /** True while the steps appear one after the other (step buttons not clickable yet). */
   animating: boolean;
@@ -29,16 +29,16 @@ const initialState: SolutionStepsState = {
 /** One numbered step of the solution, as a button that shows the diagram up to that step. */
 export interface ExerciseSolutionStep {
   step: number;
-  /** Color of the step's branch, the same as on the board. */
+  /** Color of the step's branch, the same as on the grid. */
   color: string;
-  /** Already drawn on the board. */
+  /** Already drawn on the grid. */
   reached: boolean;
   /** Last step drawn once the animation is over (the one the user picked). */
   selected: boolean;
 }
 
 /**
- * Part of `ExerciseStore`: which step of the solution is drawn on the board. Once a solution is
+ * Part of `ExerciseStore`: which step of the solution is drawn on the grid. Once a solution is
  * shown, an animation draws it step by step (hypothesis first, then one step every
  * STEP_DELAY_MS); then the user can pick the step to show with the numbered step buttons.
  */
@@ -49,7 +49,7 @@ export function withSolutionSteps() {
     withState(initialState),
 
     withComputed(({ solution, shownStep, animating }) => ({
-      /** The solution as the board draws it: its frames and the step reached; null = nothing drawn. */
+      /** The solution as the grid draws it: its frames and the step reached; null = nothing drawn. */
       drawnSolution: computed((): ShownSolution | null => {
         const frames = solution();
         const step = shownStep();

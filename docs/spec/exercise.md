@@ -2,14 +2,14 @@
 
 - Given a date, it loads the exercise file of that date (`public/data/exercices-YYYY-MM-DD.json`) and starts from its first move. While loading: "Loading…" (after 500 ms), or the previous exercise dimmed and disabled when the date changes; if the file cannot be loaded: "Could not load the exercise."
 
-- 9×9 board with every candidate (small digits), underlined digits, placed digits in black.
+- 9×9 grid with every candidate (small digits), underlined digits, placed digits in black.
 - **Start cell in green**, **end zone in red**.
 - Question: "Which candidate of RxCy must be eliminated to empty the red zone?" (when `arrivee.type == "cell"`: "…to leave RxCy without candidates"). The number of steps ("2-STEP CHAIN") is shown under it.
-- Under the board: **one button per candidate** of the start cell (read from `cands`).
+- Under the grid: **one button per candidate** of the start cell (read from `cands`).
 
 ## Navigation between moves
 
-- Above the board: "‹ YYYY-MM-DD · k / N ›".
+- Above the grid: "‹ YYYY-MM-DD · k / N ›".
 - The ‹ / › buttons and the ← / → keys go to the previous / next move **at any time**, without answering (‹ disabled on the first move, › on the last).
 - The move number has a fixed width (no shift from 9 to 10).
 - Changing move shows the new move in question mode. No move number in the URL for now.
@@ -29,6 +29,6 @@
 ## Step-by-step solution
 
 - On answering, the hypothesis shows at once, then one step every 0.6 s (all at once if the system asks for reduced motion).
-- Under the result sentence (Found!/Lost) and above the clue: one numbered dot per step (same numbers and branch colors as on the board). All present from the start, grey while the step is not shown, colored after.
-- Once the animation is over, clicking a dot shows only the steps up to that one (the next ones are hidden on the board and their dots turn grey again).
+- Under the result sentence (Found!/Lost) and above the clue: one numbered dot per step (same numbers and branch colors as on the grid). All present from the start, grey while the step is not shown, colored after.
+- Once the animation is over, clicking a dot shows only the steps up to that one (the next ones are hidden on the grid and their dots turn grey again).
 - The red squares of the conclusion appear only with the last step; the greyed cells are there from the start.

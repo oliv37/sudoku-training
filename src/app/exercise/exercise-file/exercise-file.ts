@@ -114,7 +114,7 @@ function frameOf(frame: FrameFile): Frame {
 
 /**
  * "nu" is a naked single, "caché ligne 3" a hidden single in row 3. Any other reason is read as a
- * naked single: no unit justifies it on the board.
+ * naked single: no unit justifies it on the grid.
  */
 function reasonOf(why: string): ForcedReason {
   const match = HIDDEN_SINGLE_REASON.exec(why);

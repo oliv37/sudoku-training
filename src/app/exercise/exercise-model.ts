@@ -12,7 +12,7 @@ export interface ExerciseData {
 }
 
 /**
- * One question of an exercise: the board at that point of the solve, what is asked (start cell, red
+ * One question of an exercise: the grid at that point of the solve, what is asked (start cell, red
  * zone), the expected answer and its solution.
  */
 export interface ExerciseQuestionData {

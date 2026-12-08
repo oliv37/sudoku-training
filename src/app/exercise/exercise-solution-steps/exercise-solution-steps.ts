@@ -7,7 +7,7 @@ const STEP_BASE_CLASSES =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain';
 
 /**
- * Numbered steps of the solution, with the same numbers and colors as on the board. Once the
+ * Numbered steps of the solution, with the same numbers and colors as on the grid. Once the
  * animation is over, clicking a step shows the solution up to that step.
  */
 @Component({

@@ -1,6 +1,6 @@
 /**
  * What a solution chain says, independently of how it is drawn: its numbered steps, its branches,
- * and the cells it involves. Used by the board drawing of a question and by the step buttons.
+ * and the cells it involves. Used by the grid drawing of a question and by the step buttons.
  */
 import { Cell, Tone } from '../../grid/grid-model';
 import { cellKey } from '../../grid/grid-cells';
@@ -50,7 +50,7 @@ export function branchTone(branch: number): Tone {
   return BRANCH_TONES[branch % BRANCH_TONES.length];
 }
 
-/** The numbered steps of a solution with their branch color, as on the board badges. */
+/** The numbered steps of a solution with their branch color, as on the grid badges. */
 export function solutionSteps(frames: Frame[]): { step: number; color: string }[] {
   const branches = branchesOf(frames);
   const steps: { step: number; color: string }[] = [];
