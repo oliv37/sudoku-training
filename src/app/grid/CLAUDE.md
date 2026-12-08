@@ -1,6 +1,6 @@
 # Grid domain
 
-Generic SVG grid: it draws a `GridDrawing` and knows nothing about exercises, solutions or steps, nor do its tests. Why: `docs/decisions/0003-generic-board.md`.
+Generic SVG grid: it draws a `GridDrawing` and knows nothing about exercises, solutions or steps, nor do its tests. Why: `docs/decisions/0003-generic-grid.md`.
 
 - Inputs: `drawing` (digits, candidates and their marks, zones, arrows) and `label`. A new kind of mark, zone or color is a new property or tone of `GridDrawing`, not a new input.
 - An element with `hidden` keeps its place (still an obstacle for the arrows) but is not drawn.

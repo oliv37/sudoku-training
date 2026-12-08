@@ -1,10 +1,10 @@
-# 0005 — The grid file format stays in `exercise-file/`
+# 0005 — The exercise file format stays in `exercise-file/`
 
 Status: accepted.
 
 ## Context
 
-The grid files come from a Python export outside this project, with French/English field names (`depart`, `arrivee`, `exos`…). Changing them means changing that tool.
+The exercise files come from a Python export outside this project, with French/English field names (`depart`, `arrivee`, `exos`…). Changing them means changing that tool.
 
 ## Decision
 

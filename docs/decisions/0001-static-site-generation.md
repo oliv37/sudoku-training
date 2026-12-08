@@ -4,7 +4,7 @@ Status: accepted.
 
 ## Context
 
-The content (grids, questions, solutions) only changes when a grid file is added; nothing is computed per user on a server.
+The content (puzzles, questions, solutions) only changes when an exercise file is added; nothing is computed per user on a server.
 
 ## Decision
 

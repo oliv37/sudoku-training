@@ -22,4 +22,4 @@ The CSS grid on the `Exercise` host places the parts:
 
 ## Exercice file
 
-The French/English field names (`depart`, `arrivee`, `exos`…) stay in `exercise-file/` (the file types, `getExerciseFileUrl` and `parseExerciseFile`). The rest of the app uses `exercise-model.ts` and `exercise-solution/exercise-solution-model.ts`. Why: `docs/decisions/0005-grid-file-format-isolated.md`.
+The French/English field names (`depart`, `arrivee`, `exos`…) stay in `exercise-file/` (the file types, `getExerciseFileUrl` and `parseExerciseFile`). The rest of the app uses `exercise-model.ts` and `exercise-solution/exercise-solution-model.ts`. Why: `docs/decisions/0005-exercise-file-format-isolated.md`.

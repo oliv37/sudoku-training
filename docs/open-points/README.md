@@ -10,7 +10,6 @@ Undecided questions and known gaps. One short entry each; a point that needs mor
 ## To do
 
 - Naming and comments refactor of the existing code, to follow `.claude/rules/code-readability.md`: rename the `xxxOf` functions (`gridDrawingOf`, `gridSceneOf`, `arrowsSceneOf`, `candidatesOf`, …) with a verb (`get…`, `find…`, `to…`), and remove the comments that add nothing. Also add the `-utils` suffix to the existing files of functions (`grid-cells.ts`, `exercise-cells.ts`, `grid-coordinates.ts`, `grid-scene.ts`, `exercise-file.ts`, …), `.claude/rules/file-structure.md`.
-- Vocabulary: in English, "puzzle" is the problem to solve and "grid" the visual part. "Grid" no longer means a puzzle in the code and docs (except in ADRs, which are not edited, and in the `titre` of the exercise files); still to rename: "board" in the ADRs.
 
 ## Not verified
 
