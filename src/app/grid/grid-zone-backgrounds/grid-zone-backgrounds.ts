@@ -1,13 +1,13 @@
 import { Component, computed, input } from '@angular/core';
-import { ZoneShape } from '../geometry/board-scene-model';
-import { ZoneView } from './board-zone-backgrounds-model';
+import { ZoneShape } from '../../board/geometry/board-scene-model';
+import { ZoneView } from './grid-zone-backgrounds-model';
 
 /**
  * Backgrounds of the colored cells and units, in list order. Drawn before the grid lines, so the
  * lines stay visible over them; the outlines are a later layer (`GridZoneOutlines`).
  */
 @Component({
-  selector: 'g[appBoardZoneBackgrounds]',
+  selector: 'g[appGridZoneBackgrounds]',
   // Elements prefixed with `svg:`: this template has no <svg> ancestor, so without the prefix
   // Angular would create HTML elements, which the browser does not draw.
   template: `
@@ -22,7 +22,7 @@ import { ZoneView } from './board-zone-backgrounds-model';
     }
   `,
 })
-export class BoardZoneBackgrounds {
+export class GridZoneBackgrounds {
   readonly zones = input.required<ZoneShape[]>();
   /** `url(#…)` of the hatch pattern defined by the board. */
   readonly hatchUrl = input.required<string>();

@@ -5,10 +5,10 @@ import { THEME, TONE_BACKGROUNDS, toneColor } from './board-theme';
 import { BoardDrawing } from './board-model';
 import { arrowsSceneOf } from './board-arrows/geometry/board-arrows-scene';
 import { GridLines } from '../grid/grid-lines/grid-lines';
-import { BoardZoneBackgrounds } from './board-zone-backgrounds/board-zone-backgrounds';
+import { GridZoneBackgrounds } from '../grid/grid-zone-backgrounds/grid-zone-backgrounds';
 import { GridZoneOutlines } from '../grid/grid-zone-outlines/grid-zone-outlines';
 import { GridDigits } from '../grid/grid-digits/grid-digits';
-import { BoardCandidates } from './board-candidates/board-candidates';
+import { GridCandidates } from '../grid/grid-candidates/grid-candidates';
 import { BoardArrows } from './board-arrows/board-arrows';
 
 let nextId = 0;
@@ -21,11 +21,11 @@ let nextId = 0;
   selector: 'app-board',
   host: { class: 'block' },
   imports: [
-    BoardZoneBackgrounds,
+    GridZoneBackgrounds,
     GridLines,
     GridZoneOutlines,
     GridDigits,
-    BoardCandidates,
+    GridCandidates,
     BoardArrows,
   ],
   templateUrl: './board.html',

@@ -7,7 +7,7 @@ exports[`board > renders an empty drawing as the grid alone 1`] = `
       rect fill="#fbd8d3" height="14" opacity="0.55" width="14"
       line opacity="0.55" stroke-width="2.2" stroke="#e0342a" x1="0" x2="0" y1="0" y2="14"
   rect fill="#ffffff" height="864" width="864" x="0" y="0"
-  g appBoardZoneBackgrounds=""
+  g appGridZoneBackgrounds=""
   g appGridLines=""
     line stroke-linecap="square" stroke-width="1.8" stroke="#2b2d30" x1="0" x2="864" y1="96" y2="96"
     line stroke-linecap="square" stroke-width="1.8" stroke="#2b2d30" x1="96" x2="96" y1="0" y2="864"
@@ -31,7 +31,7 @@ exports[`board > renders an empty drawing as the grid alone 1`] = `
     line stroke-linecap="square" stroke-width="7" stroke="#123a66" x1="864" x2="864" y1="0" y2="864"
   g appGridZoneOutlines=""
   g appGridDigits=""
-  g appBoardCandidates=""
+  g appGridCandidates=""
   g appBoardArrows="""
 `;
 
@@ -42,7 +42,7 @@ exports[`board > renders every kind of element as before 1`] = `
       rect fill="#fbd8d3" height="14" opacity="0.55" width="14"
       line opacity="0.55" stroke-width="2.2" stroke="#e0342a" x1="0" x2="0" y1="0" y2="14"
   rect fill="#ffffff" height="864" width="864" x="0" y="0"
-  g appBoardZoneBackgrounds=""
+  g appGridZoneBackgrounds=""
     rect fill="url(#hatch)" height="96" width="864" x="0" y="288"
     rect fill="url(#hatch)" height="96" width="96" x="192" y="192"
     rect fill="#d2f2df" height="96" width="96" x="96" y="96"
@@ -74,7 +74,7 @@ exports[`board > renders every kind of element as before 1`] = `
   g appGridDigits=""
     text fill="#0f2a4a" font-family="Barlow" font-size="58" font-weight="700" text-anchor="middle" x="48" y="68" | 5
     text fill="#0f2a4a" font-family="Barlow" font-size="58" font-weight="700" text-anchor="middle" x="432" y="452" | 9
-  g appBoardCandidates=""
+  g appGridCandidates=""
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="116" y="29" | 1
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="144" y="29" | 2
     line stroke-linecap="round" stroke-width="2.4" stroke="#111111" x1="136" x2="152" y1="34" y2="34"

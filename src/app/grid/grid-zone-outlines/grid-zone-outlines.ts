@@ -3,7 +3,7 @@ import { ZoneShape } from '../../board/geometry/board-scene-model';
 
 /**
  * Outlines of the colored cells and units, in list order. Drawn over the grid lines, so the lines
- * do not cover them; the backgrounds are an earlier layer (`BoardZoneBackgrounds`).
+ * do not cover them; the backgrounds are an earlier layer (`GridZoneBackgrounds`).
  */
 @Component({
   selector: 'g[appGridZoneOutlines]',
