@@ -7,7 +7,7 @@
  * solution shown). Assembled with the question in exercise-board-drawing.ts.
  */
 import { CellDigit, DrawnArrow } from '../../board/board-model';
-import { candidateKey, cellKey } from '../../board/board-cells';
+import { candidateKey, cellKey } from '../../grid/grid-cells';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import {
   branchTone,

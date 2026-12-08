@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { Board } from '../../board/board';
-import { cellName } from '../../board/board-cells';
+import { cellName } from '../../grid/grid-cells';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData } from '../exercise-model';
 import { boardDrawingOf } from './exercise-board-drawing';

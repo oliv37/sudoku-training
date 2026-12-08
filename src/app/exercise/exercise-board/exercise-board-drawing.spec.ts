@@ -7,7 +7,7 @@ import {
   DrawnCandidate,
   DrawnZone,
 } from '../../board/board-model';
-import { cellName } from '../../board/board-cells';
+import { cellName } from '../../grid/grid-cells';
 import { rowCells } from '../../board/testing/board-fixtures';
 import { lastStep } from '../exercise-solution/exercise-solution';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';

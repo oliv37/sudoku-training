@@ -1,5 +1,5 @@
 import { CellDigit } from '../../board/board-model';
-import { candidateKey } from '../../board/board-cells';
+import { candidateKey } from '../../grid/grid-cells';
 import { rowCells } from '../../board/testing/board-fixtures';
 import { Frame, ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { contradiction, forced, hypothesis, questionWith } from '../testing/exercise-fixtures';

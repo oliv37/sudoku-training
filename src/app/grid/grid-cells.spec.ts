@@ -1,6 +1,6 @@
-import { candidateKey, cellKey, cellName } from './board-cells';
+import { candidateKey, cellKey, cellName } from './grid-cells';
 
-describe('board cells', () => {
+describe('grid cells', () => {
   describe('cellName', () => {
     it('names a cell RxCy, counting rows and columns from 1', () => {
       expect(cellName([0, 0])).toBe('R1C1');

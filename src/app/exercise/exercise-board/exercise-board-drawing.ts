@@ -10,7 +10,7 @@ import {
   DrawnZone,
   ZoneOutline,
 } from '../../board/board-model';
-import { candidateKey, cellKey } from '../../board/board-cells';
+import { candidateKey, cellKey } from '../../grid/grid-cells';
 import { candidatesOf, cellValueOf } from '../exercise-cells';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData, RedZone } from '../exercise-model';

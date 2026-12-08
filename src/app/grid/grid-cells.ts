@@ -1,8 +1,8 @@
 /**
  * Names and keys of the cells and candidates of a board.
- * The types are in board-model.ts.
+ * The types are in board/board-model.ts.
  */
-import { Cell, CellDigit } from './board-model';
+import { Cell, CellDigit } from '../board/board-model';
 
 /** "R2C6" from internal [1, 5]. */
 export function cellName([r, c]: Cell): string {

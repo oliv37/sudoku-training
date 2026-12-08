@@ -10,7 +10,7 @@ import {
   ZoneFill,
   ZoneOutline,
 } from '../../board/board-model';
-import { candidateKey, cellKey } from '../../board/board-cells';
+import { candidateKey, cellKey } from '../grid-cells';
 import { TONE_BACKGROUNDS, toneColor } from '../grid-theme';
 import {
   GridScene,

@@ -3,7 +3,7 @@
  * and the cells it involves. Used by the board drawing of a question and by the step buttons.
  */
 import { Cell, Tone } from '../../board/board-model';
-import { cellKey } from '../../board/board-cells';
+import { cellKey } from '../../grid/grid-cells';
 import { toneColor } from '../../grid/grid-theme';
 import { candidatesOf } from '../exercise-cells';
 import { ExerciseQuestionData } from '../exercise-model';
