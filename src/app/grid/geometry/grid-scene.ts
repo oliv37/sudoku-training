@@ -1,9 +1,9 @@
 /**
- * Builds the scene of the grid that the board layers draw from a `BoardDrawing`: lines, zones,
+ * Builds the scene of the grid that the grid layers draw from a `GridDrawing`: lines, zones,
  * placed digits, and candidates with their marks. The arrows are built in grid/grid-arrows/.
  */
 import {
-  BoardDrawing,
+  GridDrawing,
   DrawnCandidate,
   DrawnDigit,
   DrawnZone,
@@ -45,7 +45,7 @@ const SOLID_OUTLINE: ZoneOutlineStyle = { inset: 4, width: 5, dashes: null };
 const DASHED_OUTLINE: ZoneOutlineStyle = { inset: 3, width: 4, dashes: '12 7' };
 
 /** Everything needed to draw the grid of a drawing, except the arrows. */
-export function gridSceneOf(drawing: BoardDrawing): GridScene {
+export function gridSceneOf(drawing: GridDrawing): GridScene {
   return {
     lines: gridLineShapes(),
     zones: zoneShapes(drawing.zones ?? []),

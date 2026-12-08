@@ -4,7 +4,7 @@
  * arrows) comes from exercise-board-solution-drawing.ts.
  */
 import {
-  BoardDrawing,
+  GridDrawing,
   DrawnCandidate,
   DrawnDigit,
   DrawnZone,
@@ -25,7 +25,7 @@ import {
 export function boardDrawingOf(
   question: ExerciseQuestionData,
   solution: ShownSolution | null,
-): Required<BoardDrawing> {
+): Required<GridDrawing> {
   const greyedCells = greyedCellsOf(question, solution);
   const solutionMarks = solutionMarksOf(question, solution);
   return {

@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Board } from '../../board/board';
-import { BoardDrawing, DrawnDigit } from '../../grid/grid-model';
+import { GridDrawing, DrawnDigit } from '../../grid/grid-model';
 import { PuzzleSummary } from '../puzzle-summary/puzzle-summary-model';
 
 @Component({
@@ -41,7 +41,7 @@ function getMoveCountLabel(moveCount: number): string {
   return `${moveCount} moves`;
 }
 
-function getInitDrawing(puzzleSummary: PuzzleSummary): BoardDrawing {
+function getInitDrawing(puzzleSummary: PuzzleSummary): GridDrawing {
   return { digits: getDigits(puzzleSummary.initDigits) };
 }
 

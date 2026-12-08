@@ -1,9 +1,9 @@
-import { BoardDrawing, DrawnArrow } from '../../grid-model';
+import { GridDrawing, DrawnArrow } from '../../grid-model';
 import { toneColor } from '../../grid-theme';
 import { arrowsSceneOf } from './grid-arrows-scene';
 
 /** A drawing with only these arrows (no digit, no candidate in the way). */
-function drawingWithArrows(arrows: DrawnArrow[]): BoardDrawing {
+function drawingWithArrows(arrows: DrawnArrow[]): GridDrawing {
   return { digits: [], candidates: [], zones: [], arrows };
 }
 

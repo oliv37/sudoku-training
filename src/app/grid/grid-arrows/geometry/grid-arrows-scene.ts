@@ -4,7 +4,7 @@
  * placed before it. Hidden marks and arrows are routed and avoided like the others, so nothing
  * moves when they are shown.
  */
-import { BoardDrawing, Cell, CellDigit, DrawnCandidate, DrawnDigit } from '../../grid-model';
+import { GridDrawing, Cell, CellDigit, DrawnCandidate, DrawnDigit } from '../../grid-model';
 import { toneColor } from '../../grid-theme';
 import { obstaclesOf, placeArrow } from './grid-arrows-routing';
 import { ArrowShape, ArrowsScene, BadgeShape } from './grid-arrows-scene-model';
@@ -13,7 +13,7 @@ import { ArrowShape, ArrowsScene, BadgeShape } from './grid-arrows-scene-model';
 const BADGE_BASELINE_OFFSET = 6;
 
 /** Each arrow and its badge (when it has a label); no arrow from a candidate to itself. */
-export function arrowsSceneOf(drawing: BoardDrawing): ArrowsScene {
+export function arrowsSceneOf(drawing: GridDrawing): ArrowsScene {
   const candidates = drawing.candidates ?? [];
   const obstacles = obstaclesOf(
     digitCellsOf(drawing.digits ?? []),

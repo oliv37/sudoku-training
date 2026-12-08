@@ -5,7 +5,7 @@
  */
 import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
 import { arrowsSceneOf } from '../../grid/grid-arrows/geometry/grid-arrows-scene';
-import { BoardDrawing } from '../../grid/grid-model';
+import { GridDrawing } from '../../grid/grid-model';
 import { lastStep } from '../exercise-solution/exercise-solution';
 import { ExerciseQuestionData } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file';
@@ -14,7 +14,7 @@ import { boardDrawingOf } from './exercise-board-drawing';
 const questions = parseExerciseFile(exerciseFile).questions;
 
 /** The drawing of a question with its whole solution shown. */
-function wholeSolutionDrawingOf(question: ExerciseQuestionData): Required<BoardDrawing> {
+function wholeSolutionDrawingOf(question: ExerciseQuestionData): Required<GridDrawing> {
   return boardDrawingOf(question, {
     frames: question.solution,
     shownStep: lastStep(question.solution),

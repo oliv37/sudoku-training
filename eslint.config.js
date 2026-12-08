@@ -74,7 +74,7 @@ module.exports = defineConfig([
     // Rules of the board domain, being renamed grid (src/app/grid/ holds the layers moved so far).
     files: ['src/app/board/**/*.ts', 'src/app/grid/**/*.ts'],
     rules: {
-      // The board is generic: it draws a BoardDrawing and knows nothing about exercises or pages.
+      // The board is generic: it draws a GridDrawing and knows nothing about exercises or pages.
       'no-restricted-imports': [
         'error',
         {
@@ -82,7 +82,7 @@ module.exports = defineConfig([
             {
               group: ['**/exercise', '**/exercise/**', '**/pages', '**/pages/**'],
               message:
-                'The board is generic: it must not depend on the exercise or the pages (callers build a BoardDrawing).',
+                'The board is generic: it must not depend on the exercise or the pages (callers build a GridDrawing).',
             },
           ],
         },

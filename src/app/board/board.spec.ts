@@ -1,15 +1,15 @@
 /**
- * The SVG the board renders for a drawing that uses everything a `BoardDrawing` can hold. The
+ * The SVG the board renders for a drawing that uses everything a `GridDrawing` can hold. The
  * snapshot keeps the DOM order, so it also fixes the painting order (SVG has no z-index).
  * Update it only for an intended visual change, after reading the diff.
  */
 import { TestBed } from '@angular/core/testing';
 import { Board } from './board';
-import { BoardDrawing } from '../grid/grid-model';
+import { GridDrawing } from '../grid/grid-model';
 import { rowCells } from './testing/board-fixtures';
 
 /** Every kind of element, visible and hidden, in a few cells. */
-const fullDrawing: BoardDrawing = {
+const fullDrawing: GridDrawing = {
   digits: [
     { cell: [0, 0], digit: 5 },
     { cell: [4, 4], digit: 9 },
@@ -39,7 +39,7 @@ const fullDrawing: BoardDrawing = {
   ],
 };
 
-async function renderedSvgOf(drawing: BoardDrawing): Promise<SVGSVGElement> {
+async function renderedSvgOf(drawing: GridDrawing): Promise<SVGSVGElement> {
   const fixture = TestBed.createComponent(Board);
   fixture.componentRef.setInput('drawing', drawing);
   await fixture.whenStable();

@@ -5,7 +5,7 @@ export type CellDigit = [number, number, number];
 
 /*
  * What the grid draws, in sudoku terms: cells and digits, no SVG positions (those are computed
- * by the grid). Callers build a `BoardDrawing` from their own data; the grid knows nothing
+ * by the grid). Callers build a `GridDrawing` from their own data; the grid knows nothing
  * about what the marks mean, nor why some are hidden.
  */
 
@@ -16,7 +16,7 @@ export type Tone = 'green' | 'red' | 'blue' | 'violet' | 'orange' | 'teal';
 export type BackgroundTone = 'green' | 'red';
 
 /** Everything the grid draws. */
-export interface BoardDrawing {
+export interface GridDrawing {
   /** Large digits of the filled cells. */
   digits?: DrawnDigit[];
   /** Small digits of the empty cells, with their marks. */

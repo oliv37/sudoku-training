@@ -15,7 +15,7 @@ The CSS grid on the `Exercise` host places the parts:
 
 ## Board
 
-- `exercise-board/exercise-board-drawing.ts` turns a question and its shown solution into a `BoardDrawing`; the elements of the steps not shown yet are `hidden`.
+- `exercise-board/exercise-board-drawing.ts` turns a question and its shown solution into a `GridDrawing`; the elements of the steps not shown yet are `hidden`.
 - Reading the solution (frames, branches, involved cells): `exercise-solution/`.
 - `exercise-board-arrows.spec.ts` snapshots the arrows from a question to the board scene: it proves the placement is still that of `renderCard`. Never regenerate it to make a test pass.
 - `exercise-board-drawing.spec.ts` snapshots the drawing of real questions. Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.

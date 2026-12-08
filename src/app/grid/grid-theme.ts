@@ -20,7 +20,7 @@ export const THEME = {
 } as const;
 
 /**
- * Color of each named tone of a `BoardDrawing`: the green and red of the reference renderer, then
+ * Color of each named tone of a `GridDrawing`: the green and red of the reference renderer, then
  * its branch colors (THEMES.sky.branches).
  */
 export const TONE_COLORS: Record<Tone, string> = {
@@ -32,7 +32,7 @@ export const TONE_COLORS: Record<Tone, string> = {
   teal: '#0f9aa0',
 };
 
-/** Color of a named tone of a `BoardDrawing`. */
+/** Color of a named tone of a `GridDrawing`. */
 export function toneColor(tone: Tone): string {
   return TONE_COLORS[tone];
 }

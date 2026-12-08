@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { GRID_SIZE, VIEW_BOX } from '../grid/geometry/grid-coordinates';
 import { gridSceneOf } from '../grid/geometry/grid-scene';
 import { THEME, TONE_BACKGROUNDS, toneColor } from '../grid/grid-theme';
-import { BoardDrawing } from '../grid/grid-model';
+import { GridDrawing } from '../grid/grid-model';
 import { arrowsSceneOf } from '../grid/grid-arrows/geometry/grid-arrows-scene';
 import { GridLines } from '../grid/grid-lines/grid-lines';
 import { GridZoneBackgrounds } from '../grid/grid-zone-backgrounds/grid-zone-backgrounds';
@@ -15,7 +15,7 @@ let nextId = 0;
 
 /**
  * Declarative SVG rendering of a sudoku board: grid, zones, digits, candidates and their marks,
- * arrows. Knows nothing about exercises: callers map their data to a `BoardDrawing`.
+ * arrows. Knows nothing about exercises: callers map their data to a `GridDrawing`.
  */
 @Component({
   selector: 'app-board',
@@ -32,7 +32,7 @@ let nextId = 0;
 })
 export class Board {
   /** What the board draws. */
-  readonly drawing = input.required<BoardDrawing>();
+  readonly drawing = input.required<GridDrawing>();
   /** Accessible description of the grid (role="img"). */
   readonly label = input('Sudoku grid');
 
