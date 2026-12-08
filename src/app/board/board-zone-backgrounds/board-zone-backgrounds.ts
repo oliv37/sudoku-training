@@ -4,7 +4,7 @@ import { ZoneView } from './board-zone-backgrounds-model';
 
 /**
  * Backgrounds of the colored cells and units, in list order. Drawn before the grid lines, so the
- * lines stay visible over them; the outlines are a later layer (`BoardZoneOutlines`).
+ * lines stay visible over them; the outlines are a later layer (`GridZoneOutlines`).
  */
 @Component({
   selector: 'g[appBoardZoneBackgrounds]',

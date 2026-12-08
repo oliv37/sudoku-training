@@ -4,10 +4,10 @@ import { boardSceneOf } from './geometry/board-scene';
 import { THEME, TONE_BACKGROUNDS, toneColor } from './board-theme';
 import { BoardDrawing } from './board-model';
 import { arrowsSceneOf } from './board-arrows/geometry/board-arrows-scene';
-import { BoardGridLines } from './board-grid-lines/board-grid-lines';
+import { GridLines } from '../grid/grid-lines/grid-lines';
 import { BoardZoneBackgrounds } from './board-zone-backgrounds/board-zone-backgrounds';
-import { BoardZoneOutlines } from './board-zone-outlines/board-zone-outlines';
-import { BoardDigits } from './board-digits/board-digits';
+import { GridZoneOutlines } from '../grid/grid-zone-outlines/grid-zone-outlines';
+import { GridDigits } from '../grid/grid-digits/grid-digits';
 import { BoardCandidates } from './board-candidates/board-candidates';
 import { BoardArrows } from './board-arrows/board-arrows';
 
@@ -22,9 +22,9 @@ let nextId = 0;
   host: { class: 'block' },
   imports: [
     BoardZoneBackgrounds,
-    BoardGridLines,
-    BoardZoneOutlines,
-    BoardDigits,
+    GridLines,
+    GridZoneOutlines,
+    GridDigits,
     BoardCandidates,
     BoardArrows,
   ],

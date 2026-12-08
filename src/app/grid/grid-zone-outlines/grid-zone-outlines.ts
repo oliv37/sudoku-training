@@ -1,12 +1,12 @@
 import { Component, input } from '@angular/core';
-import { ZoneShape } from '../geometry/board-scene-model';
+import { ZoneShape } from '../../board/geometry/board-scene-model';
 
 /**
  * Outlines of the colored cells and units, in list order. Drawn over the grid lines, so the lines
  * do not cover them; the backgrounds are an earlier layer (`BoardZoneBackgrounds`).
  */
 @Component({
-  selector: 'g[appBoardZoneOutlines]',
+  selector: 'g[appGridZoneOutlines]',
   // Elements prefixed with `svg:`: this template has no <svg> ancestor, so without the prefix
   // Angular would create HTML elements, which the browser does not draw.
   template: `
@@ -24,6 +24,6 @@ import { ZoneShape } from '../geometry/board-scene-model';
     }
   `,
 })
-export class BoardZoneOutlines {
+export class GridZoneOutlines {
   readonly zones = input.required<ZoneShape[]>();
 }

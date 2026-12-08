@@ -50,7 +50,7 @@ module.exports = defineConfig([
     },
   },
   {
-    // The grid file format (French field names) stays in exercise-file/: the rest of the app
+    // The exercise file format (French field names) stays in exercise-file/: the rest of the app
     // uses the model of exercise-model.ts, read from the file by parseExerciseFile.
     // (The board block below has its own no-restricted-imports, which also forbids this import.)
     files: ['src/app/**/*.ts'],
@@ -63,7 +63,7 @@ module.exports = defineConfig([
             {
               group: ['**/exercise-file-model'],
               message:
-                'The grid file format stays in exercise/exercise-file/: use the model of exercise-model.ts.',
+                'The exercise file format stays in exercise/exercise-file/: use the model of exercise-model.ts.',
             },
           ],
         },
@@ -71,8 +71,8 @@ module.exports = defineConfig([
     },
   },
   {
-    // Rules of the board domain.
-    files: ['src/app/board/**/*.ts'],
+    // Rules of the board domain, being renamed grid (src/app/grid/ holds the layers moved so far).
+    files: ['src/app/board/**/*.ts', 'src/app/grid/**/*.ts'],
     rules: {
       // The board is generic: it draws a BoardDrawing and knows nothing about exercises or pages.
       'no-restricted-imports': [
@@ -88,7 +88,7 @@ module.exports = defineConfig([
         },
       ],
       // The board layers: inside an <svg>, a custom element is not drawn, so a layer is an
-      // attribute on a <g> (g[appBoardGridLines]). Everywhere else, components are elements.
+      // attribute on a <g> (g[appGridLines]). Everywhere else, components are elements.
       '@angular-eslint/component-selector': [
         'error',
         [
