@@ -2,7 +2,7 @@
 
 Web app to train and improve at sudoku.
 
-It offers exercises taken from real sudoku grids: at key moments of a solve, you look for the right
+It offers exercises taken from real sudoku puzzles: at key moments of a solve, you look for the right
 deduction, then the app shows the reasoning behind it, so that you learn to spot these patterns
 on your own.
 
@@ -45,10 +45,11 @@ src/
   app/
     app.ts, app.routes.ts       shell (header) and routes (all lazy-loaded)
     pages/                      components loaded by a route
-    exercise/                   an exercise: the questions of one grid, navigation between them
-    board/                      reusable SVG sudoku board (knows nothing about exercises)
+    puzzle/                     puzzle summaries and the links to every puzzle
+    exercise/                   an exercise: the questions of one puzzle, navigation between them
+    grid/                       reusable SVG sudoku grid (knows nothing about exercises)
 public/
-  data/                         exercise files, one per grid
+  data/                         exercise files, one per puzzle
 docs/                           spec, decisions (ADR), open points
 ```
 
