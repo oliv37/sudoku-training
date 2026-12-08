@@ -5,7 +5,7 @@
  */
 import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
 import { arrowsSceneOf } from '../../grid/grid-arrows/geometry/grid-arrows-scene';
-import { BoardDrawing } from '../../board/board-model';
+import { BoardDrawing } from '../../grid/grid-model';
 import { lastStep } from '../exercise-solution/exercise-solution';
 import { ExerciseQuestionData } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file';

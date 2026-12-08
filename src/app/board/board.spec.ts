@@ -5,7 +5,7 @@
  */
 import { TestBed } from '@angular/core/testing';
 import { Board } from './board';
-import { BoardDrawing } from './board-model';
+import { BoardDrawing } from '../grid/grid-model';
 import { rowCells } from './testing/board-fixtures';
 
 /** Every kind of element, visible and hidden, in a few cells. */

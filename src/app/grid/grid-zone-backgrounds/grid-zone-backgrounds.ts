@@ -24,7 +24,7 @@ import { ZoneView } from './grid-zone-backgrounds-model';
 })
 export class GridZoneBackgrounds {
   readonly zones = input.required<ZoneShape[]>();
-  /** `url(#…)` of the hatch pattern defined by the board. */
+  /** `url(#…)` of the hatch pattern defined by the grid. */
   readonly hatchUrl = input.required<string>();
 
   protected readonly zoneViews = computed(() => this.zones().map((zone) => this.toZoneView(zone)));

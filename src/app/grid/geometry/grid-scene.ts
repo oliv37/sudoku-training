@@ -9,7 +9,7 @@ import {
   DrawnZone,
   ZoneFill,
   ZoneOutline,
-} from '../../board/board-model';
+} from '../grid-model';
 import { candidateKey, cellKey } from '../grid-cells';
 import { TONE_BACKGROUNDS, toneColor } from '../grid-theme';
 import {

@@ -4,18 +4,18 @@ export type Cell = [number, number];
 export type CellDigit = [number, number, number];
 
 /*
- * What the board draws, in sudoku terms: cells and digits, no SVG positions (those are computed
- * by the board). Callers build a `BoardDrawing` from their own data; the board knows nothing
+ * What the grid draws, in sudoku terms: cells and digits, no SVG positions (those are computed
+ * by the grid). Callers build a `BoardDrawing` from their own data; the grid knows nothing
  * about what the marks mean, nor why some are hidden.
  */
 
-/** Named colors of the board: each has its color in `TONE_COLORS` (grid/grid-theme.ts). */
+/** Named colors of the grid: each has its color in `TONE_COLORS` (grid-theme.ts). */
 export type Tone = 'green' | 'red' | 'blue' | 'violet' | 'orange' | 'teal';
 
-/** Tones that also have a light background color (`TONE_BACKGROUNDS` in grid/grid-theme.ts). */
+/** Tones that also have a light background color (`TONE_BACKGROUNDS` in grid-theme.ts). */
 export type BackgroundTone = 'green' | 'red';
 
-/** Everything the board draws. */
+/** Everything the grid draws. */
 export interface BoardDrawing {
   /** Large digits of the filled cells. */
   digits?: DrawnDigit[];

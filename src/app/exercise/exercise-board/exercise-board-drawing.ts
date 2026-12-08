@@ -9,7 +9,7 @@ import {
   DrawnDigit,
   DrawnZone,
   ZoneOutline,
-} from '../../board/board-model';
+} from '../../grid/grid-model';
 import { candidateKey, cellKey } from '../../grid/grid-cells';
 import { candidatesOf, cellValueOf } from '../exercise-cells';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';

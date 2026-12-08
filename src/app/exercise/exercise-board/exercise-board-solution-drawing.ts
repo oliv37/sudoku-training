@@ -6,7 +6,7 @@
  * nothing moves when they appear. Each function gives nothing before the user answers (no
  * solution shown). Assembled with the question in exercise-board-drawing.ts.
  */
-import { CellDigit, DrawnArrow } from '../../board/board-model';
+import { CellDigit, DrawnArrow } from '../../grid/grid-model';
 import { candidateKey, cellKey } from '../../grid/grid-cells';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import {

@@ -3,7 +3,7 @@
  * format in docs/spec/data-format.md), French field names included. Read only by `parseExerciseFile`
  * (exercise-file.ts): the rest of the app uses the model of exercise-model.ts.
  */
-import { Cell, CellDigit } from '../../board/board-model';
+import { Cell, CellDigit } from '../../grid/grid-model';
 
 /** One exercise file: the questions of a solved puzzle, in solving order. */
 export interface ExerciseFile {

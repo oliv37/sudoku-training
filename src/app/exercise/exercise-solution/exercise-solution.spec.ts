@@ -1,4 +1,4 @@
-import { Cell } from '../../board/board-model';
+import { Cell } from '../../grid/grid-model';
 import { toneColor } from '../../grid/grid-theme';
 import {
   contradiction,

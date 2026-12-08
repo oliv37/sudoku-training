@@ -2,7 +2,7 @@
  * Questions and solution chains written by hand, shared by the exercise tests. Used by the
  * `*.spec.ts` files only.
  */
-import { Cell, CellDigit } from '../../board/board-model';
+import { Cell, CellDigit } from '../../grid/grid-model';
 import { ExerciseQuestionData, RedZone } from '../exercise-model';
 import {
   ContradictionFrame,

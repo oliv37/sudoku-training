@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Board } from '../../board/board';
-import { BoardDrawing, DrawnDigit } from '../../board/board-model';
+import { BoardDrawing, DrawnDigit } from '../../grid/grid-model';
 import { PuzzleSummary } from '../puzzle-summary/puzzle-summary-model';
 
 @Component({

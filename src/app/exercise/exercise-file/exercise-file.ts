@@ -2,7 +2,7 @@
  * Reads an exercise file (format of the Python export, exercise-file-model.ts) into the model the app
  * uses (exercise-model.ts): the only place that knows the file format and its French names.
  */
-import { Cell } from '../../board/board-model';
+import { Cell } from '../../grid/grid-model';
 import { ExerciseData, ExerciseQuestionData, OtherAnswer, RedZone } from '../exercise-model';
 import { ForcedReason, Frame, Unit } from '../exercise-solution/exercise-solution-model';
 import {

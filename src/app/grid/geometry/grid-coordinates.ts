@@ -3,11 +3,11 @@
  * Same measures as the reference renderer `renderCard` (docs/decisions/0004), with the grid origin
  * at (0, 0) instead of (GX, GY). The tuning constants of the arrows depend on these measures.
  */
-import { Cell, CellDigit } from '../../board/board-model';
+import { Cell, CellDigit } from '../grid-model';
 import { Point, Rect } from './grid-coordinates-model';
 
 /**
- * Size of a cell, in SVG user units. Not a setting: every measure of the board is expressed for a
+ * Size of a cell, in SVG user units. Not a setting: every measure of the grid is expressed for a
  * 96-unit cell (candidate positions, text sizes, line widths, arrow constants), as in `renderCard`.
  * The size on screen comes from the CSS; the `viewBox` scales the whole drawing to fit.
  */

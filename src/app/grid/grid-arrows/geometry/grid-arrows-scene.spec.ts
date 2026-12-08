@@ -1,4 +1,4 @@
-import { BoardDrawing, DrawnArrow } from '../../../board/board-model';
+import { BoardDrawing, DrawnArrow } from '../../grid-model';
 import { toneColor } from '../../grid-theme';
 import { arrowsSceneOf } from './grid-arrows-scene';
 

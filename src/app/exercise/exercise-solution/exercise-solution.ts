@@ -2,7 +2,7 @@
  * What a solution chain says, independently of how it is drawn: its numbered steps, its branches,
  * and the cells it involves. Used by the board drawing of a question and by the step buttons.
  */
-import { Cell, Tone } from '../../board/board-model';
+import { Cell, Tone } from '../../grid/grid-model';
 import { cellKey } from '../../grid/grid-cells';
 import { toneColor } from '../../grid/grid-theme';
 import { candidatesOf } from '../exercise-cells';

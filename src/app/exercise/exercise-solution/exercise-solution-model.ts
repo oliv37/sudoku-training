@@ -2,7 +2,7 @@
  * The solution of a question: a chain of deductions from a hypothesis to a contradiction. What it
  * means (steps, branches, cells involved) is read in exercise-solution.ts.
  */
-import { Cell, CellDigit } from '../../board/board-model';
+import { Cell, CellDigit } from '../../grid/grid-model';
 
 /** Frame 0: the hypothesis, a candidate supposed placed. */
 export interface HypothesisFrame {

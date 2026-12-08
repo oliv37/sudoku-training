@@ -1,4 +1,4 @@
-import { CellDigit } from '../../board/board-model';
+import { CellDigit } from '../../grid/grid-model';
 import { candidateKey } from '../../grid/grid-cells';
 import { rowCells } from '../../board/testing/board-fixtures';
 import { Frame, ShownSolution } from '../exercise-solution/exercise-solution-model';

@@ -6,7 +6,7 @@ import {
   DrawnArrow,
   DrawnCandidate,
   DrawnZone,
-} from '../../board/board-model';
+} from '../../grid/grid-model';
 import { cellName } from '../../grid/grid-cells';
 import { rowCells } from '../../board/testing/board-fixtures';
 import { lastStep } from '../exercise-solution/exercise-solution';

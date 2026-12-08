@@ -1,5 +1,5 @@
 /**
- * What the board draws, except the arrows: positions in SVG user units, ready for the
+ * What the grid draws, except the arrows: positions in SVG user units, ready for the
  * templates. Computed by `gridSceneOf` (grid-scene.ts).
  */
 import { Rect } from './grid-coordinates-model';
@@ -86,10 +86,10 @@ export interface ZoneShape {
   outlineDashes: string | null;
 }
 
-/** Background of a zone: a light color, or the hatch pattern defined by the board. */
+/** Background of a zone: a light color, or the hatch pattern defined by the grid. */
 export type ZoneBackground = { kind: 'color'; color: string } | { kind: 'hatch' };
 
-/** Everything the board layers draw, except the arrows (`ArrowsScene`). */
+/** Everything the grid layers draw, except the arrows (`ArrowsScene`). */
 export interface GridScene {
   lines: GridLineShape[];
   digits: DigitShape[];
