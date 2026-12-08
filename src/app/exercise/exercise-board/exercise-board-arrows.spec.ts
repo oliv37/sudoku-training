@@ -1,9 +1,9 @@
 /**
- * The arrows of the questions of a grid file, from the question to the board scene: the drawing
+ * The arrows of the questions of an exercise file, from the question to the board scene: the drawing
  * of the solution (exercise-board-drawing.ts), then the board routing. Proves that the arrows are
  * still those of the reference renderer.
  */
-import gridFile from '../../../../public/data/exercices-2026-11-14.json';
+import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
 import { arrowsSceneOf } from '../../board/board-arrows/geometry/board-arrows-scene';
 import { BoardDrawing } from '../../board/board-model';
 import { lastStep } from '../exercise-solution/exercise-solution';
@@ -11,7 +11,7 @@ import { ExerciseQuestionData } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file';
 import { boardDrawingOf } from './exercise-board-drawing';
 
-const questions = parseExerciseFile(gridFile).questions;
+const questions = parseExerciseFile(exerciseFile).questions;
 
 /** The drawing of a question with its whole solution shown. */
 function wholeSolutionDrawingOf(question: ExerciseQuestionData): Required<BoardDrawing> {
@@ -60,7 +60,7 @@ function inSnapshotShape(question: ExerciseQuestionData) {
 // tests were in the board): keep them, or the snapshot would no longer be compared.
 describe('board solution arrows', () => {
   describe('same arrows as the reference renderer', () => {
-    // Snapshot of every arrow and badge of the 20 questions of the 2026-11-14 grid, taken from
+    // Snapshot of every arrow and badge of the 20 questions of the 2026-11-14 exercise, taken from
     // code checked against `renderCard` (the scene snapshot taken before the refactor). Never
     // update it to make a test pass: if it differs, the routing changed.
     // Questions are numbered from 1, in the order of the file.
@@ -71,7 +71,7 @@ describe('board solution arrows', () => {
       },
     );
 
-    // Exact output for question 1 of the 2026-11-14 grid, identical to `renderCard` (checked
+    // Exact output for question 1 of the 2026-11-14 exercise, identical to `renderCard` (checked
     // against the snapshot taken before the refactor). If this test fails, the routing changed.
     it('places the two arrows of question 1 exactly', () => {
       const scene = arrowsSceneOfQuestion(questions[0]);

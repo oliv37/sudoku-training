@@ -1,6 +1,6 @@
 # Exercise domain
 
-An exercise is the sequence of questions of one grid. Vocabulary: a "question" is one item of the exercise; a "step" is one step of a solution chain.
+An exercise is the sequence of questions of one puzzle. Vocabulary: a "question" is one item of the exercise; a "step" is one step of a solution chain.
 
 - `Exercise` lays out the screen, connects its presentational children to `ExerciseStore` (`store/`, one `signalStoreFeature` per concern) and moves the focus.
 - `exercise.html` holds every condition that shows or hides a part.

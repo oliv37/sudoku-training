@@ -1,4 +1,4 @@
-import gridFile from '../../../../public/data/exercices-2026-11-14.json';
+import realExerciseFile from '../../../../public/data/exercices-2026-11-14.json';
 import { parseExerciseFile } from './exercise-file';
 import { DomFrameFile, ExerciseFile, QuestionFile } from './exercise-file-model';
 
@@ -34,7 +34,7 @@ function forcedFrameFile(why: string): DomFrameFile {
 }
 
 describe('exercise file', () => {
-  it('reads the name and the questions of the grid', () => {
+  it('reads the name and the questions of the exercise', () => {
     const file: ExerciseFile = {
       nom: '2026-01-01',
       titre: 'January 1 grid',
@@ -140,8 +140,8 @@ describe('exercise file', () => {
     });
   });
 
-  it('reads every question of a real grid file into a chain from a hypothesis to a contradiction', () => {
-    const exercise = parseExerciseFile(gridFile);
+  it('reads every question of a real exercise file into a chain from a hypothesis to a contradiction', () => {
+    const exercise = parseExerciseFile(realExerciseFile);
     expect(exercise.name).toBe('2026-11-14');
     expect(exercise.questions.length).toBe(20);
     for (const question of exercise.questions) {

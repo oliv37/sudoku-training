@@ -31,7 +31,7 @@ export function withNavigation() {
         return current.questions.length;
       });
 
-      /** Name of the exercise (its grid date), shown in the navigation. */
+      /** Name of the exercise (its puzzle date), shown in the navigation. */
       const exerciseName = computed(() => {
         const current = exercise();
         if (current === null) {

@@ -13,7 +13,7 @@ Project choices on top of current Angular practice (Angular 22, signals, standal
 - Never import `CommonModule`.
 - Services: each designed around a single responsibility; new singleton services use `@Service`, not `@Injectable({ providedIn: 'root' })`.
 - Async data with `httpResource` and signals; an unavoidable Observable goes through `toSignal()`.
-- Grid files are loaded one at a time, on demand, with `httpResource` (never all at once).
+- Exercise files are loaded one at a time, on demand, with `httpResource` (never all at once).
 
 ## Prerendering (SSG)
 

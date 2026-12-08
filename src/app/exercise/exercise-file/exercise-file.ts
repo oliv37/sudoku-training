@@ -1,5 +1,5 @@
 /**
- * Reads a grid file (format of the Python export, exercise-file-model.ts) into the model the app
+ * Reads an exercise file (format of the Python export, exercise-file-model.ts) into the model the app
  * uses (exercise-model.ts): the only place that knows the file format and its French names.
  */
 import { Cell } from '../../board/board-model';
@@ -28,7 +28,7 @@ export function getExerciseFileUrl(date: string): string {
 }
 
 /**
- * The exercise of a grid file, as received from the server. The file comes from our own export,
+ * The exercise of an exercise file, as received from the server. The file comes from our own export,
  * so it is trusted and not validated.
  */
 export function parseExerciseFile(file: unknown): ExerciseData {

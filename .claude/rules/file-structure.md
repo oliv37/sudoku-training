@@ -14,5 +14,5 @@ paths:
 
 - `src/app/pages/<page>/`: components loaded by a route, each lazy-loaded with `loadComponent`. Pages choose what to show: `Home` (latest puzzle) and `Puzzle` (`/puzzle/:date`) render `<app-exercise [date]>`, which loads its file, and the puzzle links. Their code is duplicated on purpose: the home page will change.
 - `src/app/puzzle/`: what is known about the puzzles without loading their files (their summaries) and the links to them.
-- `src/app/exercise/`: the sequence of questions of one grid, its layout, its store and the translation of a question into a `BoardDrawing`.
+- `src/app/exercise/`: the sequence of questions of one puzzle, its layout, its store and the translation of a question into a `BoardDrawing`.
 - `src/app/board/`: generic SVG board that draws a `BoardDrawing`, a port of `renderCard`.

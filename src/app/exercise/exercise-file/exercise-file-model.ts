@@ -1,20 +1,20 @@
 /**
- * The grid file exactly as exported by the Python script (`public/data/exercices-YYYY-MM-DD.json`,
+ * The exercise file exactly as exported by the Python script (`public/data/exercices-YYYY-MM-DD.json`,
  * format in docs/spec/data-format.md), French field names included. Read only by `parseExerciseFile`
  * (exercise-file.ts): the rest of the app uses the model of exercise-model.ts.
  */
 import { Cell, CellDigit } from '../../board/board-model';
 
-/** One grid file: the questions of a solved grid, in solving order. */
+/** One exercise file: the questions of a solved puzzle, in solving order. */
 export interface ExerciseFile {
   nom: string;
   titre: string;
   exos: QuestionFile[];
 }
 
-/** One question of the grid file. */
+/** One question of the exercise file. */
 export interface QuestionFile {
-  /** Number of the question in the grid (1..N). */
+  /** Number of the question in the exercise (1..N). */
   coup: number;
   /** 81 values, row by row, 0 = empty. */
   vals: number[];

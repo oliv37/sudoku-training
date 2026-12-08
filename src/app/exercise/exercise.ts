@@ -12,7 +12,7 @@ import { ExerciseVerdict } from './exercise-verdict/exercise-verdict';
 let nextId = 0;
 
 /**
- * An exercise: the sequence of questions of one grid. Lays out its parts (navigation, board,
+ * An exercise: the sequence of questions of one puzzle. Lays out its parts (navigation, board,
  * question, candidates, verdict, solution steps, missed clue, next actions), connects them to
  * `ExerciseStore`, where all the exercise state lives, and moves the focus between them.
  */

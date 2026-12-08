@@ -13,7 +13,7 @@ import { Component, computed, input, output } from '@angular/core';
   templateUrl: './exercise-nav.html',
 })
 export class ExerciseNav {
-  /** Name of the exercise (its grid date). */
+  /** Name of the exercise (its puzzle date). */
   readonly name = input.required<string>();
   /** Number of the current question, as shown to the user (1 = first question). */
   readonly questionNumber = input.required<number>();

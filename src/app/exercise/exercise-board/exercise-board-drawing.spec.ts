@@ -1,4 +1,4 @@
-import gridFile from '../../../../public/data/exercices-2026-11-14.json';
+import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
 import {
   BoardDrawing,
   Cell,
@@ -16,19 +16,19 @@ import { ExerciseQuestionData } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file';
 import { boardDrawingOf } from './exercise-board-drawing';
 
-const gridQuestions = parseExerciseFile(gridFile).questions;
+const questions = parseExerciseFile(exerciseFile).questions;
 
 /**
- * Questions of the grid file whose drawing is recorded: a box red zone with one branch (1), a
+ * Questions of the exercise file whose drawing is recorded: a box red zone with one branch (1), a
  * column with three branches and hidden singles (6), a single cell with a long chain (11).
  */
 const RECORDED_QUESTION_NUMBERS = [1, 6, 11];
 
-function gridQuestionNumbered(questionNumber: number): ExerciseQuestionData {
+function questionNumbered(questionNumber: number): ExerciseQuestionData {
   // Questions are numbered from 1, in the order of the file.
-  const question = gridQuestions.at(questionNumber - 1);
+  const question = questions.at(questionNumber - 1);
   if (question === undefined) {
-    throw new Error(`No question ${questionNumber} in the grid file`);
+    throw new Error(`No question ${questionNumber} in the exercise file`);
   }
   return question;
 }
@@ -179,9 +179,9 @@ describe('exercise board drawing', () => {
 
   // Snapshot of the drawing of real questions. Update it only for an intended change, after
   // reading the diff.
-  describe('of questions of the grid file', () => {
+  describe('of questions of the exercise file', () => {
     for (const questionNumber of RECORDED_QUESTION_NUMBERS) {
-      const question = gridQuestionNumbered(questionNumber);
+      const question = questionNumbered(questionNumber);
       for (const [moment, solution] of recordedSolutionsOf(question)) {
         it(`draws question ${questionNumber} ${moment} as before`, () => {
           expect(drawingLinesOf(boardDrawingOf(question, solution))).toMatchSnapshot();

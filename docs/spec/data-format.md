@@ -16,7 +16,7 @@ Internal coordinates 0..8, `[row, col]`; displayed as `RxCy` (1..9).
 
 | Field            | Content                                                                                                     |
 | ---------------- | ----------------------------------------------------------------------------------------------------------- |
-| `coup`           | move number in the grid (1..N), in grid order                                                               |
+| `coup`           | move number in the exercise (1..N), in solving order                                                        |
 | `vals`           | 81 values, row by row, 0 = empty cell                                                                       |
 | `givens`         | 81 × 0/1: 1 = digit given at the start (the other values were placed by the previous moves)                 |
 | `cands`          | candidates of the empty cells: `{"r,c": [1,4,7]}`                                                           |

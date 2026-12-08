@@ -2,17 +2,17 @@ import { Cell, CellDigit } from '../board/board-model';
 import { Frame } from './exercise-solution/exercise-solution-model';
 
 /**
- * One grid: the questions of a solved grid, in solving order (an exercise = this sequence of
- * questions). Read from the grid file by `parseExerciseFile` (exercise-file/exercise-file.ts).
+ * One exercise: the questions of a solved puzzle, in solving order. Read from the exercise file by
+ * `parseExerciseFile` (exercise-file/exercise-file.ts).
  */
 export interface ExerciseData {
-  /** The grid date, "2026-11-14". */
+  /** The puzzle date, "2026-11-14". */
   name: string;
   questions: ExerciseQuestionData[];
 }
 
 /**
- * One question of a grid: the board at that point of the solve, what is asked (start cell, red
+ * One question of an exercise: the board at that point of the solve, what is asked (start cell, red
  * zone), the expected answer and its solution.
  */
 export interface ExerciseQuestionData {

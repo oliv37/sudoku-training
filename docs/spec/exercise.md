@@ -23,7 +23,7 @@
 ## Result
 
 - Shows `texte`, "so RxCy ≠ v" and, only after a wrong answer, `piste`.
-- A "Next move →" button (which gets the focus) goes to the next move, or "Last move of this grid." on the last move; on its left, a secondary "↺ Reset" button puts the move back in question mode to try again.
+- A "Next move →" button (which gets the focus) goes to the next move, or "Last question of this exercise." on the last move; on its left, a secondary "↺ Reset" button puts the move back in question mode to try again.
 - Once answered, the question and "N-STEP CHAIN" are visually hidden (kept for screen readers) to make room for the result and the clue; on a phone, everything must fit without scrolling.
 
 ## Step-by-step solution

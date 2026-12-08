@@ -25,12 +25,12 @@ import { Component, ElementRef, input, output, viewChild } from '@angular/core';
         Next question →
       </button>
     } @else {
-      <p class="text-base font-semibold md:landscape:text-xl">Last question of this grid.</p>
+      <p class="text-base font-semibold md:landscape:text-xl">Last question of this exercise.</p>
     }
   `,
 })
 export class ExerciseNextActions {
-  /** Whether a next question exists (otherwise the end-of-grid message is shown). */
+  /** Whether a next question exists (otherwise the end-of-exercise message is shown). */
   readonly hasNext = input(false);
 
   /** Named `resetAnswer`, not `reset`, which is a native DOM event. */
