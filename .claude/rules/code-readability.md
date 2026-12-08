@@ -22,6 +22,6 @@ The code must be easy to understand for a human reading it. Prefer more lines of
   - `to…` turns one thing into another, typically in a `map` (`toCandidateButton`);
   - `is…` / `has…` return a boolean (`isExpectedAnswer`);
   - another action verb when it does something (`readPuzzleSummary`, `placeArrow`).
-  - Not `xxxOf` (`puzzleSummaryOf`, `boardDrawingOf`): the existing ones will be renamed (`docs/open-points/README.md`).
+  - Not `xxxOf` (`puzzleSummaryOf`, `gridDrawingOf`): the existing ones will be renamed (`docs/open-points/README.md`).
 - Values are named as nouns that say exactly what they hold (`greyedCells`, `puzzleSummaries` rather than `puzzles`). Never use a leading `_` just to avoid a name clash (`_` means private or unused).
 - No special value whose meaning must be guessed (e.g. `null` meaning "everything"): group the value with what it depends on (`ShownSolution` = frames + `shownStep`).

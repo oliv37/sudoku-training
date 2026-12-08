@@ -1,6 +1,6 @@
 /**
- * The arrows of the questions of an exercise file, from the question to the board scene: the drawing
- * of the solution (exercise-board-drawing.ts), then the board routing. Proves that the arrows are
+ * The arrows of the questions of an exercise file, from the question to the grid scene: the drawing
+ * of the solution (exercise-grid-drawing.ts), then the grid routing. Proves that the arrows are
  * still those of the reference renderer.
  */
 import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
@@ -9,13 +9,13 @@ import { GridDrawing } from '../../grid/grid-model';
 import { lastStep } from '../exercise-solution/exercise-solution';
 import { ExerciseQuestionData } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file';
-import { boardDrawingOf } from './exercise-board-drawing';
+import { gridDrawingOf } from './exercise-grid-drawing';
 
 const questions = parseExerciseFile(exerciseFile).questions;
 
 /** The drawing of a question with its whole solution shown. */
 function wholeSolutionDrawingOf(question: ExerciseQuestionData): Required<GridDrawing> {
-  return boardDrawingOf(question, {
+  return gridDrawingOf(question, {
     frames: question.solution,
     shownStep: lastStep(question.solution),
   });
@@ -27,7 +27,7 @@ function arrowsSceneOfQuestion(question: ExerciseQuestionData) {
 }
 
 /**
- * The arrows and badges in the shape the snapshot was taken with, before the board was made
+ * The arrows and badges in the shape the snapshot was taken with, before the grid was made
  * generic: keyed and numbered by their step (`frame`), the badge label as a number (`step`). Each
  * arrow is labelled with its step, and every arrow of these questions is drawn, so the arrow, the
  * badge and the drawn arrow of a same index go together.
@@ -56,9 +56,9 @@ function inSnapshotShape(question: ExerciseQuestionData) {
   return { arrows, badges };
 }
 
-// The describe and test names are those of the snapshot keys (the snapshot was taken when these
-// tests were in the board): keep them, or the snapshot would no longer be compared.
-describe('board solution arrows', () => {
+// The describe and test names are the snapshot keys: rename a key in the snapshot along with its
+// name, or the snapshot would no longer be compared (a new one would be written).
+describe('grid solution arrows', () => {
   describe('same arrows as the reference renderer', () => {
     // Snapshot of every arrow and badge of the 20 questions of the 2026-11-14 exercise, taken from
     // code checked against `renderCard` (the scene snapshot taken before the refactor). Never

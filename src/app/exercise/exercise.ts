@@ -1,6 +1,6 @@
 import { Component, Injector, afterNextRender, inject, input, viewChild } from '@angular/core';
 import { ExerciseStore } from './store/exercise-store';
-import { ExerciseBoard } from './exercise-board/exercise-board';
+import { ExerciseGrid } from './exercise-grid/exercise-grid';
 import { ExerciseCandidates } from './exercise-candidates/exercise-candidates';
 import { ExerciseMissedClue } from './exercise-missed-clue/exercise-missed-clue';
 import { ExerciseNav } from './exercise-nav/exercise-nav';
@@ -20,7 +20,7 @@ let nextId = 0;
   selector: 'app-exercise',
   imports: [
     ExerciseNav,
-    ExerciseBoard,
+    ExerciseGrid,
     ExerciseQuestion,
     ExerciseCandidates,
     ExerciseVerdict,

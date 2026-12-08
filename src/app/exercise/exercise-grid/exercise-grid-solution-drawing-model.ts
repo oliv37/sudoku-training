@@ -1,4 +1,4 @@
-/** Types used while building the solution part of the board drawing (exercise-board-solution-drawing.ts). */
+/** Types used while building the solution part of the grid drawing (exercise-grid-solution-drawing.ts). */
 import { CandidateCircle, CandidateFrame, CandidateStrike, CellDigit } from '../../grid/grid-model';
 
 /** The marks the solution puts on a candidate. */

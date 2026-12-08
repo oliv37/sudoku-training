@@ -13,12 +13,12 @@ The CSS grid on the `Exercise` host places the parts:
 - Phones and portrait tablets: stacked (question navigation, board, question).
 - `md:landscape:`: side by side. The board fills the height on the left; on the right, aligned to the top: question navigation, then the question, candidates and result.
 
-## Board
+## Grid
 
-- `exercise-board/exercise-board-drawing.ts` turns a question and its shown solution into a `GridDrawing`; the elements of the steps not shown yet are `hidden`.
+- `exercise-grid/exercise-grid-drawing.ts` turns a question and its shown solution into a `GridDrawing`; the elements of the steps not shown yet are `hidden`.
 - Reading the solution (frames, branches, involved cells): `exercise-solution/`.
-- `exercise-board-arrows.spec.ts` snapshots the arrows from a question to the board scene: it proves the placement is still that of `renderCard`. Never regenerate it to make a test pass.
-- `exercise-board-drawing.spec.ts` snapshots the drawing of real questions. Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.
+- `exercise-grid-arrows.spec.ts` snapshots the arrows from a question to the grid scene: it proves the placement is still that of `renderCard`. Never regenerate it to make a test pass.
+- `exercise-grid-drawing.spec.ts` snapshots the drawing of real questions. Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.
 
 ## Exercice file
 

@@ -1,10 +1,10 @@
 /**
- * The part of the board drawing that comes from the solution shown: the cells it does not involve
+ * The part of the grid drawing that comes from the solution shown: the cells it does not involve
  * greyed, the hypothesis and the forced placements circled, the eliminated candidates struck, the
  * last candidates of the red zone framed, and arrows from each placement to the placements it
- * forces. The elements of the steps not shown yet are hidden: the board keeps them in place, so
+ * forces. The elements of the steps not shown yet are hidden: the grid keeps them in place, so
  * nothing moves when they appear. Each function gives nothing before the user answers (no
- * solution shown). Assembled with the question in exercise-board-drawing.ts.
+ * solution shown). Assembled with the question in exercise-grid-drawing.ts.
  */
 import { CellDigit, DrawnArrow } from '../../grid/grid-model';
 import { candidateKey, cellKey } from '../../grid/grid-cells';
@@ -16,7 +16,7 @@ import {
   lastStep,
 } from '../exercise-solution/exercise-solution';
 import { ExerciseQuestionData, RedZone } from '../exercise-model';
-import { CandidateMarks, MarkedCandidate } from './exercise-board-solution-drawing-model';
+import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawing-model';
 
 /**
  * Cells whose candidates are greyed, as `cellKey` strings: none before the solution is shown,
@@ -49,7 +49,7 @@ function isNotShownYet(step: number, { shownStep }: ShownSolution): boolean {
 
 /**
  * Marks of the solution, keyed by `candidateKey`; none before the user answers.
- * As in the reference renderer, a candidate struck then circled keeps both marks: the board draws
+ * As in the reference renderer, a candidate struck then circled keeps both marks: the grid draws
  * only its circle, but its strike still counts as an obstacle for the arrows.
  */
 export function solutionMarksOf(

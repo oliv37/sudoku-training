@@ -14,7 +14,7 @@ import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { questionWith } from '../testing/exercise-fixtures';
 import { ExerciseQuestionData } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file';
-import { boardDrawingOf } from './exercise-board-drawing';
+import { gridDrawingOf } from './exercise-grid-drawing';
 
 const questions = parseExerciseFile(exerciseFile).questions;
 
@@ -112,11 +112,11 @@ function arrowLineOf({ from, to, tone, label, hidden }: DrawnArrow): string {
   return parts.join(' ');
 }
 
-describe('exercise board drawing', () => {
+describe('exercise grid drawing', () => {
   describe('digits', () => {
     it('are the placed digits, row by row', () => {
       const question = questionWith({ digits: { '4,7': 3, '0,0': 5 } });
-      expect(boardDrawingOf(question, null).digits).toEqual([
+      expect(gridDrawingOf(question, null).digits).toEqual([
         { cell: [0, 0], digit: 5 },
         { cell: [4, 7], digit: 3 },
       ]);
@@ -129,7 +129,7 @@ describe('exercise board drawing', () => {
         digits: { '0,1': 7 },
         candidates: { '8,8': [2], '0,0': [1, 9], '0,1': [4] },
       });
-      const candidates = boardDrawingOf(question, null).candidates;
+      const candidates = gridDrawingOf(question, null).candidates;
       expect(candidates.map(({ candidate }) => candidate)).toEqual([
         [0, 0, 1],
         [0, 0, 9],
@@ -139,14 +139,14 @@ describe('exercise board drawing', () => {
 
     it('are underlined when listed in `under`', () => {
       const question = questionWith({ candidates: { '0,0': [1, 2] }, underlined: [[0, 0, 2]] });
-      const [one, two] = boardDrawingOf(question, null).candidates;
+      const [one, two] = gridDrawingOf(question, null).candidates;
       expect(one.underlined).toBe(false);
       expect(two.underlined).toBe(true);
     });
 
     it('are never greyed before the solution is shown', () => {
       const question = questionWith({ candidates: { '0,0': [1], '2,2': [5] } });
-      const candidates = boardDrawingOf(question, null).candidates;
+      const candidates = gridDrawingOf(question, null).candidates;
       expect(candidates.map(({ greyed }) => greyed)).toEqual([false, false]);
     });
   });
@@ -154,7 +154,7 @@ describe('exercise board drawing', () => {
   describe('zones', () => {
     it('are the red zone, then the green start cell on top of it', () => {
       const question = questionWith({ startCell: [1, 2] });
-      const zones = boardDrawingOf(question, null).zones;
+      const zones = gridDrawingOf(question, null).zones;
       expect(zones.map(({ fill }) => fill)).toEqual(['red-hatched', 'green']);
       expect(zones[1]).toEqual({ cells: [[1, 2]], fill: 'green', outline: 'solid' });
     });
@@ -164,7 +164,7 @@ describe('exercise board drawing', () => {
       const question = questionWith({
         redZone: { kind: 'unit', name: 'row 4', digit: 6, cells: row },
       });
-      const [redZone] = boardDrawingOf(question, null).zones;
+      const [redZone] = gridDrawingOf(question, null).zones;
       expect(redZone).toEqual({ cells: row, fill: 'red-hatched', outline: 'dashed' });
     });
 
@@ -172,7 +172,7 @@ describe('exercise board drawing', () => {
       const question = questionWith({
         redZone: { kind: 'cell', name: 'R5C9', digit: null, cells: [[4, 8]] },
       });
-      const [redZone] = boardDrawingOf(question, null).zones;
+      const [redZone] = gridDrawingOf(question, null).zones;
       expect(redZone).toEqual({ cells: [[4, 8]], fill: 'red-hatched', outline: 'solid' });
     });
   });
@@ -184,7 +184,7 @@ describe('exercise board drawing', () => {
       const question = questionNumbered(questionNumber);
       for (const [moment, solution] of recordedSolutionsOf(question)) {
         it(`draws question ${questionNumber} ${moment} as before`, () => {
-          expect(drawingLinesOf(boardDrawingOf(question, solution))).toMatchSnapshot();
+          expect(drawingLinesOf(gridDrawingOf(question, solution))).toMatchSnapshot();
         });
       }
     }

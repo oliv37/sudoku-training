@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 1 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 1 as before 1`] = `
 {
   "arrows": [
     {
@@ -41,7 +41,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 2 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 2 as before 1`] = `
 {
   "arrows": [
     {
@@ -130,7 +130,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 3 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 3 as before 1`] = `
 {
   "arrows": [
     {
@@ -171,7 +171,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 4 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 4 as before 1`] = `
 {
   "arrows": [
     {
@@ -260,7 +260,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 5 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 5 as before 1`] = `
 {
   "arrows": [
     {
@@ -349,7 +349,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 6 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 6 as before 1`] = `
 {
   "arrows": [
     {
@@ -454,7 +454,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 7 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 7 as before 1`] = `
 {
   "arrows": [
     {
@@ -543,7 +543,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 8 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 8 as before 1`] = `
 {
   "arrows": [
     {
@@ -712,7 +712,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 9 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 9 as before 1`] = `
 {
   "arrows": [
     {
@@ -913,7 +913,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 10 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 10 as before 1`] = `
 {
   "arrows": [
     {
@@ -970,7 +970,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 11 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 11 as before 1`] = `
 {
   "arrows": [
     {
@@ -1171,7 +1171,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 12 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 12 as before 1`] = `
 {
   "arrows": [
     {
@@ -1308,7 +1308,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 13 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 13 as before 1`] = `
 {
   "arrows": [
     {
@@ -1413,7 +1413,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 14 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 14 as before 1`] = `
 {
   "arrows": [
     {
@@ -1518,7 +1518,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 15 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 15 as before 1`] = `
 {
   "arrows": [
     {
@@ -1559,7 +1559,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 16 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 16 as before 1`] = `
 {
   "arrows": [
     {
@@ -1648,7 +1648,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 17 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 17 as before 1`] = `
 {
   "arrows": [
     {
@@ -1769,7 +1769,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 18 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 18 as before 1`] = `
 {
   "arrows": [
     {
@@ -1890,7 +1890,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 19 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 19 as before 1`] = `
 {
   "arrows": [
     {
@@ -1931,7 +1931,7 @@ exports[`board solution arrows > same arrows as the reference renderer > places 
 }
 `;
 
-exports[`board solution arrows > same arrows as the reference renderer > places the arrows of question 20 as before 1`] = `
+exports[`grid solution arrows > same arrows as the reference renderer > places the arrows of question 20 as before 1`] = `
 {
   "arrows": [
     {

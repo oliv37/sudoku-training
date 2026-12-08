@@ -4,12 +4,8 @@ import { rowCells } from '../../grid/testing/grid-fixtures';
 import { Frame, ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { contradiction, forced, hypothesis, questionWith } from '../testing/exercise-fixtures';
 import { RedZone } from '../exercise-model';
-import { CandidateMarks } from './exercise-board-solution-drawing-model';
-import {
-  greyedCellsOf,
-  solutionArrowsOf,
-  solutionMarksOf,
-} from './exercise-board-solution-drawing';
+import { CandidateMarks } from './exercise-grid-solution-drawing-model';
+import { greyedCellsOf, solutionArrowsOf, solutionMarksOf } from './exercise-grid-solution-drawing';
 
 /**
  * A small chain, two branches:
@@ -57,7 +53,7 @@ function marksOn(solution: ShownSolution, candidate: CellDigit): CandidateMarks 
   return marks.get(candidateKey(candidate))?.marks ?? {};
 }
 
-describe('exercise board solution drawing', () => {
+describe('exercise grid solution drawing', () => {
   describe('greyed cells', () => {
     it('are none before the user answers', () => {
       expect(greyedCellsOf(question, null).size).toBe(0);
@@ -106,7 +102,7 @@ describe('exercise board solution drawing', () => {
       expect(marksOn(wholeSolution, [0, 8, 7]).struck).toEqual({ tone: 'red', hidden: false });
     });
 
-    it('keep the strike of a circled candidate (the board draws only its circle)', () => {
+    it('keep the strike of a circled candidate (the grid draws only its circle)', () => {
       const hypothesisMarks = marksOn(wholeSolution, [0, 0, 5]);
       expect(hypothesisMarks.struck).toEqual({ tone: 'red', hidden: false });
       expect(hypothesisMarks.circled).toBeDefined();

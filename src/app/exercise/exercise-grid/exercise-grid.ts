@@ -3,18 +3,18 @@ import { Grid } from '../../grid/grid';
 import { cellName } from '../../grid/grid-cells';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData } from '../exercise-model';
-import { boardDrawingOf } from './exercise-board-drawing';
+import { gridDrawingOf } from './exercise-grid-drawing';
 
 /**
- * The board of a question: the green start cell and the red zone, then the solution diagram
+ * The grid of a question: the green start cell and the red zone, then the solution diagram
  * once the user answered. The parent places and sizes the host (column of the `Exercise` grid).
  */
 @Component({
-  selector: 'app-exercise-board',
+  selector: 'app-exercise-grid',
   imports: [Grid],
   template: `
     <!-- Square by default (height = width), shrinks when the height runs out;
-         the board is the largest square fitting this box. -->
+         the grid is the largest square fitting this box. -->
     <div class="aspect-square min-h-0 w-full shrink @container-size">
       <app-grid
         [drawing]="drawing()"
@@ -24,7 +24,7 @@ import { boardDrawingOf } from './exercise-board-drawing';
     </div>
   `,
 })
-export class ExerciseBoard {
+export class ExerciseGrid {
   readonly question = input.required<ExerciseQuestionData>();
   /** Number of the question, as shown in the navigation (1 = first question). */
   readonly questionNumber = input.required<number>();
@@ -32,12 +32,12 @@ export class ExerciseBoard {
   readonly solution = input<ShownSolution | null>(null);
 
   /**
-   * Rebuilt at each step of the animation: only the hidden flags change, and the board keeps every
+   * Rebuilt at each step of the animation: only the hidden flags change, and the grid keeps every
    * element in place, so nothing moves.
    */
-  protected readonly drawing = computed(() => boardDrawingOf(this.question(), this.solution()));
+  protected readonly drawing = computed(() => gridDrawingOf(this.question(), this.solution()));
 
-  /** Description of the board for screen readers. */
+  /** Description of the grid for screen readers. */
   protected readonly label = computed(() => {
     const question = this.question();
     const startCell = cellName(question.startCell);
