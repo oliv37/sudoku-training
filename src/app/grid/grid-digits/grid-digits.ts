@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { DigitShape } from '../../board/geometry/board-scene-model';
+import { DigitShape } from '../geometry/grid-scene-model';
 import { THEME } from '../../board/board-theme';
 
 /** Placed digits (large digits of the filled cells). */

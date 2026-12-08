@@ -7,8 +7,8 @@
  * constants and same operations in the same order, so the curves come out exactly the same.
  */
 import { Cell, CellDigit } from '../../../board/board-model';
-import { GRID_SIZE, candidateCenter, cellCenter } from '../../../board/geometry/board-coordinates';
-import { Point } from '../../../board/geometry/board-coordinates-model';
+import { GRID_SIZE, candidateCenter, cellCenter } from '../../geometry/grid-coordinates';
+import { Point } from '../../geometry/grid-coordinates-model';
 import { RoutedArrow, Curve, Obstacle } from './grid-arrows-routing-model';
 
 /** Size and weight of each kind of obstacle. */

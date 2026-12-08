@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
-import { GRID_SIZE, VIEW_BOX } from './geometry/board-coordinates';
-import { boardSceneOf } from './geometry/board-scene';
+import { GRID_SIZE, VIEW_BOX } from '../grid/geometry/grid-coordinates';
+import { gridSceneOf } from '../grid/geometry/grid-scene';
 import { THEME, TONE_BACKGROUNDS, toneColor } from './board-theme';
 import { BoardDrawing } from './board-model';
 import { arrowsSceneOf } from '../grid/grid-arrows/geometry/grid-arrows-scene';
@@ -46,6 +46,6 @@ export class Board {
   protected readonly hatchLine = toneColor('red');
 
   /** Grid, zones, digits, and candidates with their marks. */
-  protected readonly boardScene = computed(() => boardSceneOf(this.drawing()));
+  protected readonly boardScene = computed(() => gridSceneOf(this.drawing()));
   protected readonly arrowsScene = computed(() => arrowsSceneOf(this.drawing()));
 }

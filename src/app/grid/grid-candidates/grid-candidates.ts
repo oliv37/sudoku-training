@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { CandidateShape } from '../../board/geometry/board-scene-model';
+import { CandidateShape } from '../geometry/grid-scene-model';
 import { THEME } from '../../board/board-theme';
 
 /**

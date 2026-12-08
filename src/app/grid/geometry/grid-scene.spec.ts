@@ -1,9 +1,9 @@
-import { DrawnZone } from '../board-model';
-import { TONE_BACKGROUNDS, toneColor } from '../board-theme';
-import { rowCells } from '../testing/board-fixtures';
-import { candidateShapes, gridLineShapes, digitShapes, zoneShapes } from './board-scene';
+import { DrawnZone } from '../../board/board-model';
+import { TONE_BACKGROUNDS, toneColor } from '../../board/board-theme';
+import { rowCells } from '../../board/testing/board-fixtures';
+import { candidateShapes, gridLineShapes, digitShapes, zoneShapes } from './grid-scene';
 
-describe('board scene', () => {
+describe('grid scene', () => {
   describe('grid lines', () => {
     const lines = gridLineShapes();
 

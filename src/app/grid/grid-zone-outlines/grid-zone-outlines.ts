@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { ZoneShape } from '../../board/geometry/board-scene-model';
+import { ZoneShape } from '../geometry/grid-scene-model';
 
 /**
  * Outlines of the colored cells and units, in list order. Drawn over the grid lines, so the lines

@@ -3,8 +3,8 @@
  * Same measures as the reference renderer `renderCard` (docs/decisions/0004), with the grid origin
  * at (0, 0) instead of (GX, GY). The tuning constants of the arrows depend on these measures.
  */
-import { Cell, CellDigit } from '../board-model';
-import { Point, Rect } from './board-coordinates-model';
+import { Cell, CellDigit } from '../../board/board-model';
+import { Point, Rect } from './grid-coordinates-model';
 
 /**
  * Size of a cell, in SVG user units. Not a setting: every measure of the board is expressed for a

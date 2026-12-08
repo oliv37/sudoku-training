@@ -1,5 +1,5 @@
 import { CellDigit } from '../../../board/board-model';
-import { Point } from '../../../board/geometry/board-coordinates-model';
+import { Point } from '../../geometry/grid-coordinates-model';
 import { obstaclesOf, placeArrow } from './grid-arrows-routing';
 import { RoutedArrow, Obstacle } from './grid-arrows-routing-model';
 

@@ -1,4 +1,4 @@
-/** Basic shapes of the drawn grid, in SVG user units (board-coordinates.ts). */
+/** Basic shapes of the drawn grid, in SVG user units (grid-coordinates.ts). */
 
 /** A position in SVG user units: [x, y]. */
 export type Point = [number, number];

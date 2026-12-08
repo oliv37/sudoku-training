@@ -8,10 +8,10 @@ import {
   cellRect,
   cellTop,
   cellsRect,
-} from './board-coordinates';
-import { boxCells, rowCells } from '../testing/board-fixtures';
+} from './grid-coordinates';
+import { boxCells, rowCells } from '../../board/testing/board-fixtures';
 
-describe('board coordinates', () => {
+describe('grid coordinates', () => {
   describe('grid', () => {
     it('is 9 cells of 96 units', () => {
       expect(CELL_SIZE).toBe(96);

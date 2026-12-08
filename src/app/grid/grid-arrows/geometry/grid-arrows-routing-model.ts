@@ -1,5 +1,5 @@
 /** Types of the arrow routing (grid-arrows-routing.ts). */
-import { Point } from '../../../board/geometry/board-coordinates-model';
+import { Point } from '../../geometry/grid-coordinates-model';
 
 /** Something an arrow or a badge should not cross: a disc, heavier when it matters more. */
 export interface Obstacle {

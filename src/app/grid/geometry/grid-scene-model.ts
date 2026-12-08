@@ -1,8 +1,8 @@
 /**
  * What the board draws, except the arrows: positions in SVG user units, ready for the
- * templates. Computed by `boardSceneOf` (board-scene.ts).
+ * templates. Computed by `gridSceneOf` (grid-scene.ts).
  */
-import { Rect } from './board-coordinates-model';
+import { Rect } from './grid-coordinates-model';
 
 /** One line of the grid: thin between cells, thick between boxes and around the grid. */
 export interface GridLineShape {
@@ -90,7 +90,7 @@ export interface ZoneShape {
 export type ZoneBackground = { kind: 'color'; color: string } | { kind: 'hatch' };
 
 /** Everything the board layers draw, except the arrows (`ArrowsScene`). */
-export interface BoardScene {
+export interface GridScene {
   lines: GridLineShape[];
   digits: DigitShape[];
   candidates: CandidateShape[];

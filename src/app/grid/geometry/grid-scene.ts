@@ -9,11 +9,11 @@ import {
   DrawnZone,
   ZoneFill,
   ZoneOutline,
-} from '../board-model';
-import { candidateKey, cellKey } from '../board-cells';
-import { TONE_BACKGROUNDS, toneColor } from '../board-theme';
+} from '../../board/board-model';
+import { candidateKey, cellKey } from '../../board/board-cells';
+import { TONE_BACKGROUNDS, toneColor } from '../../board/board-theme';
 import {
-  BoardScene,
+  GridScene,
   CandidateCircleShape,
   CandidateShape,
   CandidateFrameShape,
@@ -23,9 +23,9 @@ import {
   ZoneBackground,
   ZoneOutlineStyle,
   ZoneShape,
-} from './board-scene-model';
-import { GRID_SIZE, CELL_SIZE, candidateCenter, cellCenter, cellsRect } from './board-coordinates';
-import { Point } from './board-coordinates-model';
+} from './grid-scene-model';
+import { GRID_SIZE, CELL_SIZE, candidateCenter, cellCenter, cellsRect } from './grid-coordinates';
+import { Point } from './grid-coordinates-model';
 
 /** `y` of a placed digit is the baseline of its text: this far below the centre of the cell. */
 const DIGIT_BASELINE_OFFSET = 20;
@@ -45,7 +45,7 @@ const SOLID_OUTLINE: ZoneOutlineStyle = { inset: 4, width: 5, dashes: null };
 const DASHED_OUTLINE: ZoneOutlineStyle = { inset: 3, width: 4, dashes: '12 7' };
 
 /** Everything needed to draw the grid of a drawing, except the arrows. */
-export function boardSceneOf(drawing: BoardDrawing): BoardScene {
+export function gridSceneOf(drawing: BoardDrawing): GridScene {
   return {
     lines: gridLineShapes(),
     zones: zoneShapes(drawing.zones ?? []),
