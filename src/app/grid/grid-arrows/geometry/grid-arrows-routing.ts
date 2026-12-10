@@ -31,11 +31,11 @@ const BEND_RATIOS = [0.12, -0.12, 0.24, -0.24, 0.04, -0.04, 0.36, -0.36];
 /** Cost of bending, per unit of ratio: straighter arrows are preferred. */
 const BEND_COST = 1.5;
 /** Cost of a curve whose middle leaves the grid (closer than the margin to its edge). */
-const OUT_OF_GRID_COST = 5;
+const CLOSE_TO_EDGE_COST = 5;
 const GRID_EDGE_MARGIN = 6;
 
 /** Places tried for the badge along the curve (0 = start, 1 = end), from the middle outwards. */
-const BADGE_POSITIONS = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74];
+const BADGE_POSITIONS_ON_CURVE = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74];
 /** Cost of moving the badge away from the middle of the curve. */
 const BADGE_OFF_CENTER_COST = 0.6;
 /** On an arrow shorter than this, the badge goes beside the curve, so it does not hide it. */
@@ -154,16 +154,16 @@ function getControlPoint(
 /** Lower is better: how much the bend costs, plus how obstructed the curve is along its length. */
 function getBendScore(ratio: number, curve: Curve, obstacles: Obstacle[]): number {
   let score = Math.abs(ratio) * BEND_COST;
-  for (let t = 0.12; t < 0.9; t += 0.08) {
-    score += getObstructionAt(getPointOnCurve(curve, t), obstacles);
+  for (let positionOnCurve = 0.12; positionOnCurve < 0.9; positionOnCurve += 0.08) {
+    score += getObstructionAt(getPointOnCurve(curve, positionOnCurve), obstacles);
   }
-  if (isMiddleOutsideGrid(curve)) {
-    score += OUT_OF_GRID_COST;
+  if (isMiddleTooCloseToEdge(curve)) {
+    score += CLOSE_TO_EDGE_COST;
   }
   return score;
 }
 
-function isMiddleOutsideGrid(curve: Curve): boolean {
+function isMiddleTooCloseToEdge(curve: Curve): boolean {
   const [x, y] = getPointOnCurve(curve, 0.5);
   const min = GRID_EDGE_MARGIN;
   const max = GRID_SIZE - GRID_EDGE_MARGIN;
@@ -180,11 +180,11 @@ function chooseBadgePosition(
   const sideShifts = length < SHORT_ARROW_LENGTH ? [BADGE_SIDE_SHIFT, -BADGE_SIDE_SHIFT] : [0];
   let bestPosition: Point = [0, 0];
   let bestScore = Infinity;
-  for (const t of BADGE_POSITIONS) {
+  for (const positionOnCurve of BADGE_POSITIONS_ON_CURVE) {
     for (const shift of sideShifts) {
-      const [x, y] = getPointOnCurve(curve, t);
+      const [x, y] = getPointOnCurve(curve, positionOnCurve);
       const position: Point = [x - directionY * shift, y + directionX * shift];
-      const offCenterCost = Math.abs(t - 0.5) * BADGE_OFF_CENTER_COST;
+      const offCenterCost = Math.abs(positionOnCurve - 0.5) * BADGE_OFF_CENTER_COST;
       const score = getObstructionAt(position, obstacles) + offCenterCost;
       if (score < bestScore) {
         bestScore = score;
@@ -198,8 +198,8 @@ function chooseBadgePosition(
 /** The badge and points along the curve become obstacles for the next arrows. */
 function addArrowToObstacles(curve: Curve, badgePosition: Point, obstacles: Obstacle[]): void {
   obstacles.push({ x: badgePosition[0], y: badgePosition[1], ...BADGE_OBSTACLE });
-  for (let t = 0.15; t < 0.9; t += 0.1) {
-    const [x, y] = getPointOnCurve(curve, t);
+  for (let positionOnCurve = 0.15; positionOnCurve < 0.9; positionOnCurve += 0.1) {
+    const [x, y] = getPointOnCurve(curve, positionOnCurve);
     obstacles.push({ x, y, ...CURVE_OBSTACLE });
   }
 }
@@ -219,12 +219,15 @@ function getObstructionAt([x, y]: Point, obstacles: Obstacle[]): number {
   return total;
 }
 
-/** Point of the curve at `t` (0 = start, 1 = end). */
-function getPointOnCurve({ start, control, end }: Curve, t: number): Point {
-  const u = 1 - t;
+/** `positionOnCurve`: 0 = start, 1 = end. */
+function getPointOnCurve({ start, control, end }: Curve, positionOnCurve: number): Point {
+  const remaining = 1 - positionOnCurve;
+  const startWeight = remaining * remaining;
+  const controlWeight = 2 * remaining * positionOnCurve;
+  const endWeight = positionOnCurve * positionOnCurve;
   return [
-    u * u * start[0] + 2 * u * t * control[0] + t * t * end[0],
-    u * u * start[1] + 2 * u * t * control[1] + t * t * end[1],
+    startWeight * start[0] + controlWeight * control[0] + endWeight * end[0],
+    startWeight * start[1] + controlWeight * control[1] + endWeight * end[1],
   ];
 }
 

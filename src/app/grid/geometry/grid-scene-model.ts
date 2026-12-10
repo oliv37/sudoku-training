@@ -5,7 +5,7 @@
 import { Rect } from './grid-coordinates-model';
 
 /** One line of the grid: thin between cells, thick between boxes and around the grid. */
-export interface GridLineShape {
+export interface LineShape {
   x1: number;
   y1: number;
   x2: number;
@@ -51,7 +51,7 @@ export interface CandidateFrameShape {
   y: number;
   size: number;
   color: string;
-  background: string;
+  backgroundColor: string;
 }
 
 /** Diagonal line across a struck candidate. */
@@ -91,7 +91,7 @@ export type ZoneBackground = { kind: 'color'; color: string } | { kind: 'hatch' 
 
 /** Everything the grid layers draw, except the arrows (`ArrowsScene`). */
 export interface GridScene {
-  lines: GridLineShape[];
+  lines: LineShape[];
   digits: DigitShape[];
   candidates: CandidateShape[];
   zones: ZoneShape[];

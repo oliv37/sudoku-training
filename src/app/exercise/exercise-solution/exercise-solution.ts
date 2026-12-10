@@ -72,17 +72,17 @@ export function involvedCellsOf(
   redZoneCells: Cell[],
 ): Set<string> {
   const involvedCells = new Set<string>();
-  for (const [r, c] of redZoneCells) {
-    involvedCells.add(getCellKey(r, c));
+  for (const cell of redZoneCells) {
+    involvedCells.add(getCellKey(cell));
   }
   for (const frame of frames) {
     if (frame.kind === 'contradiction') {
       continue;
     }
     const [r, c, digit] = frame.placement;
-    involvedCells.add(getCellKey(r, c));
-    for (const [unitRow, unitColumn] of cellsJustifyingHiddenSingle(question, frame, digit)) {
-      involvedCells.add(getCellKey(unitRow, unitColumn));
+    involvedCells.add(getCellKey([r, c]));
+    for (const unitCell of cellsJustifyingHiddenSingle(question, frame, digit)) {
+      involvedCells.add(getCellKey(unitCell));
     }
   }
   return involvedCells;

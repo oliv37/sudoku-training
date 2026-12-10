@@ -27,26 +27,26 @@ const CANDIDATE_SPACING_X = 28;
 const CANDIDATE_SPACING_Y = 27;
 
 /** Left edge of column `c`. */
-export function getCellLeft(c: number): number {
+export function getColumnLeft(c: number): number {
   return c * CELL_SIZE;
 }
 
 /** Top edge of row `r`. */
-export function getCellTop(r: number): number {
+export function getRowTop(r: number): number {
   return r * CELL_SIZE;
 }
 
 /** Centre of a cell, [x, y]. */
 export function getCellCenter([r, c]: Cell): Point {
-  return [getCellLeft(c) + CELL_SIZE / 2, getCellTop(r) + CELL_SIZE / 2];
+  return [getColumnLeft(c) + CELL_SIZE / 2, getRowTop(r) + CELL_SIZE / 2];
 }
 
 /** Centre of a candidate (small digit) in its cell, [x, y]. */
 export function getCandidateCenter([r, c, digit]: CellDigit): Point {
   const columnInCell = (digit - 1) % 3;
   const rowInCell = Math.floor((digit - 1) / 3);
-  const x = getCellLeft(c) + FIRST_CANDIDATE_X + columnInCell * CANDIDATE_SPACING_X;
-  const y = getCellTop(r) + FIRST_CANDIDATE_Y + rowInCell * CANDIDATE_SPACING_Y;
+  const x = getColumnLeft(c) + FIRST_CANDIDATE_X + columnInCell * CANDIDATE_SPACING_X;
+  const y = getRowTop(r) + FIRST_CANDIDATE_Y + rowInCell * CANDIDATE_SPACING_Y;
   return [x, y];
 }
 
@@ -61,8 +61,8 @@ export function getBoundingRect(cells: Cell[], inset = 0): Rect {
   const rowCount = lastRow - firstRow + 1;
   const columnCount = lastColumn - firstColumn + 1;
   return {
-    x: getCellLeft(firstColumn) + inset,
-    y: getCellTop(firstRow) + inset,
+    x: getColumnLeft(firstColumn) + inset,
+    y: getRowTop(firstRow) + inset,
     width: columnCount * CELL_SIZE - 2 * inset,
     height: rowCount * CELL_SIZE - 2 * inset,
   };

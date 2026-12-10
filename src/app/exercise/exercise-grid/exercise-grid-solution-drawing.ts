@@ -34,8 +34,8 @@ export function greyedCellsOf(
   const involvedCells = involvedCellsOf(question, solution.frames, question.redZone.cells);
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
-      if (!involvedCells.has(getCellKey(r, c))) {
-        greyedCells.add(getCellKey(r, c));
+      if (!involvedCells.has(getCellKey([r, c]))) {
+        greyedCells.add(getCellKey([r, c]));
       }
     }
   }

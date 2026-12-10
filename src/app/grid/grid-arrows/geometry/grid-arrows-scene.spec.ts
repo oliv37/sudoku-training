@@ -57,7 +57,7 @@ describe('grid arrows scene', () => {
       ...createDrawingWithArrows([arrow]),
       candidates: [{ candidate: [4, 3, 9], circled: { tone: 'green' } }],
     });
-    expect(withObstacle.arrows[0].path).not.toBe(alone.arrows[0].path);
+    expect(withObstacle.arrows[0].curvePath).not.toBe(alone.arrows[0].curvePath);
   });
 
   it('bends an arrow away from a hidden circled candidate too, so nothing moves when it is shown', () => {
@@ -70,7 +70,7 @@ describe('grid arrows scene', () => {
       ...createDrawingWithArrows([arrow]),
       candidates: [{ candidate: [4, 3, 9], circled: { tone: 'green', hidden: true } }],
     });
-    expect(hiddenCircle.arrows[0].path).toBe(visibleCircle.arrows[0].path);
+    expect(hiddenCircle.arrows[0].curvePath).toBe(visibleCircle.arrows[0].curvePath);
   });
 
   it('routes the next arrows around a hidden arrow as around a visible one', () => {
@@ -80,7 +80,7 @@ describe('grid arrows scene', () => {
     const afterHidden = toArrowsScene(
       createDrawingWithArrows([{ ...first, hidden: true }, second]),
     );
-    expect(afterHidden.arrows[1].path).toBe(afterVisible.arrows[1].path);
+    expect(afterHidden.arrows[1].curvePath).toBe(afterVisible.arrows[1].curvePath);
     expect(afterHidden.badges[1]).toEqual(afterVisible.badges[1]);
   });
 });

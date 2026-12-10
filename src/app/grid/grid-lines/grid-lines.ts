@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { GridLineShape } from '../geometry/grid-scene-model';
+import { LineShape } from '../geometry/grid-scene-model';
 import { THEME } from '../grid-theme';
 
 /** Thin cell lines and thick box lines of the grid. */
@@ -22,7 +22,7 @@ import { THEME } from '../grid-theme';
   `,
 })
 export class GridLines {
-  readonly lines = input.required<GridLineShape[]>();
+  readonly lines = input.required<LineShape[]>();
 
   protected readonly theme = THEME;
 }

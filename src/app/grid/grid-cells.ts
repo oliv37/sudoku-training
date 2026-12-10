@@ -10,7 +10,7 @@ export function getCellName([r, c]: Cell): string {
 }
 
 /** Key of a cell in sets of cells: "r,c" (0..8). */
-export function getCellKey(r: number, c: number): string {
+export function getCellKey([r, c]: Cell): string {
   return `${r},${c}`;
 }
 

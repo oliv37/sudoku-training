@@ -11,7 +11,7 @@ describe('grid cells', () => {
 
   describe('keys', () => {
     it('key a cell "r,c", counting from 0', () => {
-      expect(getCellKey(1, 5)).toBe('1,5');
+      expect(getCellKey([1, 5])).toBe('1,5');
     });
 
     it('key a candidate "r,c,digit"', () => {

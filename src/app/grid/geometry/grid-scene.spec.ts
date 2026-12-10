@@ -1,11 +1,11 @@
 import { DrawnZone } from '../grid-model';
 import { TONE_BACKGROUNDS, getToneColor } from '../grid-theme';
 import { getRowCells } from '../testing/grid-fixtures';
-import { toCandidateShapes, getGridLineShapes, toDigitShapes, toZoneShapes } from './grid-scene';
+import { toCandidateShapes, getLineShapes, toDigitShapes, toZoneShapes } from './grid-scene';
 
 describe('grid scene', () => {
   describe('grid lines', () => {
-    const lines = getGridLineShapes();
+    const lines = getLineShapes();
 
     it('has 10 horizontal and 10 vertical lines', () => {
       expect(lines.length).toBe(20);
@@ -121,7 +121,7 @@ describe('grid scene', () => {
         y: 34,
         size: 28,
         color: getToneColor('red'),
-        background: TONE_BACKGROUNDS.red,
+        backgroundColor: TONE_BACKGROUNDS.red,
       });
     });
   });

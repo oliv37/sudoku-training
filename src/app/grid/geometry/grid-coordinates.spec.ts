@@ -4,8 +4,8 @@ import {
   VIEW_BOX,
   getCandidateCenter,
   getCellCenter,
-  getCellLeft,
-  getCellTop,
+  getColumnLeft,
+  getRowTop,
   getBoundingRect,
 } from './grid-coordinates';
 import { getBoxCells, getRowCells } from '../testing/grid-fixtures';
@@ -24,9 +24,9 @@ describe('grid coordinates', () => {
 
   describe('cells', () => {
     it('places column c at c × 96 from the left and row r at r × 96 from the top', () => {
-      expect(getCellLeft(0)).toBe(0);
-      expect(getCellLeft(3)).toBe(288);
-      expect(getCellTop(2)).toBe(192);
+      expect(getColumnLeft(0)).toBe(0);
+      expect(getColumnLeft(3)).toBe(288);
+      expect(getRowTop(2)).toBe(192);
     });
 
     it('gives the centre of a cell', () => {

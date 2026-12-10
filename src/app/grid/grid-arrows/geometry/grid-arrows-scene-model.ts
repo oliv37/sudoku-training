@@ -9,9 +9,9 @@ export interface ArrowShape {
   /** Not drawn (`display="none"`), but kept in place. */
   hidden: boolean;
   /** Quadratic curve between the two candidates. */
-  path: string;
+  curvePath: string;
   /** Triangle at the end of the curve. */
-  head: string;
+  headPath: string;
   color: string;
 }
 

@@ -32,8 +32,8 @@ export function toArrowsScene(drawing: GridDrawing): ArrowsScene {
     arrows.push({
       key: `arrow-${index}`,
       hidden,
-      path: arrow.curvePath,
-      head: arrow.headPath,
+      curvePath: arrow.curvePath,
+      headPath: arrow.headPath,
       color,
     });
     if (label === undefined) {

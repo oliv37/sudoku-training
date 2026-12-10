@@ -36,11 +36,11 @@ function inSnapshotShape(question: ExerciseQuestionData) {
   const drawing = wholeSolutionDrawingOf(question);
   const scene = toArrowsScene(drawing);
   const stepOfArrow = (index: number) => Number(drawing.arrows[index].label);
-  const arrows = scene.arrows.map(({ path, head, color }, index) => ({
+  const arrows = scene.arrows.map(({ curvePath, headPath, color }, index) => ({
     key: `a${stepOfArrow(index)}`,
     frame: stepOfArrow(index),
-    path,
-    head,
+    path: curvePath,
+    head: headPath,
     color,
   }));
   const badges = scene.badges.map(({ x, y, textY, label, color }) => ({
@@ -76,7 +76,9 @@ describe('grid solution arrows', () => {
     it('places the two arrows of question 1 exactly', () => {
       const scene = arrowsSceneOfQuestion(questions[0]);
 
-      expect(scene.arrows.map(({ path, head }) => ({ path, head }))).toEqual([
+      expect(
+        scene.arrows.map(({ curvePath, headPath }) => ({ path: curvePath, head: headPath })),
+      ).toEqual([
         {
           path: 'M554.8445274471608 160.96068640060406 Q608.1872156002389 348.99751508731566 529.8351622898034 528.0624392460994',
           head: 'M525.4256284765836 538.139939509065 L523.8802757707783 525.4568056291968 L535.7900488088285 530.6680728630021 Z',

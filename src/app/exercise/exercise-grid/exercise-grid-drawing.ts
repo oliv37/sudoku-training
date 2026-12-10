@@ -62,7 +62,7 @@ function drawnCandidatesOf(
       if (cellValueOf(question, [r, c]) !== 0) {
         continue;
       }
-      const greyed = greyedCells.has(getCellKey(r, c));
+      const greyed = greyedCells.has(getCellKey([r, c]));
       for (const digit of candidatesOf(question, [r, c])) {
         const key = getCandidateKey([r, c, digit]);
         const underlined = underlinedKeys.has(key);

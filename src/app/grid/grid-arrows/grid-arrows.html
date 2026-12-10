@@ -2,14 +2,14 @@
      Angular would create HTML elements, which the browser does not draw. -->
 @for (arrow of arrows(); track arrow.key) {
   <svg:path
-    [attr.d]="arrow.path"
+    [attr.d]="arrow.curvePath"
     fill="none"
     [attr.stroke]="arrow.color"
     stroke-width="3.2"
     [attr.display]="arrow.hidden ? 'none' : null"
   />
   <svg:path
-    [attr.d]="arrow.head"
+    [attr.d]="arrow.headPath"
     [attr.fill]="arrow.color"
     [attr.display]="arrow.hidden ? 'none' : null"
   />

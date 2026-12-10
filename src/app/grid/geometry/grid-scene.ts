@@ -18,7 +18,7 @@ import {
   CandidateShape,
   CandidateFrameShape,
   CandidateStrikeShape,
-  GridLineShape,
+  LineShape,
   DigitShape,
   ZoneBackground,
   ZoneOutlineStyle,
@@ -53,7 +53,7 @@ const DASHED_OUTLINE: ZoneOutlineStyle = { inset: 3, width: 4, dashes: '12 7' };
 /** Everything needed to draw the grid of a drawing, except the arrows. */
 export function toGridScene(drawing: GridDrawing): GridScene {
   return {
-    lines: getGridLineShapes(),
+    lines: getLineShapes(),
     zones: toZoneShapes(drawing.zones ?? []),
     digits: toDigitShapes(drawing.digits ?? []),
     candidates: toCandidateShapes(drawing.candidates ?? []),
@@ -61,9 +61,9 @@ export function toGridScene(drawing: GridDrawing): GridScene {
 }
 
 /** Thin lines between cells, thick lines between boxes and around the grid. */
-export function getGridLineShapes(): GridLineShape[] {
-  const thinLines: GridLineShape[] = [];
-  const thickLines: GridLineShape[] = [];
+export function getLineShapes(): LineShape[] {
+  const thinLines: LineShape[] = [];
+  const thickLines: LineShape[] = [];
   for (let index = 0; index <= 9; index++) {
     const position = index * CELL_SIZE;
     const thick = index % 3 === 0;
@@ -83,13 +83,13 @@ export function getGridLineShapes(): GridLineShape[] {
 export function toZoneShapes(zones: DrawnZone[]): ZoneShape[] {
   const shapes: ZoneShape[] = [];
   zones.forEach((zone, index) => {
-    const outlineStyle = getOutlineStyle(zone.outline);
+    const outlineStyle = getZoneOutlineStyle(zone.outline);
     shapes.push({
       key: `zone-${index}`,
       backgroundRect: getBoundingRect(zone.cells),
-      background: getBackground(zone.fill),
+      background: getZoneBackground(zone.fill),
       outlineRect: getBoundingRect(zone.cells, outlineStyle.inset),
-      outlineColor: getOutlineColor(zone.fill),
+      outlineColor: getZoneOutlineColor(zone.fill),
       outlineWidth: outlineStyle.width,
       outlineDashes: outlineStyle.dashes,
     });
@@ -97,7 +97,7 @@ export function toZoneShapes(zones: DrawnZone[]): ZoneShape[] {
   return shapes;
 }
 
-function getBackground(fill: ZoneFill): ZoneBackground {
+function getZoneBackground(fill: ZoneFill): ZoneBackground {
   switch (fill) {
     case 'green':
       return { kind: 'color', color: TONE_BACKGROUNDS.green };
@@ -107,7 +107,7 @@ function getBackground(fill: ZoneFill): ZoneBackground {
 }
 
 /** The outline is in the strong color of the fill. */
-function getOutlineColor(fill: ZoneFill): string {
+function getZoneOutlineColor(fill: ZoneFill): string {
   switch (fill) {
     case 'green':
       return getToneColor('green');
@@ -116,7 +116,7 @@ function getOutlineColor(fill: ZoneFill): string {
   }
 }
 
-function getOutlineStyle(outline: ZoneOutline): ZoneOutlineStyle {
+function getZoneOutlineStyle(outline: ZoneOutline): ZoneOutlineStyle {
   switch (outline) {
     case 'solid':
       return SOLID_OUTLINE;
@@ -129,9 +129,8 @@ function getOutlineStyle(outline: ZoneOutline): ZoneOutlineStyle {
 export function toDigitShapes(digits: DrawnDigit[]): DigitShape[] {
   const shapes: DigitShape[] = [];
   for (const { cell, digit } of digits) {
-    const [r, c] = cell;
     const [x, centerY] = getCellCenter(cell);
-    shapes.push({ key: getCellKey(r, c), x, y: centerY + DIGIT_BASELINE_OFFSET, digit });
+    shapes.push({ key: getCellKey(cell), x, y: centerY + DIGIT_BASELINE_OFFSET, digit });
   }
   return shapes;
 }
@@ -165,14 +164,17 @@ function toCandidateShape(drawnCandidate: DrawnCandidate): CandidateShape {
       x2: x + UNDERLINE_HALF_WIDTH,
       y2: y + UNDERLINE_OFFSET_Y,
     },
-    frame: toFrameShape(drawnCandidate, [x, y]),
-    strike: toStrikeShape(drawnCandidate, [x, y]),
-    circle: toCircleShape(drawnCandidate),
+    frame: toCandidateFrameShape(drawnCandidate, [x, y]),
+    strike: toCandidateStrikeShape(drawnCandidate, [x, y]),
+    circle: toCandidateCircleShape(drawnCandidate),
   };
 }
 
 /** `[x, y]`: the centre of the candidate. */
-function toFrameShape({ framed }: DrawnCandidate, [x, y]: Point): CandidateFrameShape | null {
+function toCandidateFrameShape(
+  { framed }: DrawnCandidate,
+  [x, y]: Point,
+): CandidateFrameShape | null {
   if (framed === undefined) {
     return null;
   }
@@ -183,12 +185,12 @@ function toFrameShape({ framed }: DrawnCandidate, [x, y]: Point): CandidateFrame
     y: y - halfSize,
     size: FRAME_SQUARE_SIZE,
     color: getToneColor(framed.tone),
-    background: TONE_BACKGROUNDS[framed.tone],
+    backgroundColor: TONE_BACKGROUNDS[framed.tone],
   };
 }
 
 /** `[x, y]`: the centre of the candidate. */
-function toStrikeShape(
+function toCandidateStrikeShape(
   { struck, circled }: DrawnCandidate,
   [x, y]: Point,
 ): CandidateStrikeShape | null {
@@ -206,7 +208,7 @@ function toStrikeShape(
   };
 }
 
-function toCircleShape({ circled }: DrawnCandidate): CandidateCircleShape | null {
+function toCandidateCircleShape({ circled }: DrawnCandidate): CandidateCircleShape | null {
   if (circled === undefined) {
     return null;
   }
