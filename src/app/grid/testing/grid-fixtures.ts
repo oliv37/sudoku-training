@@ -5,7 +5,7 @@
 import { Cell } from '../grid-model';
 
 /** The 9 cells of row `r` (0..8). */
-export function rowCells(r: number): Cell[] {
+export function getRowCells(r: number): Cell[] {
   const cells: Cell[] = [];
   for (let c = 0; c < 9; c++) {
     cells.push([r, c]);
@@ -14,7 +14,7 @@ export function rowCells(r: number): Cell[] {
 }
 
 /** The 9 cells of box `box` (0..8, numbered row by row). */
-export function boxCells(box: number): Cell[] {
+export function getBoxCells(box: number): Cell[] {
   const firstRow = Math.floor(box / 3) * 3;
   const firstColumn = (box % 3) * 3;
   const cells: Cell[] = [];

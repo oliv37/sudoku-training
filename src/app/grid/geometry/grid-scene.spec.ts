@@ -1,11 +1,11 @@
 import { DrawnZone } from '../grid-model';
 import { TONE_BACKGROUNDS, getToneColor } from '../grid-theme';
-import { rowCells } from '../testing/grid-fixtures';
-import { candidateShapes, gridLineShapes, digitShapes, zoneShapes } from './grid-scene';
+import { getRowCells } from '../testing/grid-fixtures';
+import { toCandidateShapes, getGridLineShapes, toDigitShapes, toZoneShapes } from './grid-scene';
 
 describe('grid scene', () => {
   describe('grid lines', () => {
-    const lines = gridLineShapes();
+    const lines = getGridLineShapes();
 
     it('has 10 horizontal and 10 vertical lines', () => {
       expect(lines.length).toBe(20);
@@ -34,7 +34,7 @@ describe('grid scene', () => {
 
   describe('placed digits', () => {
     it('are centred in their cell, with the text baseline 20 below the centre', () => {
-      const shapes = digitShapes([
+      const shapes = toDigitShapes([
         { cell: [0, 0], digit: 5 },
         { cell: [4, 7], digit: 3 },
       ]);
@@ -47,25 +47,25 @@ describe('grid scene', () => {
 
   describe('candidates', () => {
     it('are drawn at their place in the 3 × 3 layout of their cell', () => {
-      const [one, nine] = candidateShapes([{ candidate: [0, 0, 1] }, { candidate: [0, 0, 9] }]);
+      const [one, nine] = toCandidateShapes([{ candidate: [0, 0, 1] }, { candidate: [0, 0, 9] }]);
       expect(one).toMatchObject({ key: '0,0,1', x: 20, y: 21, digit: 1 });
       expect(nine).toMatchObject({ key: '0,0,9', x: 76, y: 75, digit: 9 });
     });
 
     it('put the text baseline 8 below the centre, and the underline 13 below it, 16 wide', () => {
-      const [one] = candidateShapes([{ candidate: [0, 0, 1] }]);
+      const [one] = toCandidateShapes([{ candidate: [0, 0, 1] }]);
       expect(one.textY).toBe(29);
       expect(one.underline).toEqual({ x1: 12, y1: 34, x2: 28, y2: 34 });
     });
 
     it('are neither greyed nor underlined unless the drawing says so', () => {
-      const [plain] = candidateShapes([{ candidate: [0, 0, 1] }]);
+      const [plain] = toCandidateShapes([{ candidate: [0, 0, 1] }]);
       expect(plain.greyed).toBe(false);
       expect(plain.underlined).toBe(false);
     });
 
     it('are greyed or underlined as the drawing says', () => {
-      const [greyed, underlined] = candidateShapes([
+      const [greyed, underlined] = toCandidateShapes([
         { candidate: [0, 0, 1], greyed: true },
         { candidate: [0, 0, 2], underlined: true },
       ]);
@@ -76,14 +76,14 @@ describe('grid scene', () => {
 
   describe('candidate marks', () => {
     it('are none on a candidate without marks', () => {
-      const [plain] = candidateShapes([{ candidate: [0, 0, 1] }]);
+      const [plain] = toCandidateShapes([{ candidate: [0, 0, 1] }]);
       expect(plain.frame).toBeNull();
       expect(plain.strike).toBeNull();
       expect(plain.circle).toBeNull();
     });
 
     it('circle a candidate in the color of its tone, bold or not, hidden or not', () => {
-      const [bold, hidden] = candidateShapes([
+      const [bold, hidden] = toCandidateShapes([
         { candidate: [0, 0, 5], circled: { tone: 'green', bold: true } },
         { candidate: [0, 1, 3], circled: { tone: 'blue', hidden: true } },
       ]);
@@ -92,7 +92,7 @@ describe('grid scene', () => {
     });
 
     it('strike a candidate with a diagonal, 9 from its centre on each side, in the color of its tone', () => {
-      const [struck] = candidateShapes([
+      const [struck] = toCandidateShapes([
         { candidate: [0, 0, 1], struck: { tone: 'red', hidden: true } },
       ]);
       expect(struck.strike).toEqual({
@@ -106,7 +106,7 @@ describe('grid scene', () => {
     });
 
     it('never strike a circled candidate', () => {
-      const [circled] = candidateShapes([
+      const [circled] = toCandidateShapes([
         { candidate: [0, 0, 5], struck: { tone: 'red' }, circled: { tone: 'green' } },
       ]);
       expect(circled.strike).toBeNull();
@@ -114,7 +114,7 @@ describe('grid scene', () => {
     });
 
     it('frame a candidate with a 28-unit square centred on it, over a light background', () => {
-      const [framed] = candidateShapes([{ candidate: [0, 8, 5], framed: { tone: 'red' } }]);
+      const [framed] = toCandidateShapes([{ candidate: [0, 8, 5], framed: { tone: 'red' } }]);
       expect(framed.frame).toEqual({
         hidden: false,
         x: 802,
@@ -128,11 +128,11 @@ describe('grid scene', () => {
 
   describe('zones', () => {
     it('are none when the drawing has none', () => {
-      expect(zoneShapes([])).toEqual([]);
+      expect(toZoneShapes([])).toEqual([]);
     });
 
     it('draw a green cell with a light green background and a solid outline 4 inside the cell', () => {
-      const [zone] = zoneShapes([{ cells: [[1, 2]], fill: 'green', outline: 'solid' }]);
+      const [zone] = toZoneShapes([{ cells: [[1, 2]], fill: 'green', outline: 'solid' }]);
       expect(zone).toEqual({
         key: 'zone-0',
         fill: { x: 192, y: 96, width: 96, height: 96 },
@@ -145,7 +145,9 @@ describe('grid scene', () => {
     });
 
     it('draw a hatched unit around the whole unit, with a red dashed outline 3 inside', () => {
-      const [zone] = zoneShapes([{ cells: rowCells(3), fill: 'red-hatched', outline: 'dashed' }]);
+      const [zone] = toZoneShapes([
+        { cells: getRowCells(3), fill: 'red-hatched', outline: 'dashed' },
+      ]);
       expect(zone).toEqual({
         key: 'zone-0',
         fill: { x: 0, y: 288, width: 864, height: 96 },
@@ -162,7 +164,7 @@ describe('grid scene', () => {
         { cells: [[4, 8]], fill: 'red-hatched', outline: 'solid' },
         { cells: [[0, 0]], fill: 'green', outline: 'solid' },
       ];
-      const shapes = zoneShapes(zones);
+      const shapes = toZoneShapes(zones);
       expect(shapes.map(({ key, outlineColor }) => [key, outlineColor])).toEqual([
         ['zone-0', getToneColor('red')],
         ['zone-1', getToneColor('green')],

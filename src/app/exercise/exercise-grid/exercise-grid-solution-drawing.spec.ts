@@ -1,6 +1,6 @@
 import { CellDigit } from '../../grid/grid-model';
 import { getCandidateKey } from '../../grid/grid-cells';
-import { rowCells } from '../../grid/testing/grid-fixtures';
+import { getRowCells } from '../../grid/testing/grid-fixtures';
 import { Frame, ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { contradiction, forced, hypothesis, questionWith } from '../testing/exercise-fixtures';
 import { RedZone } from '../exercise-model';
@@ -122,7 +122,7 @@ describe('exercise grid solution drawing', () => {
         kind: 'unit',
         name: 'row 1',
         digit: 3,
-        cells: rowCells(0),
+        cells: getRowCells(0),
       };
       const unitQuestion = questionWith({ candidates, redZone: firstRowWithout3 });
       const framed: CellDigit[] = [];

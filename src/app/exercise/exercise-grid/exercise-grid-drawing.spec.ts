@@ -8,7 +8,7 @@ import {
   DrawnZone,
 } from '../../grid/grid-model';
 import { getCellName } from '../../grid/grid-cells';
-import { rowCells } from '../../grid/testing/grid-fixtures';
+import { getRowCells } from '../../grid/testing/grid-fixtures';
 import { lastStep } from '../exercise-solution/exercise-solution';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { questionWith } from '../testing/exercise-fixtures';
@@ -160,7 +160,7 @@ describe('exercise grid drawing', () => {
     });
 
     it('outline a whole unit with dashes', () => {
-      const row = rowCells(3);
+      const row = getRowCells(3);
       const question = questionWith({
         redZone: { kind: 'unit', name: 'row 4', digit: 6, cells: row },
       });

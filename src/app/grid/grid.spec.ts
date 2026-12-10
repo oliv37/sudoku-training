@@ -6,7 +6,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Grid } from './grid';
 import { GridDrawing } from './grid-model';
-import { rowCells } from './testing/grid-fixtures';
+import { getRowCells } from './testing/grid-fixtures';
 
 /** Every kind of element, visible and hidden, in a few cells. */
 const fullDrawing: GridDrawing = {
@@ -28,7 +28,7 @@ const fullDrawing: GridDrawing = {
     { candidate: [3, 8, 2], framed: { tone: 'green', hidden: true } },
   ],
   zones: [
-    { cells: rowCells(3), fill: 'red-hatched', outline: 'dashed' },
+    { cells: getRowCells(3), fill: 'red-hatched', outline: 'dashed' },
     { cells: [[2, 2]], fill: 'red-hatched', outline: 'solid' },
     { cells: [[1, 1]], fill: 'green', outline: 'solid' },
   ],
@@ -65,7 +65,7 @@ function toElementLine(element: Element): string {
     if (isAngularAttribute(name)) {
       continue;
     }
-    attributes.push(`${name}="${withoutGeneratedId(value)}"`);
+    attributes.push(`${name}="${removeGeneratedId(value)}"`);
   }
   attributes.sort();
   const line = [element.tagName, ...attributes].join(' ');
@@ -81,7 +81,7 @@ function isAngularAttribute(name: string): boolean {
 }
 
 /** The hatch pattern id is numbered per grid instance (`hatch-3`): keep only its name. */
-function withoutGeneratedId(value: string): string {
+function removeGeneratedId(value: string): string {
   return value.replace(/hatch-\d+/g, 'hatch');
 }
 

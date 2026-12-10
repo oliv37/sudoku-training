@@ -7,7 +7,7 @@
  * constants and same operations in the same order, so the curves come out exactly the same.
  */
 import { Cell, CellDigit } from '../../grid-model';
-import { GRID_SIZE, candidateCenter, cellCenter } from '../../geometry/grid-coordinates';
+import { GRID_SIZE, getCandidateCenter, getCellCenter } from '../../geometry/grid-coordinates';
 import { Point } from '../../geometry/grid-coordinates-model';
 import { RoutedArrow, Curve, Obstacle } from './grid-arrows-routing-model';
 
@@ -54,15 +54,15 @@ export function getObstacles(
 ): Obstacle[] {
   const obstacles: Obstacle[] = [];
   for (const cell of digitCells) {
-    const [x, y] = cellCenter(cell);
+    const [x, y] = getCellCenter(cell);
     obstacles.push({ x, y, ...DIGIT_OBSTACLE });
   }
   for (const candidate of circledCandidates) {
-    const [x, y] = candidateCenter(candidate);
+    const [x, y] = getCandidateCenter(candidate);
     obstacles.push({ x, y, ...CIRCLE_OBSTACLE });
   }
   for (const candidate of struckCandidates) {
-    const [x, y] = candidateCenter(candidate);
+    const [x, y] = getCandidateCenter(candidate);
     obstacles.push({ x, y, ...STRUCK_CANDIDATE_OBSTACLE });
   }
   return obstacles;
@@ -77,8 +77,8 @@ export function placeArrow(
   to: CellDigit,
   obstacles: Obstacle[],
 ): RoutedArrow | null {
-  const [fromX, fromY] = candidateCenter(from);
-  const [toX, toY] = candidateCenter(to);
+  const [fromX, fromY] = getCandidateCenter(from);
+  const [toX, toY] = getCandidateCenter(to);
   const deltaX = toX - fromX;
   const deltaY = toY - fromY;
   const length = Math.hypot(deltaX, deltaY);
@@ -91,15 +91,15 @@ export function placeArrow(
   const start: Point = [fromX + directionX * START_GAP, fromY + directionY * START_GAP];
   const end: Point = [toX - directionX * END_GAP, toY - directionY * END_GAP];
 
-  const control = leastObstructedControlPoint(start, end, length, direction, obstacles);
+  const control = chooseControlPoint(start, end, length, direction, obstacles);
   const curve: Curve = { start, control, end };
-  const badge = leastObstructedBadgePosition(curve, length, direction, obstacles);
+  const badge = chooseBadgePosition(curve, length, direction, obstacles);
   addArrowToObstacles(curve, badge, obstacles);
-  return { path: curvePath(curve), head: arrowHead(curve), badge };
+  return { path: toCurvePath(curve), head: toArrowHeadPath(curve), badge };
 }
 
 /** Tries every bend of `BEND_RATIOS` and keeps the one whose curve is the least obstructed. */
-function leastObstructedControlPoint(
+function chooseControlPoint(
   start: Point,
   end: Point,
   length: number,
@@ -109,8 +109,8 @@ function leastObstructedControlPoint(
   let bestControl: Point = [0, 0];
   let bestScore = Infinity;
   for (const ratio of BEND_RATIOS) {
-    const control = getControlPoint(start, end, bendOffset(ratio, length), direction);
-    const score = bendScore(ratio, { start, control, end }, obstacles);
+    const control = getControlPoint(start, end, getBendOffset(ratio, length), direction);
+    const score = getBendScore(ratio, { start, control, end }, obstacles);
     if (score < bestScore) {
       bestScore = score;
       bestControl = control;
@@ -123,12 +123,12 @@ function leastObstructedControlPoint(
  * Distance of the control point from the straight line, signed (the side of the bend): a share of
  * the arrow length, capped, with a higher cap for stronger bends.
  */
-function bendOffset(ratio: number, length: number): number {
+function getBendOffset(ratio: number, length: number): number {
   const strength = Math.abs(ratio);
-  return Math.sign(ratio) * Math.min(strength * length, maxBendOffset(strength));
+  return Math.sign(ratio) * Math.min(strength * length, getMaxBendOffset(strength));
 }
 
-function maxBendOffset(strength: number): number {
+function getMaxBendOffset(strength: number): number {
   if (strength > 0.3) {
     return 96;
   }
@@ -152,26 +152,26 @@ function getControlPoint(
 }
 
 /** Lower is better: how much the bend costs, plus how obstructed the curve is along its length. */
-function bendScore(ratio: number, curve: Curve, obstacles: Obstacle[]): number {
+function getBendScore(ratio: number, curve: Curve, obstacles: Obstacle[]): number {
   let score = Math.abs(ratio) * BEND_COST;
   for (let t = 0.12; t < 0.9; t += 0.08) {
-    score += obstructionAt(pointOnCurve(curve, t), obstacles);
+    score += getObstructionAt(getPointOnCurve(curve, t), obstacles);
   }
-  if (middleLeavesGrid(curve)) {
+  if (isMiddleOutsideGrid(curve)) {
     score += OUT_OF_GRID_COST;
   }
   return score;
 }
 
-function middleLeavesGrid(curve: Curve): boolean {
-  const [x, y] = pointOnCurve(curve, 0.5);
+function isMiddleOutsideGrid(curve: Curve): boolean {
+  const [x, y] = getPointOnCurve(curve, 0.5);
   const min = GRID_EDGE_MARGIN;
   const max = GRID_SIZE - GRID_EDGE_MARGIN;
   return x < min || x > max || y < min || y > max;
 }
 
 /** The badge goes near the middle of the curve, where it is the least obstructed. */
-function leastObstructedBadgePosition(
+function chooseBadgePosition(
   curve: Curve,
   length: number,
   [directionX, directionY]: Point,
@@ -182,10 +182,10 @@ function leastObstructedBadgePosition(
   let bestScore = Infinity;
   for (const t of BADGE_POSITIONS) {
     for (const shift of sideShifts) {
-      const [x, y] = pointOnCurve(curve, t);
+      const [x, y] = getPointOnCurve(curve, t);
       const position: Point = [x - directionY * shift, y + directionX * shift];
       const offCenterCost = Math.abs(t - 0.5) * BADGE_OFF_CENTER_COST;
-      const score = obstructionAt(position, obstacles) + offCenterCost;
+      const score = getObstructionAt(position, obstacles) + offCenterCost;
       if (score < bestScore) {
         bestScore = score;
         bestPosition = position;
@@ -199,7 +199,7 @@ function leastObstructedBadgePosition(
 function addArrowToObstacles(curve: Curve, badge: Point, obstacles: Obstacle[]): void {
   obstacles.push({ x: badge[0], y: badge[1], ...BADGE_OBSTACLE });
   for (let t = 0.15; t < 0.9; t += 0.1) {
-    const [x, y] = pointOnCurve(curve, t);
+    const [x, y] = getPointOnCurve(curve, t);
     obstacles.push({ x, y, ...CURVE_OBSTACLE });
   }
 }
@@ -208,7 +208,7 @@ function addArrowToObstacles(curve: Curve, badge: Point, obstacles: Obstacle[]):
  * How much a point is in the way: for each obstacle it sits in, the obstacle's weight, scaled by
  * how deep the point is (full weight at the centre, nothing at the edge).
  */
-function obstructionAt([x, y]: Point, obstacles: Obstacle[]): number {
+function getObstructionAt([x, y]: Point, obstacles: Obstacle[]): number {
   let total = 0;
   for (const obstacle of obstacles) {
     const distance = Math.hypot(x - obstacle.x, y - obstacle.y);
@@ -220,7 +220,7 @@ function obstructionAt([x, y]: Point, obstacles: Obstacle[]): number {
 }
 
 /** Point of the curve at `t` (0 = start, 1 = end). */
-function pointOnCurve({ start, control, end }: Curve, t: number): Point {
+function getPointOnCurve({ start, control, end }: Curve, t: number): Point {
   const u = 1 - t;
   return [
     u * u * start[0] + 2 * u * t * control[0] + t * t * end[0],
@@ -229,12 +229,12 @@ function pointOnCurve({ start, control, end }: Curve, t: number): Point {
 }
 
 /** SVG path of the curve. */
-function curvePath({ start, control, end }: Curve): string {
+function toCurvePath({ start, control, end }: Curve): string {
   return `M${start[0]} ${start[1]} Q${control[0]} ${control[1]} ${end[0]} ${end[1]}`;
 }
 
 /** SVG path of the head: a triangle at the end of the curve, pointing along it. */
-function arrowHead({ control, end }: Curve): string {
+function toArrowHeadPath({ control, end }: Curve): string {
   const tangentX = end[0] - control[0];
   const tangentY = end[1] - control[1];
   // `|| 1` avoids a division by zero when the control point is on the end.

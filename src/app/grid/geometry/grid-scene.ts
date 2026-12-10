@@ -24,7 +24,13 @@ import {
   ZoneOutlineStyle,
   ZoneShape,
 } from './grid-scene-model';
-import { GRID_SIZE, CELL_SIZE, candidateCenter, cellCenter, cellsRect } from './grid-coordinates';
+import {
+  GRID_SIZE,
+  CELL_SIZE,
+  getCandidateCenter,
+  getCellCenter,
+  getBoundingRect,
+} from './grid-coordinates';
 import { Point } from './grid-coordinates-model';
 
 /** `y` of a placed digit is the baseline of its text: this far below the centre of the cell. */
@@ -47,15 +53,15 @@ const DASHED_OUTLINE: ZoneOutlineStyle = { inset: 3, width: 4, dashes: '12 7' };
 /** Everything needed to draw the grid of a drawing, except the arrows. */
 export function toGridScene(drawing: GridDrawing): GridScene {
   return {
-    lines: gridLineShapes(),
-    zones: zoneShapes(drawing.zones ?? []),
-    digits: digitShapes(drawing.digits ?? []),
-    candidates: candidateShapes(drawing.candidates ?? []),
+    lines: getGridLineShapes(),
+    zones: toZoneShapes(drawing.zones ?? []),
+    digits: toDigitShapes(drawing.digits ?? []),
+    candidates: toCandidateShapes(drawing.candidates ?? []),
   };
 }
 
 /** Thin lines between cells, thick lines between boxes and around the grid. */
-export function gridLineShapes(): GridLineShape[] {
+export function getGridLineShapes(): GridLineShape[] {
   const thinLines: GridLineShape[] = [];
   const thickLines: GridLineShape[] = [];
   for (let index = 0; index <= 9; index++) {
@@ -74,15 +80,15 @@ export function gridLineShapes(): GridLineShape[] {
 }
 
 /** Zones in list order (later ones are painted on top); each outline is drawn inside its zone. */
-export function zoneShapes(zones: DrawnZone[]): ZoneShape[] {
+export function toZoneShapes(zones: DrawnZone[]): ZoneShape[] {
   const shapes: ZoneShape[] = [];
   zones.forEach((zone, index) => {
     const outlineStyle = getOutlineStyle(zone.outline);
     shapes.push({
       key: `zone-${index}`,
-      fill: cellsRect(zone.cells),
+      fill: getBoundingRect(zone.cells),
       background: getBackground(zone.fill),
-      outline: cellsRect(zone.cells, outlineStyle.inset),
+      outline: getBoundingRect(zone.cells, outlineStyle.inset),
       outlineColor: getOutlineColor(zone.fill),
       outlineWidth: outlineStyle.width,
       outlineDashes: outlineStyle.dashes,
@@ -120,11 +126,11 @@ function getOutlineStyle(outline: ZoneOutline): ZoneOutlineStyle {
 }
 
 /** Placed digits (large digits of the filled cells), centred in their cell. */
-export function digitShapes(digits: DrawnDigit[]): DigitShape[] {
+export function toDigitShapes(digits: DrawnDigit[]): DigitShape[] {
   const shapes: DigitShape[] = [];
   for (const { cell, digit } of digits) {
     const [r, c] = cell;
-    const [x, centerY] = cellCenter(cell);
+    const [x, centerY] = getCellCenter(cell);
     shapes.push({ key: getCellKey(r, c), x, y: centerY + DIGIT_BASELINE_OFFSET, digit });
   }
   return shapes;
@@ -134,7 +140,7 @@ export function digitShapes(digits: DrawnDigit[]): DigitShape[] {
  * Candidates (small digits), at their place in the 3 × 3 layout of their cell, with their
  * underline and their marks.
  */
-export function candidateShapes(candidates: DrawnCandidate[]): CandidateShape[] {
+export function toCandidateShapes(candidates: DrawnCandidate[]): CandidateShape[] {
   const shapes: CandidateShape[] = [];
   for (const candidate of candidates) {
     shapes.push(toCandidateShape(candidate));
@@ -144,7 +150,7 @@ export function candidateShapes(candidates: DrawnCandidate[]): CandidateShape[] 
 
 function toCandidateShape(drawnCandidate: DrawnCandidate): CandidateShape {
   const { candidate, underlined = false, greyed = false } = drawnCandidate;
-  const [x, y] = candidateCenter(candidate);
+  const [x, y] = getCandidateCenter(candidate);
   return {
     key: getCandidateKey(candidate),
     x,
