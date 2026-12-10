@@ -1,56 +1,49 @@
-import { computed, linkedSignal } from '@angular/core';
-import { httpResource } from '@angular/common/http';
+import { Injector, Signal, computed, inject, linkedSignal, signal } from '@angular/core';
+import { HttpResourceRef, httpResource } from '@angular/common/http';
 import {
-  patchState,
-  signalMethod,
   signalStoreFeature,
   withComputed,
   withLinkedState,
   withMethods,
   withProps,
-  withState,
 } from '@ngrx/signals';
 import { getExerciseFileUrl, parseExerciseFile } from '../exercise-file/exercise-file';
 import { ExerciseData } from '../exercise-model';
 
-interface ExerciseFileState {
-  date: string | null;
-}
-
-const initialState: ExerciseFileState = {
-  date: null,
-};
-
 /** Part of `ExerciseStore`: loads the exercise file of a date. */
 export function withExerciseFile() {
   return signalStoreFeature(
-    withState(initialState),
-
-    withProps(({ date }) => ({
-      // Private to the store.
-      _exerciseResource: httpResource(() => findExerciseFileUrl(date()), {
-        parse: parseExerciseFile,
-      }),
+    // Private to the store.
+    withProps(() => ({
+      _injector: inject(Injector),
+      _exerciseResource: signal<HttpResourceRef<ExerciseData | undefined> | null>(null),
     })),
 
     withLinkedState(({ _exerciseResource }) => ({
       /** The previous exercise stays shown while the next one loads. */
       exercise: linkedSignal<ExerciseData | undefined, ExerciseData | null>({
-        source: _exerciseResource.value,
+        source: () => _exerciseResource()?.value(),
         computation: (newExercise, previous) => getExercise(newExercise, previous?.value),
       }),
     })),
 
     withComputed(({ _exerciseResource, exercise }) => ({
-      /** The previous exercise is still shown while the next one loads. False on the first load. */
-      isReplacingExercise: computed(() => _exerciseResource.isLoading() && exercise() !== null),
-      hasLoadError: computed(() => _exerciseResource.error() !== undefined),
+      isReplacingExercise: computed(() => {
+        const isLoading = _exerciseResource()?.isLoading() ?? false;
+        return isLoading && exercise() !== null;
+      }),
+      hasLoadError: computed(() => _exerciseResource()?.error() !== undefined),
     })),
 
-    withMethods((store) => ({
-      setDate: signalMethod<string>((date) => {
-        patchState(store, { date });
-      }),
+    withMethods(({ _injector, _exerciseResource }) => ({
+      /** `date` must already be set: `httpResource` reads the prerendered data only at creation. */
+      loadExercise(date: Signal<string>): void {
+        const exerciseResource = httpResource(() => getExerciseFileUrl(date()), {
+          parse: parseExerciseFile,
+          injector: _injector,
+        });
+        _exerciseResource.set(exerciseResource);
+      },
     })),
   );
 }
@@ -70,11 +63,4 @@ function getExercise(
     return previousExercise;
   }
   return null;
-}
-
-function findExerciseFileUrl(date: string | null): string | undefined {
-  if (date === null) {
-    return undefined;
-  }
-  return getExerciseFileUrl(date);
 }

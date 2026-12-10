@@ -1,4 +1,12 @@
-import { Component, Injector, afterNextRender, inject, input, viewChild } from '@angular/core';
+import {
+  Component,
+  Injector,
+  OnInit,
+  afterNextRender,
+  inject,
+  input,
+  viewChild,
+} from '@angular/core';
 import { ExerciseStore } from './store/exercise-store';
 import { ExerciseGrid } from './exercise-grid/exercise-grid';
 import { ExerciseCandidates } from './exercise-candidates/exercise-candidates';
@@ -43,7 +51,7 @@ let nextId = 0;
   },
   templateUrl: './exercise.html',
 })
-export class Exercise {
+export class Exercise implements OnInit {
   readonly date = input.required<string>();
 
   protected readonly store = inject(ExerciseStore);
@@ -57,8 +65,8 @@ export class Exercise {
   private readonly verdict = viewChild(ExerciseVerdict);
   private readonly actions = viewChild(ExerciseNextActions);
 
-  constructor() {
-    this.store.setDate(this.date);
+  ngOnInit(): void {
+    this.store.loadExercise(this.date);
   }
 
   /**
