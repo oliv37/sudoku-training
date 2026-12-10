@@ -12,7 +12,7 @@ import { getLatestPuzzleSummary } from '../../puzzle/puzzle-summary/puzzle-summa
          but never shorter than 30rem — below that the page scrolls instead of shrinking the grid. -->
     <section
       aria-label="Exercise"
-      class="mx-auto flex h-[calc(100dvh-var(--header-height))] min-h-120 w-full max-w-xl flex-col justify-center px-4 py-4 md:landscape:max-w-none md:landscape:pb-10"
+      class="mx-auto flex h-[calc(100dvh-var(--header-height))] min-h-120 w-full max-w-xl flex-col justify-center px-4 py-4 md:landscape:max-w-none md:landscape:pt-8 md:landscape:pb-14"
     >
       <app-exercise [date]="latestPuzzleDate" class="min-h-0 shrink" />
     </section>
