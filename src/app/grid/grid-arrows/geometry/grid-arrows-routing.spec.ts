@@ -1,10 +1,10 @@
 import { CellDigit } from '../../grid-model';
 import { Point } from '../../geometry/grid-coordinates-model';
-import { obstaclesOf, placeArrow } from './grid-arrows-routing';
+import { getObstacles, placeArrow } from './grid-arrows-routing';
 import { RoutedArrow, Obstacle } from './grid-arrows-routing-model';
 
 /** Start, control point and end of the curve, read from its SVG path ("M x y Q x y x y"). */
-function curveOf(path: string): { start: Point; control: Point; end: Point } {
+function toCurve(path: string): { start: Point; control: Point; end: Point } {
   const numbers = path.replace(/[MQ]/g, ' ').trim().split(/\s+/).map(Number);
   return {
     start: [numbers[0], numbers[1]],
@@ -21,7 +21,7 @@ describe('grid arrows routing', () => {
 
   describe('obstacles', () => {
     it('are the placed digits, then the circled candidates, then the struck candidates', () => {
-      const obstacles = obstaclesOf([[0, 0]], [[1, 1, 5]], [[2, 2, 1]]);
+      const obstacles = getObstacles([[0, 0]], [[1, 1, 5]], [[2, 2, 1]]);
       expect(obstacles).toEqual([
         { x: 48, y: 48, radius: 32, weight: 1 },
         { x: 144, y: 144, radius: 27, weight: 3 },
@@ -37,14 +37,14 @@ describe('grid arrows routing', () => {
 
     it('starts 17 from the centre of the start candidate and stops 27 before the end one', () => {
       const arrow = arrowBetween(from, to, []);
-      const { start, end } = curveOf(arrow.path);
+      const { start, end } = toCurve(arrow.path);
       expect(start).toEqual([161, 432]);
       expect(end).toEqual([597, 432]);
     });
 
     it('takes the gentlest bend when nothing is in the way', () => {
       const arrow = arrowBetween(from, to, []);
-      const { control } = curveOf(arrow.path);
+      const { control } = toCurve(arrow.path);
       // The smallest bend tried is 4 % of the length (480), on the first side tried.
       expect(control[0]).toBeCloseTo(379);
       expect(control[1] - 432).toBeCloseTo(0.04 * 480);
@@ -53,13 +53,13 @@ describe('grid arrows routing', () => {
     it('bends to the other side when an obstacle sits on the first side', () => {
       const obstacles: Obstacle[] = [{ x: 379, y: 447, radius: 40, weight: 10 }];
       const arrow = arrowBetween(from, to, obstacles);
-      const { control } = curveOf(arrow.path);
+      const { control } = toCurve(arrow.path);
       expect(control[1]).toBeLessThan(432);
     });
 
     it('puts the badge in the middle of a long arrow', () => {
       const arrow = arrowBetween(from, to, []);
-      const { start, control, end } = curveOf(arrow.path);
+      const { start, control, end } = toCurve(arrow.path);
       const middleY = 0.25 * start[1] + 0.5 * control[1] + 0.25 * end[1];
       expect(arrow.badge[0]).toBeCloseTo(379);
       expect(arrow.badge[1]).toBeCloseTo(middleY);
@@ -68,7 +68,7 @@ describe('grid arrows routing', () => {
     it('puts the badge beside a short arrow, 19 from the middle of the curve, so it does not hide it', () => {
       // From R5C2 to R5C3: 96 units apart.
       const arrow = arrowBetween([4, 1, 5], [4, 2, 5], []);
-      const { start, control, end } = curveOf(arrow.path);
+      const { start, control, end } = toCurve(arrow.path);
       const middleY = 0.25 * start[1] + 0.5 * control[1] + 0.25 * end[1];
       expect(Math.abs(arrow.badge[1] - middleY)).toBeCloseTo(19);
     });

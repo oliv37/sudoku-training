@@ -45,7 +45,7 @@ const SOLID_OUTLINE: ZoneOutlineStyle = { inset: 4, width: 5, dashes: null };
 const DASHED_OUTLINE: ZoneOutlineStyle = { inset: 3, width: 4, dashes: '12 7' };
 
 /** Everything needed to draw the grid of a drawing, except the arrows. */
-export function gridSceneOf(drawing: GridDrawing): GridScene {
+export function toGridScene(drawing: GridDrawing): GridScene {
   return {
     lines: gridLineShapes(),
     zones: zoneShapes(drawing.zones ?? []),
@@ -77,13 +77,13 @@ export function gridLineShapes(): GridLineShape[] {
 export function zoneShapes(zones: DrawnZone[]): ZoneShape[] {
   const shapes: ZoneShape[] = [];
   zones.forEach((zone, index) => {
-    const outlineStyle = outlineStyleOf(zone.outline);
+    const outlineStyle = getOutlineStyle(zone.outline);
     shapes.push({
       key: `zone-${index}`,
       fill: cellsRect(zone.cells),
-      background: backgroundOf(zone.fill),
+      background: getBackground(zone.fill),
       outline: cellsRect(zone.cells, outlineStyle.inset),
-      outlineColor: outlineColorOf(zone.fill),
+      outlineColor: getOutlineColor(zone.fill),
       outlineWidth: outlineStyle.width,
       outlineDashes: outlineStyle.dashes,
     });
@@ -91,7 +91,7 @@ export function zoneShapes(zones: DrawnZone[]): ZoneShape[] {
   return shapes;
 }
 
-function backgroundOf(fill: ZoneFill): ZoneBackground {
+function getBackground(fill: ZoneFill): ZoneBackground {
   switch (fill) {
     case 'green':
       return { kind: 'color', color: TONE_BACKGROUNDS.green };
@@ -101,7 +101,7 @@ function backgroundOf(fill: ZoneFill): ZoneBackground {
 }
 
 /** The outline is in the strong color of the fill. */
-function outlineColorOf(fill: ZoneFill): string {
+function getOutlineColor(fill: ZoneFill): string {
   switch (fill) {
     case 'green':
       return toneColor('green');
@@ -110,7 +110,7 @@ function outlineColorOf(fill: ZoneFill): string {
   }
 }
 
-function outlineStyleOf(outline: ZoneOutline): ZoneOutlineStyle {
+function getOutlineStyle(outline: ZoneOutline): ZoneOutlineStyle {
   switch (outline) {
     case 'solid':
       return SOLID_OUTLINE;
@@ -137,12 +137,12 @@ export function digitShapes(digits: DrawnDigit[]): DigitShape[] {
 export function candidateShapes(candidates: DrawnCandidate[]): CandidateShape[] {
   const shapes: CandidateShape[] = [];
   for (const candidate of candidates) {
-    shapes.push(candidateShapeOf(candidate));
+    shapes.push(toCandidateShape(candidate));
   }
   return shapes;
 }
 
-function candidateShapeOf(drawnCandidate: DrawnCandidate): CandidateShape {
+function toCandidateShape(drawnCandidate: DrawnCandidate): CandidateShape {
   const { candidate, underlined = false, greyed = false } = drawnCandidate;
   const [x, y] = candidateCenter(candidate);
   return {
@@ -159,14 +159,14 @@ function candidateShapeOf(drawnCandidate: DrawnCandidate): CandidateShape {
       x2: x + UNDERLINE_HALF_WIDTH,
       y2: y + UNDERLINE_OFFSET_Y,
     },
-    frame: frameShapeOf(drawnCandidate, [x, y]),
-    strike: strikeShapeOf(drawnCandidate, [x, y]),
-    circle: circleShapeOf(drawnCandidate),
+    frame: toFrameShape(drawnCandidate, [x, y]),
+    strike: toStrikeShape(drawnCandidate, [x, y]),
+    circle: toCircleShape(drawnCandidate),
   };
 }
 
 /** `[x, y]`: the centre of the candidate. */
-function frameShapeOf({ framed }: DrawnCandidate, [x, y]: Point): CandidateFrameShape | null {
+function toFrameShape({ framed }: DrawnCandidate, [x, y]: Point): CandidateFrameShape | null {
   if (framed === undefined) {
     return null;
   }
@@ -182,7 +182,7 @@ function frameShapeOf({ framed }: DrawnCandidate, [x, y]: Point): CandidateFrame
 }
 
 /** `[x, y]`: the centre of the candidate. */
-function strikeShapeOf(
+function toStrikeShape(
   { struck, circled }: DrawnCandidate,
   [x, y]: Point,
 ): CandidateStrikeShape | null {
@@ -200,7 +200,7 @@ function strikeShapeOf(
   };
 }
 
-function circleShapeOf({ circled }: DrawnCandidate): CandidateCircleShape | null {
+function toCircleShape({ circled }: DrawnCandidate): CandidateCircleShape | null {
   if (circled === undefined) {
     return null;
   }

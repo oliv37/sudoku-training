@@ -39,7 +39,7 @@ const fullDrawing: GridDrawing = {
   ],
 };
 
-async function renderedSvgOf(drawing: GridDrawing): Promise<SVGSVGElement> {
+async function renderSvg(drawing: GridDrawing): Promise<SVGSVGElement> {
   const fixture = TestBed.createComponent(Grid);
   fixture.componentRef.setInput('drawing', drawing);
   await fixture.whenStable();
@@ -51,15 +51,15 @@ async function renderedSvgOf(drawing: GridDrawing): Promise<SVGSVGElement> {
 }
 
 /** One line per element, in DOM order, indented by depth: tag, sorted attributes, text. */
-function markupOf(element: Element, depth = 0): string[] {
-  const lines = [`${'  '.repeat(depth)}${elementLineOf(element)}`];
+function toMarkup(element: Element, depth = 0): string[] {
+  const lines = [`${'  '.repeat(depth)}${toElementLine(element)}`];
   for (const child of element.children) {
-    lines.push(...markupOf(child, depth + 1));
+    lines.push(...toMarkup(child, depth + 1));
   }
   return lines;
 }
 
-function elementLineOf(element: Element): string {
+function toElementLine(element: Element): string {
   const attributes: string[] = [];
   for (const { name, value } of element.attributes) {
     if (isAngularAttribute(name)) {
@@ -87,12 +87,12 @@ function withoutGeneratedId(value: string): string {
 
 describe('grid', () => {
   it('renders every kind of element as before', async () => {
-    const svg = await renderedSvgOf(fullDrawing);
-    expect(markupOf(svg).join('\n')).toMatchSnapshot();
+    const svg = await renderSvg(fullDrawing);
+    expect(toMarkup(svg).join('\n')).toMatchSnapshot();
   });
 
   it('renders an empty drawing as the grid alone', async () => {
-    const svg = await renderedSvgOf({ digits: [], candidates: [], zones: [], arrows: [] });
-    expect(markupOf(svg).join('\n')).toMatchSnapshot();
+    const svg = await renderSvg({ digits: [], candidates: [], zones: [], arrows: [] });
+    expect(toMarkup(svg).join('\n')).toMatchSnapshot();
   });
 });

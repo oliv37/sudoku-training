@@ -1,9 +1,9 @@
 import { Component, computed, input } from '@angular/core';
 import { GRID_SIZE, VIEW_BOX } from './geometry/grid-coordinates';
-import { gridSceneOf } from './geometry/grid-scene';
+import { toGridScene } from './geometry/grid-scene';
 import { THEME, TONE_BACKGROUNDS, toneColor } from './grid-theme';
 import { GridDrawing } from './grid-model';
-import { arrowsSceneOf } from './grid-arrows/geometry/grid-arrows-scene';
+import { toArrowsScene } from './grid-arrows/geometry/grid-arrows-scene';
 import { GridLines } from './grid-lines/grid-lines';
 import { GridZoneBackgrounds } from './grid-zone-backgrounds/grid-zone-backgrounds';
 import { GridZoneOutlines } from './grid-zone-outlines/grid-zone-outlines';
@@ -46,6 +46,6 @@ export class Grid {
   protected readonly hatchLine = toneColor('red');
 
   /** Lines, zones, digits, and candidates with their marks. */
-  protected readonly gridScene = computed(() => gridSceneOf(this.drawing()));
-  protected readonly arrowsScene = computed(() => arrowsSceneOf(this.drawing()));
+  protected readonly gridScene = computed(() => toGridScene(this.drawing()));
+  protected readonly arrowsScene = computed(() => toArrowsScene(this.drawing()));
 }

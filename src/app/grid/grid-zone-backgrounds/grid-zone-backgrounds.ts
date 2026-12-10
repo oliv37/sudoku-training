@@ -30,10 +30,10 @@ export class GridZoneBackgrounds {
   protected readonly zoneViews = computed(() => this.zones().map((zone) => this.toZoneView(zone)));
 
   private toZoneView(zone: ZoneShape): ZoneView {
-    return { ...zone, backgroundPaint: this.backgroundPaintOf(zone) };
+    return { ...zone, backgroundPaint: this.getBackgroundPaint(zone) };
   }
 
-  private backgroundPaintOf({ background }: ZoneShape): string {
+  private getBackgroundPaint({ background }: ZoneShape): string {
     if (background.kind === 'hatch') {
       return this.hatchUrl();
     }

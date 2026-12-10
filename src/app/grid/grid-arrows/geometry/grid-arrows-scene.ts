@@ -6,19 +6,19 @@
  */
 import { GridDrawing, Cell, CellDigit, DrawnCandidate, DrawnDigit } from '../../grid-model';
 import { toneColor } from '../../grid-theme';
-import { obstaclesOf, placeArrow } from './grid-arrows-routing';
+import { getObstacles, placeArrow } from './grid-arrows-routing';
 import { ArrowShape, ArrowsScene, BadgeShape } from './grid-arrows-scene-model';
 
 /** `y` of a badge label is the baseline of its text: this far below the centre of the badge. */
 const BADGE_BASELINE_OFFSET = 6;
 
 /** Each arrow and its badge (when it has a label); no arrow from a candidate to itself. */
-export function arrowsSceneOf(drawing: GridDrawing): ArrowsScene {
+export function toArrowsScene(drawing: GridDrawing): ArrowsScene {
   const candidates = drawing.candidates ?? [];
-  const obstacles = obstaclesOf(
-    digitCellsOf(drawing.digits ?? []),
-    circledCandidatesOf(candidates),
-    struckCandidatesOf(candidates),
+  const obstacles = getObstacles(
+    getDigitCells(drawing.digits ?? []),
+    getCircledCandidates(candidates),
+    getStruckCandidates(candidates),
   );
   const arrows: ArrowShape[] = [];
   const badges: BadgeShape[] = [];
@@ -47,17 +47,17 @@ export function arrowsSceneOf(drawing: GridDrawing): ArrowsScene {
   return { arrows, badges };
 }
 
-function digitCellsOf(digits: DrawnDigit[]): Cell[] {
+function getDigitCells(digits: DrawnDigit[]): Cell[] {
   return digits.map(({ cell }) => cell);
 }
 
-function circledCandidatesOf(candidates: DrawnCandidate[]): CellDigit[] {
+function getCircledCandidates(candidates: DrawnCandidate[]): CellDigit[] {
   return candidates
     .filter(({ circled }) => circled !== undefined)
     .map(({ candidate }) => candidate);
 }
 
 /** Every struck candidate, circled ones included: their strike is not drawn, but still in the way. */
-function struckCandidatesOf(candidates: DrawnCandidate[]): CellDigit[] {
+function getStruckCandidates(candidates: DrawnCandidate[]): CellDigit[] {
   return candidates.filter(({ struck }) => struck !== undefined).map(({ candidate }) => candidate);
 }

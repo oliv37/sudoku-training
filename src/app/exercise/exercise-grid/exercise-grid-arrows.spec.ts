@@ -4,7 +4,7 @@
  * still those of the reference renderer.
  */
 import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
-import { arrowsSceneOf } from '../../grid/grid-arrows/geometry/grid-arrows-scene';
+import { toArrowsScene } from '../../grid/grid-arrows/geometry/grid-arrows-scene';
 import { GridDrawing } from '../../grid/grid-model';
 import { lastStep } from '../exercise-solution/exercise-solution';
 import { ExerciseQuestionData } from '../exercise-model';
@@ -23,7 +23,7 @@ function wholeSolutionDrawingOf(question: ExerciseQuestionData): Required<GridDr
 
 /** Arrows and badges of the whole solution of a question. */
 function arrowsSceneOfQuestion(question: ExerciseQuestionData) {
-  return arrowsSceneOf(wholeSolutionDrawingOf(question));
+  return toArrowsScene(wholeSolutionDrawingOf(question));
 }
 
 /**
@@ -34,7 +34,7 @@ function arrowsSceneOfQuestion(question: ExerciseQuestionData) {
  */
 function inSnapshotShape(question: ExerciseQuestionData) {
   const drawing = wholeSolutionDrawingOf(question);
-  const scene = arrowsSceneOf(drawing);
+  const scene = toArrowsScene(drawing);
   const stepOfArrow = (index: number) => Number(drawing.arrows[index].label);
   const arrows = scene.arrows.map(({ path, head, color }, index) => ({
     key: `a${stepOfArrow(index)}`,

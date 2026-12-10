@@ -47,7 +47,7 @@ const HEAD_LENGTH = 11;
 const HEAD_HALF_WIDTH = 6.5;
 
 /** What the arrows must avoid before any arrow is drawn. */
-export function obstaclesOf(
+export function getObstacles(
   digitCells: Cell[],
   circledCandidates: CellDigit[],
   struckCandidates: CellDigit[],
@@ -109,7 +109,7 @@ function leastObstructedControlPoint(
   let bestControl: Point = [0, 0];
   let bestScore = Infinity;
   for (const ratio of BEND_RATIOS) {
-    const control = controlPointOf(start, end, bendOffset(ratio, length), direction);
+    const control = getControlPoint(start, end, bendOffset(ratio, length), direction);
     const score = bendScore(ratio, { start, control, end }, obstacles);
     if (score < bestScore) {
       bestScore = score;
@@ -139,7 +139,7 @@ function maxBendOffset(strength: number): number {
 }
 
 /** Control point: the middle of the straight line, moved sideways by `offset`. */
-function controlPointOf(
+function getControlPoint(
   start: Point,
   end: Point,
   offset: number,

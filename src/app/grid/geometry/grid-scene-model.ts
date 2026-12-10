@@ -1,6 +1,6 @@
 /**
  * What the grid draws, except the arrows: positions in SVG user units, ready for the
- * templates. Computed by `gridSceneOf` (grid-scene.ts).
+ * templates. Computed by `toGridScene` (grid-scene.ts).
  */
 import { Rect } from './grid-coordinates-model';
 
