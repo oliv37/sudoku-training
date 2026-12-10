@@ -1,12 +1,12 @@
 /**
  * Builds the scene of the arrows of a drawing and of their badges. The arrows are routed in list
- * order (grid-arrows-routing.ts): each one avoids the digits, the marks, and the arrows and badges
+ * order (grid-arrows-routing-utils.ts): each one avoids the digits, the marks, and the arrows and badges
  * placed before it. Hidden marks and arrows are routed and avoided like the others, so nothing
  * moves when they are shown.
  */
 import { GridDrawing, Cell, CellDigit, DrawnCandidate, DrawnDigit } from '../../grid-model';
 import { getToneColor } from '../../grid-theme';
-import { getObstacles, placeArrow } from './grid-arrows-routing';
+import { getObstacles, placeArrow } from './grid-arrows-routing-utils';
 import { ArrowShape, ArrowsScene, BadgeShape } from './grid-arrows-scene-model';
 
 /** `y` of a badge label is the baseline of its text: this far below the centre of the badge. */

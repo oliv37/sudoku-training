@@ -1,9 +1,9 @@
 import { Component, computed, input } from '@angular/core';
-import { GRID_SIZE, VIEW_BOX } from './geometry/grid-coordinates';
-import { toGridScene } from './geometry/grid-scene';
+import { GRID_SIZE, VIEW_BOX } from './geometry/grid-coordinates-utils';
+import { toGridScene } from './geometry/grid-scene-utils';
 import { THEME, TONE_BACKGROUNDS, getToneColor } from './grid-theme';
 import { GridDrawing } from './grid-model';
-import { toArrowsScene } from './grid-arrows/geometry/grid-arrows-scene';
+import { toArrowsScene } from './grid-arrows/geometry/grid-arrows-scene-utils';
 import { GridLines } from './grid-lines/grid-lines';
 import { GridZoneBackgrounds } from './grid-zone-backgrounds/grid-zone-backgrounds';
 import { GridZoneOutlines } from './grid-zone-outlines/grid-zone-outlines';

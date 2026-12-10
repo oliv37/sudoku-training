@@ -9,7 +9,7 @@ Undecided questions and known gaps. One short entry each; a point that needs mor
 
 ## To do
 
-- Naming and comments refactor of the existing code, to follow `.claude/rules/code-readability.md`: rename the `xxxOf` functions (`gridDrawingOf`, `candidatesOf`, …; done in `src/app/grid/`) with a verb (`get…`, `find…`, `to…`), and remove the comments that add nothing. Also add the `-utils` suffix to the existing files of functions (`grid-cells.ts`, `exercise-cells.ts`, `grid-coordinates.ts`, `grid-scene.ts`, `exercise-file.ts`, …), `.claude/rules/file-structure.md`.
+- Naming and comments refactor of the existing code, to follow `.claude/rules/code-readability.md`: rename the `xxxOf` functions (`gridDrawingOf`, `candidatesOf`, …; done in `src/app/grid/`) with a verb (`get…`, `find…`, `to…`), and remove the comments that add nothing. Also add the `-utils` suffix to the existing files of functions (`exercise-cells.ts`, `exercise-file.ts`, …; done in `src/app/grid/`), `.claude/rules/file-structure.md`.
 
 ## Not verified
 

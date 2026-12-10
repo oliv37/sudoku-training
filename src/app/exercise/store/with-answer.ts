@@ -7,7 +7,7 @@ import {
   withLinkedState,
   withMethods,
 } from '@ngrx/signals';
-import { getCellName } from '../../grid/grid-cells';
+import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { candidatesOf } from '../exercise-cells';
 import { Frame } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData } from '../exercise-model';

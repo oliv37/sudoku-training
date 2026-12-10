@@ -1,6 +1,6 @@
 import { CellDigit } from '../../grid-model';
 import { Point } from '../../geometry/grid-coordinates-model';
-import { getObstacles, placeArrow } from './grid-arrows-routing';
+import { getObstacles, placeArrow } from './grid-arrows-routing-utils';
 import { RoutedArrow, Obstacle } from './grid-arrows-routing-model';
 
 /** Start, control point and end of the curve, read from its SVG path ("M x y Q x y x y"). */

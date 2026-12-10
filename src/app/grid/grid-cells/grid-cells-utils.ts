@@ -2,7 +2,7 @@
  * Names and keys of the cells and candidates of a grid.
  * The types are in grid-model.ts.
  */
-import { Cell, CellDigit } from './grid-model';
+import { Cell, CellDigit } from '../grid-model';
 
 /** "R2C6" from internal [1, 5]. */
 export function getCellName([r, c]: Cell): string {

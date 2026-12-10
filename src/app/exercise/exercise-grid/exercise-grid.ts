@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { Grid } from '../../grid/grid';
-import { getCellName } from '../../grid/grid-cells';
+import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData } from '../exercise-model';
 import { gridDrawingOf } from './exercise-grid-drawing';

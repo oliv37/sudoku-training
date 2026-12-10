@@ -1,4 +1,4 @@
-import { getCandidateKey, getCellKey, getCellName } from './grid-cells';
+import { getCandidateKey, getCellKey, getCellName } from './grid-cells-utils';
 
 describe('grid cells', () => {
   describe('getCellName', () => {

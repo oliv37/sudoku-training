@@ -7,7 +7,11 @@
  * constants and same operations in the same order, so the curves come out exactly the same.
  */
 import { Cell, CellDigit } from '../../grid-model';
-import { GRID_SIZE, getCandidateCenter, getCellCenter } from '../../geometry/grid-coordinates';
+import {
+  GRID_SIZE,
+  getCandidateCenter,
+  getCellCenter,
+} from '../../geometry/grid-coordinates-utils';
 import { Point } from '../../geometry/grid-coordinates-model';
 import { RoutedArrow, Curve, Obstacle } from './grid-arrows-routing-model';
 

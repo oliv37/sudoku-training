@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { getCellName } from '../../grid/grid-cells';
+import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { ExerciseQuestionData } from '../exercise-model';
 
 /**

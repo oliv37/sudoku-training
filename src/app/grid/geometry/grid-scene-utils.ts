@@ -10,7 +10,7 @@ import {
   ZoneFill,
   ZoneOutline,
 } from '../grid-model';
-import { getCandidateKey, getCellKey } from '../grid-cells';
+import { getCandidateKey, getCellKey } from '../grid-cells/grid-cells-utils';
 import { TONE_BACKGROUNDS, getToneColor } from '../grid-theme';
 import {
   GridScene,
@@ -30,7 +30,7 @@ import {
   getCandidateCenter,
   getCellCenter,
   getBoundingRect,
-} from './grid-coordinates';
+} from './grid-coordinates-utils';
 import { Point } from './grid-coordinates-model';
 
 /** `y` of a placed digit is the baseline of its text: this far below the centre of the cell. */

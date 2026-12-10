@@ -7,7 +7,7 @@ import {
   DrawnCandidate,
   DrawnZone,
 } from '../../grid/grid-model';
-import { getCellName } from '../../grid/grid-cells';
+import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { getRowCells } from '../../grid/testing/grid-fixtures';
 import { lastStep } from '../exercise-solution/exercise-solution';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';

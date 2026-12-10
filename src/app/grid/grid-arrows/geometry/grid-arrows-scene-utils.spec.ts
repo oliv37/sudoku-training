@@ -1,6 +1,6 @@
 import { GridDrawing, DrawnArrow } from '../../grid-model';
 import { getToneColor } from '../../grid-theme';
-import { toArrowsScene } from './grid-arrows-scene';
+import { toArrowsScene } from './grid-arrows-scene-utils';
 
 /** A drawing with only these arrows (no digit, no candidate in the way). */
 function createDrawingWithArrows(arrows: DrawnArrow[]): GridDrawing {

@@ -1,7 +1,7 @@
 import { DrawnZone } from '../grid-model';
 import { TONE_BACKGROUNDS, getToneColor } from '../grid-theme';
 import { getRowCells } from '../testing/grid-fixtures';
-import { toCandidateShapes, getLineShapes, toDigitShapes, toZoneShapes } from './grid-scene';
+import { toCandidateShapes, getLineShapes, toDigitShapes, toZoneShapes } from './grid-scene-utils';
 
 describe('grid scene', () => {
   describe('grid lines', () => {

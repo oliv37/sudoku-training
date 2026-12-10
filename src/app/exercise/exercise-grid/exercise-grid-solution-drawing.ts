@@ -7,7 +7,7 @@
  * solution shown). Assembled with the question in exercise-grid-drawing.ts.
  */
 import { CellDigit, DrawnArrow } from '../../grid/grid-model';
-import { getCandidateKey, getCellKey } from '../../grid/grid-cells';
+import { getCandidateKey, getCellKey } from '../../grid/grid-cells/grid-cells-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import {
   branchTone,

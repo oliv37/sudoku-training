@@ -1,4 +1,4 @@
-/** Types of the arrow routing (grid-arrows-routing.ts). */
+/** Types of the arrow routing (grid-arrows-routing-utils.ts). */
 import { Point } from '../../geometry/grid-coordinates-model';
 
 /** Something an arrow or a badge should not cross: a disc, heavier when it matters more. */

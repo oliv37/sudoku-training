@@ -1,6 +1,6 @@
 /**
  * What the arrows layer draws: positions in SVG user units, ready for the template. Computed by
- * `toArrowsScene` (grid-arrows-scene.ts).
+ * `toArrowsScene` (grid-arrows-scene-utils.ts).
  */
 
 /** Curved arrow from a candidate to another. */

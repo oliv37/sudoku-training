@@ -10,7 +10,7 @@ import {
   DrawnZone,
   ZoneOutline,
 } from '../../grid/grid-model';
-import { getCandidateKey, getCellKey } from '../../grid/grid-cells';
+import { getCandidateKey, getCellKey } from '../../grid/grid-cells/grid-cells-utils';
 import { candidatesOf, cellValueOf } from '../exercise-cells';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData, RedZone } from '../exercise-model';
