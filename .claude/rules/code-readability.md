@@ -15,7 +15,7 @@ The code must be easy to understand for a human reading it. Prefer more lines of
 - Functions returning a boolean: when the cases have different reasons (each deserving its own comment), a series of `if (condition) { return true; }` ending with `return false;`. When the conditions read naturally as one sentence (e.g. `target instanceof Element && target.closest(…) !== null`), a single `return` with `&&` is clearer.
 - Break long expressions and conditions into named intermediate variables or helper functions (e.g. `isExpectedAnswer(digit)` rather than a raw comparison inside a bigger condition).
 - Avoid dense one-liners (`flatMap` + ternary + spread in one expression…) when a short loop or two steps read better.
-- Comments ONLY when they really add something the code cannot say (e.g. a data format that cannot be guessed: `initDigits` = 81 digits row by row, 0 = empty cell). No comment by default: no doc comment that restates a name, a signature or a template, no explanation of an ordinary choice.
+- Comments ONLY when they really add something the code cannot say (e.g. a data format that cannot be guessed: `initDigits` = 81 digits row by row, 0 = empty cell). No comment by default: no doc comment that restates a name, a signature or a template, no explanation of an ordinary choice. One line at most. Do not copy the style of the existing long comments.
 - Function and method names start with a verb that says what they do:
   - `get…` returns a value that always exists (`getExerciseFileUrl`);
   - `find…` searches and may return `undefined` (`findPuzzleSummary`);
