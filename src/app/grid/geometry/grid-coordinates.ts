@@ -50,16 +50,6 @@ export function getCandidateCenter([r, c, digit]: CellDigit): Point {
   return [x, y];
 }
 
-/** Rectangle of a cell, shrunk by `inset` on each side (to draw an outline inside the cell). */
-export function getCellRect([r, c]: Cell, inset = 0): Rect {
-  return {
-    x: getCellLeft(c) + inset,
-    y: getCellTop(r) + inset,
-    width: CELL_SIZE - 2 * inset,
-    height: CELL_SIZE - 2 * inset,
-  };
-}
-
 /** Smallest rectangle around some cells (a row, column or box), shrunk by `inset` on each side. */
 export function getBoundingRect(cells: Cell[], inset = 0): Rect {
   const rows = cells.map(([r]) => r);

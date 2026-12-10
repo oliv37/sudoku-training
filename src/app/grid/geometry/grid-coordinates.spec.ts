@@ -5,7 +5,6 @@ import {
   getCandidateCenter,
   getCellCenter,
   getCellLeft,
-  getCellRect,
   getCellTop,
   getBoundingRect,
 } from './grid-coordinates';
@@ -33,14 +32,6 @@ describe('grid coordinates', () => {
     it('gives the centre of a cell', () => {
       expect(getCellCenter([0, 0])).toEqual([48, 48]);
       expect(getCellCenter([2, 3])).toEqual([336, 240]);
-    });
-
-    it('gives the rectangle of a cell', () => {
-      expect(getCellRect([0, 0])).toEqual({ x: 0, y: 0, width: 96, height: 96 });
-    });
-
-    it('shrinks the rectangle of a cell by the inset on each side', () => {
-      expect(getCellRect([1, 2], 4)).toEqual({ x: 196, y: 100, width: 88, height: 88 });
     });
   });
 
