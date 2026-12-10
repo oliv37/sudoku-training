@@ -12,10 +12,10 @@ import { ZoneShape } from '../geometry/grid-scene-model';
   template: `
     @for (zone of zones(); track zone.key) {
       <svg:rect
-        [attr.x]="zone.outline.x"
-        [attr.y]="zone.outline.y"
-        [attr.width]="zone.outline.width"
-        [attr.height]="zone.outline.height"
+        [attr.x]="zone.outlineRect.x"
+        [attr.y]="zone.outlineRect.y"
+        [attr.width]="zone.outlineRect.width"
+        [attr.height]="zone.outlineRect.height"
         fill="none"
         [attr.stroke]="zone.outlineColor"
         [attr.stroke-width]="zone.outlineWidth"

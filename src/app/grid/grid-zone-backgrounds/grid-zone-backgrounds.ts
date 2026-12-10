@@ -13,10 +13,10 @@ import { ZoneView } from './grid-zone-backgrounds-model';
   template: `
     @for (zone of zoneViews(); track zone.key) {
       <svg:rect
-        [attr.x]="zone.fill.x"
-        [attr.y]="zone.fill.y"
-        [attr.width]="zone.fill.width"
-        [attr.height]="zone.fill.height"
+        [attr.x]="zone.backgroundRect.x"
+        [attr.y]="zone.backgroundRect.y"
+        [attr.width]="zone.backgroundRect.width"
+        [attr.height]="zone.backgroundRect.height"
         [attr.fill]="zone.backgroundPaint"
       />
     }

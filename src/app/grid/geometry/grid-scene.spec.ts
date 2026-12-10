@@ -135,9 +135,9 @@ describe('grid scene', () => {
       const [zone] = toZoneShapes([{ cells: [[1, 2]], fill: 'green', outline: 'solid' }]);
       expect(zone).toEqual({
         key: 'zone-0',
-        fill: { x: 192, y: 96, width: 96, height: 96 },
+        backgroundRect: { x: 192, y: 96, width: 96, height: 96 },
         background: { kind: 'color', color: TONE_BACKGROUNDS.green },
-        outline: { x: 196, y: 100, width: 88, height: 88 },
+        outlineRect: { x: 196, y: 100, width: 88, height: 88 },
         outlineColor: getToneColor('green'),
         outlineWidth: 5,
         outlineDashes: null,
@@ -150,9 +150,9 @@ describe('grid scene', () => {
       ]);
       expect(zone).toEqual({
         key: 'zone-0',
-        fill: { x: 0, y: 288, width: 864, height: 96 },
+        backgroundRect: { x: 0, y: 288, width: 864, height: 96 },
         background: { kind: 'hatch' },
-        outline: { x: 3, y: 291, width: 858, height: 90 },
+        outlineRect: { x: 3, y: 291, width: 858, height: 90 },
         outlineColor: getToneColor('red'),
         outlineWidth: 4,
         outlineDashes: '12 7',

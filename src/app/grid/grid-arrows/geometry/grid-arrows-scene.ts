@@ -29,11 +29,17 @@ export function toArrowsScene(drawing: GridDrawing): ArrowsScene {
       return;
     }
     const color = getToneColor(tone);
-    arrows.push({ key: `arrow-${index}`, hidden, path: arrow.path, head: arrow.head, color });
+    arrows.push({
+      key: `arrow-${index}`,
+      hidden,
+      path: arrow.curvePath,
+      head: arrow.headPath,
+      color,
+    });
     if (label === undefined) {
       return;
     }
-    const [x, y] = arrow.badge;
+    const [x, y] = arrow.badgePosition;
     badges.push({
       key: `badge-${index}`,
       hidden,

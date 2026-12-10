@@ -93,9 +93,9 @@ export function placeArrow(
 
   const control = chooseControlPoint(start, end, length, direction, obstacles);
   const curve: Curve = { start, control, end };
-  const badge = chooseBadgePosition(curve, length, direction, obstacles);
-  addArrowToObstacles(curve, badge, obstacles);
-  return { path: toCurvePath(curve), head: toArrowHeadPath(curve), badge };
+  const badgePosition = chooseBadgePosition(curve, length, direction, obstacles);
+  addArrowToObstacles(curve, badgePosition, obstacles);
+  return { curvePath: toCurvePath(curve), headPath: toArrowHeadPath(curve), badgePosition };
 }
 
 /** Tries every bend of `BEND_RATIOS` and keeps the one whose curve is the least obstructed. */
@@ -196,8 +196,8 @@ function chooseBadgePosition(
 }
 
 /** The badge and points along the curve become obstacles for the next arrows. */
-function addArrowToObstacles(curve: Curve, badge: Point, obstacles: Obstacle[]): void {
-  obstacles.push({ x: badge[0], y: badge[1], ...BADGE_OBSTACLE });
+function addArrowToObstacles(curve: Curve, badgePosition: Point, obstacles: Obstacle[]): void {
+  obstacles.push({ x: badgePosition[0], y: badgePosition[1], ...BADGE_OBSTACLE });
   for (let t = 0.15; t < 0.9; t += 0.1) {
     const [x, y] = getPointOnCurve(curve, t);
     obstacles.push({ x, y, ...CURVE_OBSTACLE });

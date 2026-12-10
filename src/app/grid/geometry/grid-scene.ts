@@ -86,9 +86,9 @@ export function toZoneShapes(zones: DrawnZone[]): ZoneShape[] {
     const outlineStyle = getOutlineStyle(zone.outline);
     shapes.push({
       key: `zone-${index}`,
-      fill: getBoundingRect(zone.cells),
+      backgroundRect: getBoundingRect(zone.cells),
       background: getBackground(zone.fill),
-      outline: getBoundingRect(zone.cells, outlineStyle.inset),
+      outlineRect: getBoundingRect(zone.cells, outlineStyle.inset),
       outlineColor: getOutlineColor(zone.fill),
       outlineWidth: outlineStyle.width,
       outlineDashes: outlineStyle.dashes,

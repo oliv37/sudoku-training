@@ -76,13 +76,17 @@ function drawnCandidatesOf(
 
 /** The red zone, then the green start cell on top of it. */
 function zonesOf(question: ExerciseQuestionData): DrawnZone[] {
-  const redZone: DrawnZone = {
+  const drawnRedZone: DrawnZone = {
     cells: question.redZone.cells,
     fill: 'red-hatched',
     outline: redZoneOutlineOf(question.redZone),
   };
-  const startCell: DrawnZone = { cells: [question.startCell], fill: 'green', outline: 'solid' };
-  return [redZone, startCell];
+  const drawnStartCell: DrawnZone = {
+    cells: [question.startCell],
+    fill: 'green',
+    outline: 'solid',
+  };
+  return [drawnRedZone, drawnStartCell];
 }
 
 /** Dashed around a whole unit, solid around a single cell. */

@@ -11,10 +11,10 @@ export interface Obstacle {
 
 /** An arrow routed between two candidates: SVG paths of its curve and of its head, and where its badge goes. */
 export interface RoutedArrow {
-  path: string;
-  head: string;
+  curvePath: string;
+  headPath: string;
   /** Centre of the badge; its place is kept free even when the arrow has no badge. */
-  badge: Point;
+  badgePosition: Point;
 }
 
 /** Quadratic Bézier curve: from `start` to `end`, pulled towards `control`. */

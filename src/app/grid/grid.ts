@@ -42,8 +42,8 @@ export class Grid {
   protected readonly hatchId = `hatch-${nextId++}`;
   protected readonly hatchUrl = `url(#${this.hatchId})`;
   /** The hatch pattern of the 'red-hatched' zones. */
-  protected readonly hatchBackground = TONE_BACKGROUNDS.red;
-  protected readonly hatchLine = getToneColor('red');
+  protected readonly hatchBackgroundColor = TONE_BACKGROUNDS.red;
+  protected readonly hatchLineColor = getToneColor('red');
 
   /** Lines, zones, digits, and candidates with their marks. */
   protected readonly gridScene = computed(() => toGridScene(this.drawing()));

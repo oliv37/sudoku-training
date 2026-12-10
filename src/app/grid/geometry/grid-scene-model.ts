@@ -76,10 +76,10 @@ export interface CandidateCircleShape {
 /** A colored cell or unit: its background (under the grid lines) and its outline (over them). */
 export interface ZoneShape {
   key: string;
-  fill: Rect;
+  backgroundRect: Rect;
   background: ZoneBackground;
   /** Drawn inside the zone, so the grid lines do not cover it. */
-  outline: Rect;
+  outlineRect: Rect;
   outlineColor: string;
   outlineWidth: number;
   /** `stroke-dasharray` of a dashed outline; null for a solid one. */
