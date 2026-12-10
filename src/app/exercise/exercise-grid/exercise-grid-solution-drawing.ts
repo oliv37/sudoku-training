@@ -7,7 +7,7 @@
  * solution shown). Assembled with the question in exercise-grid-drawing.ts.
  */
 import { CellDigit, DrawnArrow } from '../../grid/grid-model';
-import { candidateKey, cellKey } from '../../grid/grid-cells';
+import { getCandidateKey, getCellKey } from '../../grid/grid-cells';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import {
   branchTone,
@@ -19,7 +19,7 @@ import { ExerciseQuestionData, RedZone } from '../exercise-model';
 import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawing-model';
 
 /**
- * Cells whose candidates are greyed, as `cellKey` strings: none before the solution is shown,
+ * Cells whose candidates are greyed, as `getCellKey` strings: none before the solution is shown,
  * then every cell the solution does not involve.
  */
 export function greyedCellsOf(
@@ -34,8 +34,8 @@ export function greyedCellsOf(
   const involvedCells = involvedCellsOf(question, solution.frames, question.redZone.cells);
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
-      if (!involvedCells.has(cellKey(r, c))) {
-        greyedCells.add(cellKey(r, c));
+      if (!involvedCells.has(getCellKey(r, c))) {
+        greyedCells.add(getCellKey(r, c));
       }
     }
   }
@@ -48,7 +48,7 @@ function isNotShownYet(step: number, { shownStep }: ShownSolution): boolean {
 }
 
 /**
- * Marks of the solution, keyed by `candidateKey`; none before the user answers.
+ * Marks of the solution, keyed by `getCandidateKey`; none before the user answers.
  * As in the reference renderer, a candidate struck then circled keeps both marks: the grid draws
  * only its circle, but its strike still counts as an obstacle for the arrows.
  */
@@ -68,7 +68,7 @@ export function solutionMarksOf(
 
 /** The marks of a candidate, created empty the first time the candidate is marked. */
 function marksOf(marks: Map<string, MarkedCandidate>, candidate: CellDigit): CandidateMarks {
-  const key = candidateKey(candidate);
+  const key = getCandidateKey(candidate);
   let markedCandidate = marks.get(key);
   if (markedCandidate === undefined) {
     markedCandidate = { candidate, marks: {} };

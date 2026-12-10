@@ -33,7 +33,7 @@ export const TONE_COLORS: Record<Tone, string> = {
 };
 
 /** Color of a named tone of a `GridDrawing`. */
-export function toneColor(tone: Tone): string {
+export function getToneColor(tone: Tone): string {
   return TONE_COLORS[tone];
 }
 

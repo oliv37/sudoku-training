@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { GRID_SIZE, VIEW_BOX } from './geometry/grid-coordinates';
 import { toGridScene } from './geometry/grid-scene';
-import { THEME, TONE_BACKGROUNDS, toneColor } from './grid-theme';
+import { THEME, TONE_BACKGROUNDS, getToneColor } from './grid-theme';
 import { GridDrawing } from './grid-model';
 import { toArrowsScene } from './grid-arrows/geometry/grid-arrows-scene';
 import { GridLines } from './grid-lines/grid-lines';
@@ -43,7 +43,7 @@ export class Grid {
   protected readonly hatchUrl = `url(#${this.hatchId})`;
   /** The hatch pattern of the 'red-hatched' zones. */
   protected readonly hatchBackground = TONE_BACKGROUNDS.red;
-  protected readonly hatchLine = toneColor('red');
+  protected readonly hatchLine = getToneColor('red');
 
   /** Lines, zones, digits, and candidates with their marks. */
   protected readonly gridScene = computed(() => toGridScene(this.drawing()));

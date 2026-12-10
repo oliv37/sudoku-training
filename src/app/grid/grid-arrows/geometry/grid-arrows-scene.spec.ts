@@ -1,5 +1,5 @@
 import { GridDrawing, DrawnArrow } from '../../grid-model';
-import { toneColor } from '../../grid-theme';
+import { getToneColor } from '../../grid-theme';
 import { toArrowsScene } from './grid-arrows-scene';
 
 /** A drawing with only these arrows (no digit, no candidate in the way). */
@@ -16,8 +16,8 @@ describe('grid arrows scene', () => {
       ]),
     );
     expect(arrows.map(({ key, hidden, color }) => ({ key, hidden, color }))).toEqual([
-      { key: 'arrow-0', hidden: true, color: toneColor('blue') },
-      { key: 'arrow-1', hidden: false, color: toneColor('orange') },
+      { key: 'arrow-0', hidden: true, color: getToneColor('blue') },
+      { key: 'arrow-1', hidden: false, color: getToneColor('orange') },
     ]);
   });
 
@@ -30,7 +30,7 @@ describe('grid arrows scene', () => {
       key: 'badge-0',
       hidden: false,
       label: '3',
-      color: toneColor('blue'),
+      color: getToneColor('blue'),
     });
     expect(badges[0].textY - badges[0].y).toBe(6);
   });

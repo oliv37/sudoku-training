@@ -1,5 +1,5 @@
 import { DrawnZone } from '../grid-model';
-import { TONE_BACKGROUNDS, toneColor } from '../grid-theme';
+import { TONE_BACKGROUNDS, getToneColor } from '../grid-theme';
 import { rowCells } from '../testing/grid-fixtures';
 import { candidateShapes, gridLineShapes, digitShapes, zoneShapes } from './grid-scene';
 
@@ -87,8 +87,8 @@ describe('grid scene', () => {
         { candidate: [0, 0, 5], circled: { tone: 'green', bold: true } },
         { candidate: [0, 1, 3], circled: { tone: 'blue', hidden: true } },
       ]);
-      expect(bold.circle).toEqual({ hidden: false, color: toneColor('green'), bold: true });
-      expect(hidden.circle).toEqual({ hidden: true, color: toneColor('blue'), bold: false });
+      expect(bold.circle).toEqual({ hidden: false, color: getToneColor('green'), bold: true });
+      expect(hidden.circle).toEqual({ hidden: true, color: getToneColor('blue'), bold: false });
     });
 
     it('strike a candidate with a diagonal, 9 from its centre on each side, in the color of its tone', () => {
@@ -101,7 +101,7 @@ describe('grid scene', () => {
         y1: 30,
         x2: 29,
         y2: 12,
-        color: toneColor('red'),
+        color: getToneColor('red'),
       });
     });
 
@@ -120,7 +120,7 @@ describe('grid scene', () => {
         x: 802,
         y: 34,
         size: 28,
-        color: toneColor('red'),
+        color: getToneColor('red'),
         background: TONE_BACKGROUNDS.red,
       });
     });
@@ -138,7 +138,7 @@ describe('grid scene', () => {
         fill: { x: 192, y: 96, width: 96, height: 96 },
         background: { kind: 'color', color: TONE_BACKGROUNDS.green },
         outline: { x: 196, y: 100, width: 88, height: 88 },
-        outlineColor: toneColor('green'),
+        outlineColor: getToneColor('green'),
         outlineWidth: 5,
         outlineDashes: null,
       });
@@ -151,7 +151,7 @@ describe('grid scene', () => {
         fill: { x: 0, y: 288, width: 864, height: 96 },
         background: { kind: 'hatch' },
         outline: { x: 3, y: 291, width: 858, height: 90 },
-        outlineColor: toneColor('red'),
+        outlineColor: getToneColor('red'),
         outlineWidth: 4,
         outlineDashes: '12 7',
       });
@@ -164,8 +164,8 @@ describe('grid scene', () => {
       ];
       const shapes = zoneShapes(zones);
       expect(shapes.map(({ key, outlineColor }) => [key, outlineColor])).toEqual([
-        ['zone-0', toneColor('red')],
-        ['zone-1', toneColor('green')],
+        ['zone-0', getToneColor('red')],
+        ['zone-1', getToneColor('green')],
       ]);
     });
   });

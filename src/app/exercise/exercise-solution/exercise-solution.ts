@@ -3,8 +3,8 @@
  * and the cells it involves. Used by the grid drawing of a question and by the step buttons.
  */
 import { Cell, Tone } from '../../grid/grid-model';
-import { cellKey } from '../../grid/grid-cells';
-import { toneColor } from '../../grid/grid-theme';
+import { getCellKey } from '../../grid/grid-cells';
+import { getToneColor } from '../../grid/grid-theme';
 import { candidatesOf } from '../exercise-cells';
 import { ExerciseQuestionData } from '../exercise-model';
 import { Frame, Unit } from './exercise-solution-model';
@@ -56,14 +56,14 @@ export function solutionSteps(frames: Frame[]): { step: number; color: string }[
   const steps: { step: number; color: string }[] = [];
   frames.forEach((frame, index) => {
     if (frame.kind === 'forced') {
-      steps.push({ step: index, color: toneColor(branchTone(branches[index])) });
+      steps.push({ step: index, color: getToneColor(branchTone(branches[index])) });
     }
   });
   return steps;
 }
 
 /**
- * Cells that matter in the solution (the other cells are greyed out), as `cellKey` strings:
+ * Cells that matter in the solution (the other cells are greyed out), as `getCellKey` strings:
  * the red zone, the cells of the chain, and the cells that justify a hidden single.
  */
 export function involvedCellsOf(
@@ -73,16 +73,16 @@ export function involvedCellsOf(
 ): Set<string> {
   const involvedCells = new Set<string>();
   for (const [r, c] of redZoneCells) {
-    involvedCells.add(cellKey(r, c));
+    involvedCells.add(getCellKey(r, c));
   }
   for (const frame of frames) {
     if (frame.kind === 'contradiction') {
       continue;
     }
     const [r, c, digit] = frame.placement;
-    involvedCells.add(cellKey(r, c));
+    involvedCells.add(getCellKey(r, c));
     for (const [unitRow, unitColumn] of cellsJustifyingHiddenSingle(question, frame, digit)) {
-      involvedCells.add(cellKey(unitRow, unitColumn));
+      involvedCells.add(getCellKey(unitRow, unitColumn));
     }
   }
   return involvedCells;

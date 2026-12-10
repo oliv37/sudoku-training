@@ -1,5 +1,5 @@
 import { CellDigit } from '../../grid/grid-model';
-import { candidateKey } from '../../grid/grid-cells';
+import { getCandidateKey } from '../../grid/grid-cells';
 import { rowCells } from '../../grid/testing/grid-fixtures';
 import { Frame, ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { contradiction, forced, hypothesis, questionWith } from '../testing/exercise-fixtures';
@@ -50,7 +50,7 @@ const upToStep1: ShownSolution = { frames, shownStep: 1 };
 /** The marks the solution puts on a candidate; none when it does not mark it. */
 function marksOn(solution: ShownSolution, candidate: CellDigit): CandidateMarks {
   const marks = solutionMarksOf(question, solution);
-  return marks.get(candidateKey(candidate))?.marks ?? {};
+  return marks.get(getCandidateKey(candidate))?.marks ?? {};
 }
 
 describe('exercise grid solution drawing', () => {

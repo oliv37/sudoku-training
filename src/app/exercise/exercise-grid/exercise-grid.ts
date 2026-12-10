@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { Grid } from '../../grid/grid';
-import { cellName } from '../../grid/grid-cells';
+import { getCellName } from '../../grid/grid-cells';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData } from '../exercise-model';
 import { gridDrawingOf } from './exercise-grid-drawing';
@@ -40,8 +40,8 @@ export class ExerciseGrid {
   /** Description of the grid for screen readers. */
   protected readonly label = computed(() => {
     const question = this.question();
-    const startCell = cellName(question.startCell);
-    const label = `Sudoku grid, question ${this.questionNumber()}. Green start cell ${startCell}, red zone ${question.redZone.name}.`;
+    const startCellName = getCellName(question.startCell);
+    const label = `Sudoku grid, question ${this.questionNumber()}. Green start cell ${startCellName}, red zone ${question.redZone.name}.`;
     if (this.solution() === null) {
       return label;
     }

@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { cellName } from '../../grid/grid-cells';
+import { getCellName } from '../../grid/grid-cells';
 import { ExerciseQuestionData } from '../exercise-model';
 
 /**
@@ -18,7 +18,7 @@ import { ExerciseQuestionData } from '../exercise-model';
     >
       Which candidate of
       <span class="whitespace-nowrap rounded-md border-2 border-hyp bg-hyp-bg px-1.5">{{
-        startCell()
+        startCellName()
       }}</span>
       must be eliminated to
       @if (question().redZone.kind === 'cell') {
@@ -45,5 +45,5 @@ import { ExerciseQuestionData } from '../exercise-model';
 export class ExerciseQuestion {
   readonly question = input.required<ExerciseQuestionData>();
 
-  protected readonly startCell = computed(() => cellName(this.question().startCell));
+  protected readonly startCellName = computed(() => getCellName(this.question().startCell));
 }

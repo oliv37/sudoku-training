@@ -5,7 +5,7 @@
  * moves when they are shown.
  */
 import { GridDrawing, Cell, CellDigit, DrawnCandidate, DrawnDigit } from '../../grid-model';
-import { toneColor } from '../../grid-theme';
+import { getToneColor } from '../../grid-theme';
 import { getObstacles, placeArrow } from './grid-arrows-routing';
 import { ArrowShape, ArrowsScene, BadgeShape } from './grid-arrows-scene-model';
 
@@ -28,7 +28,7 @@ export function toArrowsScene(drawing: GridDrawing): ArrowsScene {
     if (arrow === null) {
       return;
     }
-    const color = toneColor(tone);
+    const color = getToneColor(tone);
     arrows.push({ key: `arrow-${index}`, hidden, path: arrow.path, head: arrow.head, color });
     if (label === undefined) {
       return;

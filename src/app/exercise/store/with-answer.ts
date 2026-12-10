@@ -7,7 +7,7 @@ import {
   withLinkedState,
   withMethods,
 } from '@ngrx/signals';
-import { cellName } from '../../grid/grid-cells';
+import { getCellName } from '../../grid/grid-cells';
 import { candidatesOf } from '../exercise-cells';
 import { Frame } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData } from '../exercise-model';
@@ -184,6 +184,6 @@ function eliminatedDigit(question: ExerciseQuestionData, chosen: number, found: 
 }
 
 function explanationOf(question: ExerciseQuestionData, eliminated: number): string {
-  const startCell = cellName(question.startCell);
-  return `${question.contradiction}, so ${startCell} ≠ ${eliminated}.`;
+  const startCellName = getCellName(question.startCell);
+  return `${question.contradiction}, so ${startCellName} ≠ ${eliminated}.`;
 }

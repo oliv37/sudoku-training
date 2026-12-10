@@ -10,8 +10,8 @@ import {
   ZoneFill,
   ZoneOutline,
 } from '../grid-model';
-import { candidateKey, cellKey } from '../grid-cells';
-import { TONE_BACKGROUNDS, toneColor } from '../grid-theme';
+import { getCandidateKey, getCellKey } from '../grid-cells';
+import { TONE_BACKGROUNDS, getToneColor } from '../grid-theme';
 import {
   GridScene,
   CandidateCircleShape,
@@ -104,9 +104,9 @@ function getBackground(fill: ZoneFill): ZoneBackground {
 function getOutlineColor(fill: ZoneFill): string {
   switch (fill) {
     case 'green':
-      return toneColor('green');
+      return getToneColor('green');
     case 'red-hatched':
-      return toneColor('red');
+      return getToneColor('red');
   }
 }
 
@@ -125,7 +125,7 @@ export function digitShapes(digits: DrawnDigit[]): DigitShape[] {
   for (const { cell, digit } of digits) {
     const [r, c] = cell;
     const [x, centerY] = cellCenter(cell);
-    shapes.push({ key: cellKey(r, c), x, y: centerY + DIGIT_BASELINE_OFFSET, digit });
+    shapes.push({ key: getCellKey(r, c), x, y: centerY + DIGIT_BASELINE_OFFSET, digit });
   }
   return shapes;
 }
@@ -146,7 +146,7 @@ function toCandidateShape(drawnCandidate: DrawnCandidate): CandidateShape {
   const { candidate, underlined = false, greyed = false } = drawnCandidate;
   const [x, y] = candidateCenter(candidate);
   return {
-    key: candidateKey(candidate),
+    key: getCandidateKey(candidate),
     x,
     y,
     textY: y + CANDIDATE_BASELINE_OFFSET,
@@ -176,7 +176,7 @@ function toFrameShape({ framed }: DrawnCandidate, [x, y]: Point): CandidateFrame
     x: x - halfSize,
     y: y - halfSize,
     size: FRAME_SQUARE_SIZE,
-    color: toneColor(framed.tone),
+    color: getToneColor(framed.tone),
     background: TONE_BACKGROUNDS[framed.tone],
   };
 }
@@ -196,7 +196,7 @@ function toStrikeShape(
     y1: y + STRIKE_HALF_LENGTH,
     x2: x + STRIKE_HALF_LENGTH,
     y2: y - STRIKE_HALF_LENGTH,
-    color: toneColor(struck.tone),
+    color: getToneColor(struck.tone),
   };
 }
 
@@ -206,7 +206,7 @@ function toCircleShape({ circled }: DrawnCandidate): CandidateCircleShape | null
   }
   return {
     hidden: circled.hidden ?? false,
-    color: toneColor(circled.tone),
+    color: getToneColor(circled.tone),
     bold: circled.bold ?? false,
   };
 }

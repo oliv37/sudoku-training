@@ -7,7 +7,7 @@ import {
   DrawnCandidate,
   DrawnZone,
 } from '../../grid/grid-model';
-import { cellName } from '../../grid/grid-cells';
+import { getCellName } from '../../grid/grid-cells';
 import { rowCells } from '../../grid/testing/grid-fixtures';
 import { lastStep } from '../exercise-solution/exercise-solution';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
@@ -49,7 +49,7 @@ function recordedSolutionsOf(question: ExerciseQuestionData): [string, ShownSolu
 function drawingLinesOf(drawing: Required<GridDrawing>): string {
   const lines: string[] = [];
   for (const { cell, digit } of drawing.digits) {
-    lines.push(`digit ${cellName(cell)} ${digit}`);
+    lines.push(`digit ${getCellName(cell)} ${digit}`);
   }
   for (const candidate of drawing.candidates) {
     lines.push(candidateLineOf(candidate));
@@ -66,7 +66,7 @@ function drawingLinesOf(drawing: Required<GridDrawing>): string {
 /** "R1C2 3" for the candidate 3 of R1C2. */
 function candidateNameOf([r, c, digit]: CellDigit): string {
   const cell: Cell = [r, c];
-  return `${cellName(cell)} ${digit}`;
+  return `${getCellName(cell)} ${digit}`;
 }
 
 /** "candidate R1C2 3 underlined struck(red hidden) circled(blue bold)". */
@@ -98,7 +98,7 @@ function markOf(name: string, details: string[], hidden: boolean | undefined): s
 }
 
 function zoneLineOf({ cells, fill, outline }: DrawnZone): string {
-  return `zone ${fill} ${outline} ${cells.map(cellName).join(' ')}`;
+  return `zone ${fill} ${outline} ${cells.map(getCellName).join(' ')}`;
 }
 
 function arrowLineOf({ from, to, tone, label, hidden }: DrawnArrow): string {

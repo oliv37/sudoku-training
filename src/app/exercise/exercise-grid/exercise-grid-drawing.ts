@@ -10,7 +10,7 @@ import {
   DrawnZone,
   ZoneOutline,
 } from '../../grid/grid-model';
-import { candidateKey, cellKey } from '../../grid/grid-cells';
+import { getCandidateKey, getCellKey } from '../../grid/grid-cells';
 import { candidatesOf, cellValueOf } from '../exercise-cells';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData, RedZone } from '../exercise-model';
@@ -55,16 +55,16 @@ function drawnCandidatesOf(
   greyedCells: Set<string>,
   solutionMarks: Map<string, MarkedCandidate>,
 ): DrawnCandidate[] {
-  const underlinedKeys = new Set(question.underlined.map(candidateKey));
+  const underlinedKeys = new Set(question.underlined.map(getCandidateKey));
   const candidates: DrawnCandidate[] = [];
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
       if (cellValueOf(question, [r, c]) !== 0) {
         continue;
       }
-      const greyed = greyedCells.has(cellKey(r, c));
+      const greyed = greyedCells.has(getCellKey(r, c));
       for (const digit of candidatesOf(question, [r, c])) {
-        const key = candidateKey([r, c, digit]);
+        const key = getCandidateKey([r, c, digit]);
         const underlined = underlinedKeys.has(key);
         const marks = solutionMarks.get(key)?.marks ?? {};
         candidates.push({ candidate: [r, c, digit], underlined, greyed, ...marks });
