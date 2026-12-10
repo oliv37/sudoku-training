@@ -17,7 +17,7 @@ import { RoutedArrow, Curve, Obstacle } from './grid-arrows-routing-model';
 
 /** Size and weight of each kind of obstacle. */
 const DIGIT_OBSTACLE = { radius: 32, weight: 1 };
-const CIRCLE_OBSTACLE = { radius: 27, weight: 3 };
+const CIRCLED_CANDIDATE_OBSTACLE = { radius: 27, weight: 3 };
 const STRUCK_CANDIDATE_OBSTACLE = { radius: 17, weight: 1 };
 const BADGE_OBSTACLE = { radius: 28, weight: 4 };
 const CURVE_OBSTACLE = { radius: 14, weight: 1.2 };
@@ -63,7 +63,7 @@ export function getObstacles(
   }
   for (const candidate of circledCandidates) {
     const [x, y] = getCandidateCenter(candidate);
-    obstacles.push({ x, y, ...CIRCLE_OBSTACLE });
+    obstacles.push({ x, y, ...CIRCLED_CANDIDATE_OBSTACLE });
   }
   for (const candidate of struckCandidates) {
     const [x, y] = getCandidateCenter(candidate);
@@ -111,12 +111,12 @@ function chooseControlPoint(
   obstacles: Obstacle[],
 ): Point {
   let bestControl: Point = [0, 0];
-  let bestScore = Infinity;
+  let bestCost = Infinity;
   for (const ratio of BEND_RATIOS) {
     const control = getControlPoint(start, end, getBendOffset(ratio, length), direction);
-    const score = getBendScore(ratio, { start, control, end }, obstacles);
-    if (score < bestScore) {
-      bestScore = score;
+    const cost = getBendCost(ratio, { start, control, end }, obstacles);
+    if (cost < bestCost) {
+      bestCost = cost;
       bestControl = control;
     }
   }
@@ -155,16 +155,16 @@ function getControlPoint(
   ];
 }
 
-/** Lower is better: how much the bend costs, plus how obstructed the curve is along its length. */
-function getBendScore(ratio: number, curve: Curve, obstacles: Obstacle[]): number {
-  let score = Math.abs(ratio) * BEND_COST;
+/** How strong the bend is, plus how obstructed the curve is along its length. */
+function getBendCost(ratio: number, curve: Curve, obstacles: Obstacle[]): number {
+  let cost = Math.abs(ratio) * BEND_COST;
   for (let positionOnCurve = 0.12; positionOnCurve < 0.9; positionOnCurve += 0.08) {
-    score += getObstructionAt(getPointOnCurve(curve, positionOnCurve), obstacles);
+    cost += getObstructionAt(getPointOnCurve(curve, positionOnCurve), obstacles);
   }
   if (isMiddleTooCloseToEdge(curve)) {
-    score += CLOSE_TO_EDGE_COST;
+    cost += CLOSE_TO_EDGE_COST;
   }
-  return score;
+  return cost;
 }
 
 function isMiddleTooCloseToEdge(curve: Curve): boolean {
@@ -183,15 +183,15 @@ function chooseBadgePosition(
 ): Point {
   const sideShifts = length < SHORT_ARROW_LENGTH ? [BADGE_SIDE_SHIFT, -BADGE_SIDE_SHIFT] : [0];
   let bestPosition: Point = [0, 0];
-  let bestScore = Infinity;
+  let bestCost = Infinity;
   for (const positionOnCurve of BADGE_POSITIONS_ON_CURVE) {
     for (const shift of sideShifts) {
       const [x, y] = getPointOnCurve(curve, positionOnCurve);
       const position: Point = [x - directionY * shift, y + directionX * shift];
       const offCenterCost = Math.abs(positionOnCurve - 0.5) * BADGE_OFF_CENTER_COST;
-      const score = getObstructionAt(position, obstacles) + offCenterCost;
-      if (score < bestScore) {
-        bestScore = score;
+      const cost = getObstructionAt(position, obstacles) + offCenterCost;
+      if (cost < bestCost) {
+        bestCost = cost;
         bestPosition = position;
       }
     }
