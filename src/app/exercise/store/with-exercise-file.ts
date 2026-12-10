@@ -41,8 +41,9 @@ export function withExerciseFile() {
       }),
     })),
 
-    withComputed(({ _exerciseResource }) => ({
-      isLoading: computed(() => _exerciseResource.isLoading()),
+    withComputed(({ _exerciseResource, exercise }) => ({
+      /** The previous exercise is still shown while the next one loads. False on the first load. */
+      isReplacingExercise: computed(() => _exerciseResource.isLoading() && exercise() !== null),
       hasLoadError: computed(() => _exerciseResource.error() !== undefined),
     })),
 

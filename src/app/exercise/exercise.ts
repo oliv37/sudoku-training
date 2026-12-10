@@ -38,8 +38,8 @@ let nextId = 0;
   host: {
     class:
       'flex flex-col gap-4 md:landscape:grid md:landscape:h-full md:landscape:grid-cols-[auto_minmax(20rem,28rem)] md:landscape:grid-rows-[auto_auto_1fr] md:landscape:justify-center md:landscape:gap-x-10 md:landscape:gap-y-8 md:landscape:@container-size transition-opacity motion-reduce:transition-none',
-    '[class.opacity-50]': 'store.isLoading()',
-    '[inert]': 'store.isLoading()',
+    '[class.opacity-50]': 'store.isReplacingExercise()',
+    '[inert]': 'store.isReplacingExercise()',
   },
   templateUrl: './exercise.html',
 })

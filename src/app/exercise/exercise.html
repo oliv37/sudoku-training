@@ -1,5 +1,11 @@
 @if (store.hasLoadError()) {
-  <p role="alert" class="text-center text-bad">Could not load the exercise.</p>
+  <!-- Like "Loading…" below: on wide landscape screens, spans the whole CSS grid to stay centered -->
+  <p
+    role="alert"
+    class="text-center text-bad md:landscape:col-span-full md:landscape:row-span-full md:landscape:self-center"
+  >
+    Could not load the exercise.
+  </p>
 } @else if (store.question(); as question) {
   <!-- Above the sudoku grid on phones, top of the right column on wide landscape screens -->
   <app-exercise-nav
@@ -67,5 +73,9 @@
     }
   </div>
 } @else {
-  <p class="animate-delayed-appear text-center text-muted">Loading…</p>
+  <p
+    class="animate-delayed-appear text-center text-muted md:landscape:col-span-full md:landscape:row-span-full md:landscape:self-center"
+  >
+    Loading…
+  </p>
 }
