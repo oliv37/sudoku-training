@@ -3,9 +3,9 @@ import { CandidateCircle, CandidateFrame, CandidateStrike, CellDigit } from '../
 
 /** The marks the solution puts on a candidate. */
 export interface CandidateMarks {
-  struck?: CandidateStrike;
-  circled?: CandidateCircle;
-  framed?: CandidateFrame;
+  strike?: CandidateStrike;
+  circle?: CandidateCircle;
+  frame?: CandidateFrame;
 }
 
 /** A candidate marked by the solution, with its marks. */

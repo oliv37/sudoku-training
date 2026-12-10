@@ -4,7 +4,7 @@
  */
 import { Cell, Tone } from '../../grid/grid-model';
 import { getCellKey } from '../../grid/grid-cells/grid-cells-utils';
-import { getToneColor } from '../../grid/grid-theme';
+import { TONE_COLORS } from '../../grid/grid-theme';
 import { candidatesOf } from '../exercise-cells';
 import { ExerciseQuestionData } from '../exercise-model';
 import { Frame, Unit } from './exercise-solution-model';
@@ -56,7 +56,7 @@ export function solutionSteps(frames: Frame[]): { step: number; color: string }[
   const steps: { step: number; color: string }[] = [];
   frames.forEach((frame, index) => {
     if (frame.kind === 'forced') {
-      steps.push({ step: index, color: getToneColor(branchTone(branches[index])) });
+      steps.push({ step: index, color: TONE_COLORS[branchTone(branches[index])] });
     }
   });
   return steps;

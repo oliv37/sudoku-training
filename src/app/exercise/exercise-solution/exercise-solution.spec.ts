@@ -1,5 +1,5 @@
 import { Cell } from '../../grid/grid-model';
-import { getToneColor } from '../../grid/grid-theme';
+import { TONE_COLORS } from '../../grid/grid-theme';
 import {
   contradiction,
   forced,
@@ -60,8 +60,8 @@ describe('exercise solution', () => {
     });
 
     it('numbers the steps with the color of their branch', () => {
-      const firstBranch = getToneColor('blue');
-      const secondBranch = getToneColor('violet');
+      const firstBranch = TONE_COLORS.blue;
+      const secondBranch = TONE_COLORS.violet;
       expect(solutionSteps(frames)).toEqual([
         { step: 1, color: firstBranch },
         { step: 2, color: firstBranch },

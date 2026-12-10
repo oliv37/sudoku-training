@@ -1,5 +1,5 @@
 import { GridDrawing, DrawnArrow } from '../../grid-model';
-import { getToneColor } from '../../grid-theme';
+import { TONE_COLORS } from '../../grid-theme';
 import { toArrowsScene } from './grid-arrows-scene-utils';
 
 /** A drawing with only these arrows (no digit, no candidate in the way). */
@@ -16,8 +16,8 @@ describe('grid arrows scene', () => {
       ]),
     );
     expect(arrows.map(({ key, hidden, color }) => ({ key, hidden, color }))).toEqual([
-      { key: 'arrow-0', hidden: true, color: getToneColor('blue') },
-      { key: 'arrow-1', hidden: false, color: getToneColor('orange') },
+      { key: 'arrow-0', hidden: true, color: TONE_COLORS.blue },
+      { key: 'arrow-1', hidden: false, color: TONE_COLORS.orange },
     ]);
   });
 
@@ -30,7 +30,7 @@ describe('grid arrows scene', () => {
       key: 'badge-0',
       hidden: false,
       label: '3',
-      color: getToneColor('blue'),
+      color: TONE_COLORS.blue,
     });
     expect(badges[0].textY - badges[0].y).toBe(6);
   });
@@ -55,7 +55,7 @@ describe('grid arrows scene', () => {
     // The 9 of R5C4 sits next to the gentlest bend, the one taken when nothing is in the way.
     const withObstacle = toArrowsScene({
       ...createDrawingWithArrows([arrow]),
-      candidates: [{ candidate: [4, 3, 9], circled: { tone: 'green' } }],
+      candidates: [{ candidate: [4, 3, 9], circle: { tone: 'green' } }],
     });
     expect(withObstacle.arrows[0].curvePath).not.toBe(alone.arrows[0].curvePath);
   });
@@ -64,11 +64,11 @@ describe('grid arrows scene', () => {
     const arrow: DrawnArrow = { from: [4, 1, 5], to: [4, 6, 5], tone: 'blue' };
     const visibleCircle = toArrowsScene({
       ...createDrawingWithArrows([arrow]),
-      candidates: [{ candidate: [4, 3, 9], circled: { tone: 'green' } }],
+      candidates: [{ candidate: [4, 3, 9], circle: { tone: 'green' } }],
     });
     const hiddenCircle = toArrowsScene({
       ...createDrawingWithArrows([arrow]),
-      candidates: [{ candidate: [4, 3, 9], circled: { tone: 'green', hidden: true } }],
+      candidates: [{ candidate: [4, 3, 9], circle: { tone: 'green', hidden: true } }],
     });
     expect(hiddenCircle.arrows[0].curvePath).toBe(visibleCircle.arrows[0].curvePath);
   });

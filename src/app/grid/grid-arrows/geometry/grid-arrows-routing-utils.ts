@@ -13,7 +13,7 @@ import {
   getCellCenter,
 } from '../../geometry/grid-coordinates-utils';
 import { Point } from '../../geometry/grid-coordinates-model';
-import { RoutedArrow, Curve, Obstacle } from './grid-arrows-routing-model';
+import { RoutedArrow, Curve, Direction, Obstacle } from './grid-arrows-routing-model';
 
 /** Size and weight of each kind of obstacle. */
 const DIGIT_OBSTACLE = { radius: 32, weight: 1 };
@@ -90,7 +90,7 @@ export function placeArrow(
     return null;
   }
   // Unit vector from `from` to `to`.
-  const direction: Point = [deltaX / length, deltaY / length];
+  const direction: Direction = [deltaX / length, deltaY / length];
   const [directionX, directionY] = direction;
   const start: Point = [fromX + directionX * START_GAP, fromY + directionY * START_GAP];
   const end: Point = [toX - directionX * END_GAP, toY - directionY * END_GAP];
@@ -99,7 +99,7 @@ export function placeArrow(
   const curve: Curve = { start, control, end };
   const badgePosition = chooseBadgePosition(curve, length, direction, obstacles);
   addArrowToObstacles(curve, badgePosition, obstacles);
-  return { curvePath: toCurvePath(curve), headPath: toArrowHeadPath(curve), badgePosition };
+  return { curvePath: toCurvePath(curve), headPath: toHeadPath(curve), badgePosition };
 }
 
 /** Tries every bend of `BEND_RATIOS` and keeps the one whose curve is the least obstructed. */
@@ -107,14 +107,14 @@ function chooseControlPoint(
   start: Point,
   end: Point,
   length: number,
-  direction: Point,
+  direction: Direction,
   obstacles: Obstacle[],
 ): Point {
   let bestControl: Point = [0, 0];
   let bestCost = Infinity;
   for (const ratio of BEND_RATIOS) {
     const control = getControlPoint(start, end, getBendOffset(ratio, length), direction);
-    const cost = getBendCost(ratio, { start, control, end }, obstacles);
+    const cost = getCurveCost(ratio, { start, control, end }, obstacles);
     if (cost < bestCost) {
       bestCost = cost;
       bestControl = control;
@@ -147,7 +147,7 @@ function getControlPoint(
   start: Point,
   end: Point,
   offset: number,
-  [directionX, directionY]: Point,
+  [directionX, directionY]: Direction,
 ): Point {
   return [
     (start[0] + end[0]) / 2 - directionY * offset,
@@ -156,7 +156,7 @@ function getControlPoint(
 }
 
 /** How strong the bend is, plus how obstructed the curve is along its length. */
-function getBendCost(ratio: number, curve: Curve, obstacles: Obstacle[]): number {
+function getCurveCost(ratio: number, curve: Curve, obstacles: Obstacle[]): number {
   let cost = Math.abs(ratio) * BEND_COST;
   for (let positionOnCurve = 0.12; positionOnCurve < 0.9; positionOnCurve += 0.08) {
     cost += getObstructionAt(getPointOnCurve(curve, positionOnCurve), obstacles);
@@ -178,7 +178,7 @@ function isMiddleTooCloseToEdge(curve: Curve): boolean {
 function chooseBadgePosition(
   curve: Curve,
   length: number,
-  [directionX, directionY]: Point,
+  [directionX, directionY]: Direction,
   obstacles: Obstacle[],
 ): Point {
   const sideShifts = length < SHORT_ARROW_LENGTH ? [BADGE_SIDE_SHIFT, -BADGE_SIDE_SHIFT] : [0];
@@ -241,7 +241,7 @@ function toCurvePath({ start, control, end }: Curve): string {
 }
 
 /** SVG path of the head: a triangle at the end of the curve, pointing along it. */
-function toArrowHeadPath({ control, end }: Curve): string {
+function toHeadPath({ control, end }: Curve): string {
   const tangentX = end[0] - control[0];
   const tangentY = end[1] - control[1];
   // `|| 1` avoids a division by zero when the control point is on the end.

@@ -87,7 +87,7 @@ function addCircles(marks: Map<string, MarkedCandidate>, solution: ShownSolution
     const isHypothesis = frame.kind === 'hypothesis';
     const tone = isHypothesis ? 'green' : branchTone(branches[index]);
     const hidden = isNotShownYet(index, solution);
-    marksOf(marks, frame.placement).circled = { tone, bold: isHypothesis, hidden };
+    marksOf(marks, frame.placement).circle = { tone, bold: isHypothesis, hidden };
   });
 }
 
@@ -99,8 +99,8 @@ function addStrikes(marks: Map<string, MarkedCandidate>, solution: ShownSolution
     }
     for (const candidate of frame.eliminations) {
       const candidateMarks = marksOf(marks, candidate);
-      if (candidateMarks.struck === undefined) {
-        candidateMarks.struck = { tone: 'red', hidden: isNotShownYet(index, solution) };
+      if (candidateMarks.strike === undefined) {
+        candidateMarks.strike = { tone: 'red', hidden: isNotShownYet(index, solution) };
       }
     }
   });
@@ -118,14 +118,14 @@ function addLastCandidateFrames(
   const hidden = isNotShownYet(lastStep(solution.frames), solution);
   for (const { candidate, marks: candidateMarks } of marks.values()) {
     if (isStruckOnly(candidateMarks) && isLastCandidateOfRedZone(candidate, redZone)) {
-      candidateMarks.framed = { tone: 'red', hidden };
+      candidateMarks.frame = { tone: 'red', hidden };
     }
   }
 }
 
 /** Struck by the chain, but not placed by it. */
-function isStruckOnly({ struck, circled }: CandidateMarks): boolean {
-  return struck !== undefined && circled === undefined;
+function isStruckOnly({ strike, circle }: CandidateMarks): boolean {
+  return strike !== undefined && circle === undefined;
 }
 
 /** Whether a candidate is one of those that disappear from the red zone. */

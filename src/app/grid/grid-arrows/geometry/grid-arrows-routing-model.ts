@@ -1,6 +1,9 @@
 /** Types of the arrow routing (grid-arrows-routing-utils.ts). */
 import { Point } from '../../geometry/grid-coordinates-model';
 
+/** Which way an arrow goes: [1, 0] = to the right, [0, 1] = down. */
+export type Direction = [number, number];
+
 /** Something an arrow or a badge should not cross: a disc, heavier when it matters more. */
 export interface Obstacle {
   x: number;

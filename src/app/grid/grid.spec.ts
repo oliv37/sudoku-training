@@ -18,14 +18,14 @@ const fullDrawing: GridDrawing = {
     { candidate: [0, 1, 1] },
     { candidate: [0, 1, 2], underlined: true },
     { candidate: [0, 2, 3], greyed: true, underlined: true },
-    { candidate: [0, 2, 4], greyed: true, struck: { tone: 'red' } },
-    { candidate: [1, 0, 5], struck: { tone: 'red' } },
-    { candidate: [1, 0, 6], struck: { tone: 'red', hidden: true } },
-    { candidate: [1, 1, 7], circled: { tone: 'green', bold: true } },
-    { candidate: [1, 1, 8], circled: { tone: 'blue' }, struck: { tone: 'red' } },
-    { candidate: [1, 2, 9], circled: { tone: 'violet', hidden: true } },
-    { candidate: [3, 8, 1], struck: { tone: 'red' }, framed: { tone: 'red' } },
-    { candidate: [3, 8, 2], framed: { tone: 'green', hidden: true } },
+    { candidate: [0, 2, 4], greyed: true, strike: { tone: 'red' } },
+    { candidate: [1, 0, 5], strike: { tone: 'red' } },
+    { candidate: [1, 0, 6], strike: { tone: 'red', hidden: true } },
+    { candidate: [1, 1, 7], circle: { tone: 'green', bold: true } },
+    { candidate: [1, 1, 8], circle: { tone: 'blue' }, strike: { tone: 'red' } },
+    { candidate: [1, 2, 9], circle: { tone: 'violet', hidden: true } },
+    { candidate: [3, 8, 1], strike: { tone: 'red' }, frame: { tone: 'red' } },
+    { candidate: [3, 8, 2], frame: { tone: 'green', hidden: true } },
   ],
   zones: [
     { cells: getRowCells(3), fill: 'red-hatched', outline: 'dashed' },
@@ -51,10 +51,10 @@ async function renderSvg(drawing: GridDrawing): Promise<SVGSVGElement> {
 }
 
 /** One line per element, in DOM order, indented by depth: tag, sorted attributes, text. */
-function toMarkup(element: Element, depth = 0): string[] {
+function toMarkupLines(element: Element, depth = 0): string[] {
   const lines = [`${'  '.repeat(depth)}${toElementLine(element)}`];
   for (const child of element.children) {
-    lines.push(...toMarkup(child, depth + 1));
+    lines.push(...toMarkupLines(child, depth + 1));
   }
   return lines;
 }
@@ -88,11 +88,11 @@ function removeGeneratedId(value: string): string {
 describe('grid', () => {
   it('renders every kind of element as before', async () => {
     const svg = await renderSvg(fullDrawing);
-    expect(toMarkup(svg).join('\n')).toMatchSnapshot();
+    expect(toMarkupLines(svg).join('\n')).toMatchSnapshot();
   });
 
   it('renders an empty drawing as the grid alone', async () => {
     const svg = await renderSvg({ digits: [], candidates: [], zones: [], arrows: [] });
-    expect(toMarkup(svg).join('\n')).toMatchSnapshot();
+    expect(toMarkupLines(svg).join('\n')).toMatchSnapshot();
   });
 });

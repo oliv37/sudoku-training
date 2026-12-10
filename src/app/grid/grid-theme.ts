@@ -32,13 +32,8 @@ export const TONE_COLORS: Record<Tone, string> = {
   teal: '#0f9aa0',
 };
 
-/** Color of a named tone of a `GridDrawing`. */
-export function getToneColor(tone: Tone): string {
-  return TONE_COLORS[tone];
-}
-
 /** Light background color of the tones that have one, under a framed candidate for instance. */
-export const TONE_BACKGROUNDS: Record<BackgroundTone, string> = {
+export const TONE_BACKGROUND_COLORS: Record<BackgroundTone, string> = {
   green: '#d2f2df',
   red: '#fbd8d3',
 };

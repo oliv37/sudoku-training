@@ -79,17 +79,17 @@ describe('exercise grid solution drawing', () => {
     });
 
     it('circle the hypothesis in bold green and each forced placement in the tone of its branch', () => {
-      expect(marksOn(wholeSolution, [0, 0, 5]).circled).toEqual({
+      expect(marksOn(wholeSolution, [0, 0, 5]).circle).toEqual({
         tone: 'green',
         bold: true,
         hidden: false,
       });
-      expect(marksOn(wholeSolution, [0, 1, 3]).circled).toEqual({
+      expect(marksOn(wholeSolution, [0, 1, 3]).circle).toEqual({
         tone: 'blue',
         bold: false,
         hidden: false,
       });
-      expect(marksOn(wholeSolution, [1, 0, 7]).circled).toEqual({
+      expect(marksOn(wholeSolution, [1, 0, 7]).circle).toEqual({
         tone: 'violet',
         bold: false,
         hidden: false,
@@ -97,20 +97,20 @@ describe('exercise grid solution drawing', () => {
     });
 
     it('strike each eliminated candidate in red', () => {
-      expect(marksOn(wholeSolution, [0, 0, 1]).struck).toEqual({ tone: 'red', hidden: false });
-      expect(marksOn(wholeSolution, [0, 1, 7]).struck).toEqual({ tone: 'red', hidden: false });
-      expect(marksOn(wholeSolution, [0, 8, 7]).struck).toEqual({ tone: 'red', hidden: false });
+      expect(marksOn(wholeSolution, [0, 0, 1]).strike).toEqual({ tone: 'red', hidden: false });
+      expect(marksOn(wholeSolution, [0, 1, 7]).strike).toEqual({ tone: 'red', hidden: false });
+      expect(marksOn(wholeSolution, [0, 8, 7]).strike).toEqual({ tone: 'red', hidden: false });
     });
 
     it('keep the strike of a circled candidate (the grid draws only its circle)', () => {
       const hypothesisMarks = marksOn(wholeSolution, [0, 0, 5]);
-      expect(hypothesisMarks.struck).toEqual({ tone: 'red', hidden: false });
-      expect(hypothesisMarks.circled).toBeDefined();
+      expect(hypothesisMarks.strike).toEqual({ tone: 'red', hidden: false });
+      expect(hypothesisMarks.circle).toBeDefined();
     });
 
     it('frame in red every struck candidate of a red cell', () => {
       for (const digit of [3, 5, 7]) {
-        expect(marksOn(wholeSolution, [0, 8, digit]).framed).toEqual({
+        expect(marksOn(wholeSolution, [0, 8, digit]).frame).toEqual({
           tone: 'red',
           hidden: false,
         });
@@ -127,7 +127,7 @@ describe('exercise grid solution drawing', () => {
       const unitQuestion = questionWith({ candidates, redZone: firstRowWithout3 });
       const framed: CellDigit[] = [];
       for (const { candidate, marks } of solutionMarksOf(unitQuestion, wholeSolution).values()) {
-        if (marks.framed !== undefined) {
+        if (marks.frame !== undefined) {
           framed.push(candidate);
         }
       }
@@ -137,13 +137,13 @@ describe('exercise grid solution drawing', () => {
 
     it('hide, until their step is shown, the marks of the later steps', () => {
       // Step 1 is shown: the 3 of R1C2 and the 7 it strikes in R1C2.
-      expect(marksOn(upToStep1, [0, 1, 3]).circled?.hidden).toBe(false);
-      expect(marksOn(upToStep1, [0, 1, 7]).struck?.hidden).toBe(false);
+      expect(marksOn(upToStep1, [0, 1, 3]).circle?.hidden).toBe(false);
+      expect(marksOn(upToStep1, [0, 1, 7]).strike?.hidden).toBe(false);
       // Step 2 is not: the 7 of R2C1 and the 7 it strikes first in R1C9.
-      expect(marksOn(upToStep1, [1, 0, 7]).circled?.hidden).toBe(true);
-      expect(marksOn(upToStep1, [0, 8, 7]).struck?.hidden).toBe(true);
+      expect(marksOn(upToStep1, [1, 0, 7]).circle?.hidden).toBe(true);
+      expect(marksOn(upToStep1, [0, 8, 7]).strike?.hidden).toBe(true);
       // The last candidates of the red zone come with the last step.
-      expect(marksOn(upToStep1, [0, 8, 3]).framed?.hidden).toBe(true);
+      expect(marksOn(upToStep1, [0, 8, 3]).frame?.hidden).toBe(true);
     });
   });
 

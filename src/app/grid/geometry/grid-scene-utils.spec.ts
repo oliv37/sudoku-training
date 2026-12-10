@@ -1,5 +1,5 @@
 import { DrawnZone } from '../grid-model';
-import { TONE_BACKGROUNDS, getToneColor } from '../grid-theme';
+import { TONE_BACKGROUND_COLORS, TONE_COLORS } from '../grid-theme';
 import { getRowCells } from '../testing/grid-fixtures';
 import { toCandidateShapes, getLineShapes, toDigitShapes, toZoneShapes } from './grid-scene-utils';
 
@@ -84,16 +84,16 @@ describe('grid scene', () => {
 
     it('circle a candidate in the color of its tone, bold or not, hidden or not', () => {
       const [bold, hidden] = toCandidateShapes([
-        { candidate: [0, 0, 5], circled: { tone: 'green', bold: true } },
-        { candidate: [0, 1, 3], circled: { tone: 'blue', hidden: true } },
+        { candidate: [0, 0, 5], circle: { tone: 'green', bold: true } },
+        { candidate: [0, 1, 3], circle: { tone: 'blue', hidden: true } },
       ]);
-      expect(bold.circle).toEqual({ hidden: false, color: getToneColor('green'), bold: true });
-      expect(hidden.circle).toEqual({ hidden: true, color: getToneColor('blue'), bold: false });
+      expect(bold.circle).toEqual({ hidden: false, color: TONE_COLORS.green, bold: true });
+      expect(hidden.circle).toEqual({ hidden: true, color: TONE_COLORS.blue, bold: false });
     });
 
     it('strike a candidate with a diagonal, 9 from its centre on each side, in the color of its tone', () => {
       const [struck] = toCandidateShapes([
-        { candidate: [0, 0, 1], struck: { tone: 'red', hidden: true } },
+        { candidate: [0, 0, 1], strike: { tone: 'red', hidden: true } },
       ]);
       expect(struck.strike).toEqual({
         hidden: true,
@@ -101,27 +101,27 @@ describe('grid scene', () => {
         y1: 30,
         x2: 29,
         y2: 12,
-        color: getToneColor('red'),
+        color: TONE_COLORS.red,
       });
     });
 
     it('never strike a circled candidate', () => {
       const [circled] = toCandidateShapes([
-        { candidate: [0, 0, 5], struck: { tone: 'red' }, circled: { tone: 'green' } },
+        { candidate: [0, 0, 5], strike: { tone: 'red' }, circle: { tone: 'green' } },
       ]);
       expect(circled.strike).toBeNull();
       expect(circled.circle).not.toBeNull();
     });
 
     it('frame a candidate with a 28-unit square centred on it, over a light background', () => {
-      const [framed] = toCandidateShapes([{ candidate: [0, 8, 5], framed: { tone: 'red' } }]);
+      const [framed] = toCandidateShapes([{ candidate: [0, 8, 5], frame: { tone: 'red' } }]);
       expect(framed.frame).toEqual({
         hidden: false,
         x: 802,
         y: 34,
         size: 28,
-        color: getToneColor('red'),
-        backgroundColor: TONE_BACKGROUNDS.red,
+        color: TONE_COLORS.red,
+        backgroundColor: TONE_BACKGROUND_COLORS.red,
       });
     });
   });
@@ -136,9 +136,9 @@ describe('grid scene', () => {
       expect(zone).toEqual({
         key: 'zone-0',
         backgroundRect: { x: 192, y: 96, width: 96, height: 96 },
-        background: { kind: 'color', color: TONE_BACKGROUNDS.green },
+        background: { kind: 'color', color: TONE_BACKGROUND_COLORS.green },
         outlineRect: { x: 196, y: 100, width: 88, height: 88 },
-        outlineColor: getToneColor('green'),
+        outlineColor: TONE_COLORS.green,
         outlineWidth: 5,
         outlineDashes: null,
       });
@@ -153,7 +153,7 @@ describe('grid scene', () => {
         backgroundRect: { x: 0, y: 288, width: 864, height: 96 },
         background: { kind: 'hatch' },
         outlineRect: { x: 3, y: 291, width: 858, height: 90 },
-        outlineColor: getToneColor('red'),
+        outlineColor: TONE_COLORS.red,
         outlineWidth: 4,
         outlineDashes: '12 7',
       });
@@ -166,8 +166,8 @@ describe('grid scene', () => {
       ];
       const shapes = toZoneShapes(zones);
       expect(shapes.map(({ key, outlineColor }) => [key, outlineColor])).toEqual([
-        ['zone-0', getToneColor('red')],
-        ['zone-1', getToneColor('green')],
+        ['zone-0', TONE_COLORS.red],
+        ['zone-1', TONE_COLORS.green],
       ]);
     });
   });

@@ -11,7 +11,7 @@ import {
   ZoneOutline,
 } from '../grid-model';
 import { getCandidateKey, getCellKey } from '../grid-cells/grid-cells-utils';
-import { TONE_BACKGROUNDS, getToneColor } from '../grid-theme';
+import { TONE_BACKGROUND_COLORS, TONE_COLORS } from '../grid-theme';
 import {
   GridScene,
   CandidateCircleShape,
@@ -100,7 +100,7 @@ export function toZoneShapes(zones: DrawnZone[]): ZoneShape[] {
 function getZoneBackground(fill: ZoneFill): ZoneBackground {
   switch (fill) {
     case 'green':
-      return { kind: 'color', color: TONE_BACKGROUNDS.green };
+      return { kind: 'color', color: TONE_BACKGROUND_COLORS.green };
     case 'red-hatched':
       return { kind: 'hatch' };
   }
@@ -110,9 +110,9 @@ function getZoneBackground(fill: ZoneFill): ZoneBackground {
 function getZoneOutlineColor(fill: ZoneFill): string {
   switch (fill) {
     case 'green':
-      return getToneColor('green');
+      return TONE_COLORS.green;
     case 'red-hatched':
-      return getToneColor('red');
+      return TONE_COLORS.red;
   }
 }
 
@@ -172,49 +172,49 @@ function toCandidateShape(drawnCandidate: DrawnCandidate): CandidateShape {
 
 /** `[x, y]`: the centre of the candidate. */
 function toCandidateFrameShape(
-  { framed }: DrawnCandidate,
+  { frame }: DrawnCandidate,
   [x, y]: Point,
 ): CandidateFrameShape | null {
-  if (framed === undefined) {
+  if (frame === undefined) {
     return null;
   }
   const halfSize = FRAME_SQUARE_SIZE / 2;
   return {
-    hidden: framed.hidden ?? false,
+    hidden: frame.hidden ?? false,
     x: x - halfSize,
     y: y - halfSize,
     size: FRAME_SQUARE_SIZE,
-    color: getToneColor(framed.tone),
-    backgroundColor: TONE_BACKGROUNDS[framed.tone],
+    color: TONE_COLORS[frame.tone],
+    backgroundColor: TONE_BACKGROUND_COLORS[frame.tone],
   };
 }
 
 /** `[x, y]`: the centre of the candidate. */
 function toCandidateStrikeShape(
-  { struck, circled }: DrawnCandidate,
+  { strike, circle }: DrawnCandidate,
   [x, y]: Point,
 ): CandidateStrikeShape | null {
   // As in the reference renderer, a circled candidate is never drawn struck.
-  if (struck === undefined || circled !== undefined) {
+  if (strike === undefined || circle !== undefined) {
     return null;
   }
   return {
-    hidden: struck.hidden ?? false,
+    hidden: strike.hidden ?? false,
     x1: x - STRIKE_HALF_LENGTH,
     y1: y + STRIKE_HALF_LENGTH,
     x2: x + STRIKE_HALF_LENGTH,
     y2: y - STRIKE_HALF_LENGTH,
-    color: getToneColor(struck.tone),
+    color: TONE_COLORS[strike.tone],
   };
 }
 
-function toCandidateCircleShape({ circled }: DrawnCandidate): CandidateCircleShape | null {
-  if (circled === undefined) {
+function toCandidateCircleShape({ circle }: DrawnCandidate): CandidateCircleShape | null {
+  if (circle === undefined) {
     return null;
   }
   return {
-    hidden: circled.hidden ?? false,
-    color: getToneColor(circled.tone),
-    bold: circled.bold ?? false,
+    hidden: circle.hidden ?? false,
+    color: TONE_COLORS[circle.tone],
+    bold: circle.bold ?? false,
   };
 }

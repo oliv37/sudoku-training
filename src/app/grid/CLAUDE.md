@@ -20,5 +20,5 @@ Generic SVG grid: it draws a `GridDrawing` and knows nothing about exercises, so
 
 ## Colors and tests
 
-- Colors: `THEME` and the named tones `TONE_COLORS` / `TONE_BACKGROUNDS` in `grid-theme.ts`, not the Tailwind tokens.
+- Colors: `THEME` and the named tones `TONE_COLORS` / `TONE_BACKGROUND_COLORS` in `grid-theme.ts`, not the Tailwind tokens.
 - `grid.spec.ts` snapshots the SVG of a drawing that uses every kind of element (DOM order, so painting order too). Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.

@@ -78,15 +78,15 @@ function candidateLineOf(drawn: DrawnCandidate): string {
   if (drawn.greyed === true) {
     parts.push('greyed');
   }
-  if (drawn.struck !== undefined) {
-    parts.push(markOf('struck', [drawn.struck.tone], drawn.struck.hidden));
+  if (drawn.strike !== undefined) {
+    parts.push(markOf('struck', [drawn.strike.tone], drawn.strike.hidden));
   }
-  if (drawn.circled !== undefined) {
-    const bold = drawn.circled.bold === true ? ['bold'] : [];
-    parts.push(markOf('circled', [drawn.circled.tone, ...bold], drawn.circled.hidden));
+  if (drawn.circle !== undefined) {
+    const bold = drawn.circle.bold === true ? ['bold'] : [];
+    parts.push(markOf('circled', [drawn.circle.tone, ...bold], drawn.circle.hidden));
   }
-  if (drawn.framed !== undefined) {
-    parts.push(markOf('framed', [drawn.framed.tone], drawn.framed.hidden));
+  if (drawn.frame !== undefined) {
+    parts.push(markOf('framed', [drawn.frame.tone], drawn.frame.hidden));
   }
   return parts.join(' ');
 }

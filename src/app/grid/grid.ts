@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { GRID_SIZE, VIEW_BOX } from './geometry/grid-coordinates-utils';
 import { toGridScene } from './geometry/grid-scene-utils';
-import { THEME, TONE_BACKGROUNDS, getToneColor } from './grid-theme';
+import { THEME, TONE_BACKGROUND_COLORS, TONE_COLORS } from './grid-theme';
 import { GridDrawing } from './grid-model';
 import { toArrowsScene } from './grid-arrows/geometry/grid-arrows-scene-utils';
 import { GridLines } from './grid-lines/grid-lines';
@@ -11,7 +11,7 @@ import { GridDigits } from './grid-digits/grid-digits';
 import { GridCandidates } from './grid-candidates/grid-candidates';
 import { GridArrows } from './grid-arrows/grid-arrows';
 
-let nextId = 0;
+let nextHatchId = 0;
 
 /**
  * Declarative SVG rendering of a sudoku grid: lines, zones, digits, candidates and their marks,
@@ -39,11 +39,11 @@ export class Grid {
   protected readonly theme = THEME;
   protected readonly viewBox = VIEW_BOX;
   protected readonly gridSize = GRID_SIZE;
-  protected readonly hatchId = `hatch-${nextId++}`;
+  protected readonly hatchId = `hatch-${nextHatchId++}`;
   protected readonly hatchUrl = `url(#${this.hatchId})`;
   /** The hatch pattern of the 'red-hatched' zones. */
-  protected readonly hatchBackgroundColor = TONE_BACKGROUNDS.red;
-  protected readonly hatchLineColor = getToneColor('red');
+  protected readonly hatchBackgroundColor = TONE_BACKGROUND_COLORS.red;
+  protected readonly hatchLineColor = TONE_COLORS.red;
 
   /** Lines, zones, digits, and candidates with their marks. */
   protected readonly gridScene = computed(() => toGridScene(this.drawing()));

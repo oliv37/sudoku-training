@@ -5,7 +5,7 @@
  * moves when they are shown.
  */
 import { GridDrawing, Cell, CellDigit, DrawnCandidate, DrawnDigit } from '../../grid-model';
-import { getToneColor } from '../../grid-theme';
+import { TONE_COLORS } from '../../grid-theme';
 import { getObstacles, placeArrow } from './grid-arrows-routing-utils';
 import { ArrowShape, ArrowsScene, BadgeShape } from './grid-arrows-scene-model';
 
@@ -28,7 +28,7 @@ export function toArrowsScene(drawing: GridDrawing): ArrowsScene {
     if (arrow === null) {
       return;
     }
-    const color = getToneColor(tone);
+    const color = TONE_COLORS[tone];
     arrows.push({
       key: `arrow-${index}`,
       hidden,
@@ -58,12 +58,10 @@ function getDigitCells(digits: DrawnDigit[]): Cell[] {
 }
 
 function getCircledCandidates(candidates: DrawnCandidate[]): CellDigit[] {
-  return candidates
-    .filter(({ circled }) => circled !== undefined)
-    .map(({ candidate }) => candidate);
+  return candidates.filter(({ circle }) => circle !== undefined).map(({ candidate }) => candidate);
 }
 
 /** Every struck candidate, circled ones included: their strike is not drawn, but still in the way. */
 function getStruckCandidates(candidates: DrawnCandidate[]): CellDigit[] {
-  return candidates.filter(({ struck }) => struck !== undefined).map(({ candidate }) => candidate);
+  return candidates.filter(({ strike }) => strike !== undefined).map(({ candidate }) => candidate);
 }

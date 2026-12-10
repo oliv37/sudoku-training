@@ -12,7 +12,7 @@ export type CellDigit = [number, number, number];
 /** Named colors of the grid: each has its color in `TONE_COLORS` (grid-theme.ts). */
 export type Tone = 'green' | 'red' | 'blue' | 'violet' | 'orange' | 'teal';
 
-/** Tones that also have a light background color (`TONE_BACKGROUNDS` in grid-theme.ts). */
+/** Tones that also have a light background color (`TONE_BACKGROUND_COLORS` in grid-theme.ts). */
 export type BackgroundTone = 'green' | 'red';
 
 /** Everything the grid draws. */
@@ -43,10 +43,10 @@ export interface DrawnCandidate {
   underlined?: boolean;
   /** Drawn in grey, with its marks (e.g. a cell that does not matter right now). */
   greyed?: boolean;
-  struck?: CandidateStrike;
+  strike?: CandidateStrike;
   /** A circled candidate is never drawn struck, even when it has a strike. */
-  circled?: CandidateCircle;
-  framed?: CandidateFrame;
+  circle?: CandidateCircle;
+  frame?: CandidateFrame;
 }
 
 /** Diagonal line across the candidate (grey and thinner on a greyed candidate). */

@@ -2,7 +2,7 @@
 
 ## Single source
 
-The green and red exist as Tailwind tokens (`src/styles.css`) and in `TONE_COLORS` (`grid/grid-theme.ts`); the numbered step dots get the grid's hex colors (`getToneColor`).
+The green and red exist as Tailwind tokens (`src/styles.css`) and in `TONE_COLORS` (`grid/grid-theme.ts`); the numbered step dots get the grid's hex colors (`TONE_COLORS`).
 
 Goal: one source, the `@theme` tokens of `src/styles.css` (adding the grid's own colors there). Options:
 
