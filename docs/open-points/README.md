@@ -9,7 +9,7 @@ Undecided questions and known gaps. One short entry each; a point that needs mor
 
 ## To do
 
-- Naming and comments refactor of the existing code, to follow `.claude/rules/code-readability.md`: rename the `xxxOf` functions (`gridDrawingOf`, `solutionMarksOf`, …; done in `src/app/grid/` and in the exercise files outside `exercise-grid/`) with a verb (`get…`, `find…`, `to…`), and remove the comments that add nothing. In `exercise-grid-drawing-utils.spec.ts`, also rename the mark labels `struck` / `circled` / `framed` to `strike` / `circle` / `frame`, like the `DrawnCandidate` properties; the snapshot diff must show only these words.
+- Naming and comments refactor of the existing code, to follow `.claude/rules/code-readability.md`: remove the comments that add nothing. In `exercise-grid-drawing-utils.spec.ts`, also rename the mark labels `struck` / `circled` / `framed` to `strike` / `circle` / `frame`, like the `DrawnCandidate` properties; the snapshot diff must show only these words.
 
 ## Not verified
 

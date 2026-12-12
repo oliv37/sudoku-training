@@ -16,28 +16,28 @@ import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData, RedZone } from '../exercise-model';
 import { MarkedCandidate } from './exercise-grid-solution-drawing-model';
 import {
-  greyedCellsOf,
-  solutionArrowsOf,
-  solutionMarksOf,
+  getGreyedCells,
+  getSolutionArrows,
+  getSolutionMarks,
 } from './exercise-grid-solution-drawing-utils';
 
 /** `solution`: the solution shown on the grid and its step reached; null before the user answers. */
-export function gridDrawingOf(
+export function getGridDrawing(
   question: ExerciseQuestionData,
   solution: ShownSolution | null,
 ): Required<GridDrawing> {
-  const greyedCells = greyedCellsOf(question, solution);
-  const solutionMarks = solutionMarksOf(question, solution);
+  const greyedCells = getGreyedCells(question, solution);
+  const solutionMarks = getSolutionMarks(question, solution);
   return {
-    digits: digitsOf(question),
-    candidates: drawnCandidatesOf(question, greyedCells, solutionMarks),
-    zones: zonesOf(question),
-    arrows: solutionArrowsOf(solution),
+    digits: getDrawnDigits(question),
+    candidates: getDrawnCandidates(question, greyedCells, solutionMarks),
+    zones: getDrawnZones(question),
+    arrows: getSolutionArrows(solution),
   };
 }
 
 /** Placed digits, row by row. */
-function digitsOf(question: ExerciseQuestionData): DrawnDigit[] {
+function getDrawnDigits(question: ExerciseQuestionData): DrawnDigit[] {
   const digits: DrawnDigit[] = [];
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
@@ -54,7 +54,7 @@ function digitsOf(question: ExerciseQuestionData): DrawnDigit[] {
  * Candidates of the empty cells, row by row, underlined when listed in `underlined`, greyed and
  * marked as the solution says. Row by row is also the order in which the arrows avoid the marks.
  */
-function drawnCandidatesOf(
+function getDrawnCandidates(
   question: ExerciseQuestionData,
   greyedCells: Set<string>,
   solutionMarks: Map<string, MarkedCandidate>,
@@ -79,11 +79,11 @@ function drawnCandidatesOf(
 }
 
 /** The red zone, then the green start cell on top of it. */
-function zonesOf(question: ExerciseQuestionData): DrawnZone[] {
+function getDrawnZones(question: ExerciseQuestionData): DrawnZone[] {
   const drawnRedZone: DrawnZone = {
     cells: question.redZone.cells,
     fill: 'red-hatched',
-    outline: redZoneOutlineOf(question.redZone),
+    outline: getRedZoneOutline(question.redZone),
   };
   const drawnStartCell: DrawnZone = {
     cells: [question.startCell],
@@ -94,7 +94,7 @@ function zonesOf(question: ExerciseQuestionData): DrawnZone[] {
 }
 
 /** Dashed around a whole unit, solid around a single cell. */
-function redZoneOutlineOf(redZone: RedZone): ZoneOutline {
+function getRedZoneOutline(redZone: RedZone): ZoneOutline {
   if (redZone.kind === 'unit') {
     return 'dashed';
   }

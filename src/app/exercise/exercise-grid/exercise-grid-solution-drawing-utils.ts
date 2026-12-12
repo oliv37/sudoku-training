@@ -22,7 +22,7 @@ import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawin
  * Cells whose candidates are greyed, as `getCellKey` strings: none before the solution is shown,
  * then every cell the solution does not involve.
  */
-export function greyedCellsOf(
+export function getGreyedCells(
   question: ExerciseQuestionData,
   solution: ShownSolution | null,
 ): Set<string> {
@@ -52,7 +52,7 @@ function isNotShownYet(step: number, { shownStep }: ShownSolution): boolean {
  * As in the reference renderer, a candidate struck then circled keeps both marks: the grid draws
  * only its circle, but its strike still counts as an obstacle for the arrows.
  */
-export function solutionMarksOf(
+export function getSolutionMarks(
   question: ExerciseQuestionData,
   solution: ShownSolution | null,
 ): Map<string, MarkedCandidate> {
@@ -67,7 +67,10 @@ export function solutionMarksOf(
 }
 
 /** The marks of a candidate, created empty the first time the candidate is marked. */
-function marksOf(marks: Map<string, MarkedCandidate>, candidate: CellDigit): CandidateMarks {
+function getOrCreateMarks(
+  marks: Map<string, MarkedCandidate>,
+  candidate: CellDigit,
+): CandidateMarks {
   const key = getCandidateKey(candidate);
   let markedCandidate = marks.get(key);
   if (markedCandidate === undefined) {
@@ -87,7 +90,7 @@ function addCircles(marks: Map<string, MarkedCandidate>, solution: ShownSolution
     const isHypothesis = frame.kind === 'hypothesis';
     const tone = isHypothesis ? 'green' : getBranchTone(branches[index]);
     const hidden = isNotShownYet(index, solution);
-    marksOf(marks, frame.placement).circle = { tone, bold: isHypothesis, hidden };
+    getOrCreateMarks(marks, frame.placement).circle = { tone, bold: isHypothesis, hidden };
   });
 }
 
@@ -98,7 +101,7 @@ function addStrikes(marks: Map<string, MarkedCandidate>, solution: ShownSolution
       return;
     }
     for (const candidate of frame.eliminations) {
-      const candidateMarks = marksOf(marks, candidate);
+      const candidateMarks = getOrCreateMarks(marks, candidate);
       if (candidateMarks.strike === undefined) {
         candidateMarks.strike = { tone: 'red', hidden: isNotShownYet(index, solution) };
       }
@@ -148,7 +151,7 @@ function isLastCandidateOfRedZone([r, c, digit]: CellDigit, redZone: RedZone): b
  * tone of its branch; none before the user answers. In step order: the arrows are routed in that
  * order.
  */
-export function solutionArrowsOf(solution: ShownSolution | null): DrawnArrow[] {
+export function getSolutionArrows(solution: ShownSolution | null): DrawnArrow[] {
   if (solution === null) {
     return [];
   }

@@ -14,7 +14,7 @@ import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { questionWith } from '../testing/exercise-fixtures';
 import { ExerciseQuestionData } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
-import { gridDrawingOf } from './exercise-grid-drawing-utils';
+import { getGridDrawing } from './exercise-grid-drawing-utils';
 
 const questions = parseExerciseFile(exerciseFile).questions;
 
@@ -24,7 +24,7 @@ const questions = parseExerciseFile(exerciseFile).questions;
  */
 const RECORDED_QUESTION_NUMBERS = [1, 6, 11];
 
-function questionNumbered(questionNumber: number): ExerciseQuestionData {
+function getQuestion(questionNumber: number): ExerciseQuestionData {
   // Questions are numbered from 1, in the order of the file.
   const question = questions.at(questionNumber - 1);
   if (question === undefined) {
@@ -34,7 +34,7 @@ function questionNumbered(questionNumber: number): ExerciseQuestionData {
 }
 
 /** Before the answer, at step 1 (later steps hidden), and with the whole solution. */
-function recordedSolutionsOf(question: ExerciseQuestionData): [string, ShownSolution | null][] {
+function getRecordedSolutions(question: ExerciseQuestionData): [string, ShownSolution | null][] {
   return [
     ['before the answer', null],
     ['at step 1', { frames: question.solution, shownStep: 1 }],
@@ -46,32 +46,32 @@ function recordedSolutionsOf(question: ExerciseQuestionData): [string, ShownSolu
 }
 
 /** The drawing, one line per element and in list order (the order changes how arrows bend). */
-function drawingLinesOf(drawing: Required<GridDrawing>): string {
+function toDrawingLines(drawing: Required<GridDrawing>): string {
   const lines: string[] = [];
   for (const { cell, digit } of drawing.digits) {
     lines.push(`digit ${getCellName(cell)} ${digit}`);
   }
   for (const candidate of drawing.candidates) {
-    lines.push(candidateLineOf(candidate));
+    lines.push(toCandidateLine(candidate));
   }
   for (const zone of drawing.zones) {
-    lines.push(zoneLineOf(zone));
+    lines.push(toZoneLine(zone));
   }
   for (const arrow of drawing.arrows) {
-    lines.push(arrowLineOf(arrow));
+    lines.push(toArrowLine(arrow));
   }
   return lines.join('\n');
 }
 
 /** "R1C2 3" for the candidate 3 of R1C2. */
-function candidateNameOf([r, c, digit]: CellDigit): string {
+function getCandidateName([r, c, digit]: CellDigit): string {
   const cell: Cell = [r, c];
   return `${getCellName(cell)} ${digit}`;
 }
 
 /** "candidate R1C2 3 underlined struck(red hidden) circled(blue bold)". */
-function candidateLineOf(drawn: DrawnCandidate): string {
-  const parts = [`candidate ${candidateNameOf(drawn.candidate)}`];
+function toCandidateLine(drawn: DrawnCandidate): string {
+  const parts = [`candidate ${getCandidateName(drawn.candidate)}`];
   if (drawn.underlined === true) {
     parts.push('underlined');
   }
@@ -79,30 +79,30 @@ function candidateLineOf(drawn: DrawnCandidate): string {
     parts.push('greyed');
   }
   if (drawn.strike !== undefined) {
-    parts.push(markOf('struck', [drawn.strike.tone], drawn.strike.hidden));
+    parts.push(formatMark('struck', [drawn.strike.tone], drawn.strike.hidden));
   }
   if (drawn.circle !== undefined) {
     const bold = drawn.circle.bold === true ? ['bold'] : [];
-    parts.push(markOf('circled', [drawn.circle.tone, ...bold], drawn.circle.hidden));
+    parts.push(formatMark('circled', [drawn.circle.tone, ...bold], drawn.circle.hidden));
   }
   if (drawn.frame !== undefined) {
-    parts.push(markOf('framed', [drawn.frame.tone], drawn.frame.hidden));
+    parts.push(formatMark('framed', [drawn.frame.tone], drawn.frame.hidden));
   }
   return parts.join(' ');
 }
 
 /** "struck(red hidden)". */
-function markOf(name: string, details: string[], hidden: boolean | undefined): string {
+function formatMark(name: string, details: string[], hidden: boolean | undefined): string {
   const allDetails = hidden === true ? [...details, 'hidden'] : details;
   return `${name}(${allDetails.join(' ')})`;
 }
 
-function zoneLineOf({ cells, fill, outline }: DrawnZone): string {
+function toZoneLine({ cells, fill, outline }: DrawnZone): string {
   return `zone ${fill} ${outline} ${cells.map(getCellName).join(' ')}`;
 }
 
-function arrowLineOf({ from, to, tone, label, hidden }: DrawnArrow): string {
-  const parts = [`arrow ${candidateNameOf(from)} -> ${candidateNameOf(to)} ${tone}`];
+function toArrowLine({ from, to, tone, label, hidden }: DrawnArrow): string {
+  const parts = [`arrow ${getCandidateName(from)} -> ${getCandidateName(to)} ${tone}`];
   if (label !== undefined) {
     parts.push(`label ${label}`);
   }
@@ -116,7 +116,7 @@ describe('exercise grid drawing', () => {
   describe('digits', () => {
     it('are the placed digits, row by row', () => {
       const question = questionWith({ digits: { '4,7': 3, '0,0': 5 } });
-      expect(gridDrawingOf(question, null).digits).toEqual([
+      expect(getGridDrawing(question, null).digits).toEqual([
         { cell: [0, 0], digit: 5 },
         { cell: [4, 7], digit: 3 },
       ]);
@@ -129,7 +129,7 @@ describe('exercise grid drawing', () => {
         digits: { '0,1': 7 },
         candidates: { '8,8': [2], '0,0': [1, 9], '0,1': [4] },
       });
-      const candidates = gridDrawingOf(question, null).candidates;
+      const candidates = getGridDrawing(question, null).candidates;
       expect(candidates.map(({ candidate }) => candidate)).toEqual([
         [0, 0, 1],
         [0, 0, 9],
@@ -139,14 +139,14 @@ describe('exercise grid drawing', () => {
 
     it('are underlined when listed in `under`', () => {
       const question = questionWith({ candidates: { '0,0': [1, 2] }, underlined: [[0, 0, 2]] });
-      const [one, two] = gridDrawingOf(question, null).candidates;
+      const [one, two] = getGridDrawing(question, null).candidates;
       expect(one.underlined).toBe(false);
       expect(two.underlined).toBe(true);
     });
 
     it('are never greyed before the solution is shown', () => {
       const question = questionWith({ candidates: { '0,0': [1], '2,2': [5] } });
-      const candidates = gridDrawingOf(question, null).candidates;
+      const candidates = getGridDrawing(question, null).candidates;
       expect(candidates.map(({ greyed }) => greyed)).toEqual([false, false]);
     });
   });
@@ -154,7 +154,7 @@ describe('exercise grid drawing', () => {
   describe('zones', () => {
     it('are the red zone, then the green start cell on top of it', () => {
       const question = questionWith({ startCell: [1, 2] });
-      const zones = gridDrawingOf(question, null).zones;
+      const zones = getGridDrawing(question, null).zones;
       expect(zones.map(({ fill }) => fill)).toEqual(['red-hatched', 'green']);
       expect(zones[1]).toEqual({ cells: [[1, 2]], fill: 'green', outline: 'solid' });
     });
@@ -164,7 +164,7 @@ describe('exercise grid drawing', () => {
       const question = questionWith({
         redZone: { kind: 'unit', name: 'row 4', digit: 6, cells: row },
       });
-      const [redZone] = gridDrawingOf(question, null).zones;
+      const [redZone] = getGridDrawing(question, null).zones;
       expect(redZone).toEqual({ cells: row, fill: 'red-hatched', outline: 'dashed' });
     });
 
@@ -172,7 +172,7 @@ describe('exercise grid drawing', () => {
       const question = questionWith({
         redZone: { kind: 'cell', name: 'R5C9', digit: null, cells: [[4, 8]] },
       });
-      const [redZone] = gridDrawingOf(question, null).zones;
+      const [redZone] = getGridDrawing(question, null).zones;
       expect(redZone).toEqual({ cells: [[4, 8]], fill: 'red-hatched', outline: 'solid' });
     });
   });
@@ -181,10 +181,10 @@ describe('exercise grid drawing', () => {
   // reading the diff.
   describe('of questions of the exercise file', () => {
     for (const questionNumber of RECORDED_QUESTION_NUMBERS) {
-      const question = questionNumbered(questionNumber);
-      for (const [moment, solution] of recordedSolutionsOf(question)) {
+      const question = getQuestion(questionNumber);
+      for (const [moment, solution] of getRecordedSolutions(question)) {
         it(`draws question ${questionNumber} ${moment} as before`, () => {
-          expect(drawingLinesOf(gridDrawingOf(question, solution))).toMatchSnapshot();
+          expect(toDrawingLines(getGridDrawing(question, solution))).toMatchSnapshot();
         });
       }
     }

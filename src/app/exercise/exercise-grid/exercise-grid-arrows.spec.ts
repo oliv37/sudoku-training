@@ -9,21 +9,21 @@ import { GridDrawing } from '../../grid/grid-model';
 import { getLastStep } from '../exercise-solution/exercise-solution-utils';
 import { ExerciseQuestionData } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
-import { gridDrawingOf } from './exercise-grid-drawing-utils';
+import { getGridDrawing } from './exercise-grid-drawing-utils';
 
 const questions = parseExerciseFile(exerciseFile).questions;
 
 /** The drawing of a question with its whole solution shown. */
-function wholeSolutionDrawingOf(question: ExerciseQuestionData): Required<GridDrawing> {
-  return gridDrawingOf(question, {
+function getWholeSolutionDrawing(question: ExerciseQuestionData): Required<GridDrawing> {
+  return getGridDrawing(question, {
     frames: question.solution,
     shownStep: getLastStep(question.solution),
   });
 }
 
 /** Arrows and badges of the whole solution of a question. */
-function arrowsSceneOfQuestion(question: ExerciseQuestionData) {
-  return toArrowsScene(wholeSolutionDrawingOf(question));
+function getArrowsScene(question: ExerciseQuestionData) {
+  return toArrowsScene(getWholeSolutionDrawing(question));
 }
 
 /**
@@ -32,13 +32,13 @@ function arrowsSceneOfQuestion(question: ExerciseQuestionData) {
  * arrow is labelled with its step, and every arrow of these questions is drawn, so the arrow, the
  * badge and the drawn arrow of a same index go together.
  */
-function inSnapshotShape(question: ExerciseQuestionData) {
-  const drawing = wholeSolutionDrawingOf(question);
+function toSnapshotShape(question: ExerciseQuestionData) {
+  const drawing = getWholeSolutionDrawing(question);
   const scene = toArrowsScene(drawing);
-  const stepOfArrow = (index: number) => Number(drawing.arrows[index].label);
+  const getArrowStep = (index: number) => Number(drawing.arrows[index].label);
   const arrows = scene.arrows.map(({ curvePath, headPath, color }, index) => ({
-    key: `a${stepOfArrow(index)}`,
-    frame: stepOfArrow(index),
+    key: `a${getArrowStep(index)}`,
+    frame: getArrowStep(index),
     path: curvePath,
     head: headPath,
     color,
@@ -67,14 +67,14 @@ describe('grid solution arrows', () => {
     it.each(questions.map((question, index) => [index + 1, question] as const))(
       'places the arrows of question %i as before',
       (_questionNumber, question) => {
-        expect(inSnapshotShape(question)).toMatchSnapshot();
+        expect(toSnapshotShape(question)).toMatchSnapshot();
       },
     );
 
     // Exact output for question 1 of the 2026-11-14 exercise, identical to `renderCard` (checked
     // against the snapshot taken before the refactor). If this test fails, the routing changed.
     it('places the two arrows of question 1 exactly', () => {
-      const scene = arrowsSceneOfQuestion(questions[0]);
+      const scene = getArrowsScene(questions[0]);
 
       expect(
         scene.arrows.map(({ curvePath, headPath }) => ({ path: curvePath, head: headPath })),

@@ -3,7 +3,7 @@ import { Grid } from '../../grid/grid';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData } from '../exercise-model';
-import { gridDrawingOf } from './exercise-grid-drawing-utils';
+import { getGridDrawing } from './exercise-grid-drawing-utils';
 
 /**
  * The grid of a question: the green start cell and the red zone, then the solution diagram
@@ -35,7 +35,7 @@ export class ExerciseGrid {
    * Rebuilt at each step of the animation: only the hidden flags change, and the grid keeps every
    * element in place, so nothing moves.
    */
-  protected readonly drawing = computed(() => gridDrawingOf(this.question(), this.solution()));
+  protected readonly drawing = computed(() => getGridDrawing(this.question(), this.solution()));
 
   /** Description of the grid for screen readers. */
   protected readonly label = computed(() => {
