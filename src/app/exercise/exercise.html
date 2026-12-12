@@ -18,8 +18,7 @@
     (next)="store.next()"
   />
 
-  <!-- Left column on wide landscape screens: as wide as the height allows, minus room for the
-       right column (20rem) and the gap -->
+  <!-- Left column on wide landscape screens: as wide as the height allows -->
   <app-exercise-grid
     class="flex min-h-0 shrink flex-col md:landscape:col-start-1 md:landscape:row-span-full md:landscape:row-start-1 md:landscape:h-full md:landscape:w-[min(100cqh,calc(100cqw-20rem-2.5rem))] md:landscape:justify-center"
     [question]="question"
@@ -31,7 +30,7 @@
   <div
     class="flex flex-none flex-col gap-4 md:landscape:col-start-2 md:landscape:row-start-2 md:landscape:gap-6"
   >
-    <!-- Hidden visually once answered, but kept for screen readers: it names the candidates group -->
+    <!-- Kept for screen readers once answered: it names the candidates group -->
     <app-exercise-question
       [id]="questionId"
       [class.sr-only]="store.answered()"
@@ -42,10 +41,8 @@
       [candidates]="store.candidates()"
       (choose)="choose($event)"
     />
-    <!-- Live region: must exist before the verdict appears, so screen readers announce it.
-         Not `display: contents`: some browsers drop such elements from the accessibility tree.
-         `store.result()` is non-null exactly when `store.answered()` is true; it is tested here
-         and below (instead of `answered()`) to read the result with `as result`. -->
+    <!-- Exists before the verdict so screen readers announce it; never `display: contents` -->
+    <!-- `result()` is non-null exactly when `answered()` is true, here and below -->
     <div aria-live="polite" class="block">
       @if (store.result(); as result) {
         <app-exercise-verdict [found]="result.found" [explanation]="result.explanation" />

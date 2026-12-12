@@ -9,7 +9,7 @@ Undecided questions and known gaps. One short entry each; a point that needs mor
 
 ## To do
 
-- Naming and comments refactor of the existing code, to follow `.claude/rules/code-readability.md`: remove the comments that add nothing.
+- Naming and comments refactor of the existing code, to follow `.claude/rules/code-readability.md`: remove the comments that add nothing (done in `src/app/exercise/`).
 
 ## Not verified
 

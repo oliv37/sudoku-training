@@ -1,9 +1,5 @@
 import { Component, ElementRef, input, output, viewChild } from '@angular/core';
 
-/**
- * What the user can do once they answered: try the same question again (Reset), or go to the
- * next question. On the last question, a message replaces the "Next question" button.
- */
 @Component({
   selector: 'app-exercise-next-actions',
   host: { class: 'flex flex-wrap items-center justify-center gap-3' },
@@ -30,7 +26,6 @@ import { Component, ElementRef, input, output, viewChild } from '@angular/core';
   `,
 })
 export class ExerciseNextActions {
-  /** Whether a next question exists (otherwise the end-of-exercise message is shown). */
   readonly hasNext = input(false);
 
   /** Named `resetAnswer`, not `reset`, which is a native DOM event. */

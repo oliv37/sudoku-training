@@ -1,15 +1,11 @@
 import { Component, computed, input, output } from '@angular/core';
 import { ExerciseSolutionStep } from '../exercise-store/with-solution-steps-model';
 
-/** Classes shared by every step button (round, small bold number, focus ring). */
 const STEP_BASE_CLASSES =
   'flex size-7 items-center justify-center rounded-full text-xs font-bold tabular-nums ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain';
 
-/**
- * Numbered steps of the solution, with the same numbers and colors as on the grid. Once the
- * animation is over, clicking a step shows the solution up to that step.
- */
+/** Same numbers and colors as on the grid. */
 @Component({
   selector: 'app-exercise-solution-steps',
   host: {
@@ -35,13 +31,11 @@ const STEP_BASE_CLASSES =
 })
 export class ExerciseSolutionSteps {
   readonly steps = input.required<ExerciseSolutionStep[]>();
-  /** True while the steps appear one by one: the buttons wait for the end. */
+  /** The buttons wait for the end of the animation. */
   readonly animating = input(false);
 
-  /** Show the solution up to this step. */
   readonly showUpTo = output<number>();
 
-  /** What the template needs for each button. */
   protected readonly buttons = computed(() => {
     const animating = this.animating();
     return this.steps().map((step) => toStepButton(step, animating));

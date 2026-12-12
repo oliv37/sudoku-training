@@ -1,20 +1,13 @@
 import { Cell, CellDigit } from '../grid/grid-model';
 import { Frame } from './exercise-solution/exercise-solution-model';
 
-/**
- * One exercise: the questions of a solved puzzle, in solving order. Read from the exercise file by
- * `parseExerciseFile` (exercise-file/exercise-file-utils.ts).
- */
 export interface ExerciseContent {
-  /** The puzzle date, "2026-11-14". */
+  /** "2026-11-14". */
   date: string;
+  /** In solving order. */
   questions: Question[];
 }
 
-/**
- * One question of an exercise: the grid at that point of the solve, what is asked (start cell, red
- * zone), the expected answer and its solution.
- */
 export interface Question {
   /** 81 placed digits, row by row (index r × 9 + c), 0 = empty cell. */
   digits: number[];
@@ -38,7 +31,6 @@ export interface Question {
   missedClue: string | null;
 }
 
-/** Another accepted answer, with its own solution. */
 export interface OtherAnswer {
   answer: number;
   solution: Frame[];

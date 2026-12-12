@@ -1,7 +1,3 @@
-/**
- * Questions and solution chains written by hand, shared by the exercise tests. Used by the
- * `*.spec.ts` files only.
- */
 import { Cell, CellDigit } from '../../grid/grid-model';
 import { Question, RedZone } from '../exercise-model';
 import {
@@ -12,10 +8,7 @@ import {
   Unit,
 } from '../exercise-solution/exercise-solution-model';
 
-/**
- * A question with only the given placed digits and candidates (both keyed "r,c"), underlined
- * candidates, start cell and red zone; the other fields are left empty.
- */
+/** Digits and candidates keyed "r,c"; the fields not given are left empty. */
 export function questionWith({
   digits = {},
   candidates = {},
@@ -66,7 +59,7 @@ export function hypothesis(placement: CellDigit, eliminations: CellDigit[] = [])
   return { kind: 'hypothesis', placement, eliminations };
 }
 
-/** A forced placement caused by the frame `causeStep`; a naked single unless `reason` says otherwise. */
+/** A naked single unless `reason` says otherwise. */
 export function forced(
   placement: CellDigit,
   causeStep: number,

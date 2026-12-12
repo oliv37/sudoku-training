@@ -1,10 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 
-/**
- * Navigation between the questions of an exercise: ‹ › buttons, the "date · k / N" line, and the
- * ← → keys. It only shows what it receives and asks the parent to change the question through the
- * `previous` / `next` outputs.
- */
+/** ‹ › buttons and ← → keys; the parent changes the question through the outputs. */
 @Component({
   selector: 'app-exercise-nav',
   host: {
@@ -13,9 +9,8 @@ import { Component, computed, input, output } from '@angular/core';
   templateUrl: './exercise-nav.html',
 })
 export class ExerciseNav {
-  /** Puzzle date of the exercise. */
   readonly date = input.required<string>();
-  /** Number of the current question, as shown to the user (1 = first question). */
+  /** 1 = first question. */
   readonly questionNumber = input.required<number>();
   readonly questionCount = input.required<number>();
   readonly hasPrevious = input.required<boolean>();
@@ -27,7 +22,6 @@ export class ExerciseNav {
   /** Width reserved for the question number, so "9 / 20" → "10 / 20" does not shift the line. */
   protected readonly questionNumberWidth = computed(() => String(this.questionCount()).length);
 
-  /** ← / → go to the previous / next question. */
   protected onKeydown(event: KeyboardEvent): void {
     if (this.shouldIgnoreKey(event)) {
       return;
@@ -51,9 +45,7 @@ export class ExerciseNav {
     if (event.defaultPrevented) {
       return true;
     }
-    // Arrows combined with a modifier are browser or system shortcuts:
-    // Alt+← / Alt+→ go back / forward in the browser history,
-    // Shift / Ctrl / Cmd + arrows select text or jump by word.
+    // With a modifier, the arrows are browser shortcuts (history, text selection).
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
       return true;
     }
@@ -64,10 +56,6 @@ export class ExerciseNav {
     return false;
   }
 
-  /**
-   * True when the key was pressed inside a form field (input, textarea, select or an editable
-   * element), where the user is typing and the arrows must keep moving the text cursor.
-   */
   private isTypingInFormField(event: KeyboardEvent): boolean {
     const target = event.target;
     return (

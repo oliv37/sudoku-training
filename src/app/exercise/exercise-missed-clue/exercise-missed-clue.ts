@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
 
-/** Part of the result, after a wrong answer: what should have caught the user's eye. */
 @Component({
   selector: 'app-exercise-missed-clue',
   host: { class: 'block' },

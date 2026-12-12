@@ -1,13 +1,11 @@
 import { Component, ElementRef, computed, input, output, viewChildren } from '@angular/core';
 import { CandidateState, ExerciseCandidate } from '../exercise-store/with-answer-model';
 
-/** Classes shared by every candidate button (size, font, focus ring). */
 const BUTTON_BASE_CLASSES =
   'h-11 min-w-11 rounded-lg border-2 px-3 text-xl font-bold text-navy tabular-nums ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain ' +
   'md:landscape:h-16 md:landscape:min-w-16 md:landscape:rounded-xl md:landscape:text-3xl';
 
-/** Classes depending on the candidate state (colors). */
 const BUTTON_STATE_CLASSES: Record<CandidateState, string> = {
   // Hover fade only on unanswered buttons: result colors (and back to idle) appear instantly.
   idle: 'cursor-pointer border-line bg-white hover:border-navy hover:transition-colors',
@@ -26,7 +24,6 @@ const STATE_LABELS: Record<CandidateState, string> = {
   inactive: 'Candidate',
 };
 
-/** One button per candidate of the start cell; the buttons show the answer once chosen. */
 @Component({
   selector: 'app-exercise-candidates',
   host: {
@@ -55,7 +52,6 @@ export class ExerciseCandidates {
   readonly labelledBy = input.required<string>();
   readonly choose = output<number>();
 
-  /** What the template needs for each button. */
   protected readonly buttons = computed(() => this.candidates().map(toCandidateButton));
 
   private readonly candidateButtons =
@@ -68,7 +64,6 @@ export class ExerciseCandidates {
   }
 }
 
-/** Only unanswered candidates can be clicked; once answered, the buttons show the result. */
 function toCandidateButton(candidate: ExerciseCandidate) {
   return {
     digit: candidate.digit,

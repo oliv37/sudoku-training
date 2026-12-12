@@ -19,11 +19,6 @@ import { ExerciseVerdict } from './exercise-verdict/exercise-verdict';
 
 let nextId = 0;
 
-/**
- * An exercise: the sequence of questions of one puzzle. Lays out its parts (navigation, grid,
- * question, candidates, verdict, solution steps, missed clue, next actions), connects them to
- * `ExerciseStore`, where all the exercise state lives, and moves the focus between them.
- */
 @Component({
   selector: 'app-exercise',
   imports: [
@@ -37,12 +32,7 @@ let nextId = 0;
     ExerciseNextActions,
   ],
   providers: [ExerciseStore],
-  // Stacked by default (navigation, grid, question). On wide landscape screens (≥ 768px and
-  // wider than tall) the host becomes a CSS grid: the sudoku grid fills the height of the left
-  // column, the right column reads from the top: navigation (row 1), then question, candidates and
-  // result (row 2), so it only grows downward when the result appears (row 3 takes the remaining
-  // space). The host is a size container: the sudoku grid column is as wide as the height allows,
-  // minus room for the right column (20rem) and the gap.
+  // Stacked; a CSS grid on wide landscape screens (layout in this domain's CLAUDE.md).
   host: {
     class:
       'flex flex-col gap-4 md:landscape:grid md:landscape:h-full md:landscape:grid-cols-[auto_minmax(20rem,28rem)] md:landscape:grid-rows-[auto_auto_1fr] md:landscape:justify-center md:landscape:gap-x-10 md:landscape:gap-y-8 md:landscape:@container-size transition-opacity motion-reduce:transition-none',
@@ -56,7 +46,7 @@ export class Exercise implements OnInit {
 
   protected readonly store = inject(ExerciseStore);
 
-  /** Id of the question, which names the candidates group; unique if several exercises are shown. */
+  /** Unique even if several exercises are shown. */
   protected readonly questionId = `exercise-question-${nextId++}`;
 
   private readonly injector = inject(Injector);
@@ -69,10 +59,7 @@ export class Exercise implements OnInit {
     this.store.loadExercise(this.date);
   }
 
-  /**
-   * The user picks a candidate. The candidate buttons become disabled, so the focus moves to the
-   * result (once it is rendered) instead of being lost.
-   */
+  /** The candidate buttons become disabled: move the focus instead of losing it. */
   protected choose(digit: number): void {
     this.store.choose(digit);
     afterNextRender(() => this.focusAfterAnswer(), { injector: this.injector });
@@ -87,7 +74,6 @@ export class Exercise implements OnInit {
     this.verdict()?.focus();
   }
 
-  /** Back to the same question; the focus returns to the first candidate. */
   protected reset(): void {
     this.store.reset();
     afterNextRender(() => this.candidates().focusFirstCandidate(), { injector: this.injector });

@@ -1,6 +1,5 @@
 import { Component, ElementRef, input, viewChild } from '@angular/core';
 
-/** "Found!" or "Lost", followed by why the candidate must be eliminated. */
 @Component({
   selector: 'app-exercise-verdict',
   host: { class: 'block' },

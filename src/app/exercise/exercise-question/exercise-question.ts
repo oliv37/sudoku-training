@@ -2,11 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { Question } from '../exercise-model';
 
-/**
- * What is asked: which candidate of the green start cell must be eliminated to empty the red
- * zone, and the length of the chain. Only the statement: the answer and the solution are shown
- * by other components.
- */
+/** Only the statement: the answer and the solution are shown by other components. */
 @Component({
   selector: 'app-exercise-question',
   host: {
