@@ -18,7 +18,7 @@ import { MarkedCandidate } from './exercise-grid-solution-drawing-model';
 import {
   getGreyedCells,
   getSolutionArrows,
-  getSolutionMarks,
+  getMarkedCandidates,
 } from './exercise-grid-solution-drawing-utils';
 
 /** `shownSolution`: the solution shown on the grid and its step reached; null before the user answers. */
@@ -27,10 +27,10 @@ export function getGridDrawing(
   shownSolution: ShownSolution | null,
 ): Required<GridDrawing> {
   const greyedCells = getGreyedCells(question, shownSolution);
-  const solutionMarks = getSolutionMarks(question, shownSolution);
+  const markedCandidates = getMarkedCandidates(question, shownSolution);
   return {
     digits: getDrawnDigits(question),
-    candidates: getDrawnCandidates(question, greyedCells, solutionMarks),
+    candidates: getDrawnCandidates(question, greyedCells, markedCandidates),
     zones: getDrawnZones(question),
     arrows: getSolutionArrows(shownSolution),
   };
@@ -57,7 +57,7 @@ function getDrawnDigits(question: Question): DrawnDigit[] {
 function getDrawnCandidates(
   question: Question,
   greyedCells: Set<string>,
-  solutionMarks: Map<string, MarkedCandidate>,
+  markedCandidates: Map<string, MarkedCandidate>,
 ): DrawnCandidate[] {
   const underlinedKeys = new Set(question.underlined.map(getCandidateKey));
   const candidates: DrawnCandidate[] = [];
@@ -70,7 +70,7 @@ function getDrawnCandidates(
       for (const digit of getCellCandidates(question, [r, c])) {
         const key = getCandidateKey([r, c, digit]);
         const underlined = underlinedKeys.has(key);
-        const marks = solutionMarks.get(key)?.marks ?? {};
+        const marks = markedCandidates.get(key)?.marks ?? {};
         candidates.push({ candidate: [r, c, digit], underlined, greyed, ...marks });
       }
     }

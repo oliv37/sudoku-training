@@ -52,36 +52,39 @@ function isNotShownYet(step: number, { shownStep }: ShownSolution): boolean {
  * As in the reference renderer, a candidate struck then circled keeps both marks: the grid draws
  * only its circle, but its strike still counts as an obstacle for the arrows.
  */
-export function getSolutionMarks(
+export function getMarkedCandidates(
   question: Question,
   shownSolution: ShownSolution | null,
 ): Map<string, MarkedCandidate> {
-  const marks = new Map<string, MarkedCandidate>();
+  const markedCandidates = new Map<string, MarkedCandidate>();
   if (shownSolution === null) {
-    return marks;
+    return markedCandidates;
   }
-  addCircles(marks, shownSolution);
-  addStrikes(marks, shownSolution);
-  addLastCandidateFrames(marks, question.redZone, shownSolution);
-  return marks;
+  addCircles(markedCandidates, shownSolution);
+  addStrikes(markedCandidates, shownSolution);
+  addLastCandidateFrames(markedCandidates, question.redZone, shownSolution);
+  return markedCandidates;
 }
 
 /** The marks of a candidate, created empty the first time the candidate is marked. */
 function getOrCreateMarks(
-  marks: Map<string, MarkedCandidate>,
+  markedCandidates: Map<string, MarkedCandidate>,
   candidate: CellDigit,
 ): CandidateMarks {
   const key = getCandidateKey(candidate);
-  let markedCandidate = marks.get(key);
+  let markedCandidate = markedCandidates.get(key);
   if (markedCandidate === undefined) {
     markedCandidate = { candidate, marks: {} };
-    marks.set(key, markedCandidate);
+    markedCandidates.set(key, markedCandidate);
   }
   return markedCandidate.marks;
 }
 
 /** The hypothesis circled in green (bold), each forced placement in the tone of its branch. */
-function addCircles(marks: Map<string, MarkedCandidate>, shownSolution: ShownSolution): void {
+function addCircles(
+  markedCandidates: Map<string, MarkedCandidate>,
+  shownSolution: ShownSolution,
+): void {
   const branches = getBranches(shownSolution.frames);
   shownSolution.frames.forEach((frame, index) => {
     if (frame.kind === 'contradiction') {
@@ -90,18 +93,25 @@ function addCircles(marks: Map<string, MarkedCandidate>, shownSolution: ShownSol
     const isHypothesis = frame.kind === 'hypothesis';
     const tone = isHypothesis ? 'green' : getBranchTone(branches[index]);
     const hidden = isNotShownYet(index, shownSolution);
-    getOrCreateMarks(marks, frame.placement).circle = { tone, bold: isHypothesis, hidden };
+    getOrCreateMarks(markedCandidates, frame.placement).circle = {
+      tone,
+      bold: isHypothesis,
+      hidden,
+    };
   });
 }
 
 /** Each eliminated candidate struck once, at the first step that eliminates it. */
-function addStrikes(marks: Map<string, MarkedCandidate>, shownSolution: ShownSolution): void {
+function addStrikes(
+  markedCandidates: Map<string, MarkedCandidate>,
+  shownSolution: ShownSolution,
+): void {
   shownSolution.frames.forEach((frame, index) => {
     if (frame.kind === 'contradiction') {
       return;
     }
     for (const candidate of frame.eliminations) {
-      const candidateMarks = getOrCreateMarks(marks, candidate);
+      const candidateMarks = getOrCreateMarks(markedCandidates, candidate);
       if (candidateMarks.strike === undefined) {
         candidateMarks.strike = { tone: 'red', hidden: isNotShownYet(index, shownSolution) };
       }
@@ -114,14 +124,14 @@ function addStrikes(marks: Map<string, MarkedCandidate>, shownSolution: ShownSol
  * and shown with the last step only.
  */
 function addLastCandidateFrames(
-  marks: Map<string, MarkedCandidate>,
+  markedCandidates: Map<string, MarkedCandidate>,
   redZone: RedZone,
   shownSolution: ShownSolution,
 ): void {
   const hidden = isNotShownYet(getLastStep(shownSolution.frames), shownSolution);
-  for (const { candidate, marks: candidateMarks } of marks.values()) {
-    if (isStruckOnly(candidateMarks) && isLastCandidateOfRedZone(candidate, redZone)) {
-      candidateMarks.frame = { tone: 'red', hidden };
+  for (const { candidate, marks } of markedCandidates.values()) {
+    if (isStruckOnly(marks) && isLastCandidateOfRedZone(candidate, redZone)) {
+      marks.frame = { tone: 'red', hidden };
     }
   }
 }

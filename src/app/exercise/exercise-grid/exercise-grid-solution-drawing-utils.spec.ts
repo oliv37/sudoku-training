@@ -8,7 +8,7 @@ import { CandidateMarks } from './exercise-grid-solution-drawing-model';
 import {
   getGreyedCells,
   getSolutionArrows,
-  getSolutionMarks,
+  getMarkedCandidates,
 } from './exercise-grid-solution-drawing-utils';
 
 /**
@@ -53,8 +53,8 @@ const upToStep1: ShownSolution = { frames, shownStep: 1 };
 
 /** The marks the solution puts on a candidate; none when it does not mark it. */
 function getCandidateMarks(shownSolution: ShownSolution, candidate: CellDigit): CandidateMarks {
-  const marks = getSolutionMarks(question, shownSolution);
-  return marks.get(getCandidateKey(candidate))?.marks ?? {};
+  const markedCandidates = getMarkedCandidates(question, shownSolution);
+  return markedCandidates.get(getCandidateKey(candidate))?.marks ?? {};
 }
 
 describe('exercise grid solution drawing', () => {
@@ -79,7 +79,7 @@ describe('exercise grid solution drawing', () => {
 
   describe('marks', () => {
     it('are none before the user answers', () => {
-      expect(getSolutionMarks(question, null).size).toBe(0);
+      expect(getMarkedCandidates(question, null).size).toBe(0);
     });
 
     it('circle the hypothesis in bold green and each forced placement in the tone of its branch', () => {
@@ -139,7 +139,10 @@ describe('exercise grid solution drawing', () => {
       };
       const unitQuestion = questionWith({ candidates, redZone: firstRowWithout3 });
       const framed: CellDigit[] = [];
-      for (const { candidate, marks } of getSolutionMarks(unitQuestion, wholeSolution).values()) {
+      for (const { candidate, marks } of getMarkedCandidates(
+        unitQuestion,
+        wholeSolution,
+      ).values()) {
         if (marks.frame !== undefined) {
           framed.push(candidate);
         }
