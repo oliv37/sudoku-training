@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Grid } from '../../grid/grid';
 import { GridDrawing, DrawnDigit } from '../../grid/grid-model';
-import { PuzzleSummary } from '../puzzle-summary/puzzle-summary-model';
+import { PuzzleSummary } from '../puzzle-model';
 
 @Component({
   selector: 'app-puzzle-link',

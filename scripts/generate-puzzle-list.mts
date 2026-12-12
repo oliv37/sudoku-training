@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const DATA_FOLDER = 'public/data';
-const OUTPUT_FILE = 'src/app/puzzle/puzzle-summary/puzzle-summaries.json';
+const OUTPUT_FILE = 'src/app/puzzle/puzzle-list.json';
 const PUZZLE_FILE_NAME = /^exercices-(\d{4}-\d{2}-\d{2})\.json$/;
 const TITLE_FORMAT = new Intl.DateTimeFormat('en-US', {
   month: 'long',

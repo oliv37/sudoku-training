@@ -1,7 +1,7 @@
-import { PuzzleSummary } from './puzzle-summary-model';
-import puzzleSummaries from './puzzle-summaries.json';
+import { PuzzleSummary } from './puzzle-model';
+import puzzleList from './puzzle-list.json';
 
-export const PUZZLE_SUMMARIES: PuzzleSummary[] = puzzleSummaries;
+export const PUZZLE_SUMMARIES: PuzzleSummary[] = puzzleList;
 
 export function getLatestPuzzleSummary(): PuzzleSummary {
   return PUZZLE_SUMMARIES[0];

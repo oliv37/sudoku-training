@@ -1,8 +1,4 @@
-import {
-  PUZZLE_SUMMARIES,
-  findPuzzleSummary,
-  getLatestPuzzleSummary,
-} from './puzzle-summary-utils';
+import { PUZZLE_SUMMARIES, findPuzzleSummary, getLatestPuzzleSummary } from './puzzle-utils';
 
 describe('puzzle summary', () => {
   it('is sorted newest first', () => {

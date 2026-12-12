@@ -3,8 +3,8 @@ dist
 node_modules
 .angular
 pnpm-lock.yaml
-# One puzzle per line (scripts/generate-puzzle-summaries.mts)
-src/app/puzzle/puzzle-summary/puzzle-summaries.json
+# One puzzle per line (scripts/generate-puzzle-list.mts)
+src/app/puzzle/puzzle-list.json
 
 # Exercise data: produced outside this project, kept as delivered (compact JSON)
 public/data

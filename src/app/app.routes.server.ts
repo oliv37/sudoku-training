@@ -1,5 +1,5 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import { PUZZLE_SUMMARIES } from './puzzle/puzzle-summary/puzzle-summary-utils';
+import { PUZZLE_SUMMARIES } from './puzzle/puzzle-utils';
 
 export const serverRoutes: ServerRoute[] = [
   {

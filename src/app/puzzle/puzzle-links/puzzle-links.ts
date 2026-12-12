@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { PuzzleLink } from '../puzzle-link/puzzle-link';
-import { PUZZLE_SUMMARIES } from '../puzzle-summary/puzzle-summary-utils';
+import { PUZZLE_SUMMARIES } from '../puzzle-utils';
 
 @Component({
   selector: 'app-puzzle-links',

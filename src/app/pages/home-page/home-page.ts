@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Exercise } from '../../exercise/exercise';
 import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
-import { getLatestPuzzleSummary } from '../../puzzle/puzzle-summary/puzzle-summary-utils';
+import { getLatestPuzzleSummary } from '../../puzzle/puzzle-utils';
 
 @Component({
   selector: 'app-home-page',
