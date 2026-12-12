@@ -8,7 +8,7 @@ Generic SVG grid: it draws a `GridDrawing` and knows nothing about exercises, so
 
 ## Geometry
 
-- Pure functions (`geometry/`, `grid-arrows/geometry/`) compute the scene; the templates render it with `@for` / `@if`. No `ElementRef`, no imperative DOM.
+- Pure functions (`grid-coordinates/`, `grid-scene/`, `grid-arrows/geometry/`) compute the scene; the templates render it with `@for` / `@if`. No `ElementRef`, no imperative DOM.
 - It is a port of `renderCard` (`docs/decisions/0004-declarative-port-of-render-card.md`): keep the same constants and the same operations in the same order. The arrows snapshot checks it (see `src/app/exercise/CLAUDE.md`).
 
 ## SVG layers

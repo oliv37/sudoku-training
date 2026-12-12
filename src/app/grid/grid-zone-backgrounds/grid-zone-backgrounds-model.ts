@@ -1,4 +1,4 @@
-import { ZoneShape } from '../geometry/grid-scene-model';
+import { ZoneShape } from '../grid-scene/grid-scene-model';
 
 /** A zone as the template draws it: its `fill` paint is a color or the grid's hatch pattern. */
 export interface ZoneView extends ZoneShape {

@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { ZoneShape } from '../geometry/grid-scene-model';
+import { ZoneShape } from '../grid-scene/grid-scene-model';
 import { ZoneView } from './grid-zone-backgrounds-model';
 
 /**

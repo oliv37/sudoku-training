@@ -30,8 +30,8 @@ import {
   getCandidateCenter,
   getCellCenter,
   getBoundingRect,
-} from './grid-coordinates-utils';
-import { Point } from './grid-coordinates-model';
+} from '../grid-coordinates/grid-coordinates-utils';
+import { Point } from '../grid-coordinates/grid-coordinates-model';
 
 /** `y` of a placed digit is the baseline of its text: this far below the centre of the cell. */
 const DIGIT_BASELINE_OFFSET = 20;

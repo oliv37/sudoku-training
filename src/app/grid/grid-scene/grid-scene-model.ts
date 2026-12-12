@@ -2,7 +2,7 @@
  * What the grid draws, except the arrows: positions in SVG user units, ready for the
  * templates. Computed by `toGridScene` (grid-scene-utils.ts).
  */
-import { Rect } from './grid-coordinates-model';
+import { Rect } from '../grid-coordinates/grid-coordinates-model';
 
 /** One line of the grid: thin between cells, thick between boxes and around the grid. */
 export interface LineShape {

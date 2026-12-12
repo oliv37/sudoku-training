@@ -11,8 +11,8 @@ import {
   GRID_SIZE,
   getCandidateCenter,
   getCellCenter,
-} from '../../geometry/grid-coordinates-utils';
-import { Point } from '../../geometry/grid-coordinates-model';
+} from '../../grid-coordinates/grid-coordinates-utils';
+import { Point } from '../../grid-coordinates/grid-coordinates-model';
 import { RoutedArrow, Curve, Direction, Obstacle } from './grid-arrows-routing-model';
 
 /** Size and weight of each kind of obstacle. */
