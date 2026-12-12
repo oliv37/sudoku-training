@@ -14,8 +14,7 @@ function parseCurvePath(path: string): { start: Point; control: Point; end: Poin
 }
 
 describe('grid arrows routing', () => {
-  // A long horizontal arrow on row 5: from the 5 of R5C2 (centre [144, 432]) to the 5 of R5C7
-  // (centre [624, 432]), 480 units apart.
+  // A long horizontal arrow: the 5 of R5C2 [144, 432] to the 5 of R5C7 [624, 432], 480 apart.
   const from: CellDigit = [4, 1, 5];
   const to: CellDigit = [4, 6, 5];
 

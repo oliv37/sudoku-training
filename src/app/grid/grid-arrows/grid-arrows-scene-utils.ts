@@ -1,9 +1,4 @@
-/**
- * Builds the scene of the arrows of a drawing and of their badges. The arrows are routed in list
- * order (grid-arrows-routing-utils.ts): each one avoids the digits, the marks, and the arrows and badges
- * placed before it. Hidden marks and arrows are routed and avoided like the others, so nothing
- * moves when they are shown.
- */
+/** Hidden marks and arrows are routed and avoided like the others: nothing moves when shown. */
 import { GridDrawing, Cell, CellDigit, DrawnCandidate, DrawnDigit } from '../grid-model';
 import { TONE_COLORS } from '../grid-theme';
 import { getObstacles, placeArrow } from './grid-arrows-routing-utils';
@@ -12,7 +7,7 @@ import { ArrowShape, ArrowsScene, BadgeShape } from './grid-arrows-scene-model';
 /** `y` of a badge label is the baseline of its text: this far below the centre of the badge. */
 const BADGE_BASELINE_OFFSET = 6;
 
-/** Each arrow and its badge (when it has a label); no arrow from a candidate to itself. */
+/** No arrow from a candidate to itself; a badge only when the arrow has a label. */
 export function toArrowsScene(drawing: GridDrawing): ArrowsScene {
   const candidates = drawing.candidates ?? [];
   const obstacles = getObstacles(
@@ -61,7 +56,7 @@ function getCircledCandidates(candidates: DrawnCandidate[]): CellDigit[] {
   return candidates.filter(({ circle }) => circle !== undefined).map(({ candidate }) => candidate);
 }
 
-/** Every struck candidate, circled ones included: their strike is not drawn, but still in the way. */
+/** Circled ones included: their strike is not drawn, but still in the way. */
 function getStruckCandidates(candidates: DrawnCandidate[]): CellDigit[] {
   return candidates.filter(({ strike }) => strike !== undefined).map(({ candidate }) => candidate);
 }

@@ -1,4 +1,3 @@
-/** Types of the arrow routing (grid-arrows-routing-utils.ts). */
 import { Point } from '../grid-coordinates/grid-coordinates-model';
 
 /** Which way an arrow goes: [1, 0] = to the right, [0, 1] = down. */
@@ -12,7 +11,7 @@ export interface Obstacle {
   weight: number;
 }
 
-/** An arrow routed between two candidates: SVG paths of its curve and of its head, and where its badge goes. */
+/** SVG paths of the curve and the head, and where the badge goes. */
 export interface RoutedArrow {
   curvePath: string;
   headPath: string;

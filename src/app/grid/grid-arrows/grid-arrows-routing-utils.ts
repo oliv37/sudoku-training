@@ -1,11 +1,4 @@
-/**
- * Routing of the arrows. Each arrow goes from a candidate to another, as a quadratic curve that
- * avoids what is already drawn: placed digits, circles, struck candidates, and the arrows and
- * badges placed before it.
- *
- * Port of the arrow routing of the reference renderer `renderCard` (docs/decisions/0004): same
- * constants and same operations in the same order, so the curves come out exactly the same.
- */
+/** Port of the arrow routing of `renderCard`: same constants and operations in the same order. */
 import { Cell, CellDigit } from '../grid-model';
 import {
   GRID_SIZE,
@@ -15,7 +8,6 @@ import {
 import { Point } from '../grid-coordinates/grid-coordinates-model';
 import { RoutedArrow, Curve, Direction, Obstacle } from './grid-arrows-routing-model';
 
-/** Size and weight of each kind of obstacle. */
 const DIGIT_OBSTACLE = { radius: 32, weight: 1 };
 const CIRCLED_CANDIDATE_OBSTACLE = { radius: 27, weight: 3 };
 const STRUCK_CANDIDATE_OBSTACLE = { radius: 17, weight: 1 };
@@ -27,10 +19,7 @@ const START_GAP = 17;
 /** …and stops this far from the centre of the end candidate, leaving room for the head. */
 const END_GAP = 27;
 
-/**
- * Bends tried, as a share of the arrow length, on both sides of the straight line. Tried in this
- * order: when two bends are equally good, the first one wins.
- */
+/** Shares of the arrow length, in this order: when two bends are equally good, the first wins. */
 const BEND_RATIOS = [0.12, -0.12, 0.24, -0.24, 0.04, -0.04, 0.36, -0.36];
 /** Cost of bending, per unit of ratio: straighter arrows are preferred. */
 const BEND_COST = 1.5;
@@ -72,10 +61,7 @@ export function getObstacles(
   return obstacles;
 }
 
-/**
- * Curved arrow from candidate `from` to candidate `to`, avoiding the obstacles; null when both are
- * the same candidate. Adds the arrow and its badge to `obstacles`, so later arrows avoid them.
- */
+/** Null for the same candidate; adds the arrow and its badge to `obstacles` for the next ones. */
 export function placeArrow(
   from: CellDigit,
   to: CellDigit,
@@ -123,10 +109,7 @@ function chooseControlPoint(
   return bestControl;
 }
 
-/**
- * Distance of the control point from the straight line, signed (the side of the bend): a share of
- * the arrow length, capped, with a higher cap for stronger bends.
- */
+/** Signed (the side of the bend): a share of the length, capped higher for stronger bends. */
 function getBendOffset(ratio: number, length: number): number {
   const strength = Math.abs(ratio);
   return Math.sign(ratio) * Math.min(strength * length, getMaxBendOffset(strength));
@@ -208,10 +191,7 @@ function addArrowToObstacles(curve: Curve, badgePosition: Point, obstacles: Obst
   }
 }
 
-/**
- * How much a point is in the way: for each obstacle it sits in, the obstacle's weight, scaled by
- * how deep the point is (full weight at the centre, nothing at the edge).
- */
+/** Each obstacle's weight, scaled by depth: full at the centre, nothing at the edge. */
 function getObstructionAt([x, y]: Point, obstacles: Obstacle[]): number {
   let total = 0;
   for (const obstacle of obstacles) {
@@ -235,12 +215,11 @@ function getPointOnCurve({ start, control, end }: Curve, positionOnCurve: number
   ];
 }
 
-/** SVG path of the curve. */
 function toCurvePath({ start, control, end }: Curve): string {
   return `M${start[0]} ${start[1]} Q${control[0]} ${control[1]} ${end[0]} ${end[1]}`;
 }
 
-/** SVG path of the head: a triangle at the end of the curve, pointing along it. */
+/** A triangle at the end of the curve, pointing along it. */
 function toHeadPath({ control, end }: Curve): string {
   const tangentX = end[0] - control[0];
   const tangentY = end[1] - control[1];
