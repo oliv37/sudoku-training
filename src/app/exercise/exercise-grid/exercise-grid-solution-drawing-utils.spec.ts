@@ -52,8 +52,8 @@ const wholeSolution: ShownSolution = { frames, shownStep: 2 };
 const upToStep1: ShownSolution = { frames, shownStep: 1 };
 
 /** The marks the solution puts on a candidate; none when it does not mark it. */
-function getCandidateMarks(solution: ShownSolution, candidate: CellDigit): CandidateMarks {
-  const marks = getSolutionMarks(question, solution);
+function getCandidateMarks(shownSolution: ShownSolution, candidate: CellDigit): CandidateMarks {
+  const marks = getSolutionMarks(question, shownSolution);
   return marks.get(getCandidateKey(candidate))?.marks ?? {};
 }
 

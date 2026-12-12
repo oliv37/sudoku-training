@@ -182,9 +182,9 @@ describe('exercise grid drawing', () => {
   describe('of questions of the exercise file', () => {
     for (const questionNumber of RECORDED_QUESTION_NUMBERS) {
       const question = getQuestion(questionNumber);
-      for (const [moment, solution] of getRecordedSolutions(question)) {
+      for (const [moment, shownSolution] of getRecordedSolutions(question)) {
         it(`draws question ${questionNumber} ${moment} as before`, () => {
-          expect(toDrawingLines(getGridDrawing(question, solution))).toMatchSnapshot();
+          expect(toDrawingLines(getGridDrawing(question, shownSolution))).toMatchSnapshot();
         });
       }
     }

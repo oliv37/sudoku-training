@@ -29,20 +29,22 @@ export class ExerciseGrid {
   /** Number of the question, as shown in the navigation (1 = first question). */
   readonly questionNumber = input.required<number>();
   /** Solution diagram and the step drawn; null before the user answers. */
-  readonly solution = input<ShownSolution | null>(null);
+  readonly shownSolution = input<ShownSolution | null>(null);
 
   /**
    * Rebuilt at each step of the animation: only the hidden flags change, and the grid keeps every
    * element in place, so nothing moves.
    */
-  protected readonly drawing = computed(() => getGridDrawing(this.question(), this.solution()));
+  protected readonly drawing = computed(() =>
+    getGridDrawing(this.question(), this.shownSolution()),
+  );
 
   /** Description of the grid for screen readers. */
   protected readonly label = computed(() => {
     const question = this.question();
     const startCellName = getCellName(question.startCell);
     const label = `Sudoku grid, question ${this.questionNumber()}. Green start cell ${startCellName}, red zone ${question.redZone.name}.`;
-    if (this.solution() === null) {
+    if (this.shownSolution() === null) {
       return label;
     }
     return `${label} Solution diagram shown.`;

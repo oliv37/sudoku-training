@@ -50,7 +50,7 @@ export function withSolutionSteps() {
 
     withComputed(({ solution, shownStep, animating }) => ({
       /** The solution as the grid draws it: its frames and the step reached; null = nothing drawn. */
-      drawnSolution: computed((): ShownSolution | null => {
+      shownSolution: computed((): ShownSolution | null => {
         const frames = solution();
         const step = shownStep();
         if (frames === null || step === null) {

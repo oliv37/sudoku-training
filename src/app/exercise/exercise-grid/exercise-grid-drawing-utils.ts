@@ -21,18 +21,18 @@ import {
   getSolutionMarks,
 } from './exercise-grid-solution-drawing-utils';
 
-/** `solution`: the solution shown on the grid and its step reached; null before the user answers. */
+/** `shownSolution`: the solution shown on the grid and its step reached; null before the user answers. */
 export function getGridDrawing(
   question: ExerciseQuestionData,
-  solution: ShownSolution | null,
+  shownSolution: ShownSolution | null,
 ): Required<GridDrawing> {
-  const greyedCells = getGreyedCells(question, solution);
-  const solutionMarks = getSolutionMarks(question, solution);
+  const greyedCells = getGreyedCells(question, shownSolution);
+  const solutionMarks = getSolutionMarks(question, shownSolution);
   return {
     digits: getDrawnDigits(question),
     candidates: getDrawnCandidates(question, greyedCells, solutionMarks),
     zones: getDrawnZones(question),
-    arrows: getSolutionArrows(solution),
+    arrows: getSolutionArrows(shownSolution),
   };
 }
 

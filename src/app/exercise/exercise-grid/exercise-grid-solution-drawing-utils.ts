@@ -24,14 +24,14 @@ import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawin
  */
 export function getGreyedCells(
   question: ExerciseQuestionData,
-  solution: ShownSolution | null,
+  shownSolution: ShownSolution | null,
 ): Set<string> {
   const greyedCells = new Set<string>();
-  if (solution === null) {
+  if (shownSolution === null) {
     return greyedCells;
   }
   // Those of the whole solution, whatever the step shown: the greyed cells do not change.
-  const involvedCells = getInvolvedCells(question, solution.frames, question.redZone.cells);
+  const involvedCells = getInvolvedCells(question, shownSolution.frames, question.redZone.cells);
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
       if (!involvedCells.has(getCellKey([r, c]))) {
@@ -54,15 +54,15 @@ function isNotShownYet(step: number, { shownStep }: ShownSolution): boolean {
  */
 export function getSolutionMarks(
   question: ExerciseQuestionData,
-  solution: ShownSolution | null,
+  shownSolution: ShownSolution | null,
 ): Map<string, MarkedCandidate> {
   const marks = new Map<string, MarkedCandidate>();
-  if (solution === null) {
+  if (shownSolution === null) {
     return marks;
   }
-  addCircles(marks, solution);
-  addStrikes(marks, solution);
-  addLastCandidateFrames(marks, question.redZone, solution);
+  addCircles(marks, shownSolution);
+  addStrikes(marks, shownSolution);
+  addLastCandidateFrames(marks, question.redZone, shownSolution);
   return marks;
 }
 
@@ -81,29 +81,29 @@ function getOrCreateMarks(
 }
 
 /** The hypothesis circled in green (bold), each forced placement in the tone of its branch. */
-function addCircles(marks: Map<string, MarkedCandidate>, solution: ShownSolution): void {
-  const branches = getBranches(solution.frames);
-  solution.frames.forEach((frame, index) => {
+function addCircles(marks: Map<string, MarkedCandidate>, shownSolution: ShownSolution): void {
+  const branches = getBranches(shownSolution.frames);
+  shownSolution.frames.forEach((frame, index) => {
     if (frame.kind === 'contradiction') {
       return;
     }
     const isHypothesis = frame.kind === 'hypothesis';
     const tone = isHypothesis ? 'green' : getBranchTone(branches[index]);
-    const hidden = isNotShownYet(index, solution);
+    const hidden = isNotShownYet(index, shownSolution);
     getOrCreateMarks(marks, frame.placement).circle = { tone, bold: isHypothesis, hidden };
   });
 }
 
 /** Each eliminated candidate struck once, at the first step that eliminates it. */
-function addStrikes(marks: Map<string, MarkedCandidate>, solution: ShownSolution): void {
-  solution.frames.forEach((frame, index) => {
+function addStrikes(marks: Map<string, MarkedCandidate>, shownSolution: ShownSolution): void {
+  shownSolution.frames.forEach((frame, index) => {
     if (frame.kind === 'contradiction') {
       return;
     }
     for (const candidate of frame.eliminations) {
       const candidateMarks = getOrCreateMarks(marks, candidate);
       if (candidateMarks.strike === undefined) {
-        candidateMarks.strike = { tone: 'red', hidden: isNotShownYet(index, solution) };
+        candidateMarks.strike = { tone: 'red', hidden: isNotShownYet(index, shownSolution) };
       }
     }
   });
@@ -116,9 +116,9 @@ function addStrikes(marks: Map<string, MarkedCandidate>, solution: ShownSolution
 function addLastCandidateFrames(
   marks: Map<string, MarkedCandidate>,
   redZone: RedZone,
-  solution: ShownSolution,
+  shownSolution: ShownSolution,
 ): void {
-  const hidden = isNotShownYet(getLastStep(solution.frames), solution);
+  const hidden = isNotShownYet(getLastStep(shownSolution.frames), shownSolution);
   for (const { candidate, marks: candidateMarks } of marks.values()) {
     if (isStruckOnly(candidateMarks) && isLastCandidateOfRedZone(candidate, redZone)) {
       candidateMarks.frame = { tone: 'red', hidden };
@@ -151,11 +151,11 @@ function isLastCandidateOfRedZone([r, c, digit]: CellDigit, redZone: RedZone): b
  * tone of its branch; none before the user answers. In step order: the arrows are routed in that
  * order.
  */
-export function getSolutionArrows(solution: ShownSolution | null): DrawnArrow[] {
-  if (solution === null) {
+export function getSolutionArrows(shownSolution: ShownSolution | null): DrawnArrow[] {
+  if (shownSolution === null) {
     return [];
   }
-  const { frames } = solution;
+  const { frames } = shownSolution;
   const branches = getBranches(frames);
   const arrows: DrawnArrow[] = [];
   frames.forEach((frame, index) => {
@@ -171,7 +171,7 @@ export function getSolutionArrows(solution: ShownSolution | null): DrawnArrow[] 
       to: frame.placement,
       tone: getBranchTone(branches[index]),
       label: String(index),
-      hidden: isNotShownYet(index, solution),
+      hidden: isNotShownYet(index, shownSolution),
     });
   });
   return arrows;

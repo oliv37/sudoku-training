@@ -60,7 +60,7 @@ export function withAnswer() {
        * Solution diagram of the chosen candidate if it is accepted; null if it is not accepted or
        * before answering. The one place that decides whether the answer is accepted.
        */
-      const acceptedFrames = computed((): Frame[] | null => {
+      const acceptedSolution = computed((): Frame[] | null => {
         const current = question();
         const chosen = answer();
         if (current === null || chosen === null) {
@@ -69,7 +69,7 @@ export function withAnswer() {
         return findAcceptedSolution(current, chosen);
       });
 
-      const found = computed(() => acceptedFrames() !== null);
+      const found = computed(() => acceptedSolution() !== null);
 
       /**
        * Solution diagram to draw: the one of the chosen candidate if accepted, else the one of
@@ -80,7 +80,7 @@ export function withAnswer() {
         if (current === null || !answered()) {
           return null;
         }
-        return acceptedFrames() ?? current.solution;
+        return acceptedSolution() ?? current.solution;
       });
 
       const candidates = computed((): ExerciseCandidate[] => {
