@@ -8,7 +8,7 @@ import {
   withMethods,
 } from '@ngrx/signals';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
-import { candidatesOf } from '../exercise-cells/exercise-cells-utils';
+import { getCellCandidates } from '../exercise-cells/exercise-cells-utils';
 import { Frame } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData } from '../exercise-model';
 
@@ -66,7 +66,7 @@ export function withAnswer() {
         if (current === null || chosen === null) {
           return null;
         }
-        return acceptedSolution(current, chosen);
+        return findAcceptedSolution(current, chosen);
       });
 
       const found = computed(() => acceptedFrames() !== null);
@@ -90,10 +90,10 @@ export function withAnswer() {
         }
         const chosen = answer();
         const isFound = found();
-        const digits = candidatesOf(current, current.startCell);
+        const digits = getCellCandidates(current, current.startCell);
         return digits.map((digit) => ({
           digit,
-          state: candidateState(digit, {
+          state: getCandidateState(digit, {
             chosen,
             found: isFound,
             expected: current.expectedAnswer,
@@ -110,7 +110,7 @@ export function withAnswer() {
         const isFound = found();
         return {
           found: isFound,
-          explanation: explanationOf(current, eliminatedDigit(current, chosen, isFound)),
+          explanation: getExplanation(current, getEliminatedDigit(current, chosen, isFound)),
           missedClue: isFound ? null : current.missedClue,
         };
       });
@@ -139,7 +139,7 @@ export function withAnswer() {
  * Solution diagram of `digit` if it is an accepted answer (the expected one or one of the other
  * accepted answers), null otherwise.
  */
-function acceptedSolution(question: ExerciseQuestionData, digit: number): Frame[] | null {
+function findAcceptedSolution(question: ExerciseQuestionData, digit: number): Frame[] | null {
   if (digit === question.expectedAnswer) {
     return question.solution;
   }
@@ -161,7 +161,10 @@ interface AnswerSummary {
 }
 
 /** State of the button of `digit`, given what the user answered. */
-function candidateState(digit: number, { chosen, found, expected }: AnswerSummary): CandidateState {
+function getCandidateState(
+  digit: number,
+  { chosen, found, expected }: AnswerSummary,
+): CandidateState {
   if (chosen === null) {
     return 'idle';
   }
@@ -176,14 +179,18 @@ function candidateState(digit: number, { chosen, found, expected }: AnswerSummar
 }
 
 /** Candidate shown as eliminated in the explanation: the chosen one if accepted, else the expected one. */
-function eliminatedDigit(question: ExerciseQuestionData, chosen: number, found: boolean): number {
+function getEliminatedDigit(
+  question: ExerciseQuestionData,
+  chosen: number,
+  found: boolean,
+): number {
   if (found) {
     return chosen;
   }
   return question.expectedAnswer;
 }
 
-function explanationOf(question: ExerciseQuestionData, eliminated: number): string {
+function getExplanation(question: ExerciseQuestionData, eliminated: number): string {
   const startCellName = getCellName(question.startCell);
   return `${question.contradiction}, so ${startCellName} ≠ ${eliminated}.`;
 }

@@ -10,10 +10,10 @@ import { CellDigit, DrawnArrow } from '../../grid/grid-model';
 import { getCandidateKey, getCellKey } from '../../grid/grid-cells/grid-cells-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import {
-  branchTone,
-  branchesOf,
-  involvedCellsOf,
-  lastStep,
+  getBranchTone,
+  getBranches,
+  getInvolvedCells,
+  getLastStep,
 } from '../exercise-solution/exercise-solution-utils';
 import { ExerciseQuestionData, RedZone } from '../exercise-model';
 import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawing-model';
@@ -31,7 +31,7 @@ export function greyedCellsOf(
     return greyedCells;
   }
   // Those of the whole solution, whatever the step shown: the greyed cells do not change.
-  const involvedCells = involvedCellsOf(question, solution.frames, question.redZone.cells);
+  const involvedCells = getInvolvedCells(question, solution.frames, question.redZone.cells);
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
       if (!involvedCells.has(getCellKey([r, c]))) {
@@ -79,13 +79,13 @@ function marksOf(marks: Map<string, MarkedCandidate>, candidate: CellDigit): Can
 
 /** The hypothesis circled in green (bold), each forced placement in the tone of its branch. */
 function addCircles(marks: Map<string, MarkedCandidate>, solution: ShownSolution): void {
-  const branches = branchesOf(solution.frames);
+  const branches = getBranches(solution.frames);
   solution.frames.forEach((frame, index) => {
     if (frame.kind === 'contradiction') {
       return;
     }
     const isHypothesis = frame.kind === 'hypothesis';
-    const tone = isHypothesis ? 'green' : branchTone(branches[index]);
+    const tone = isHypothesis ? 'green' : getBranchTone(branches[index]);
     const hidden = isNotShownYet(index, solution);
     marksOf(marks, frame.placement).circle = { tone, bold: isHypothesis, hidden };
   });
@@ -115,7 +115,7 @@ function addLastCandidateFrames(
   redZone: RedZone,
   solution: ShownSolution,
 ): void {
-  const hidden = isNotShownYet(lastStep(solution.frames), solution);
+  const hidden = isNotShownYet(getLastStep(solution.frames), solution);
   for (const { candidate, marks: candidateMarks } of marks.values()) {
     if (isStruckOnly(candidateMarks) && isLastCandidateOfRedZone(candidate, redZone)) {
       candidateMarks.frame = { tone: 'red', hidden };
@@ -153,7 +153,7 @@ export function solutionArrowsOf(solution: ShownSolution | null): DrawnArrow[] {
     return [];
   }
   const { frames } = solution;
-  const branches = branchesOf(frames);
+  const branches = getBranches(frames);
   const arrows: DrawnArrow[] = [];
   frames.forEach((frame, index) => {
     if (frame.kind !== 'forced') {
@@ -166,7 +166,7 @@ export function solutionArrowsOf(solution: ShownSolution | null): DrawnArrow[] {
     arrows.push({
       from: cause.placement,
       to: frame.placement,
-      tone: branchTone(branches[index]),
+      tone: getBranchTone(branches[index]),
       label: String(index),
       hidden: isNotShownYet(index, solution),
     });

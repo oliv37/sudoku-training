@@ -35,10 +35,10 @@ export function questionWith({
     candidatesByCell.push([]);
   }
   for (const [key, digit] of Object.entries(digits)) {
-    digitsByCell[cellIndexOf(key)] = digit;
+    digitsByCell[getCellIndex(key)] = digit;
   }
   for (const [key, cellCandidates] of Object.entries(candidates)) {
-    candidatesByCell[cellIndexOf(key)] = cellCandidates;
+    candidatesByCell[getCellIndex(key)] = cellCandidates;
   }
   return {
     digits: digitsByCell,
@@ -56,7 +56,7 @@ export function questionWith({
 }
 
 /** Index r × 9 + c of the cell keyed "r,c". */
-function cellIndexOf(key: string): number {
+function getCellIndex(key: string): number {
   const [r, c] = key.split(',').map(Number);
   return r * 9 + c;
 }

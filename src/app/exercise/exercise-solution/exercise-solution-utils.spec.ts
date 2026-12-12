@@ -7,11 +7,16 @@ import {
   hypothesis,
   questionWith,
 } from '../testing/exercise-fixtures';
-import { branchesOf, involvedCellsOf, lastStep, solutionSteps } from './exercise-solution-utils';
+import {
+  getBranches,
+  getInvolvedCells,
+  getLastStep,
+  getSolutionSteps,
+} from './exercise-solution-utils';
 import { Frame } from './exercise-solution-model';
 
 describe('exercise solution', () => {
-  describe('lastStep', () => {
+  describe('getLastStep', () => {
     it('is the last forced placement, the frame before the contradiction', () => {
       const frames = [
         hypothesis([0, 0, 5]),
@@ -19,12 +24,12 @@ describe('exercise solution', () => {
         forced([2, 2, 3], 1),
         contradiction(),
       ];
-      expect(lastStep(frames)).toBe(2);
+      expect(getLastStep(frames)).toBe(2);
     });
 
     it('is 0 when the hypothesis leads directly to the contradiction', () => {
       const frames = [hypothesis([0, 0, 5]), contradiction()];
-      expect(lastStep(frames)).toBe(0);
+      expect(getLastStep(frames)).toBe(0);
     });
   });
 
@@ -41,20 +46,20 @@ describe('exercise solution', () => {
     ];
 
     it('starts a new branch for each direct consequence of the hypothesis', () => {
-      const branches = branchesOf(frames);
+      const branches = getBranches(frames);
       expect(branches[1]).toBe(0);
       expect(branches[3]).toBe(1);
     });
 
     it('puts any other placement in the branch of the placement that caused it', () => {
-      const branches = branchesOf(frames);
+      const branches = getBranches(frames);
       expect(branches[2]).toBe(0);
       expect(branches[4]).toBe(1);
       expect(branches[5]).toBe(0);
     });
 
     it('gives no branch to the hypothesis and the contradiction', () => {
-      const branches = branchesOf(frames);
+      const branches = getBranches(frames);
       expect(branches[0]).toBeUndefined();
       expect(branches[6]).toBeUndefined();
     });
@@ -62,7 +67,7 @@ describe('exercise solution', () => {
     it('numbers the steps with the color of their branch', () => {
       const firstBranch = TONE_COLORS.blue;
       const secondBranch = TONE_COLORS.violet;
-      expect(solutionSteps(frames)).toEqual([
+      expect(getSolutionSteps(frames)).toEqual([
         { step: 1, color: firstBranch },
         { step: 2, color: firstBranch },
         { step: 3, color: secondBranch },
@@ -78,7 +83,7 @@ describe('exercise solution', () => {
       const frames = [hypothesis([0, 0, 5]), forced([1, 1, 2], 0), contradiction()];
       const redZone: Cell[] = [[8, 8]];
 
-      expect(involvedCellsOf(question, frames, redZone)).toEqual(new Set(['8,8', '0,0', '1,1']));
+      expect(getInvolvedCells(question, frames, redZone)).toEqual(new Set(['8,8', '0,0', '1,1']));
     });
 
     it('include, for a hidden single in a row, the cells of the row that still hold the digit', () => {
@@ -92,7 +97,7 @@ describe('exercise solution', () => {
         contradiction(),
       ];
 
-      expect(involvedCellsOf(question, frames, [])).toEqual(new Set(['0,0', '1,4', '1,6']));
+      expect(getInvolvedCells(question, frames, [])).toEqual(new Set(['0,0', '1,4', '1,6']));
     });
 
     it('include, for a hidden single in a column, the cells of the column that still hold the digit', () => {
@@ -103,7 +108,7 @@ describe('exercise solution', () => {
         contradiction(),
       ];
 
-      expect(involvedCellsOf(question, frames, [])).toEqual(new Set(['0,0', '2,4', '6,4']));
+      expect(getInvolvedCells(question, frames, [])).toEqual(new Set(['0,0', '2,4', '6,4']));
     });
 
     it('include, for a hidden single in a box, the cells of the box that still hold the digit', () => {
@@ -114,7 +119,7 @@ describe('exercise solution', () => {
         contradiction(),
       ];
 
-      expect(involvedCellsOf(question, frames, [])).toEqual(new Set(['0,0', '7,7', '6,6', '8,8']));
+      expect(getInvolvedCells(question, frames, [])).toEqual(new Set(['0,0', '7,7', '6,6', '8,8']));
     });
   });
 });

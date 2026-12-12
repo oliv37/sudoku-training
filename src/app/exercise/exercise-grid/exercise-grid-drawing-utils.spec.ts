@@ -9,7 +9,7 @@ import {
 } from '../../grid/grid-model';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { getRowCells } from '../../grid/testing/grid-fixtures';
-import { lastStep } from '../exercise-solution/exercise-solution-utils';
+import { getLastStep } from '../exercise-solution/exercise-solution-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { questionWith } from '../testing/exercise-fixtures';
 import { ExerciseQuestionData } from '../exercise-model';
@@ -40,7 +40,7 @@ function recordedSolutionsOf(question: ExerciseQuestionData): [string, ShownSolu
     ['at step 1', { frames: question.solution, shownStep: 1 }],
     [
       'with the whole solution',
-      { frames: question.solution, shownStep: lastStep(question.solution) },
+      { frames: question.solution, shownStep: getLastStep(question.solution) },
     ],
   ];
 }

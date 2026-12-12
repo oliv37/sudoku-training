@@ -47,7 +47,7 @@ export interface ShownSolution {
   frames: Frame[];
   /**
    * Drawn up to this step (frame index; 0 = hypothesis only). To draw everything, pass the last
-   * step (`lastStep(frames)`). Grey cells stay those of the whole solution.
+   * step (`getLastStep(frames)`). Grey cells stay those of the whole solution.
    */
   shownStep: number;
 }

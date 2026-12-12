@@ -9,7 +9,7 @@ import {
   withState,
 } from '@ngrx/signals';
 import { ShownSolution, Frame } from '../exercise-solution/exercise-solution-model';
-import { lastStep, solutionSteps } from '../exercise-solution/exercise-solution-utils';
+import { getLastStep, getSolutionSteps } from '../exercise-solution/exercise-solution-utils';
 
 /** Delay between two steps of the solution animation. */
 const STEP_DELAY_MS = 600;
@@ -65,7 +65,7 @@ export function withSolutionSteps() {
           return [];
         }
         const shown = shownStep() ?? 0;
-        return solutionSteps(frames).map(({ step, color }) => ({
+        return getSolutionSteps(frames).map(({ step, color }) => ({
           step,
           color,
           reached: step <= shown,
@@ -90,7 +90,7 @@ export function withSolutionSteps() {
       },
 
       _showWholeSolution(frames: Frame[]): void {
-        patchState(store, { shownStep: lastStep(frames), animating: false });
+        patchState(store, { shownStep: getLastStep(frames), animating: false });
       },
 
       /**
@@ -99,7 +99,7 @@ export function withSolutionSteps() {
        */
       _startAnimation(frames: Frame[]): ReturnType<typeof setInterval> {
         patchState(store, { shownStep: 0, animating: true });
-        const last = lastStep(frames);
+        const last = getLastStep(frames);
         const timer = setInterval(() => {
           const step = (store.shownStep() ?? 0) + 1;
           patchState(store, { shownStep: step });
@@ -122,7 +122,7 @@ export function withSolutionSteps() {
               store._hideSolution();
               return;
             }
-            if (lastStep(frames) === 0 || prefersReducedMotion()) {
+            if (getLastStep(frames) === 0 || prefersReducedMotion()) {
               store._showWholeSolution(frames);
               return;
             }

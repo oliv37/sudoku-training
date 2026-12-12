@@ -32,26 +32,26 @@ export function getExerciseFileUrl(date: string): string {
  * so it is trusted and not validated.
  */
 export function parseExerciseFile(file: unknown): ExerciseData {
-  return exerciseOf(file as ExerciseFile);
+  return toExercise(file as ExerciseFile);
 }
 
-function exerciseOf(file: ExerciseFile): ExerciseData {
+function toExercise(file: ExerciseFile): ExerciseData {
   return {
     name: file.nom,
-    questions: file.exos.map(questionOf),
+    questions: file.exos.map(toQuestion),
   };
 }
 
-function questionOf(question: QuestionFile): ExerciseQuestionData {
+function toQuestion(question: QuestionFile): ExerciseQuestionData {
   return {
     digits: question.vals,
-    candidates: candidatesByCellOf(question.cands),
+    candidates: toCandidatesByCell(question.cands),
     underlined: question.under,
     startCell: question.depart,
-    redZone: redZoneOf(question.arrivee),
+    redZone: toRedZone(question.arrivee),
     expectedAnswer: question.reponse,
-    otherAnswers: question.autresReponses.map(otherAnswerOf),
-    solution: solutionOf(question.frames),
+    otherAnswers: question.autresReponses.map(toOtherAnswer),
+    solution: toSolution(question.frames),
     stepCount: question.etapes,
     contradiction: question.texte,
     missedClue: question.piste,
@@ -59,22 +59,22 @@ function questionOf(question: QuestionFile): ExerciseQuestionData {
 }
 
 /** The candidates of the 81 cells, row by row; none for a cell missing from the file (filled). */
-function candidatesByCellOf(candidatesByKey: Record<string, number[]>): number[][] {
+function toCandidatesByCell(candidatesByKey: Record<string, number[]>): number[][] {
   const candidates: number[][] = [];
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
-      candidates.push(candidatesByKey[fileCellKey([r, c])] ?? []);
+      candidates.push(candidatesByKey[getFileCellKey([r, c])] ?? []);
     }
   }
   return candidates;
 }
 
 /** Key of a cell in the `cands` of the file: "r,c" (0..8). */
-function fileCellKey([r, c]: Cell): string {
+function getFileCellKey([r, c]: Cell): string {
   return `${r},${c}`;
 }
 
-function redZoneOf(arrival: ArrivalFile): RedZone {
+function toRedZone(arrival: ArrivalFile): RedZone {
   return {
     kind: arrival.type,
     name: arrival.nom,
@@ -83,19 +83,19 @@ function redZoneOf(arrival: ArrivalFile): RedZone {
   };
 }
 
-function otherAnswerOf(otherAnswer: OtherAnswerFile): OtherAnswer {
+function toOtherAnswer(otherAnswer: OtherAnswerFile): OtherAnswer {
   return {
     answer: otherAnswer.v,
-    solution: solutionOf(otherAnswer.frames),
+    solution: toSolution(otherAnswer.frames),
     stepCount: otherAnswer.etapes,
   };
 }
 
-function solutionOf(frames: FrameFile[]): Frame[] {
-  return frames.map(frameOf);
+function toSolution(frames: FrameFile[]): Frame[] {
+  return frames.map(toFrame);
 }
 
-function frameOf(frame: FrameFile): Frame {
+function toFrame(frame: FrameFile): Frame {
   switch (frame.kind) {
     case 'hyp':
       return { kind: 'hypothesis', placement: frame.circle, eliminations: frame.strikes };
@@ -105,7 +105,7 @@ function frameOf(frame: FrameFile): Frame {
         placement: frame.circle,
         eliminations: frame.strikes,
         causeStep: frame.cause,
-        reason: reasonOf(frame.why),
+        reason: parseForcedReason(frame.why),
       };
     case 'bad':
       return { kind: 'contradiction', cells: frame.cells };
@@ -116,7 +116,7 @@ function frameOf(frame: FrameFile): Frame {
  * "nu" is a naked single, "caché ligne 3" a hidden single in row 3. Any other reason is read as a
  * naked single: no unit justifies it on the grid.
  */
-function reasonOf(why: string): ForcedReason {
+function parseForcedReason(why: string): ForcedReason {
   const match = HIDDEN_SINGLE_REASON.exec(why);
   if (match === null) {
     return { kind: 'naked-single' };

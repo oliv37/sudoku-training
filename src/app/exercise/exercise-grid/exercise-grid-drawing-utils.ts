@@ -11,7 +11,7 @@ import {
   ZoneOutline,
 } from '../../grid/grid-model';
 import { getCandidateKey, getCellKey } from '../../grid/grid-cells/grid-cells-utils';
-import { candidatesOf, cellValueOf } from '../exercise-cells/exercise-cells-utils';
+import { getCellCandidates, getCellDigit } from '../exercise-cells/exercise-cells-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData, RedZone } from '../exercise-model';
 import { MarkedCandidate } from './exercise-grid-solution-drawing-model';
@@ -41,7 +41,7 @@ function digitsOf(question: ExerciseQuestionData): DrawnDigit[] {
   const digits: DrawnDigit[] = [];
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
-      const digit = cellValueOf(question, [r, c]);
+      const digit = getCellDigit(question, [r, c]);
       if (digit !== 0) {
         digits.push({ cell: [r, c], digit });
       }
@@ -63,11 +63,11 @@ function drawnCandidatesOf(
   const candidates: DrawnCandidate[] = [];
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
-      if (cellValueOf(question, [r, c]) !== 0) {
+      if (getCellDigit(question, [r, c]) !== 0) {
         continue;
       }
       const greyed = greyedCells.has(getCellKey([r, c]));
-      for (const digit of candidatesOf(question, [r, c])) {
+      for (const digit of getCellCandidates(question, [r, c])) {
         const key = getCandidateKey([r, c, digit]);
         const underlined = underlinedKeys.has(key);
         const marks = solutionMarks.get(key)?.marks ?? {};
