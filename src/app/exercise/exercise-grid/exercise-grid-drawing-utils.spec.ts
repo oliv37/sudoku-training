@@ -69,7 +69,7 @@ function getCandidateName([r, c, digit]: CellDigit): string {
   return `${getCellName(cell)} ${digit}`;
 }
 
-/** "candidate R1C2 3 underlined struck(red hidden) circled(blue bold)". */
+/** "candidate R1C2 3 underlined strike(red hidden) circle(blue bold)". */
 function toCandidateLine(drawn: DrawnCandidate): string {
   const parts = [`candidate ${getCandidateName(drawn.candidate)}`];
   if (drawn.underlined === true) {
@@ -79,19 +79,19 @@ function toCandidateLine(drawn: DrawnCandidate): string {
     parts.push('greyed');
   }
   if (drawn.strike !== undefined) {
-    parts.push(formatMark('struck', [drawn.strike.tone], drawn.strike.hidden));
+    parts.push(formatMark('strike', [drawn.strike.tone], drawn.strike.hidden));
   }
   if (drawn.circle !== undefined) {
     const bold = drawn.circle.bold === true ? ['bold'] : [];
-    parts.push(formatMark('circled', [drawn.circle.tone, ...bold], drawn.circle.hidden));
+    parts.push(formatMark('circle', [drawn.circle.tone, ...bold], drawn.circle.hidden));
   }
   if (drawn.frame !== undefined) {
-    parts.push(formatMark('framed', [drawn.frame.tone], drawn.frame.hidden));
+    parts.push(formatMark('frame', [drawn.frame.tone], drawn.frame.hidden));
   }
   return parts.join(' ');
 }
 
-/** "struck(red hidden)". */
+/** "strike(red hidden)". */
 function formatMark(name: string, details: string[], hidden: boolean | undefined): string {
   const allDetails = hidden === true ? [...details, 'hidden'] : details;
   return `${name}(${allDetails.join(' ')})`;
