@@ -6,7 +6,7 @@ import {
   hiddenSingleIn,
   hypothesis,
   questionWith,
-} from '../testing/exercise-fixtures';
+} from '../exercise-testing/exercise-fixtures';
 import {
   getBranches,
   getInvolvedCells,

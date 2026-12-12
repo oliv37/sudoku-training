@@ -1,8 +1,13 @@
 import { CellDigit } from '../../grid/grid-model';
 import { getCandidateKey } from '../../grid/grid-cells/grid-cells-utils';
-import { getRowCells } from '../../grid/testing/grid-fixtures';
+import { getRowCells } from '../../grid/grid-testing/grid-fixtures';
 import { Frame, ShownSolution } from '../exercise-solution/exercise-solution-model';
-import { contradiction, forced, hypothesis, questionWith } from '../testing/exercise-fixtures';
+import {
+  contradiction,
+  forced,
+  hypothesis,
+  questionWith,
+} from '../exercise-testing/exercise-fixtures';
 import { RedZone } from '../exercise-model';
 import { CandidateMarks } from './exercise-grid-solution-drawing-model';
 import {

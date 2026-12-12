@@ -6,7 +6,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Grid } from './grid';
 import { GridDrawing } from './grid-model';
-import { getRowCells } from './testing/grid-fixtures';
+import { getRowCells } from './grid-testing/grid-fixtures';
 
 /** Every kind of element, visible and hidden, in a few cells. */
 const fullDrawing: GridDrawing = {

@@ -8,7 +8,7 @@ import {
   getRowTop,
   getBoundingRect,
 } from './grid-coordinates-utils';
-import { getBoxCells, getRowCells } from '../testing/grid-fixtures';
+import { getBoxCells, getRowCells } from '../grid-testing/grid-fixtures';
 
 describe('grid coordinates', () => {
   describe('grid', () => {

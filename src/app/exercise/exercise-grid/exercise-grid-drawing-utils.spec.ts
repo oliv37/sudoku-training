@@ -8,10 +8,10 @@ import {
   DrawnZone,
 } from '../../grid/grid-model';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
-import { getRowCells } from '../../grid/testing/grid-fixtures';
+import { getRowCells } from '../../grid/grid-testing/grid-fixtures';
 import { getLastStep } from '../exercise-solution/exercise-solution-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
-import { questionWith } from '../testing/exercise-fixtures';
+import { questionWith } from '../exercise-testing/exercise-fixtures';
 import { Question } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { getGridDrawing } from './exercise-grid-drawing-utils';

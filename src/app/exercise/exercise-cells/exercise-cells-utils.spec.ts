@@ -1,5 +1,5 @@
 import { getCellCandidates, getCellDigit } from './exercise-cells-utils';
-import { questionWith } from '../testing/exercise-fixtures';
+import { questionWith } from '../exercise-testing/exercise-fixtures';
 
 describe('exercise cells', () => {
   describe('getCellDigit', () => {
