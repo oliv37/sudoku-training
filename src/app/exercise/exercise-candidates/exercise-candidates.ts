@@ -1,5 +1,5 @@
 import { Component, ElementRef, computed, input, output, viewChildren } from '@angular/core';
-import { CandidateState, ExerciseCandidate } from '../store/with-answer';
+import { CandidateState, ExerciseCandidate } from '../exercise-store/with-answer';
 
 /** Classes shared by every candidate button (size, font, focus ring). */
 const BUTTON_BASE_CLASSES =

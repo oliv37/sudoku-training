@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { ExerciseSolutionStep } from '../store/with-solution-steps';
+import { ExerciseSolutionStep } from '../exercise-store/with-solution-steps';
 
 /** Classes shared by every step button (round, small bold number, focus ring). */
 const STEP_BASE_CLASSES =

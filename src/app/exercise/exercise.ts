@@ -7,7 +7,7 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { ExerciseStore } from './store/exercise-store';
+import { ExerciseStore } from './exercise-store/exercise-store';
 import { ExerciseGrid } from './exercise-grid/exercise-grid';
 import { ExerciseCandidates } from './exercise-candidates/exercise-candidates';
 import { ExerciseMissedClue } from './exercise-missed-clue/exercise-missed-clue';
