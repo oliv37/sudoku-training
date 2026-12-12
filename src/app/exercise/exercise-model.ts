@@ -7,7 +7,7 @@ import { Frame } from './exercise-solution/exercise-solution-model';
  */
 export interface ExerciseContent {
   /** The puzzle date, "2026-11-14". */
-  name: string;
+  date: string;
   questions: Question[];
 }
 

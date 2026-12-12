@@ -31,13 +31,13 @@ export function withNavigation() {
         return loadedExercise.questions.length;
       });
 
-      /** Name of the exercise (its puzzle date), shown in the navigation. */
-      const exerciseName = computed(() => {
+      /** Puzzle date of the exercise, shown in the navigation. */
+      const exerciseDate = computed(() => {
         const loadedExercise = exercise();
         if (loadedExercise === null) {
           return '';
         }
-        return loadedExercise.name;
+        return loadedExercise.date;
       });
 
       const question = computed((): Question | null => {
@@ -54,7 +54,7 @@ export function withNavigation() {
       const hasPrevious = computed(() => questionIndex() > 0);
       const hasNext = computed(() => questionIndex() < questionCount() - 1);
 
-      return { questionCount, exerciseName, question, questionNumber, hasPrevious, hasNext };
+      return { questionCount, exerciseDate, question, questionNumber, hasPrevious, hasNext };
     }),
 
     withMethods((store) => ({

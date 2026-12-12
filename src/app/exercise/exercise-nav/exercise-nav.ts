@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 
 /**
- * Navigation between the questions of an exercise: ‹ › buttons, the "name · k / N" line, and the
+ * Navigation between the questions of an exercise: ‹ › buttons, the "date · k / N" line, and the
  * ← → keys. It only shows what it receives and asks the parent to change the question through the
  * `previous` / `next` outputs.
  */
@@ -13,8 +13,8 @@ import { Component, computed, input, output } from '@angular/core';
   templateUrl: './exercise-nav.html',
 })
 export class ExerciseNav {
-  /** Name of the exercise (its puzzle date). */
-  readonly name = input.required<string>();
+  /** Puzzle date of the exercise. */
+  readonly date = input.required<string>();
   /** Number of the current question, as shown to the user (1 = first question). */
   readonly questionNumber = input.required<number>();
   readonly questionCount = input.required<number>();

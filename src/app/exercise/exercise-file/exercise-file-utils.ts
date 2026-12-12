@@ -37,7 +37,7 @@ export function parseExerciseFile(file: unknown): ExerciseContent {
 
 function toExercise(file: ExerciseFile): ExerciseContent {
   return {
-    name: file.nom,
+    date: file.nom,
     questions: file.exos.map(toQuestion),
   };
 }
