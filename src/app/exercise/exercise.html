@@ -48,7 +48,7 @@
          and below (instead of `answered()`) to read the result with `as result`. -->
     <div aria-live="polite" class="block">
       @if (store.result(); as result) {
-        <app-exercise-verdict [result]="result" />
+        <app-exercise-verdict [found]="result.found" [explanation]="result.explanation" />
       }
     </div>
 
