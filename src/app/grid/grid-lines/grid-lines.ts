@@ -2,11 +2,9 @@ import { Component, input } from '@angular/core';
 import { LineShape } from '../grid-scene/grid-scene-model';
 import { THEME } from '../grid-theme';
 
-/** Thin cell lines and thick box lines of the grid. */
 @Component({
   selector: 'g[appGridLines]',
-  // Elements prefixed with `svg:`: this template has no <svg> ancestor, so without the prefix
-  // Angular would create HTML elements, which the browser does not draw.
+  // `svg:` prefix: no <svg> ancestor here, so Angular would create HTML elements, not drawn.
   template: `
     @for (line of lines(); track $index) {
       <svg:line

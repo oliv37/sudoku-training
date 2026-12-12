@@ -7,10 +7,6 @@ Undecided questions and known gaps. One short entry each; a point that needs mor
 - [Single color source and branch contrast](single-color-source.md): the grid colors exist both in Tailwind tokens and in `grid-theme.ts`; white on the 3rd and 4th branch colors is below WCAG AA.
 - Visual tests: the SVG snapshots (`grid.spec.ts`) compare code, not images, and break on every refactor with no visible change. Options: screenshot comparison (Vitest browser mode + `toMatchScreenshot`, local fonts, references generated in the same environment as the CI), or a one-off before / after comparison for a single migration.
 
-## To do
-
-- Naming and comments refactor of the existing code, to follow `.claude/rules/code-readability.md`: remove the comments that add nothing (done in `src/app/exercise/`).
-
 ## Not verified
 
 - Not-found page on the static host: an unknown URL has no prerendered file; the host must serve `index.csr.html` (or a 404 page) for it, depending on where the site is deployed.

@@ -1,14 +1,10 @@
 import { Component, input } from '@angular/core';
 import { ZoneShape } from '../grid-scene/grid-scene-model';
 
-/**
- * Outlines of the colored cells and units, in list order. Drawn over the grid lines, so the lines
- * do not cover them; the backgrounds are an earlier layer (`GridZoneBackgrounds`).
- */
+/** Over the grid lines, so they do not cover the outlines; backgrounds: `GridZoneBackgrounds`. */
 @Component({
   selector: 'g[appGridZoneOutlines]',
-  // Elements prefixed with `svg:`: this template has no <svg> ancestor, so without the prefix
-  // Angular would create HTML elements, which the browser does not draw.
+  // `svg:` prefix: no <svg> ancestor here, so Angular would create HTML elements, not drawn.
   template: `
     @for (zone of zones(); track zone.key) {
       <svg:rect

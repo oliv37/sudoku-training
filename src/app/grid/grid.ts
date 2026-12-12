@@ -13,10 +13,6 @@ import { GridArrows } from './grid-arrows/grid-arrows';
 
 let nextHatchId = 0;
 
-/**
- * Declarative SVG rendering of a sudoku grid: lines, zones, digits, candidates and their marks,
- * arrows. Knows nothing about exercises: callers map their data to a `GridDrawing`.
- */
 @Component({
   selector: 'app-grid',
   host: { class: 'block' },
@@ -31,7 +27,6 @@ let nextHatchId = 0;
   templateUrl: './grid.html',
 })
 export class Grid {
-  /** What the grid draws. */
   readonly drawing = input.required<GridDrawing>();
   /** Accessible description of the grid (role="img"). */
   readonly label = input('Sudoku grid');
@@ -45,7 +40,6 @@ export class Grid {
   protected readonly hatchBackgroundColor = TONE_BACKGROUND_COLORS.red;
   protected readonly hatchLineColor = TONE_COLORS.red;
 
-  /** Lines, zones, digits, and candidates with their marks. */
   protected readonly gridScene = computed(() => toGridScene(this.drawing()));
   protected readonly arrowsScene = computed(() => toArrowsScene(this.drawing()));
 }

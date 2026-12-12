@@ -1,5 +1,4 @@
-<!-- Elements prefixed with `svg:`: this template has no <svg> ancestor, so without the prefix
-     Angular would create HTML elements, which the browser does not draw. -->
+<!-- `svg:` prefix: no <svg> ancestor here, so Angular would create HTML elements, not drawn -->
 @for (candidate of candidates(); track candidate.key) {
   <!-- Drawn before its digit, so the digit stays readable over the frame's background. -->
   @if (candidate.frame; as frame) {

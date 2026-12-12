@@ -1,8 +1,4 @@
-/**
- * The SVG the grid renders for a drawing that uses everything a `GridDrawing` can hold. The
- * snapshot keeps the DOM order, so it also fixes the painting order (SVG has no z-index).
- * Update it only for an intended visual change, after reading the diff.
- */
+/** The DOM order is the painting order (no z-index): update only for an intended visual change. */
 import { TestBed } from '@angular/core/testing';
 import { Grid } from './grid';
 import { GridDrawing } from './grid-model';

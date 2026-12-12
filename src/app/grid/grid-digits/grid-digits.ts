@@ -2,11 +2,9 @@ import { Component, input } from '@angular/core';
 import { DigitShape } from '../grid-scene/grid-scene-model';
 import { THEME } from '../grid-theme';
 
-/** Placed digits (large digits of the filled cells). */
 @Component({
   selector: 'g[appGridDigits]',
-  // Elements prefixed with `svg:`: this template has no <svg> ancestor, so without the prefix
-  // Angular would create HTML elements, which the browser does not draw.
+  // `svg:` prefix: no <svg> ancestor here, so Angular would create HTML elements, not drawn.
   template: `
     @for (digit of digits(); track digit.key) {
       <svg:text
