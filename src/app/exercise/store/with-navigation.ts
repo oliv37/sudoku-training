@@ -24,28 +24,28 @@ export function withNavigation() {
 
     withComputed(({ exercise, questionIndex }) => {
       const questionCount = computed(() => {
-        const current = exercise();
-        if (current === null) {
+        const loadedExercise = exercise();
+        if (loadedExercise === null) {
           return 0;
         }
-        return current.questions.length;
+        return loadedExercise.questions.length;
       });
 
       /** Name of the exercise (its puzzle date), shown in the navigation. */
       const exerciseName = computed(() => {
-        const current = exercise();
-        if (current === null) {
+        const loadedExercise = exercise();
+        if (loadedExercise === null) {
           return '';
         }
-        return current.name;
+        return loadedExercise.name;
       });
 
       const question = computed((): ExerciseQuestionData | null => {
-        const current = exercise();
-        if (current === null) {
+        const loadedExercise = exercise();
+        if (loadedExercise === null) {
           return null;
         }
-        return current.questions[questionIndex()];
+        return loadedExercise.questions[questionIndex()];
       });
 
       /** Number of the current question, as shown to the user (1 = first question). */

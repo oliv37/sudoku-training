@@ -61,12 +61,12 @@ export function withAnswer() {
        * before answering. The one place that decides whether the answer is accepted.
        */
       const acceptedSolution = computed((): Frame[] | null => {
-        const current = question();
-        const chosen = answer();
-        if (current === null || chosen === null) {
+        const currentQuestion = question();
+        const chosenDigit = answer();
+        if (currentQuestion === null || chosenDigit === null) {
           return null;
         }
-        return findAcceptedSolution(current, chosen);
+        return findAcceptedSolution(currentQuestion, chosenDigit);
       });
 
       const found = computed(() => acceptedSolution() !== null);
@@ -76,42 +76,45 @@ export function withAnswer() {
        * the expected answer. Null before answering.
        */
       const solution = computed((): Frame[] | null => {
-        const current = question();
-        if (current === null || !answered()) {
+        const currentQuestion = question();
+        if (currentQuestion === null || !answered()) {
           return null;
         }
-        return acceptedSolution() ?? current.solution;
+        return acceptedSolution() ?? currentQuestion.solution;
       });
 
       const candidates = computed((): ExerciseCandidate[] => {
-        const current = question();
-        if (current === null) {
+        const currentQuestion = question();
+        if (currentQuestion === null) {
           return [];
         }
-        const chosen = answer();
+        const chosenDigit = answer();
         const isFound = found();
-        const digits = getCellCandidates(current, current.startCell);
+        const digits = getCellCandidates(currentQuestion, currentQuestion.startCell);
         return digits.map((digit) => ({
           digit,
           state: getCandidateState(digit, {
-            chosen,
+            chosenDigit,
             found: isFound,
-            expected: current.expectedAnswer,
+            expectedDigit: currentQuestion.expectedAnswer,
           }),
         }));
       });
 
       const result = computed((): ExerciseAnswerResult | null => {
-        const current = question();
-        const chosen = answer();
-        if (current === null || chosen === null) {
+        const currentQuestion = question();
+        const chosenDigit = answer();
+        if (currentQuestion === null || chosenDigit === null) {
           return null;
         }
         const isFound = found();
         return {
           found: isFound,
-          explanation: getExplanation(current, getEliminatedDigit(current, chosen, isFound)),
-          missedClue: isFound ? null : current.missedClue,
+          explanation: getExplanation(
+            currentQuestion,
+            getEliminatedDigit(currentQuestion, chosenDigit, isFound),
+          ),
+          missedClue: isFound ? null : currentQuestion.missedClue,
         };
       });
 
@@ -153,26 +156,26 @@ function findAcceptedSolution(question: ExerciseQuestionData, digit: number): Fr
 /** What the user answered, as needed to color each candidate button. */
 interface AnswerSummary {
   /** Candidate chosen by the user; null before answering. */
-  chosen: number | null;
+  chosenDigit: number | null;
   /** Whether the chosen candidate is accepted. */
   found: boolean;
   /** The expected answer (`question.expectedAnswer`). */
-  expected: number;
+  expectedDigit: number;
 }
 
 /** State of the button of `digit`, given what the user answered. */
 function getCandidateState(
   digit: number,
-  { chosen, found, expected }: AnswerSummary,
+  { chosenDigit, found, expectedDigit }: AnswerSummary,
 ): CandidateState {
-  if (chosen === null) {
+  if (chosenDigit === null) {
     return 'idle';
   }
-  if (digit === chosen) {
+  if (digit === chosenDigit) {
     return found ? 'found' : 'wrong';
   }
   // After a wrong answer, point at the expected one.
-  if (!found && digit === expected) {
+  if (!found && digit === expectedDigit) {
     return 'answer';
   }
   return 'inactive';
@@ -181,11 +184,11 @@ function getCandidateState(
 /** Candidate shown as eliminated in the explanation: the chosen one if accepted, else the expected one. */
 function getEliminatedDigit(
   question: ExerciseQuestionData,
-  chosen: number,
+  chosenDigit: number,
   found: boolean,
 ): number {
   if (found) {
-    return chosen;
+    return chosenDigit;
   }
   return question.expectedAnswer;
 }
