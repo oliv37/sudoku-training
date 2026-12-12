@@ -18,10 +18,7 @@ import { getGridDrawing } from './exercise-grid-drawing-utils';
 
 const questions = parseExerciseFile(exerciseFile).questions;
 
-/**
- * Questions of the exercise file whose drawing is recorded: a box red zone with one branch (1), a
- * column with three branches and hidden singles (6), a single cell with a long chain (11).
- */
+/** A box with one branch, a column with hidden singles, a single cell with a long chain. */
 const RECORDED_QUESTION_NUMBERS = [1, 6, 11];
 
 function getQuestion(questionNumber: number): Question {
@@ -33,7 +30,6 @@ function getQuestion(questionNumber: number): Question {
   return question;
 }
 
-/** Before the answer, at step 1 (later steps hidden), and with the whole solution. */
 function getRecordedSolutions(question: Question): [string, ShownSolution | null][] {
   return [
     ['before the answer', null],
@@ -45,7 +41,7 @@ function getRecordedSolutions(question: Question): [string, ShownSolution | null
   ];
 }
 
-/** The drawing, one line per element and in list order (the order changes how arrows bend). */
+/** One line per element, in list order (the order changes how arrows bend). */
 function toDrawingLines(drawing: Required<GridDrawing>): string {
   const lines: string[] = [];
   for (const { cell, digit } of drawing.digits) {
@@ -177,8 +173,7 @@ describe('exercise grid drawing', () => {
     });
   });
 
-  // Snapshot of the drawing of real questions. Update it only for an intended change, after
-  // reading the diff.
+  // Update this snapshot only for an intended change, after reading the diff.
   describe('of questions of the exercise file', () => {
     for (const questionNumber of RECORDED_QUESTION_NUMBERS) {
       const question = getQuestion(questionNumber);

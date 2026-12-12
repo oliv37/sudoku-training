@@ -1,8 +1,3 @@
-/**
- * The grid drawing of a question: placed digits, candidates, and the question marks (red zone,
- * green start cell). Once the solution is shown, its part of the drawing (greyed cells, marks,
- * arrows) comes from exercise-grid-solution-drawing-utils.ts.
- */
 import {
   GridDrawing,
   DrawnCandidate,
@@ -21,7 +16,7 @@ import {
   getMarkedCandidates,
 } from './exercise-grid-solution-drawing-utils';
 
-/** `shownSolution`: the solution shown on the grid and its step reached; null before the user answers. */
+/** `shownSolution`: null before the user answers. */
 export function getGridDrawing(
   question: Question,
   shownSolution: ShownSolution | null,
@@ -36,7 +31,6 @@ export function getGridDrawing(
   };
 }
 
-/** Placed digits, row by row. */
 function getDrawnDigits(question: Question): DrawnDigit[] {
   const digits: DrawnDigit[] = [];
   for (let r = 0; r < 9; r++) {
@@ -50,10 +44,7 @@ function getDrawnDigits(question: Question): DrawnDigit[] {
   return digits;
 }
 
-/**
- * Candidates of the empty cells, row by row, underlined when listed in `underlined`, greyed and
- * marked as the solution says. Row by row is also the order in which the arrows avoid the marks.
- */
+/** Row by row: also the order in which the arrows avoid the marks. */
 function getDrawnCandidates(
   question: Question,
   greyedCells: Set<string>,
@@ -93,7 +84,6 @@ function getDrawnZones(question: Question): DrawnZone[] {
   return [drawnRedZone, drawnStartCell];
 }
 
-/** Dashed around a whole unit, solid around a single cell. */
 function getRedZoneOutline(redZone: RedZone): ZoneOutline {
   if (redZone.kind === 'unit') {
     return 'dashed';

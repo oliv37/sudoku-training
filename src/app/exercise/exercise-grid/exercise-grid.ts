@@ -5,16 +5,12 @@ import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { Question } from '../exercise-model';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
 
-/**
- * The grid of a question: the green start cell and the red zone, then the solution diagram
- * once the user answered. The parent places and sizes the host (column of the `Exercise` grid).
- */
+/** The parent places and sizes the host (a column of the `Exercise` grid). */
 @Component({
   selector: 'app-exercise-grid',
   imports: [Grid],
   template: `
-    <!-- Square by default (height = width), shrinks when the height runs out;
-         the grid is the largest square fitting this box. -->
+    <!-- Square, shrinks when the height runs out; the grid is the largest square that fits. -->
     <div class="aspect-square min-h-0 w-full shrink @container-size">
       <app-grid
         [drawing]="drawing()"
@@ -26,20 +22,17 @@ import { getGridDrawing } from './exercise-grid-drawing-utils';
 })
 export class ExerciseGrid {
   readonly question = input.required<Question>();
-  /** Number of the question, as shown in the navigation (1 = first question). */
+  /** 1 = first question. */
   readonly questionNumber = input.required<number>();
-  /** Solution diagram and the step drawn; null before the user answers. */
+  /** Null before the user answers. */
   readonly shownSolution = input<ShownSolution | null>(null);
 
-  /**
-   * Rebuilt at each step of the animation: only the hidden flags change, and the grid keeps every
-   * element in place, so nothing moves.
-   */
+  /** Rebuilt at each animation step: only the hidden flags change, so nothing moves. */
   protected readonly drawing = computed(() =>
     getGridDrawing(this.question(), this.shownSolution()),
   );
 
-  /** Description of the grid for screen readers. */
+  /** For screen readers. */
   protected readonly label = computed(() => {
     const question = this.question();
     const startCellName = getCellName(question.startCell);

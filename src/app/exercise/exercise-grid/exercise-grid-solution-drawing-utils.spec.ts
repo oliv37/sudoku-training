@@ -56,7 +56,7 @@ const question = questionWith({ candidates, redZone: lastCell });
 const wholeSolution: ShownSolution = { frames, shownStep: 2 };
 const upToStep1: ShownSolution = { frames, shownStep: 1 };
 
-/** The marks the solution puts on a candidate; none when it does not mark it. */
+/** None when the solution does not mark the candidate. */
 function getCandidateMarks(shownSolution: ShownSolution, candidate: CellDigit): CandidateMarks {
   const markedCandidates = getMarkedCandidates(question, shownSolution);
   return markedCandidates.get(getCandidateKey(candidate))?.marks ?? {};

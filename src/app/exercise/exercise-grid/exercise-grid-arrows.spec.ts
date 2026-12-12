@@ -1,8 +1,4 @@
-/**
- * The arrows of the questions of an exercise file, from the question to the grid scene: the drawing
- * of the solution (exercise-grid-drawing-utils.ts), then the grid routing. Proves that the arrows are
- * still those of the reference renderer.
- */
+/** Proves that the arrows, from a question to the grid scene, are still those of `renderCard`. */
 import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
 import { toArrowsScene } from '../../grid/grid-arrows/geometry/grid-arrows-scene-utils';
 import { GridDrawing } from '../../grid/grid-model';
@@ -13,7 +9,6 @@ import { getGridDrawing } from './exercise-grid-drawing-utils';
 
 const questions = parseExerciseFile(exerciseFile).questions;
 
-/** The drawing of a question with its whole solution shown. */
 function getWholeSolutionDrawing(question: Question): Required<GridDrawing> {
   return getGridDrawing(question, {
     frames: question.solution,
@@ -21,17 +16,11 @@ function getWholeSolutionDrawing(question: Question): Required<GridDrawing> {
   });
 }
 
-/** Arrows and badges of the whole solution of a question. */
 function getArrowsScene(question: Question) {
   return toArrowsScene(getWholeSolutionDrawing(question));
 }
 
-/**
- * The arrows and badges in the shape the snapshot was taken with, before the grid was made
- * generic: keyed and numbered by their step (`frame`), the badge label as a number (`step`). Each
- * arrow is labelled with its step, and every arrow of these questions is drawn, so the arrow, the
- * badge and the drawn arrow of a same index go together.
- */
+/** The shape the snapshot was taken with, before the grid was made generic. */
 function toSnapshotShape(question: Question) {
   const drawing = getWholeSolutionDrawing(question);
   const scene = toArrowsScene(drawing);
@@ -56,14 +45,10 @@ function toSnapshotShape(question: Question) {
   return { arrows, badges };
 }
 
-// The describe and test names are the snapshot keys: rename a key in the snapshot along with its
-// name, or the snapshot would no longer be compared (a new one would be written).
+// The describe and test names are the snapshot keys: rename them in the snapshot too.
 describe('grid solution arrows', () => {
   describe('same arrows as the reference renderer', () => {
-    // Snapshot of every arrow and badge of the 20 questions of the 2026-11-14 exercise, taken from
-    // code checked against `renderCard` (the scene snapshot taken before the refactor). Never
-    // update it to make a test pass: if it differs, the routing changed.
-    // Questions are numbered from 1, in the order of the file.
+    // Checked against `renderCard`: if it differs, the routing changed; never update it.
     it.each(questions.map((question, index) => [index + 1, question] as const))(
       'places the arrows of question %i as before',
       (_questionNumber, question) => {
@@ -71,8 +56,7 @@ describe('grid solution arrows', () => {
       },
     );
 
-    // Exact output for question 1 of the 2026-11-14 exercise, identical to `renderCard` (checked
-    // against the snapshot taken before the refactor). If this test fails, the routing changed.
+    // Identical to `renderCard`: if this test fails, the routing changed.
     it('places the two arrows of question 1 exactly', () => {
       const scene = getArrowsScene(questions[0]);
 

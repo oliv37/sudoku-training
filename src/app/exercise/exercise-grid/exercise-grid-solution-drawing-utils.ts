@@ -1,11 +1,4 @@
-/**
- * The part of the grid drawing that comes from the solution shown: the cells it does not involve
- * greyed, the hypothesis and the forced placements circled, the eliminated candidates struck, the
- * last candidates of the red zone framed, and arrows from each placement to the placements it
- * forces. The elements of the steps not shown yet are hidden: the grid keeps them in place, so
- * nothing moves when they appear. Each function gives nothing before the user answers (no
- * solution shown). Assembled with the question in exercise-grid-drawing-utils.ts.
- */
+/** The elements of the steps not shown yet are hidden: the grid keeps them in place. */
 import { CellDigit, DrawnArrow } from '../../grid/grid-model';
 import { getCandidateKey, getCellKey } from '../../grid/grid-cells/grid-cells-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
@@ -18,10 +11,7 @@ import {
 import { Question, RedZone } from '../exercise-model';
 import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawing-model';
 
-/**
- * Cells whose candidates are greyed, as `getCellKey` strings: none before the solution is shown,
- * then every cell the solution does not involve.
- */
+/** As `getCellKey` strings: every cell the solution does not involve. */
 export function getGreyedCells(
   question: Question,
   shownSolution: ShownSolution | null,
@@ -42,16 +32,11 @@ export function getGreyedCells(
   return greyedCells;
 }
 
-/** An element of the step `step` is hidden until the solution is shown up to that step. */
 function isNotShownYet(step: number, { shownStep }: ShownSolution): boolean {
   return step > shownStep;
 }
 
-/**
- * Marks of the solution, keyed by `getCandidateKey`; none before the user answers.
- * As in the reference renderer, a candidate struck then circled keeps both marks: the grid draws
- * only its circle, but its strike still counts as an obstacle for the arrows.
- */
+/** Keyed by `getCandidateKey`; struck then circled keeps both marks (arrow obstacle). */
 export function getMarkedCandidates(
   question: Question,
   shownSolution: ShownSolution | null,
@@ -66,7 +51,6 @@ export function getMarkedCandidates(
   return markedCandidates;
 }
 
-/** The marks of a candidate, created empty the first time the candidate is marked. */
 function getOrCreateMarks(
   markedCandidates: Map<string, MarkedCandidate>,
   candidate: CellDigit,
@@ -80,7 +64,6 @@ function getOrCreateMarks(
   return markedCandidate.marks;
 }
 
-/** The hypothesis circled in green (bold), each forced placement in the tone of its branch. */
 function addCircles(
   markedCandidates: Map<string, MarkedCandidate>,
   shownSolution: ShownSolution,
@@ -119,10 +102,7 @@ function addStrikes(
   });
 }
 
-/**
- * The last candidates of the red zone, struck by the chain: the contradiction itself, framed in red
- * and shown with the last step only.
- */
+/** The contradiction itself, shown with the last step only. */
 function addLastCandidateFrames(
   markedCandidates: Map<string, MarkedCandidate>,
   redZone: RedZone,
@@ -136,12 +116,10 @@ function addLastCandidateFrames(
   }
 }
 
-/** Struck by the chain, but not placed by it. */
 function isStruckOnly({ strike, circle }: CandidateMarks): boolean {
   return strike !== undefined && circle === undefined;
 }
 
-/** Whether a candidate is one of those that disappear from the red zone. */
 function isLastCandidateOfRedZone([r, c, digit]: CellDigit, redZone: RedZone): boolean {
   const isInRedZone = redZone.cells.some(
     ([zoneRow, zoneColumn]) => zoneRow === r && zoneColumn === c,
@@ -156,11 +134,7 @@ function isLastCandidateOfRedZone([r, c, digit]: CellDigit, redZone: RedZone): b
   return digit === redZone.digit;
 }
 
-/**
- * One arrow per forced placement, from the placement that causes it, numbered by its step, in the
- * tone of its branch; none before the user answers. In step order: the arrows are routed in that
- * order.
- */
+/** In step order: the arrows are routed in that order. */
 export function getSolutionArrows(shownSolution: ShownSolution | null): DrawnArrow[] {
   if (shownSolution === null) {
     return [];
