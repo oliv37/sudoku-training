@@ -10,32 +10,15 @@ import {
 } from '@ngrx/signals';
 import { ShownSolution, Frame } from '../exercise-solution/exercise-solution-model';
 import { getLastStep, getSolutionSteps } from '../exercise-solution/exercise-solution-utils';
+import { ExerciseSolutionStep, SolutionStepsState } from './with-solution-steps-model';
 
 /** Delay between two steps of the solution animation. */
 const STEP_DELAY_MS = 600;
-
-interface SolutionStepsState {
-  /** Last step drawn on the grid (0 = hypothesis only); null = no solution shown. */
-  shownStep: number | null;
-  /** True while the steps appear one after the other (step buttons not clickable yet). */
-  animating: boolean;
-}
 
 const initialState: SolutionStepsState = {
   shownStep: null,
   animating: false,
 };
-
-/** One numbered step of the solution, as a button that shows the diagram up to that step. */
-export interface ExerciseSolutionStep {
-  step: number;
-  /** Color of the step's branch, the same as on the grid. */
-  color: string;
-  /** Already drawn on the grid. */
-  reached: boolean;
-  /** Last step drawn once the animation is over (the one the user picked). */
-  selected: boolean;
-}
 
 /**
  * Part of `ExerciseStore`: which step of the solution is drawn on the grid. Once a solution is

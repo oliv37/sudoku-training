@@ -11,31 +11,12 @@ import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { getCellCandidates } from '../exercise-cells/exercise-cells-utils';
 import { Frame } from '../exercise-solution/exercise-solution-model';
 import { Question } from '../exercise-model';
-
-/**
- * State of a candidate button:
- * - idle: not answered yet
- * - found: clicked and accepted
- * - wrong: clicked and not accepted
- * - answer: the expected answer, shown after a wrong click
- * - inactive: any other candidate once answered
- */
-export type CandidateState = 'idle' | 'found' | 'wrong' | 'answer' | 'inactive';
-
-/** One candidate of the start cell, as a button the user can click. */
-export interface ExerciseCandidate {
-  digit: number;
-  state: CandidateState;
-}
-
-/** What the user sees once they answered. */
-export interface ExerciseAnswerResult {
-  found: boolean;
-  /** Why the candidate must be eliminated, e.g. "…, so R3C4 ≠ 7". */
-  explanation: string;
-  /** What should have caught the user's eye; only after a wrong answer. */
-  missedClue: string | null;
-}
+import {
+  AnswerSummary,
+  CandidateState,
+  ExerciseAnswerResult,
+  ExerciseCandidate,
+} from './with-answer-model';
 
 /**
  * Part of `ExerciseStore`: the candidate the user chose for the current question, whether it is
@@ -151,16 +132,6 @@ function findAcceptedSolution(question: Question, digit: number): Frame[] | null
     return null;
   }
   return otherAnswer.solution;
-}
-
-/** What the user answered, as needed to color each candidate button. */
-interface AnswerSummary {
-  /** Candidate chosen by the user; null before answering. */
-  chosenDigit: number | null;
-  /** Whether the chosen candidate is accepted. */
-  found: boolean;
-  /** The expected answer (`question.expectedAnswer`). */
-  expectedDigit: number;
 }
 
 /** State of the button of `digit`, given what the user answered. */
