@@ -2,7 +2,11 @@
 
 Product vision stated on 2026-12-12, and the next steps. Nothing here is built yet: once a feature is built, its spec goes to `docs/spec/` and it leaves this file.
 
+This is the overall picture only: the details of a section are settled with the user when its work starts.
+
 ## Vision
+
+- The site is in English: it is meant for the whole world, not only France.
 
 ### Home (`/`)
 
@@ -13,11 +17,12 @@ Product vision stated on 2026-12-12, and the next steps. Nothing here is built y
 
 ### All puzzles
 
-- At first (few puzzles, a single month): one page `/puzzles` showing every puzzle link. The month pages and the progressive display below come later, once there are many puzzles: when the single list becomes too long to browse comfortably (likely a few hundred links), not because of page weight: see the thumbnails below.
+- At first (few puzzles, a single month): one page `/puzzles` showing every puzzle link.
+- Later, when that single list becomes too long to browse comfortably (likely a few hundred links; page weight is not the limit, see the thumbnails), for the long-term pace of one puzzle a day:
+  - one page per month with its puzzle links, indexed by search engines;
+  - the all-puzzles page shows only the links to the month pages, newest first;
+  - a page showing every puzzle, newest first, loaded progressively, to browse them all and pick one; not indexed by search engines.
 - Thumbnails: each puzzle link will show a light generated image of its grid instead of today's inline SVG grid (an estimated 60–100 elements per link). An image is one element, loaded lazily (`loading="lazy"`, fixed size so the page does not shift), so many links stay light.
-- Later: the links to every puzzle, not all at once (rendering only what reaches the screen does not scale in the long run): one page per month. Chosen for the long-term pace of one puzzle a day (fewer at first).
-- The all-puzzles page shows only the links to the month pages, newest first.
-- Also a page showing every puzzle, newest first, loaded progressively, to browse them all and pick one. Not indexed by search engines (only the month pages are).
 
 ### Patterns
 
