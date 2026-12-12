@@ -4,8 +4,8 @@
  * placed before it. Hidden marks and arrows are routed and avoided like the others, so nothing
  * moves when they are shown.
  */
-import { GridDrawing, Cell, CellDigit, DrawnCandidate, DrawnDigit } from '../../grid-model';
-import { TONE_COLORS } from '../../grid-theme';
+import { GridDrawing, Cell, CellDigit, DrawnCandidate, DrawnDigit } from '../grid-model';
+import { TONE_COLORS } from '../grid-theme';
 import { getObstacles, placeArrow } from './grid-arrows-routing-utils';
 import { ArrowShape, ArrowsScene, BadgeShape } from './grid-arrows-scene-model';
 

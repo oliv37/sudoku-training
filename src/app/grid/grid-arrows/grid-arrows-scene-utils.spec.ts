@@ -1,5 +1,5 @@
-import { GridDrawing, DrawnArrow } from '../../grid-model';
-import { TONE_COLORS } from '../../grid-theme';
+import { GridDrawing, DrawnArrow } from '../grid-model';
+import { TONE_COLORS } from '../grid-theme';
 import { toArrowsScene } from './grid-arrows-scene-utils';
 
 /** A drawing with only these arrows (no digit, no candidate in the way). */

@@ -1,5 +1,5 @@
 /** Types of the arrow routing (grid-arrows-routing-utils.ts). */
-import { Point } from '../../grid-coordinates/grid-coordinates-model';
+import { Point } from '../grid-coordinates/grid-coordinates-model';
 
 /** Which way an arrow goes: [1, 0] = to the right, [0, 1] = down. */
 export type Direction = [number, number];

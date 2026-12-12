@@ -6,13 +6,13 @@
  * Port of the arrow routing of the reference renderer `renderCard` (docs/decisions/0004): same
  * constants and same operations in the same order, so the curves come out exactly the same.
  */
-import { Cell, CellDigit } from '../../grid-model';
+import { Cell, CellDigit } from '../grid-model';
 import {
   GRID_SIZE,
   getCandidateCenter,
   getCellCenter,
-} from '../../grid-coordinates/grid-coordinates-utils';
-import { Point } from '../../grid-coordinates/grid-coordinates-model';
+} from '../grid-coordinates/grid-coordinates-utils';
+import { Point } from '../grid-coordinates/grid-coordinates-model';
 import { RoutedArrow, Curve, Direction, Obstacle } from './grid-arrows-routing-model';
 
 /** Size and weight of each kind of obstacle. */

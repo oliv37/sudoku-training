@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { THEME } from '../grid-theme';
-import { ArrowShape, BadgeShape } from './geometry/grid-arrows-scene-model';
+import { ArrowShape, BadgeShape } from './grid-arrows-scene-model';
 
 /** Arrows, then their badges on top of everything. */
 @Component({

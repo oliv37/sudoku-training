@@ -3,7 +3,7 @@ import { GRID_SIZE, VIEW_BOX } from './grid-coordinates/grid-coordinates-utils';
 import { toGridScene } from './grid-scene/grid-scene-utils';
 import { THEME, TONE_BACKGROUND_COLORS, TONE_COLORS } from './grid-theme';
 import { GridDrawing } from './grid-model';
-import { toArrowsScene } from './grid-arrows/geometry/grid-arrows-scene-utils';
+import { toArrowsScene } from './grid-arrows/grid-arrows-scene-utils';
 import { GridLines } from './grid-lines/grid-lines';
 import { GridZoneBackgrounds } from './grid-zone-backgrounds/grid-zone-backgrounds';
 import { GridZoneOutlines } from './grid-zone-outlines/grid-zone-outlines';

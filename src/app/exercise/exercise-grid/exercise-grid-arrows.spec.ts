@@ -1,6 +1,6 @@
 /** Proves that the arrows, from a question to the grid scene, are still those of `renderCard`. */
 import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
-import { toArrowsScene } from '../../grid/grid-arrows/geometry/grid-arrows-scene-utils';
+import { toArrowsScene } from '../../grid/grid-arrows/grid-arrows-scene-utils';
 import { GridDrawing } from '../../grid/grid-model';
 import { getLastStep } from '../exercise-solution/exercise-solution-utils';
 import { Question } from '../exercise-model';
