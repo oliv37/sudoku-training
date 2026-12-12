@@ -1,7 +1,4 @@
-/**
- * What the grid draws, except the arrows: positions in SVG user units, ready for the
- * templates. Computed by `toGridScene` (grid-scene-utils.ts).
- */
+/** Positions in SVG user units, ready for the templates. */
 import { Rect } from '../grid-coordinates/grid-coordinates-model';
 
 /** One line of the grid: thin between cells, thick between boxes and around the grid. */
@@ -13,7 +10,6 @@ export interface LineShape {
   thick: boolean;
 }
 
-/** A placed digit (large digit of a filled cell), centred in its cell. */
 export interface DigitShape {
   key: string;
   x: number;
@@ -21,10 +17,7 @@ export interface DigitShape {
   digit: number;
 }
 
-/**
- * A candidate (small digit of an empty cell), at its place in the 3 × 3 layout of the cell, with
- * its marks (null when it has none).
- */
+/** Each mark is null when the candidate does not have it. */
 export interface CandidateShape {
   key: string;
   /** Centre of the candidate. */
@@ -43,7 +36,6 @@ export interface CandidateShape {
   circle: CandidateCircleShape | null;
 }
 
-/** Square around a framed candidate, with a light background. */
 export interface CandidateFrameShape {
   /** Not drawn (`display="none"`), but kept in place. */
   hidden: boolean;
@@ -54,7 +46,6 @@ export interface CandidateFrameShape {
   backgroundColor: string;
 }
 
-/** Diagonal line across a struck candidate. */
 export interface CandidateStrikeShape {
   /** Not drawn (`display="none"`), but kept in place. */
   hidden: boolean;
@@ -65,7 +56,6 @@ export interface CandidateStrikeShape {
   color: string;
 }
 
-/** Circle around a circled candidate, centred on it. */
 export interface CandidateCircleShape {
   /** Not drawn (`display="none"`), but kept in place. */
   hidden: boolean;
@@ -89,7 +79,7 @@ export interface ZoneShape {
 /** Background of a zone: a light color, or the hatch pattern defined by the grid. */
 export type ZoneBackground = { kind: 'color'; color: string } | { kind: 'hatch' };
 
-/** Everything the grid layers draw, except the arrows (`ArrowsScene`). */
+/** The arrows are in `ArrowsScene`. */
 export interface GridScene {
   lines: LineShape[];
   digits: DigitShape[];
@@ -97,9 +87,7 @@ export interface GridScene {
   zones: ZoneShape[];
 }
 
-/*
- * Intermediate types, used while building the scene (not drawn directly).
- */
+// Used while building the scene, not drawn directly.
 
 /** How a zone outline is drawn: this far inside the zone, this thick, dashed or not. */
 export interface ZoneOutlineStyle {

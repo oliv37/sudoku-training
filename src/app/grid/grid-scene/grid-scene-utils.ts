@@ -1,7 +1,3 @@
-/**
- * Builds the scene of the grid that the grid layers draw from a `GridDrawing`: lines, zones,
- * placed digits, and candidates with their marks. The arrows are built in grid/grid-arrows/.
- */
 import {
   GridDrawing,
   DrawnCandidate,
@@ -42,7 +38,6 @@ const UNDERLINE_OFFSET_Y = 13;
 const UNDERLINE_HALF_WIDTH = 8;
 /** The strike line is a diagonal across the candidate, this far from its centre on each side. */
 const STRIKE_HALF_LENGTH = 9;
-/** Side of the square around a framed candidate. */
 const FRAME_SQUARE_SIZE = 28;
 
 /** Solid outline of a zone (a single cell, as a rule). */
@@ -50,7 +45,7 @@ const SOLID_OUTLINE: ZoneOutlineStyle = { inset: 4, width: 5, dashes: null };
 /** Dashed outline, lighter, for a whole unit. */
 const DASHED_OUTLINE: ZoneOutlineStyle = { inset: 3, width: 4, dashes: '12 7' };
 
-/** Everything needed to draw the grid of a drawing, except the arrows. */
+/** The arrows are built in grid-arrows/. */
 export function toGridScene(drawing: GridDrawing): GridScene {
   return {
     lines: getLineShapes(),
@@ -60,7 +55,6 @@ export function toGridScene(drawing: GridDrawing): GridScene {
   };
 }
 
-/** Thin lines between cells, thick lines between boxes and around the grid. */
 export function getLineShapes(): LineShape[] {
   const thinLines: LineShape[] = [];
   const thickLines: LineShape[] = [];
@@ -106,7 +100,6 @@ function getZoneBackground(fill: ZoneFill): ZoneBackground {
   }
 }
 
-/** The outline is in the strong color of the fill. */
 function getZoneOutlineColor(fill: ZoneFill): string {
   switch (fill) {
     case 'green':
@@ -125,7 +118,6 @@ function getZoneOutlineStyle(outline: ZoneOutline): ZoneOutlineStyle {
   }
 }
 
-/** Placed digits (large digits of the filled cells), centred in their cell. */
 export function toDigitShapes(digits: DrawnDigit[]): DigitShape[] {
   const shapes: DigitShape[] = [];
   for (const { cell, digit } of digits) {
@@ -135,10 +127,6 @@ export function toDigitShapes(digits: DrawnDigit[]): DigitShape[] {
   return shapes;
 }
 
-/**
- * Candidates (small digits), at their place in the 3 × 3 layout of their cell, with their
- * underline and their marks.
- */
 export function toCandidateShapes(candidates: DrawnCandidate[]): CandidateShape[] {
   const shapes: CandidateShape[] = [];
   for (const candidate of candidates) {

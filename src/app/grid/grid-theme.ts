@@ -1,7 +1,4 @@
-/**
- * Colors of the SVG grid. The grid does not use the Tailwind tokens: its colors come from the
- * "Ciel" theme of the reference renderer `renderCard` (THEMES.sky, see docs/decisions/0004).
- */
+/** The "Ciel" theme of `renderCard` (THEMES.sky, docs/decisions/0004), not the Tailwind tokens. */
 import { BackgroundTone, Tone } from './grid-model';
 
 export const THEME = {
@@ -13,16 +10,12 @@ export const THEME = {
   /** Large digits of the filled cells. */
   digit: '#0f2a4a',
   underline: '#111111',
-  /** Background of the whole grid. */
   background: '#ffffff',
   /** Label inside the colored badges of the arrows. */
   badgeText: '#ffffff',
 } as const;
 
-/**
- * Color of each named tone of a `GridDrawing`: the green and red of the reference renderer, then
- * its branch colors (THEMES.sky.branches).
- */
+/** The green and red of `renderCard`, then its branch colors (THEMES.sky.branches). */
 export const TONE_COLORS: Record<Tone, string> = {
   green: '#15924f',
   red: '#e0342a',
@@ -32,7 +25,7 @@ export const TONE_COLORS: Record<Tone, string> = {
   teal: '#0f9aa0',
 };
 
-/** Light background color of the tones that have one, under a framed candidate for instance. */
+/** Under a framed candidate, for instance. */
 export const TONE_BACKGROUND_COLORS: Record<BackgroundTone, string> = {
   green: '#d2f2df',
   red: '#fbd8d3',
