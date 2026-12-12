@@ -10,7 +10,6 @@ import {
 import { getExerciseFileUrl, parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { ExerciseContent } from '../exercise-model';
 
-/** Part of `ExerciseStore`: loads the exercise file of a date. */
 export function withExerciseFile() {
   return signalStoreFeature(
     // Private to the store.
@@ -48,10 +47,7 @@ export function withExerciseFile() {
   );
 }
 
-/**
- * `newExercise`: undefined while a file is loading.
- * `previousExercise`: the exercise shown so far; undefined on the very first load.
- */
+/** Undefined: `newExercise` while a file loads, `previousExercise` on the very first load. */
 function getExercise(
   newExercise: ExerciseContent | undefined,
   previousExercise: ExerciseContent | null | undefined,

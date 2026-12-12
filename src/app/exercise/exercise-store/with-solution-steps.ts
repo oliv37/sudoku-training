@@ -12,7 +12,6 @@ import { ShownSolution, Frame } from '../exercise-solution/exercise-solution-mod
 import { getLastStep, getSolutionSteps } from '../exercise-solution/exercise-solution-utils';
 import { ExerciseSolutionStep, SolutionStepsState } from './with-solution-steps-model';
 
-/** Delay between two steps of the solution animation. */
 const STEP_DELAY_MS = 600;
 
 const initialState: SolutionStepsState = {
@@ -20,11 +19,7 @@ const initialState: SolutionStepsState = {
   animating: false,
 };
 
-/**
- * Part of `ExerciseStore`: which step of the solution is drawn on the grid. Once a solution is
- * shown, an animation draws it step by step (hypothesis first, then one step every
- * STEP_DELAY_MS); then the user can pick the step to show with the numbered step buttons.
- */
+/** An animation draws the solution step by step; then the user picks the step to show. */
 export function withSolutionSteps() {
   return signalStoreFeature(
     { props: type<{ solution: Signal<Frame[] | null> }>() },
@@ -32,7 +27,7 @@ export function withSolutionSteps() {
     withState(initialState),
 
     withComputed(({ solution, shownStep, animating }) => ({
-      /** The solution as the grid draws it: its frames and the step reached; null = nothing drawn. */
+      /** Null = nothing drawn. */
       shownSolution: computed((): ShownSolution | null => {
         const frames = solution();
         const step = shownStep();
@@ -58,7 +53,7 @@ export function withSolutionSteps() {
     })),
 
     withMethods((store) => ({
-      /** Once the animation is over: show the solution up to this step only. */
+      /** Ignored while the animation runs. */
       showUpTo(step: number): void {
         if (store.animating()) {
           return;
@@ -66,8 +61,7 @@ export function withSolutionSteps() {
         patchState(store, { shownStep: step });
       },
 
-      // Members starting with `_` are private to the store (NgRx convention): only the hook below
-      // calls them, components cannot.
+      // Private to the store (leading `_`): only the hook below calls them.
       _hideSolution(): void {
         patchState(store, { shownStep: null, animating: false });
       },
@@ -76,10 +70,7 @@ export function withSolutionSteps() {
         patchState(store, { shownStep: getLastStep(frames), animating: false });
       },
 
-      /**
-       * Starts with the hypothesis alone; returns the timer that adds the next steps. The timer
-       * stops itself after the last step; the hook stops it earlier if the solution changes.
-       */
+      /** Returns the timer that adds the next steps; it stops itself after the last step. */
       _startAnimation(frames: Frame[]): ReturnType<typeof setInterval> {
         patchState(store, { shownStep: 0, animating: true });
         const last = getLastStep(frames);

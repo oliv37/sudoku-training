@@ -9,13 +9,12 @@ import {
 } from '@ngrx/signals';
 import { ExerciseContent, Question } from '../exercise-model';
 
-/** Part of `ExerciseStore`: the current question of the exercise, previous / next question. */
 export function withNavigation() {
   return signalStoreFeature(
     { state: type<{ exercise: ExerciseContent | null }>() },
 
     withLinkedState(({ exercise }) => ({
-      /** Index of the current question in `exercise.questions`. Back to 0 for every new exercise. */
+      /** Back to 0 for every new exercise. */
       questionIndex: linkedSignal<ExerciseContent | null, number>({
         source: exercise,
         computation: () => 0,
@@ -31,7 +30,6 @@ export function withNavigation() {
         return loadedExercise.questions.length;
       });
 
-      /** Puzzle date of the exercise, shown in the navigation. */
       const exerciseDate = computed(() => {
         const loadedExercise = exercise();
         if (loadedExercise === null) {
@@ -48,7 +46,7 @@ export function withNavigation() {
         return loadedExercise.questions[questionIndex()];
       });
 
-      /** Number of the current question, as shown to the user (1 = first question). */
+      /** 1 = first question. */
       const questionNumber = computed(() => questionIndex() + 1);
 
       const hasPrevious = computed(() => questionIndex() > 0);

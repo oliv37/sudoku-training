@@ -18,16 +18,12 @@ import {
   ExerciseCandidate,
 } from './with-answer-model';
 
-/**
- * Part of `ExerciseStore`: the candidate the user chose for the current question, whether it is
- * accepted, and the solution diagram to show.
- */
 export function withAnswer() {
   return signalStoreFeature(
     { props: type<{ question: Signal<Question | null> }>() },
 
     withLinkedState(({ question }) => ({
-      /** Candidate chosen by the user, null before answering. Back to null for every new question. */
+      /** Back to null for every new question. */
       answer: linkedSignal<Question | null, number | null>({
         source: question,
         computation: () => null,
@@ -37,10 +33,7 @@ export function withAnswer() {
     withComputed(({ question, answer }) => {
       const answered = computed(() => answer() !== null);
 
-      /**
-       * Solution diagram of the chosen candidate if it is accepted; null if it is not accepted or
-       * before answering. The one place that decides whether the answer is accepted.
-       */
+      /** The one place that decides whether the answer is accepted. */
       const acceptedSolution = computed((): Frame[] | null => {
         const currentQuestion = question();
         const chosenDigit = answer();
@@ -52,10 +45,7 @@ export function withAnswer() {
 
       const found = computed(() => acceptedSolution() !== null);
 
-      /**
-       * Solution diagram to draw: the one of the chosen candidate if accepted, else the one of
-       * the expected answer. Null before answering.
-       */
+      /** The chosen candidate's if accepted, else the expected answer's. */
       const solution = computed((): Frame[] | null => {
         const currentQuestion = question();
         if (currentQuestion === null || !answered()) {
@@ -103,7 +93,7 @@ export function withAnswer() {
     }),
 
     withMethods((store) => ({
-      /** The user picks a candidate; only the first click counts. */
+      /** Only the first click counts. */
       choose(digit: number): void {
         if (store.answered()) {
           return;
@@ -111,7 +101,6 @@ export function withAnswer() {
         patchState(store, { answer: digit });
       },
 
-      /** Back to the same question, unanswered. */
       reset(): void {
         patchState(store, { answer: null });
       },
@@ -119,10 +108,7 @@ export function withAnswer() {
   );
 }
 
-/**
- * Solution diagram of `digit` if it is an accepted answer (the expected one or one of the other
- * accepted answers), null otherwise.
- */
+/** The expected answer or one of the other accepted answers. */
 function findAcceptedSolution(question: Question, digit: number): Frame[] | null {
   if (digit === question.expectedAnswer) {
     return question.solution;
@@ -134,7 +120,6 @@ function findAcceptedSolution(question: Question, digit: number): Frame[] | null
   return otherAnswer.solution;
 }
 
-/** State of the button of `digit`, given what the user answered. */
 function getCandidateState(
   digit: number,
   { chosenDigit, found, expectedDigit }: AnswerSummary,
@@ -152,7 +137,7 @@ function getCandidateState(
   return 'inactive';
 }
 
-/** Candidate shown as eliminated in the explanation: the chosen one if accepted, else the expected one. */
+/** The chosen digit if accepted, else the expected one. */
 function getEliminatedDigit(question: Question, chosenDigit: number, found: boolean): number {
   if (found) {
     return chosenDigit;
