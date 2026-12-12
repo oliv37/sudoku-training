@@ -7,14 +7,14 @@ import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
 import { toArrowsScene } from '../../grid/grid-arrows/geometry/grid-arrows-scene-utils';
 import { GridDrawing } from '../../grid/grid-model';
 import { getLastStep } from '../exercise-solution/exercise-solution-utils';
-import { ExerciseQuestionData } from '../exercise-model';
+import { Question } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
 
 const questions = parseExerciseFile(exerciseFile).questions;
 
 /** The drawing of a question with its whole solution shown. */
-function getWholeSolutionDrawing(question: ExerciseQuestionData): Required<GridDrawing> {
+function getWholeSolutionDrawing(question: Question): Required<GridDrawing> {
   return getGridDrawing(question, {
     frames: question.solution,
     shownStep: getLastStep(question.solution),
@@ -22,7 +22,7 @@ function getWholeSolutionDrawing(question: ExerciseQuestionData): Required<GridD
 }
 
 /** Arrows and badges of the whole solution of a question. */
-function getArrowsScene(question: ExerciseQuestionData) {
+function getArrowsScene(question: Question) {
   return toArrowsScene(getWholeSolutionDrawing(question));
 }
 
@@ -32,7 +32,7 @@ function getArrowsScene(question: ExerciseQuestionData) {
  * arrow is labelled with its step, and every arrow of these questions is drawn, so the arrow, the
  * badge and the drawn arrow of a same index go together.
  */
-function toSnapshotShape(question: ExerciseQuestionData) {
+function toSnapshotShape(question: Question) {
   const drawing = getWholeSolutionDrawing(question);
   const scene = toArrowsScene(drawing);
   const getArrowStep = (index: number) => Number(drawing.arrows[index].label);

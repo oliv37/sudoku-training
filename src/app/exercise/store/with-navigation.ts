@@ -7,16 +7,16 @@ import {
   withLinkedState,
   withMethods,
 } from '@ngrx/signals';
-import { ExerciseData, ExerciseQuestionData } from '../exercise-model';
+import { ExerciseContent, Question } from '../exercise-model';
 
 /** Part of `ExerciseStore`: the current question of the exercise, previous / next question. */
 export function withNavigation() {
   return signalStoreFeature(
-    { state: type<{ exercise: ExerciseData | null }>() },
+    { state: type<{ exercise: ExerciseContent | null }>() },
 
     withLinkedState(({ exercise }) => ({
       /** Index of the current question in `exercise.questions`. Back to 0 for every new exercise. */
-      questionIndex: linkedSignal<ExerciseData | null, number>({
+      questionIndex: linkedSignal<ExerciseContent | null, number>({
         source: exercise,
         computation: () => 0,
       }),
@@ -40,7 +40,7 @@ export function withNavigation() {
         return loadedExercise.name;
       });
 
-      const question = computed((): ExerciseQuestionData | null => {
+      const question = computed((): Question | null => {
         const loadedExercise = exercise();
         if (loadedExercise === null) {
           return null;

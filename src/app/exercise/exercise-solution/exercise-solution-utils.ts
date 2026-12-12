@@ -6,7 +6,7 @@ import { Cell, Tone } from '../../grid/grid-model';
 import { getCellKey } from '../../grid/grid-cells/grid-cells-utils';
 import { TONE_COLORS } from '../../grid/grid-theme';
 import { getCellCandidates } from '../exercise-cells/exercise-cells-utils';
-import { ExerciseQuestionData } from '../exercise-model';
+import { Question } from '../exercise-model';
 import { Frame, Unit } from './exercise-solution-model';
 
 /** Number of the last step (index of the last forced placement); 0 if there is none. */
@@ -67,7 +67,7 @@ export function getSolutionSteps(frames: Frame[]): { step: number; color: string
  * the red zone, the cells of the chain, and the cells that justify a hidden single.
  */
 export function getInvolvedCells(
-  question: ExerciseQuestionData,
+  question: Question,
   frames: Frame[],
   redZoneCells: Cell[],
 ): Set<string> {
@@ -92,11 +92,7 @@ export function getInvolvedCells(
  * A hidden single is justified by its unit: every cell of that unit that still holds the digit
  * shows that the digit has no other place. None for a naked single or the hypothesis.
  */
-function getCellsJustifyingHiddenSingle(
-  question: ExerciseQuestionData,
-  frame: Frame,
-  digit: number,
-): Cell[] {
+function getCellsJustifyingHiddenSingle(question: Question, frame: Frame, digit: number): Cell[] {
   const unit = findHiddenSingleUnit(frame);
   if (unit === null) {
     return [];

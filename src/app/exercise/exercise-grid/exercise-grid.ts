@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { Grid } from '../../grid/grid';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
-import { ExerciseQuestionData } from '../exercise-model';
+import { Question } from '../exercise-model';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
 
 /**
@@ -25,7 +25,7 @@ import { getGridDrawing } from './exercise-grid-drawing-utils';
   `,
 })
 export class ExerciseGrid {
-  readonly question = input.required<ExerciseQuestionData>();
+  readonly question = input.required<Question>();
   /** Number of the question, as shown in the navigation (1 = first question). */
   readonly questionNumber = input.required<number>();
   /** Solution diagram and the step drawn; null before the user answers. */

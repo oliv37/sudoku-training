@@ -3,7 +3,7 @@
  * uses (exercise-model.ts): the only place that knows the file format and its French names.
  */
 import { Cell } from '../../grid/grid-model';
-import { ExerciseData, ExerciseQuestionData, OtherAnswer, RedZone } from '../exercise-model';
+import { ExerciseContent, Question, OtherAnswer, RedZone } from '../exercise-model';
 import { ForcedReason, Frame, Unit } from '../exercise-solution/exercise-solution-model';
 import {
   ArrivalFile,
@@ -31,18 +31,18 @@ export function getExerciseFileUrl(date: string): string {
  * The exercise of an exercise file, as received from the server. The file comes from our own export,
  * so it is trusted and not validated.
  */
-export function parseExerciseFile(file: unknown): ExerciseData {
+export function parseExerciseFile(file: unknown): ExerciseContent {
   return toExercise(file as ExerciseFile);
 }
 
-function toExercise(file: ExerciseFile): ExerciseData {
+function toExercise(file: ExerciseFile): ExerciseContent {
   return {
     name: file.nom,
     questions: file.exos.map(toQuestion),
   };
 }
 
-function toQuestion(question: QuestionFile): ExerciseQuestionData {
+function toQuestion(question: QuestionFile): Question {
   return {
     digits: question.vals,
     candidates: toCandidatesByCell(question.cands),

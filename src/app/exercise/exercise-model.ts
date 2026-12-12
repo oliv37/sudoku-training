@@ -5,17 +5,17 @@ import { Frame } from './exercise-solution/exercise-solution-model';
  * One exercise: the questions of a solved puzzle, in solving order. Read from the exercise file by
  * `parseExerciseFile` (exercise-file/exercise-file-utils.ts).
  */
-export interface ExerciseData {
+export interface ExerciseContent {
   /** The puzzle date, "2026-11-14". */
   name: string;
-  questions: ExerciseQuestionData[];
+  questions: Question[];
 }
 
 /**
  * One question of an exercise: the grid at that point of the solve, what is asked (start cell, red
  * zone), the expected answer and its solution.
  */
-export interface ExerciseQuestionData {
+export interface Question {
   /** 81 placed digits, row by row (index r × 9 + c), 0 = empty cell. */
   digits: number[];
   /** Candidates of the 81 cells, row by row (index r × 9 + c); none for a filled cell. */

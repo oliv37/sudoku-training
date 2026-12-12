@@ -15,7 +15,7 @@ import {
   getInvolvedCells,
   getLastStep,
 } from '../exercise-solution/exercise-solution-utils';
-import { ExerciseQuestionData, RedZone } from '../exercise-model';
+import { Question, RedZone } from '../exercise-model';
 import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawing-model';
 
 /**
@@ -23,7 +23,7 @@ import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawin
  * then every cell the solution does not involve.
  */
 export function getGreyedCells(
-  question: ExerciseQuestionData,
+  question: Question,
   shownSolution: ShownSolution | null,
 ): Set<string> {
   const greyedCells = new Set<string>();
@@ -53,7 +53,7 @@ function isNotShownYet(step: number, { shownStep }: ShownSolution): boolean {
  * only its circle, but its strike still counts as an obstacle for the arrows.
  */
 export function getSolutionMarks(
-  question: ExerciseQuestionData,
+  question: Question,
   shownSolution: ShownSolution | null,
 ): Map<string, MarkedCandidate> {
   const marks = new Map<string, MarkedCandidate>();

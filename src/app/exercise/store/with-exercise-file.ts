@@ -8,7 +8,7 @@ import {
   withProps,
 } from '@ngrx/signals';
 import { getExerciseFileUrl, parseExerciseFile } from '../exercise-file/exercise-file-utils';
-import { ExerciseData } from '../exercise-model';
+import { ExerciseContent } from '../exercise-model';
 
 /** Part of `ExerciseStore`: loads the exercise file of a date. */
 export function withExerciseFile() {
@@ -16,12 +16,12 @@ export function withExerciseFile() {
     // Private to the store.
     withProps(() => ({
       _injector: inject(Injector),
-      _exerciseResource: signal<HttpResourceRef<ExerciseData | undefined> | null>(null),
+      _exerciseResource: signal<HttpResourceRef<ExerciseContent | undefined> | null>(null),
     })),
 
     withLinkedState(({ _exerciseResource }) => ({
       /** The previous exercise stays shown while the next one loads. */
-      exercise: linkedSignal<ExerciseData | undefined, ExerciseData | null>({
+      exercise: linkedSignal<ExerciseContent | undefined, ExerciseContent | null>({
         source: () => _exerciseResource()?.value(),
         computation: (newExercise, previous) => getExercise(newExercise, previous?.value),
       }),
@@ -53,9 +53,9 @@ export function withExerciseFile() {
  * `previousExercise`: the exercise shown so far; undefined on the very first load.
  */
 function getExercise(
-  newExercise: ExerciseData | undefined,
-  previousExercise: ExerciseData | null | undefined,
-): ExerciseData | null {
+  newExercise: ExerciseContent | undefined,
+  previousExercise: ExerciseContent | null | undefined,
+): ExerciseContent | null {
   if (newExercise !== undefined) {
     return newExercise;
   }

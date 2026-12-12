@@ -13,7 +13,7 @@ import {
 import { getCandidateKey, getCellKey } from '../../grid/grid-cells/grid-cells-utils';
 import { getCellCandidates, getCellDigit } from '../exercise-cells/exercise-cells-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
-import { ExerciseQuestionData, RedZone } from '../exercise-model';
+import { Question, RedZone } from '../exercise-model';
 import { MarkedCandidate } from './exercise-grid-solution-drawing-model';
 import {
   getGreyedCells,
@@ -23,7 +23,7 @@ import {
 
 /** `shownSolution`: the solution shown on the grid and its step reached; null before the user answers. */
 export function getGridDrawing(
-  question: ExerciseQuestionData,
+  question: Question,
   shownSolution: ShownSolution | null,
 ): Required<GridDrawing> {
   const greyedCells = getGreyedCells(question, shownSolution);
@@ -37,7 +37,7 @@ export function getGridDrawing(
 }
 
 /** Placed digits, row by row. */
-function getDrawnDigits(question: ExerciseQuestionData): DrawnDigit[] {
+function getDrawnDigits(question: Question): DrawnDigit[] {
   const digits: DrawnDigit[] = [];
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
@@ -55,7 +55,7 @@ function getDrawnDigits(question: ExerciseQuestionData): DrawnDigit[] {
  * marked as the solution says. Row by row is also the order in which the arrows avoid the marks.
  */
 function getDrawnCandidates(
-  question: ExerciseQuestionData,
+  question: Question,
   greyedCells: Set<string>,
   solutionMarks: Map<string, MarkedCandidate>,
 ): DrawnCandidate[] {
@@ -79,7 +79,7 @@ function getDrawnCandidates(
 }
 
 /** The red zone, then the green start cell on top of it. */
-function getDrawnZones(question: ExerciseQuestionData): DrawnZone[] {
+function getDrawnZones(question: Question): DrawnZone[] {
   const drawnRedZone: DrawnZone = {
     cells: question.redZone.cells,
     fill: 'red-hatched',

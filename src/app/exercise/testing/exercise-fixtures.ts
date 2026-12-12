@@ -3,7 +3,7 @@
  * `*.spec.ts` files only.
  */
 import { Cell, CellDigit } from '../../grid/grid-model';
-import { ExerciseQuestionData, RedZone } from '../exercise-model';
+import { Question, RedZone } from '../exercise-model';
 import {
   ContradictionFrame,
   ForcedFrame,
@@ -28,7 +28,7 @@ export function questionWith({
   underlined?: CellDigit[];
   startCell?: Cell;
   redZone?: RedZone;
-}): ExerciseQuestionData {
+}): Question {
   const digitsByCell = new Array<number>(81).fill(0);
   const candidatesByCell: number[][] = [];
   for (let index = 0; index < 81; index++) {

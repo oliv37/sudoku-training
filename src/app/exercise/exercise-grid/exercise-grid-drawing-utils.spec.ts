@@ -12,7 +12,7 @@ import { getRowCells } from '../../grid/testing/grid-fixtures';
 import { getLastStep } from '../exercise-solution/exercise-solution-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { questionWith } from '../testing/exercise-fixtures';
-import { ExerciseQuestionData } from '../exercise-model';
+import { Question } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
 
@@ -24,7 +24,7 @@ const questions = parseExerciseFile(exerciseFile).questions;
  */
 const RECORDED_QUESTION_NUMBERS = [1, 6, 11];
 
-function getQuestion(questionNumber: number): ExerciseQuestionData {
+function getQuestion(questionNumber: number): Question {
   // Questions are numbered from 1, in the order of the file.
   const question = questions.at(questionNumber - 1);
   if (question === undefined) {
@@ -34,7 +34,7 @@ function getQuestion(questionNumber: number): ExerciseQuestionData {
 }
 
 /** Before the answer, at step 1 (later steps hidden), and with the whole solution. */
-function getRecordedSolutions(question: ExerciseQuestionData): [string, ShownSolution | null][] {
+function getRecordedSolutions(question: Question): [string, ShownSolution | null][] {
   return [
     ['before the answer', null],
     ['at step 1', { frames: question.solution, shownStep: 1 }],

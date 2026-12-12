@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
-import { ExerciseQuestionData } from '../exercise-model';
+import { Question } from '../exercise-model';
 
 /**
  * What is asked: which candidate of the green start cell must be eliminated to empty the red
@@ -43,7 +43,7 @@ import { ExerciseQuestionData } from '../exercise-model';
   `,
 })
 export class ExerciseQuestion {
-  readonly question = input.required<ExerciseQuestionData>();
+  readonly question = input.required<Question>();
 
   protected readonly startCellName = computed(() => getCellName(this.question().startCell));
 }

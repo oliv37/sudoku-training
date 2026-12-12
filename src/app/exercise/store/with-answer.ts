@@ -10,7 +10,7 @@ import {
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { getCellCandidates } from '../exercise-cells/exercise-cells-utils';
 import { Frame } from '../exercise-solution/exercise-solution-model';
-import { ExerciseQuestionData } from '../exercise-model';
+import { Question } from '../exercise-model';
 
 /**
  * State of a candidate button:
@@ -43,11 +43,11 @@ export interface ExerciseAnswerResult {
  */
 export function withAnswer() {
   return signalStoreFeature(
-    { props: type<{ question: Signal<ExerciseQuestionData | null> }>() },
+    { props: type<{ question: Signal<Question | null> }>() },
 
     withLinkedState(({ question }) => ({
       /** Candidate chosen by the user, null before answering. Back to null for every new question. */
-      answer: linkedSignal<ExerciseQuestionData | null, number | null>({
+      answer: linkedSignal<Question | null, number | null>({
         source: question,
         computation: () => null,
       }),
@@ -142,7 +142,7 @@ export function withAnswer() {
  * Solution diagram of `digit` if it is an accepted answer (the expected one or one of the other
  * accepted answers), null otherwise.
  */
-function findAcceptedSolution(question: ExerciseQuestionData, digit: number): Frame[] | null {
+function findAcceptedSolution(question: Question, digit: number): Frame[] | null {
   if (digit === question.expectedAnswer) {
     return question.solution;
   }
@@ -182,18 +182,14 @@ function getCandidateState(
 }
 
 /** Candidate shown as eliminated in the explanation: the chosen one if accepted, else the expected one. */
-function getEliminatedDigit(
-  question: ExerciseQuestionData,
-  chosenDigit: number,
-  found: boolean,
-): number {
+function getEliminatedDigit(question: Question, chosenDigit: number, found: boolean): number {
   if (found) {
     return chosenDigit;
   }
   return question.expectedAnswer;
 }
 
-function getExplanation(question: ExerciseQuestionData, eliminated: number): string {
+function getExplanation(question: Question, eliminated: number): string {
   const startCellName = getCellName(question.startCell);
   return `${question.contradiction}, so ${startCellName} ≠ ${eliminated}.`;
 }
