@@ -1,18 +1,13 @@
-/**
- * The exercise file exactly as exported by the Python script (`public/data/exercices-YYYY-MM-DD.json`,
- * format in docs/spec/data-format.md), French field names included. Read only by `parseExerciseFile`
- * (exercise-file-utils.ts): the rest of the app uses the model of exercise-model.ts.
- */
+/** The exercise file as exported by the Python script: docs/spec/data-format.md. */
 import { Cell, CellDigit } from '../../grid/grid-model';
 
-/** One exercise file: the questions of a solved puzzle, in solving order. */
 export interface ExerciseFile {
   nom: string;
   titre: string;
+  /** In solving order. */
   exos: QuestionFile[];
 }
 
-/** One question of the exercise file. */
 export interface QuestionFile {
   /** Number of the question in the exercise (1..N). */
   coup: number;
@@ -33,7 +28,6 @@ export interface QuestionFile {
   piste: string | null;
 }
 
-/** Another accepted answer, with its own solution. */
 export interface OtherAnswerFile {
   v: number;
   frames: FrameFile[];

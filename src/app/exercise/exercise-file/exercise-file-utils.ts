@@ -1,7 +1,3 @@
-/**
- * Reads an exercise file (format of the Python export, exercise-file-model.ts) into the model the app
- * uses (exercise-model.ts): the only place that knows the file format and its French names.
- */
 import { Cell } from '../../grid/grid-model';
 import { ExerciseContent, Question, OtherAnswer, RedZone } from '../exercise-model';
 import { ForcedReason, Frame, Unit } from '../exercise-solution/exercise-solution-model';
@@ -16,7 +12,6 @@ import {
 /** A hidden single in the file: "caché ligne 3", "caché colonne 2", "caché bloc 5" (1..9). */
 const HIDDEN_SINGLE_REASON = /^caché (ligne|colonne|bloc) (\d)$/;
 
-/** Unit kinds as named in the file. */
 const UNIT_KINDS: Record<string, Unit['kind']> = {
   ligne: 'row',
   colonne: 'column',
@@ -27,10 +22,7 @@ export function getExerciseFileUrl(date: string): string {
   return `/data/exercices-${date}.json`;
 }
 
-/**
- * The exercise of an exercise file, as received from the server. The file comes from our own export,
- * so it is trusted and not validated.
- */
+/** Not validated: the file comes from our own export. */
 export function parseExerciseFile(file: unknown): ExerciseContent {
   return toExercise(file as ExerciseFile);
 }
@@ -58,7 +50,7 @@ function toQuestion(question: QuestionFile): Question {
   };
 }
 
-/** The candidates of the 81 cells, row by row; none for a cell missing from the file (filled). */
+/** Row by row; none for a cell missing from the file (a filled cell). */
 function toCandidatesByCell(candidatesByKey: Record<string, number[]>): number[][] {
   const candidates: number[][] = [];
   for (let r = 0; r < 9; r++) {
@@ -69,7 +61,7 @@ function toCandidatesByCell(candidatesByKey: Record<string, number[]>): number[]
   return candidates;
 }
 
-/** Key of a cell in the `cands` of the file: "r,c" (0..8). */
+/** "r,c" (0..8), as in `cands`. */
 function getFileCellKey([r, c]: Cell): string {
   return `${r},${c}`;
 }
@@ -112,10 +104,7 @@ function toFrame(frame: FrameFile): Frame {
   }
 }
 
-/**
- * "nu" is a naked single, "caché ligne 3" a hidden single in row 3. Any other reason is read as a
- * naked single: no unit justifies it on the grid.
- */
+/** Any reason other than a hidden single is read as a naked single. */
 function parseForcedReason(why: string): ForcedReason {
   const match = HIDDEN_SINGLE_REASON.exec(why);
   if (match === null) {

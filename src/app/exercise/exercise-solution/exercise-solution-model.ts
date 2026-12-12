@@ -1,14 +1,9 @@
-/**
- * The solution of a question: a chain of deductions from a hypothesis to a contradiction. What it
- * means (steps, branches, cells involved) is read in exercise-solution-utils.ts.
- */
 import { Cell, CellDigit } from '../../grid/grid-model';
 
 /** Frame 0: the hypothesis, a candidate supposed placed. */
 export interface HypothesisFrame {
   kind: 'hypothesis';
   placement: CellDigit;
-  /** Candidates it eliminates. */
   eliminations: CellDigit[];
 }
 
@@ -16,7 +11,6 @@ export interface HypothesisFrame {
 export interface ForcedFrame {
   kind: 'forced';
   placement: CellDigit;
-  /** Candidates it eliminates. */
   eliminations: CellDigit[];
   /** Index of the frame whose placement forces this one. */
   causeStep: number;
@@ -26,7 +20,6 @@ export interface ForcedFrame {
 /** Why a placement is forced: the only candidate of its cell, or the only place of its digit in a unit. */
 export type ForcedReason = { kind: 'naked-single' } | { kind: 'hidden-single'; unit: Unit };
 
-/** A row, column or box. */
 export interface Unit {
   kind: 'row' | 'column' | 'box';
   /** 0..8; boxes numbered row by row. */
@@ -39,15 +32,10 @@ export interface ContradictionFrame {
   cells: Cell[];
 }
 
-/** One moment of the solution chain: the hypothesis, the forced placements, then the contradiction. */
 export type Frame = HypothesisFrame | ForcedFrame | ContradictionFrame;
 
-/** A solution shown on the grid, and how much of it is drawn. */
 export interface ShownSolution {
   frames: Frame[];
-  /**
-   * Drawn up to this step (frame index; 0 = hypothesis only). To draw everything, pass the last
-   * step (`getLastStep(frames)`). Grey cells stay those of the whole solution.
-   */
+  /** Frame index drawn up to; 0 = hypothesis only. */
   shownStep: number;
 }
