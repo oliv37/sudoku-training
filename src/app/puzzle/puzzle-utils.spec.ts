@@ -1,14 +1,14 @@
-import { PUZZLE_SUMMARIES, findPuzzleSummary, getLatestPuzzleSummary } from './puzzle-utils';
+import { PUZZLES, findPuzzle, getLatestPuzzle } from './puzzle-utils';
 
-describe('puzzle summary', () => {
+describe('puzzle list', () => {
   it('is sorted newest first', () => {
-    const dates = PUZZLE_SUMMARIES.map((puzzleSummary) => puzzleSummary.date);
+    const dates = PUZZLES.map((puzzle) => puzzle.date);
     expect(dates).toEqual([...dates].sort().reverse());
-    expect(getLatestPuzzleSummary()).toBe(PUZZLE_SUMMARIES[0]);
+    expect(getLatestPuzzle()).toBe(PUZZLES[0]);
   });
 
   it('finds a puzzle by its date, or nothing', () => {
-    expect(findPuzzleSummary(PUZZLE_SUMMARIES[0].date)).toBe(PUZZLE_SUMMARIES[0]);
-    expect(findPuzzleSummary('1999-01-01')).toBeUndefined();
+    expect(findPuzzle(PUZZLES[0].date)).toBe(PUZZLES[0]);
+    expect(findPuzzle('1999-01-01')).toBeUndefined();
   });
 });

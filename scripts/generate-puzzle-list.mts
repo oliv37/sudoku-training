@@ -14,7 +14,7 @@ interface PuzzleFile {
   exos: { vals: number[] }[];
 }
 
-interface PuzzleSummary {
+interface Puzzle {
   date: string;
   title: string;
   moveCount: number;
@@ -32,7 +32,7 @@ function readPuzzleDatesNewestFirst(): string[] {
   return dates.sort().reverse();
 }
 
-function readPuzzleSummary(date: string): PuzzleSummary {
+function readPuzzle(date: string): Puzzle {
   const filePath = `${DATA_FOLDER}/exercices-${date}.json`;
   const file = JSON.parse(readFileSync(filePath, 'utf8')) as PuzzleFile;
   return {
@@ -47,11 +47,11 @@ function getTitle(date: string): string {
   return TITLE_FORMAT.format(new Date(`${date}T00:00:00Z`));
 }
 
-function getListFileContent(puzzleSummaries: PuzzleSummary[]): string {
-  const lines = puzzleSummaries.map((puzzleSummary) => `  ${JSON.stringify(puzzleSummary)}`);
+function getListFileContent(puzzles: Puzzle[]): string {
+  const lines = puzzles.map((puzzle) => `  ${JSON.stringify(puzzle)}`);
   return `[\n${lines.join(',\n')}\n]\n`;
 }
 
-const puzzleSummaries = readPuzzleDatesNewestFirst().map(readPuzzleSummary);
-writeFileSync(OUTPUT_FILE, getListFileContent(puzzleSummaries));
-console.log(`${OUTPUT_FILE}: ${puzzleSummaries.length} puzzles`);
+const puzzles = readPuzzleDatesNewestFirst().map(readPuzzle);
+writeFileSync(OUTPUT_FILE, getListFileContent(puzzles));
+console.log(`${OUTPUT_FILE}: ${puzzles.length} puzzles`);

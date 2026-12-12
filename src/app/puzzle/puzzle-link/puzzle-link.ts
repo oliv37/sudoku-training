@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Grid } from '../../grid/grid';
 import { GridDrawing, DrawnDigit } from '../../grid/grid-model';
-import { PuzzleSummary } from '../puzzle-model';
+import { Puzzle } from '../puzzle-model';
 
 @Component({
   selector: 'app-puzzle-link',
@@ -17,21 +17,19 @@ import { PuzzleSummary } from '../puzzle-model';
       [class.ring-navy]="current()"
     >
       <app-grid [drawing]="thumbnail()" aria-hidden="true" class="mb-2" />
-      <span class="block font-semibold">{{ puzzleSummary().title }}</span>
+      <span class="block font-semibold">{{ puzzle().title }}</span>
       <span class="block text-sm text-muted">{{ moveCountLabel() }}</span>
     </a>
   `,
 })
 export class PuzzleLink {
-  readonly puzzleSummary = input.required<PuzzleSummary>();
+  readonly puzzle = input.required<Puzzle>();
   readonly current = input.required<boolean>();
 
-  protected readonly path = computed(() => `/puzzle/${this.puzzleSummary().date}`);
+  protected readonly path = computed(() => `/puzzle/${this.puzzle().date}`);
   protected readonly ariaCurrent = computed(() => (this.current() ? 'page' : null));
-  protected readonly moveCountLabel = computed(() =>
-    getMoveCountLabel(this.puzzleSummary().moveCount),
-  );
-  protected readonly thumbnail = computed(() => getInitDrawing(this.puzzleSummary()));
+  protected readonly moveCountLabel = computed(() => getMoveCountLabel(this.puzzle().moveCount));
+  protected readonly thumbnail = computed(() => getInitDrawing(this.puzzle()));
 }
 
 function getMoveCountLabel(moveCount: number): string {
@@ -41,8 +39,8 @@ function getMoveCountLabel(moveCount: number): string {
   return `${moveCount} moves`;
 }
 
-function getInitDrawing(puzzleSummary: PuzzleSummary): GridDrawing {
-  return { digits: getDigits(puzzleSummary.initDigits) };
+function getInitDrawing(puzzle: Puzzle): GridDrawing {
+  return { digits: getDigits(puzzle.initDigits) };
 }
 
 function getDigits(initDigits: string): DrawnDigit[] {

@@ -1,12 +1,12 @@
-import { PuzzleSummary } from './puzzle-model';
+import { Puzzle } from './puzzle-model';
 import puzzleList from './puzzle-list.json';
 
-export const PUZZLE_SUMMARIES: PuzzleSummary[] = puzzleList;
+export const PUZZLES: Puzzle[] = puzzleList;
 
-export function getLatestPuzzleSummary(): PuzzleSummary {
-  return PUZZLE_SUMMARIES[0];
+export function getLatestPuzzle(): Puzzle {
+  return PUZZLES[0];
 }
 
-export function findPuzzleSummary(date: string): PuzzleSummary | undefined {
-  return PUZZLE_SUMMARIES.find((puzzleSummary) => puzzleSummary.date === date);
+export function findPuzzle(date: string): Puzzle | undefined {
+  return PUZZLES.find((puzzle) => puzzle.date === date);
 }

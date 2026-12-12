@@ -18,10 +18,10 @@ The code must be easy to understand for a human reading it. Prefer more lines of
 - Comments ONLY when they really add something the code cannot say (e.g. a data format that cannot be guessed: `initDigits` = 81 digits row by row, 0 = empty cell). No comment by default: no doc comment that restates a name, a signature or a template, no explanation of an ordinary choice. One line at most. Do not copy the style of the existing long comments.
 - Function and method names start with a verb that says what they do:
   - `get…` returns a piece of information or a computed value that always exists (`getCellCenter`);
-  - `find…` searches and may find nothing (`findPuzzleSummary`); a result that may be `null` is not enough;
+  - `find…` searches and may find nothing (`findPuzzle`); a result that may be `null` is not enough;
   - `to…` gives the same thing in another form, typically in a `map` (`toCandidateButton`);
   - `is…` / `has…` return a boolean (`isExpectedAnswer`);
-  - another action verb when it is more precise (`readPuzzleSummary`, `placeArrow`, `chooseControlPoint`).
-  - Not `xxxOf` (`puzzleSummaryOf`, `gridDrawingOf`).
-- Values are named as nouns that say exactly what they hold (`greyedCells`, `puzzleSummaries` rather than `puzzles`). Never use a leading `_` just to avoid a name clash (`_` means private or unused).
+  - another action verb when it is more precise (`readPuzzle`, `placeArrow`, `chooseControlPoint`).
+  - Not `xxxOf` (`puzzleOf`, `gridDrawingOf`).
+- Values are named as nouns that say exactly what they hold (`greyedCells`, `markedCandidates` rather than `marks`). Never use a leading `_` just to avoid a name clash (`_` means private or unused).
 - No special value whose meaning must be guessed (e.g. `null` meaning "everything"): group the value with what it depends on (`ShownSolution` = frames + `shownStep`).

@@ -1,12 +1,11 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import { PUZZLE_SUMMARIES } from './puzzle/puzzle-utils';
+import { PUZZLES } from './puzzle/puzzle-utils';
 
 export const serverRoutes: ServerRoute[] = [
   {
     path: 'puzzle/:date',
     renderMode: RenderMode.Prerender,
-    getPrerenderParams: async () =>
-      PUZZLE_SUMMARIES.map((puzzleSummary) => ({ date: puzzleSummary.date })),
+    getPrerenderParams: async () => PUZZLES.map((puzzle) => ({ date: puzzle.date })),
   },
   {
     path: '**',

@@ -1,8 +1,8 @@
 import { CanMatchFn } from '@angular/router';
-import { findPuzzleSummary } from '../../puzzle/puzzle-utils';
+import { findPuzzle } from '../../puzzle/puzzle-utils';
 
 /** `puzzle/:date`: an unknown date falls through to the not-found route. */
 export const canMatchPuzzle: CanMatchFn = (_route, segments) => {
   const date = segments[1].path;
-  return findPuzzleSummary(date) !== undefined;
+  return findPuzzle(date) !== undefined;
 };

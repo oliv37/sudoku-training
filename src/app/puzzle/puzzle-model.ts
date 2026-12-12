@@ -1,4 +1,4 @@
-export interface PuzzleSummary {
+export interface Puzzle {
   date: string;
   title: string;
   moveCount: number;

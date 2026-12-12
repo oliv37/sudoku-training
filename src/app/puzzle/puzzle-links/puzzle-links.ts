@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { PuzzleLink } from '../puzzle-link/puzzle-link';
-import { PUZZLE_SUMMARIES } from '../puzzle-utils';
+import { PUZZLES } from '../puzzle-utils';
 
 @Component({
   selector: 'app-puzzle-links',
@@ -9,12 +9,9 @@ import { PUZZLE_SUMMARIES } from '../puzzle-utils';
   template: `
     <nav aria-label="Puzzles">
       <ul class="grid grid-cols-2 gap-4 sm:grid-cols-[repeat(auto-fill,minmax(12rem,1fr))]">
-        @for (puzzleSummary of puzzleSummaries; track puzzleSummary.date) {
+        @for (puzzle of puzzles; track puzzle.date) {
           <li>
-            <app-puzzle-link
-              [puzzleSummary]="puzzleSummary"
-              [current]="puzzleSummary.date === currentPuzzleDate()"
-            />
+            <app-puzzle-link [puzzle]="puzzle" [current]="puzzle.date === currentPuzzleDate()" />
           </li>
         }
       </ul>
@@ -24,5 +21,5 @@ import { PUZZLE_SUMMARIES } from '../puzzle-utils';
 export class PuzzleLinks {
   readonly currentPuzzleDate = input<string>();
 
-  protected readonly puzzleSummaries = PUZZLE_SUMMARIES;
+  protected readonly puzzles = PUZZLES;
 }

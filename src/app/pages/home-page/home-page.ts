@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Exercise } from '../../exercise/exercise';
 import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
-import { getLatestPuzzleSummary } from '../../puzzle/puzzle-utils';
+import { getLatestPuzzle } from '../../puzzle/puzzle-utils';
 
 @Component({
   selector: 'app-home-page',
@@ -20,5 +20,5 @@ import { getLatestPuzzleSummary } from '../../puzzle/puzzle-utils';
   `,
 })
 export class HomePage {
-  protected readonly latestPuzzleDate = getLatestPuzzleSummary().date;
+  protected readonly latestPuzzleDate = getLatestPuzzle().date;
 }

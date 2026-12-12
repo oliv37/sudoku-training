@@ -45,7 +45,7 @@ src/
   app/
     app.ts, app.routes.ts       shell (header) and routes (all lazy-loaded)
     pages/                      components loaded by a route
-    puzzle/                     puzzle summaries and the links to every puzzle
+    puzzle/                     the puzzle list and the links to every puzzle
     exercise/                   an exercise: the questions of one puzzle, navigation between them
     grid/                       reusable SVG sudoku grid (knows nothing about exercises)
 public/
