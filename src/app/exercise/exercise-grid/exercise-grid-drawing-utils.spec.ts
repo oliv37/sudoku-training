@@ -14,7 +14,7 @@ import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { questionWith } from '../testing/exercise-fixtures';
 import { ExerciseQuestionData } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
-import { gridDrawingOf } from './exercise-grid-drawing';
+import { gridDrawingOf } from './exercise-grid-drawing-utils';
 
 const questions = parseExerciseFile(exerciseFile).questions;
 

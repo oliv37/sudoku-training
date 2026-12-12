@@ -8,7 +8,7 @@ Today the grid draws the questions and solutions of the exercise; other uses may
 
 ## Decision
 
-`Grid` knows nothing about exercises, solutions or steps: it draws a `GridDrawing` (digits, candidates and their marks, zones, arrows). Each caller translates its own data into a drawing (`exercise-grid-drawing.ts` for the exercise). ESLint forbids the grid from importing the exercise or the pages.
+`Grid` knows nothing about exercises, solutions or steps: it draws a `GridDrawing` (digits, candidates and their marks, zones, arrows). Each caller translates its own data into a drawing (`exercise-grid-drawing-utils.ts` for the exercise). ESLint forbids the grid from importing the exercise or the pages.
 
 ## Consequences
 

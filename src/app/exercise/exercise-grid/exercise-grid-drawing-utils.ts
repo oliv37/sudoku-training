@@ -1,7 +1,7 @@
 /**
  * The grid drawing of a question: placed digits, candidates, and the question marks (red zone,
  * green start cell). Once the solution is shown, its part of the drawing (greyed cells, marks,
- * arrows) comes from exercise-grid-solution-drawing.ts.
+ * arrows) comes from exercise-grid-solution-drawing-utils.ts.
  */
 import {
   GridDrawing,
@@ -15,7 +15,11 @@ import { candidatesOf, cellValueOf } from '../exercise-cells/exercise-cells-util
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData, RedZone } from '../exercise-model';
 import { MarkedCandidate } from './exercise-grid-solution-drawing-model';
-import { greyedCellsOf, solutionArrowsOf, solutionMarksOf } from './exercise-grid-solution-drawing';
+import {
+  greyedCellsOf,
+  solutionArrowsOf,
+  solutionMarksOf,
+} from './exercise-grid-solution-drawing-utils';
 
 /** `solution`: the solution shown on the grid and its step reached; null before the user answers. */
 export function gridDrawingOf(

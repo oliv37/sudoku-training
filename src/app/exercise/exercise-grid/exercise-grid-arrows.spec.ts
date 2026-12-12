@@ -1,6 +1,6 @@
 /**
  * The arrows of the questions of an exercise file, from the question to the grid scene: the drawing
- * of the solution (exercise-grid-drawing.ts), then the grid routing. Proves that the arrows are
+ * of the solution (exercise-grid-drawing-utils.ts), then the grid routing. Proves that the arrows are
  * still those of the reference renderer.
  */
 import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
@@ -9,7 +9,7 @@ import { GridDrawing } from '../../grid/grid-model';
 import { lastStep } from '../exercise-solution/exercise-solution-utils';
 import { ExerciseQuestionData } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
-import { gridDrawingOf } from './exercise-grid-drawing';
+import { gridDrawingOf } from './exercise-grid-drawing-utils';
 
 const questions = parseExerciseFile(exerciseFile).questions;
 

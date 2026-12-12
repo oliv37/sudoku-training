@@ -4,7 +4,7 @@
  * last candidates of the red zone framed, and arrows from each placement to the placements it
  * forces. The elements of the steps not shown yet are hidden: the grid keeps them in place, so
  * nothing moves when they appear. Each function gives nothing before the user answers (no
- * solution shown). Assembled with the question in exercise-grid-drawing.ts.
+ * solution shown). Assembled with the question in exercise-grid-drawing-utils.ts.
  */
 import { CellDigit, DrawnArrow } from '../../grid/grid-model';
 import { getCandidateKey, getCellKey } from '../../grid/grid-cells/grid-cells-utils';

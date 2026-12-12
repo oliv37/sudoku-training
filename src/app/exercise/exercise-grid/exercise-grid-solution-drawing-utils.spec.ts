@@ -5,7 +5,11 @@ import { Frame, ShownSolution } from '../exercise-solution/exercise-solution-mod
 import { contradiction, forced, hypothesis, questionWith } from '../testing/exercise-fixtures';
 import { RedZone } from '../exercise-model';
 import { CandidateMarks } from './exercise-grid-solution-drawing-model';
-import { greyedCellsOf, solutionArrowsOf, solutionMarksOf } from './exercise-grid-solution-drawing';
+import {
+  greyedCellsOf,
+  solutionArrowsOf,
+  solutionMarksOf,
+} from './exercise-grid-solution-drawing-utils';
 
 /**
  * A small chain, two branches:
