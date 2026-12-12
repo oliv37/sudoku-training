@@ -9,11 +9,11 @@ import {
 } from '../../grid/grid-model';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { getRowCells } from '../../grid/testing/grid-fixtures';
-import { lastStep } from '../exercise-solution/exercise-solution';
+import { lastStep } from '../exercise-solution/exercise-solution-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { questionWith } from '../testing/exercise-fixtures';
 import { ExerciseQuestionData } from '../exercise-model';
-import { parseExerciseFile } from '../exercise-file/exercise-file';
+import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { gridDrawingOf } from './exercise-grid-drawing';
 
 const questions = parseExerciseFile(exerciseFile).questions;

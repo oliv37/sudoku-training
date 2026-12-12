@@ -14,7 +14,7 @@ import {
   branchesOf,
   involvedCellsOf,
   lastStep,
-} from '../exercise-solution/exercise-solution';
+} from '../exercise-solution/exercise-solution-utils';
 import { ExerciseQuestionData, RedZone } from '../exercise-model';
 import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawing-model';
 

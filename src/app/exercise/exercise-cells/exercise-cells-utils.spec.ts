@@ -1,5 +1,5 @@
-import { candidatesOf, cellValueOf } from './exercise-cells';
-import { questionWith } from './testing/exercise-fixtures';
+import { candidatesOf, cellValueOf } from './exercise-cells-utils';
+import { questionWith } from '../testing/exercise-fixtures';
 
 describe('exercise cells', () => {
   describe('cellValueOf', () => {

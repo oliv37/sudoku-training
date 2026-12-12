@@ -5,7 +5,7 @@
 import { Cell, Tone } from '../../grid/grid-model';
 import { getCellKey } from '../../grid/grid-cells/grid-cells-utils';
 import { TONE_COLORS } from '../../grid/grid-theme';
-import { candidatesOf } from '../exercise-cells';
+import { candidatesOf } from '../exercise-cells/exercise-cells-utils';
 import { ExerciseQuestionData } from '../exercise-model';
 import { Frame, Unit } from './exercise-solution-model';
 

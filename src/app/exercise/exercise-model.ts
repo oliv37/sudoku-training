@@ -3,7 +3,7 @@ import { Frame } from './exercise-solution/exercise-solution-model';
 
 /**
  * One exercise: the questions of a solved puzzle, in solving order. Read from the exercise file by
- * `parseExerciseFile` (exercise-file/exercise-file.ts).
+ * `parseExerciseFile` (exercise-file/exercise-file-utils.ts).
  */
 export interface ExerciseData {
   /** The puzzle date, "2026-11-14". */

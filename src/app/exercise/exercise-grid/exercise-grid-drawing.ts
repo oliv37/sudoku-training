@@ -11,7 +11,7 @@ import {
   ZoneOutline,
 } from '../../grid/grid-model';
 import { getCandidateKey, getCellKey } from '../../grid/grid-cells/grid-cells-utils';
-import { candidatesOf, cellValueOf } from '../exercise-cells';
+import { candidatesOf, cellValueOf } from '../exercise-cells/exercise-cells-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { ExerciseQuestionData, RedZone } from '../exercise-model';
 import { MarkedCandidate } from './exercise-grid-solution-drawing-model';

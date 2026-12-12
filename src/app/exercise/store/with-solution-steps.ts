@@ -9,7 +9,7 @@ import {
   withState,
 } from '@ngrx/signals';
 import { ShownSolution, Frame } from '../exercise-solution/exercise-solution-model';
-import { lastStep, solutionSteps } from '../exercise-solution/exercise-solution';
+import { lastStep, solutionSteps } from '../exercise-solution/exercise-solution-utils';
 
 /** Delay between two steps of the solution animation. */
 const STEP_DELAY_MS = 600;

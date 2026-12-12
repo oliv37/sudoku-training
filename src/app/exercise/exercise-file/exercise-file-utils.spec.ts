@@ -1,5 +1,5 @@
 import realExerciseFile from '../../../../public/data/exercices-2026-11-14.json';
-import { parseExerciseFile } from './exercise-file';
+import { parseExerciseFile } from './exercise-file-utils';
 import { DomFrameFile, ExerciseFile, QuestionFile } from './exercise-file-model';
 
 /** A question of the file with only what a test needs; the other fields are left empty. */

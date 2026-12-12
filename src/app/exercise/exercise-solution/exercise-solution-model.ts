@@ -1,6 +1,6 @@
 /**
  * The solution of a question: a chain of deductions from a hypothesis to a contradiction. What it
- * means (steps, branches, cells involved) is read in exercise-solution.ts.
+ * means (steps, branches, cells involved) is read in exercise-solution-utils.ts.
  */
 import { Cell, CellDigit } from '../../grid/grid-model';
 

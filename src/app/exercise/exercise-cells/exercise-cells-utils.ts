@@ -1,8 +1,8 @@
 /**
  * Reading the cells of a question: placed digit and candidates of a cell.
  */
-import { Cell } from '../grid/grid-model';
-import { ExerciseQuestionData } from './exercise-model';
+import { Cell } from '../../grid/grid-model';
+import { ExerciseQuestionData } from '../exercise-model';
 
 /** Digit placed in a cell; 0 when the cell is empty. */
 export function cellValueOf(question: ExerciseQuestionData, [r, c]: Cell): number {

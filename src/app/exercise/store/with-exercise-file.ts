@@ -7,7 +7,7 @@ import {
   withMethods,
   withProps,
 } from '@ngrx/signals';
-import { getExerciseFileUrl, parseExerciseFile } from '../exercise-file/exercise-file';
+import { getExerciseFileUrl, parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { ExerciseData } from '../exercise-model';
 
 /** Part of `ExerciseStore`: loads the exercise file of a date. */

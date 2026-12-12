@@ -7,7 +7,7 @@ import {
   hypothesis,
   questionWith,
 } from '../testing/exercise-fixtures';
-import { branchesOf, involvedCellsOf, lastStep, solutionSteps } from './exercise-solution';
+import { branchesOf, involvedCellsOf, lastStep, solutionSteps } from './exercise-solution-utils';
 import { Frame } from './exercise-solution-model';
 
 describe('exercise solution', () => {

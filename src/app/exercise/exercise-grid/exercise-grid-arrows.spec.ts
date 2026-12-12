@@ -6,9 +6,9 @@
 import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
 import { toArrowsScene } from '../../grid/grid-arrows/geometry/grid-arrows-scene-utils';
 import { GridDrawing } from '../../grid/grid-model';
-import { lastStep } from '../exercise-solution/exercise-solution';
+import { lastStep } from '../exercise-solution/exercise-solution-utils';
 import { ExerciseQuestionData } from '../exercise-model';
-import { parseExerciseFile } from '../exercise-file/exercise-file';
+import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { gridDrawingOf } from './exercise-grid-drawing';
 
 const questions = parseExerciseFile(exerciseFile).questions;
