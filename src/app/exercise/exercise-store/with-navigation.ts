@@ -85,6 +85,10 @@ export function withNavigation() {
         patchState(store, (state) => ({ questionIndex: state.questionIndex - 1 }));
       },
 
+      showFirstQuestion(): void {
+        patchState(store, { questionIndex: 0 });
+      },
+
       showNextQuestion(): void {
         if (!store.hasNextQuestion()) {
           return;

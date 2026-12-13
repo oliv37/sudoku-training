@@ -51,7 +51,7 @@ export class Exercise implements OnInit {
   readonly seriesNumberChange = output<number>();
   /** The question to show first (1 = first); the user then changes question without the parent. */
   readonly questionNumber = input.required<number>();
-  /** The question now shown, after ‹ › or "Next": the parent may update the URL. */
+  /** The question now shown, after ‹ ›, "Next question" or "First question": the parent may update the URL. */
   readonly questionNumberChange = output<number>();
 
   protected readonly store = inject(ExerciseStore);
@@ -88,6 +88,11 @@ export class Exercise implements OnInit {
       return;
     }
     this.store.showNextQuestion();
+    this.questionNumberChange.emit(this.store.questionNumber());
+  }
+
+  protected showFirstQuestion(): void {
+    this.store.showFirstQuestion();
     this.questionNumberChange.emit(this.store.questionNumber());
   }
 
