@@ -139,12 +139,6 @@ describe('exercise grid drawing', () => {
       expect(one.underlined).toBe(false);
       expect(two.underlined).toBe(true);
     });
-
-    it('are never greyed before the solution is shown', () => {
-      const question = questionWith({ candidates: { '0,0': [1], '2,2': [5] } });
-      const candidates = getGridDrawing(question, null).candidates;
-      expect(candidates.map(({ greyed }) => greyed)).toEqual([false, false]);
-    });
   });
 
   describe('zones', () => {

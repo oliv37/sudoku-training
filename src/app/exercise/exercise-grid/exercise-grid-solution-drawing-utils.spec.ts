@@ -10,11 +10,7 @@ import {
 } from '../exercise-testing/exercise-fixtures';
 import { RedZone } from '../exercise-model';
 import { CandidateMarks } from './exercise-grid-solution-drawing-model';
-import {
-  getGreyedCells,
-  getSolutionArrows,
-  getMarkedCandidates,
-} from './exercise-grid-solution-drawing-utils';
+import { getSolutionArrows, getMarkedCandidates } from './exercise-grid-solution-drawing-utils';
 
 /**
  * A small chain, two branches:
@@ -63,25 +59,6 @@ function getCandidateMarks(shownSolution: ShownSolution, candidate: CellDigit): 
 }
 
 describe('exercise grid solution drawing', () => {
-  describe('greyed cells', () => {
-    it('are none before the user answers', () => {
-      expect(getGreyedCells(question, null).size).toBe(0);
-    });
-
-    it('are, whatever the step shown, the cells outside the red zone and the cells of the chain', () => {
-      const chainQuestion = questionWith({
-        redZone: { kind: 'cell', name: 'R9C9', digit: null, cells: [[8, 8]] },
-      });
-      const chain: Frame[] = [hypothesis([0, 0, 1]), forced([4, 4, 3], 0), contradiction()];
-      const greyedCells = getGreyedCells(chainQuestion, { frames: chain, shownStep: 0 });
-      expect(greyedCells.size).toBe(81 - 3);
-      expect(greyedCells.has('2,2')).toBe(true);
-      expect(greyedCells.has('0,0')).toBe(false);
-      expect(greyedCells.has('4,4')).toBe(false);
-      expect(greyedCells.has('8,8')).toBe(false);
-    });
-  });
-
   describe('marks', () => {
     it('are none before the user answers', () => {
       expect(getMarkedCandidates(question, null).size).toBe(0);

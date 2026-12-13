@@ -1,12 +1,6 @@
-import { Cell } from '../../grid/grid-model';
 import { TONE_COLORS } from '../../grid/grid-theme';
 import { contradiction, forced, hypothesis } from '../exercise-testing/exercise-fixtures';
-import {
-  getBranches,
-  getInvolvedCells,
-  getLastStep,
-  getSolutionSteps,
-} from './exercise-solution-utils';
+import { getBranches, getLastStep, getSolutionSteps } from './exercise-solution-utils';
 import { Frame } from './exercise-solution-model';
 
 describe('exercise solution', () => {
@@ -68,15 +62,6 @@ describe('exercise solution', () => {
         { step: 4, color: secondBranch },
         { step: 5, color: firstBranch },
       ]);
-    });
-  });
-
-  describe('involved cells', () => {
-    it('are the red zone and the cells of the chain', () => {
-      const frames = [hypothesis([0, 0, 5]), forced([1, 1, 2], 0), contradiction()];
-      const redZone: Cell[] = [[8, 8]];
-
-      expect(getInvolvedCells(frames, redZone)).toEqual(new Set(['8,8', '0,0', '1,1']));
     });
   });
 });

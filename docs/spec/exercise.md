@@ -31,4 +31,4 @@
 - On answering, the hypothesis shows at once, then one step every 0.6 s (all at once if the system asks for reduced motion).
 - Under the result sentence (Found!/Lost) and above the clue: one numbered dot per step (same numbers and branch colors as on the grid). All present from the start, grey while the step is not shown, colored after.
 - Once the animation is over, clicking a dot shows only the steps up to that one (the next ones are hidden on the grid and their dots turn grey again).
-- The red squares of the conclusion appear only with the last step; the greyed cells are there from the start.
+- The red squares of the conclusion appear only with the last step. No cell is greyed (ADR 0008).

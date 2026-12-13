@@ -16,7 +16,7 @@ The CSS grid on the `Exercise` host places the parts:
 ## Grid
 
 - `exercise-grid/exercise-grid-drawing-utils.ts` turns a question and its shown solution into a `GridDrawing`; the elements of the steps not shown yet are `hidden`.
-- Reading the solution (frames, branches, involved cells): `exercise-solution/`.
+- Reading the solution (frames, branches): `exercise-solution/`.
 - `exercise-grid-arrows.spec.ts` snapshots the arrows from a question to the grid scene: it was taken with the placement checked against `renderCard` and proves it does not change. Never regenerate it to make a test pass: only when the test data changes, in a commit that does not change the drawing.
 - `exercise-grid-drawing-utils.spec.ts` snapshots the drawing of real questions. Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.
 

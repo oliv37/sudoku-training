@@ -1,36 +1,14 @@
 /** The elements of the steps not shown yet are hidden: the grid keeps them in place. */
 import { CellDigit, DrawnArrow } from '../../grid/grid-model';
-import { getCandidateKey, getCellKey } from '../../grid/grid-cells/grid-cells-utils';
+import { getCandidateKey } from '../../grid/grid-cells/grid-cells-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import {
   getBranchTone,
   getBranches,
-  getInvolvedCells,
   getLastStep,
 } from '../exercise-solution/exercise-solution-utils';
 import { Question, RedZone } from '../exercise-model';
 import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawing-model';
-
-/** As `getCellKey` strings: every cell the solution does not involve. */
-export function getGreyedCells(
-  question: Question,
-  shownSolution: ShownSolution | null,
-): Set<string> {
-  const greyedCells = new Set<string>();
-  if (shownSolution === null) {
-    return greyedCells;
-  }
-  // Those of the whole solution, whatever the step shown: the greyed cells do not change.
-  const involvedCells = getInvolvedCells(shownSolution.frames, question.redZone.cells);
-  for (let r = 0; r < 9; r++) {
-    for (let c = 0; c < 9; c++) {
-      if (!involvedCells.has(getCellKey([r, c]))) {
-        greyedCells.add(getCellKey([r, c]));
-      }
-    }
-  }
-  return greyedCells;
-}
 
 function isNotShownYet(step: number, { shownStep }: ShownSolution): boolean {
   return step > shownStep;

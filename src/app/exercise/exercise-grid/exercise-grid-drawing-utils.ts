@@ -5,27 +5,22 @@ import {
   DrawnZone,
   ZoneOutline,
 } from '../../grid/grid-model';
-import { getCandidateKey, getCellKey } from '../../grid/grid-cells/grid-cells-utils';
+import { getCandidateKey } from '../../grid/grid-cells/grid-cells-utils';
 import { getCellCandidates, getCellDigit } from '../exercise-cells/exercise-cells-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { Question, RedZone } from '../exercise-model';
 import { MarkedCandidate } from './exercise-grid-solution-drawing-model';
-import {
-  getGreyedCells,
-  getSolutionArrows,
-  getMarkedCandidates,
-} from './exercise-grid-solution-drawing-utils';
+import { getSolutionArrows, getMarkedCandidates } from './exercise-grid-solution-drawing-utils';
 
 /** `shownSolution`: null before the user answers. */
 export function getGridDrawing(
   question: Question,
   shownSolution: ShownSolution | null,
 ): Required<GridDrawing> {
-  const greyedCells = getGreyedCells(question, shownSolution);
   const markedCandidates = getMarkedCandidates(question, shownSolution);
   return {
     digits: getDrawnDigits(question),
-    candidates: getDrawnCandidates(question, greyedCells, markedCandidates),
+    candidates: getDrawnCandidates(question, markedCandidates),
     zones: getDrawnZones(question),
     arrows: getSolutionArrows(shownSolution),
   };
@@ -47,7 +42,6 @@ function getDrawnDigits(question: Question): DrawnDigit[] {
 /** Row by row: also the order in which the arrows avoid the marks. */
 function getDrawnCandidates(
   question: Question,
-  greyedCells: Set<string>,
   markedCandidates: Map<string, MarkedCandidate>,
 ): DrawnCandidate[] {
   const underlinedKeys = new Set(question.underlined.map(getCandidateKey));
@@ -57,12 +51,11 @@ function getDrawnCandidates(
       if (getCellDigit(question, [r, c]) !== 0) {
         continue;
       }
-      const greyed = greyedCells.has(getCellKey([r, c]));
       for (const digit of getCellCandidates(question, [r, c])) {
         const key = getCandidateKey([r, c, digit]);
         const underlined = underlinedKeys.has(key);
         const marks = markedCandidates.get(key)?.marks ?? {};
-        candidates.push({ candidate: [r, c, digit], underlined, greyed, ...marks });
+        candidates.push({ candidate: [r, c, digit], underlined, ...marks });
       }
     }
   }
