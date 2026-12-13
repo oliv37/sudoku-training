@@ -60,10 +60,17 @@ export function withNavigation() {
       /** 1 = first question. */
       const questionNumber = computed(() => questionIndex() + 1);
 
-      const hasPrevious = computed(() => questionIndex() > 0);
-      const hasNext = computed(() => questionIndex() < questionCount() - 1);
+      const hasPreviousQuestion = computed(() => questionIndex() > 0);
+      const hasNextQuestion = computed(() => questionIndex() < questionCount() - 1);
 
-      return { questionCount, exerciseDate, question, questionNumber, hasPrevious, hasNext };
+      return {
+        questionCount,
+        exerciseDate,
+        question,
+        questionNumber,
+        hasPreviousQuestion,
+        hasNextQuestion,
+      };
     }),
 
     withMethods((store) => ({
@@ -72,14 +79,14 @@ export function withNavigation() {
       }),
 
       showPreviousQuestion(): void {
-        if (!store.hasPrevious()) {
+        if (!store.hasPreviousQuestion()) {
           return;
         }
         patchState(store, (state) => ({ questionIndex: state.questionIndex - 1 }));
       },
 
       showNextQuestion(): void {
-        if (!store.hasNext()) {
+        if (!store.hasNextQuestion()) {
           return;
         }
         patchState(store, (state) => ({ questionIndex: state.questionIndex + 1 }));

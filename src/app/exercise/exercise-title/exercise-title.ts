@@ -29,7 +29,7 @@ const OTHER_SERIES_CLASSES = 'border-line bg-white hover:border-navy';
             [class]="button.classes"
             [attr.aria-label]="button.label"
             [attr.aria-current]="button.ariaCurrent"
-            (click)="choose(button.seriesNumber)"
+            (click)="chooseSeries(button.seriesNumber)"
           >
             {{ button.seriesNumber }}
           </button>
@@ -55,7 +55,7 @@ export class ExerciseTitle {
   );
 
   /** The series shown is already there. */
-  protected choose(seriesNumber: number): void {
+  protected chooseSeries(seriesNumber: number): void {
     if (seriesNumber === this.seriesNumber()) {
       return;
     }

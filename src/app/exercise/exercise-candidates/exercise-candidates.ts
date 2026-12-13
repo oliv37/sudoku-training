@@ -38,7 +38,7 @@ const STATE_LABELS: Record<CandidateState, string> = {
         [class]="button.classes"
         [attr.aria-label]="button.label"
         [disabled]="button.disabled"
-        (click)="choose.emit(button.digit)"
+        (click)="chooseAnswer.emit(button.digit)"
       >
         {{ button.digit }}
       </button>
@@ -49,7 +49,7 @@ export class ExerciseCandidates {
   readonly candidates = input.required<ExerciseCandidate[]>();
   /** Id of the element that names the group (the question). */
   readonly labelledBy = input.required<string>();
-  readonly choose = output<number>();
+  readonly chooseAnswer = output<number>();
 
   protected readonly buttons = computed(() => this.candidates().map(toCandidateButton));
 

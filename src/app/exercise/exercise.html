@@ -17,8 +17,8 @@
     <app-exercise-nav
       [questionNumber]="store.questionNumber()"
       [questionCount]="store.questionCount()"
-      [hasPrevious]="store.hasPrevious()"
-      [hasNext]="store.hasNext()"
+      [hasPrevious]="store.hasPreviousQuestion()"
+      [hasNext]="store.hasNextQuestion()"
       (previous)="showPreviousQuestion()"
       (next)="showNextQuestion()"
     />
@@ -45,7 +45,7 @@
     <app-exercise-candidates
       [labelledBy]="questionId"
       [candidates]="store.candidates()"
-      (choose)="choose($event)"
+      (chooseAnswer)="chooseAnswer($event)"
     />
     <!-- Exists before the explanation so screen readers announce it; never `display: contents` -->
     <!-- `result()` is non-null exactly when `found()` is true, here and below -->
@@ -69,8 +69,8 @@
         />
       }
       <app-exercise-next-actions
-        [hasNext]="store.hasNext()"
-        (resetAnswer)="reset()"
+        [hasNext]="store.hasNextQuestion()"
+        (resetAnswer)="resetAnswer()"
         (next)="showNextQuestion()"
       />
     }

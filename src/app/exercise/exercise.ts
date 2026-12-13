@@ -75,7 +75,7 @@ export class Exercise implements OnInit {
 
   /** Ignored on the first question (← key). */
   protected showPreviousQuestion(): void {
-    if (!this.store.hasPrevious()) {
+    if (!this.store.hasPreviousQuestion()) {
       return;
     }
     this.store.showPreviousQuestion();
@@ -84,7 +84,7 @@ export class Exercise implements OnInit {
 
   /** Ignored on the last question (→ key). */
   protected showNextQuestion(): void {
-    if (!this.store.hasNext()) {
+    if (!this.store.hasNextQuestion()) {
       return;
     }
     this.store.showNextQuestion();
@@ -92,8 +92,8 @@ export class Exercise implements OnInit {
   }
 
   /** The clicked button becomes disabled: move the focus instead of losing it. */
-  protected choose(digit: number): void {
-    this.store.choose(digit);
+  protected chooseAnswer(digit: number): void {
+    this.store.chooseAnswer(digit);
     afterNextRender(() => this.focusAfterAnswer(digit), { injector: this.injector });
   }
 
@@ -103,15 +103,15 @@ export class Exercise implements OnInit {
       this.candidates().focusEnabledCandidateAfter(digit);
       return;
     }
-    if (this.store.hasNext()) {
+    if (this.store.hasNextQuestion()) {
       this.actions()?.focusNextButton();
       return;
     }
     this.explanation()?.focus();
   }
 
-  protected reset(): void {
-    this.store.reset();
+  protected resetAnswer(): void {
+    this.store.resetAnswer();
     afterNextRender(() => this.candidates().focusFirstCandidate(), { injector: this.injector });
   }
 }

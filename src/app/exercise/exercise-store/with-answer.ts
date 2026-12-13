@@ -79,7 +79,7 @@ export function withAnswer() {
 
     withMethods((store) => ({
       /** Ignored once found, and for a digit already marked wrong. */
-      choose(digit: number): void {
+      chooseAnswer(digit: number): void {
         const currentQuestion = store.question();
         if (currentQuestion === null || store.found() || store.wrongDigits().includes(digit)) {
           return;
@@ -91,7 +91,7 @@ export function withAnswer() {
         patchState(store, (state) => ({ wrongDigits: [...state.wrongDigits, digit] }));
       },
 
-      reset(): void {
+      resetAnswer(): void {
         patchState(store, { foundDigit: null, wrongDigits: [] });
       },
     })),
