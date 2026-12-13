@@ -34,22 +34,16 @@ This is the overall picture only: the details of a section are settled with the 
 
 - `/puzzle/:date` shows the **play** part, with links or buttons to the exercises and the replays.
 - **Play**: the grid with only the starting digits; the user can write digits, candidates, and maybe underline a candidate. The progress is saved: a user who already played a puzzle resumes their game. Details later.
-- **Exercise**: the hard moves of the puzzle. One single exercise type, as today: green start cell, red end zone, find the candidate to eliminate. Changes:
-  - a wrong candidate: its button is disabled and marked red (error); nothing else shows (no solution, no clue); the user keeps looking. No way to give up: at worst the user clicks every button;
-  - the solution shows only when the user clicks the right candidate;
-  - the result: no more "Found!", the shortest possible text;
-  - kept: the "N-STEP CHAIN" line and the "↺ Reset" button;
-  - the steps of the solution: an "x / y" number with arrows to the previous / next step, instead of the numbered dots;
-  - maybe later: one short sentence on why the candidate could be eliminated.
+- **Exercise**: the hard moves of the puzzle, built (`docs/spec/exercise.md`). Maybe later: one short sentence on why the candidate could be eliminated.
 - **Series of moves**: a puzzle has 1 or 2 series (only one for the easier puzzles): a fast one (fewer moves, up to 10 steps per move) and an easy one (more moves, fewer steps per move). Each series has its exercise and its replay.
 - **Replay**: a video-like replay of the solve (YouTube-like, done in JavaScript); one replay per series (the easy one is longer). It ports an artifact already made in Claude Cowork: the user will give its code and instructions, as was done for the exercise.
 - The screen shows no series label, but its number of moves: series 1 has fewer moves (the fast one), series 2 more (the easy one).
 - The user goes from one series to the other with a link (a kind of previous / next arrow).
-- **URLs**: `/puzzle/2026-11-29/exercise/1`, `/puzzle/2026-11-29/replay/1`. The series are numbered (`/1`, `/2`); there is no URL without a series number. Later, maybe: a URL per move of an exercise.
+- **URLs**: `/puzzle/2026-11-29/exercise/1` (built), `/puzzle/2026-11-29/replay/1`. The series are numbered (`/1`, `/2`); there is no URL without a series number. Later, maybe: a URL per move of an exercise.
 
 ### Data
 
-- Defined by the user in Claude Cowork, given as input files: one file with the starting grid and the date, one file per exercise (series), one file per replay, and the thumbnail image of the grid (probably). They replace the current files (see the known gap: no true starting grid today).
+- Defined by the user in Claude Cowork, given as input files. Built: one exercise file per series, with the date and the true starting grid (`docs/spec/data-format.md`). To come: one file per replay, and the thumbnail image of the grid (probably).
 
 ## To decide
 
@@ -60,7 +54,7 @@ This is the overall picture only: the details of a section are settled with the 
 
 First the three parts of the puzzle zone, on 2–3 puzzles only:
 
-1. Exercise: the new behavior above (it is already well started), then the series.
+1. Exercise: done; left, the link from one series to the other (once a puzzle has two).
 2. Replay, from the Claude Cowork code.
 3. Play.
 
