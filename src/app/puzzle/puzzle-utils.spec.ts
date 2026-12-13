@@ -1,4 +1,4 @@
-import { PUZZLES, findPuzzle, getFirstSeries, getLatestPuzzle } from './puzzle-utils';
+import { PUZZLES, findPuzzle, getFirstSeriesNumber, getLatestPuzzle } from './puzzle-utils';
 
 describe('puzzle list', () => {
   it('is sorted newest first', () => {
@@ -9,8 +9,9 @@ describe('puzzle list', () => {
 
   it('gives each puzzle its series in order, the first one first', () => {
     for (const puzzle of PUZZLES) {
-      expect(puzzle.series).toEqual([...puzzle.series].sort((first, second) => first - second));
-      expect(getFirstSeries(puzzle)).toBe(puzzle.series[0]);
+      const numbers = puzzle.series.map((series) => series.number);
+      expect(numbers).toEqual([...numbers].sort((first, second) => first - second));
+      expect(getFirstSeriesNumber(puzzle)).toBe(numbers[0]);
     }
   });
 

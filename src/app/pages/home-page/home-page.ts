@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Exercise } from '../../exercise/exercise';
 import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
-import { getFirstSeries, getLatestPuzzle } from '../../puzzle/puzzle-utils';
+import { getFirstSeriesNumber, getLatestPuzzle } from '../../puzzle/puzzle-utils';
 
 @Component({
   selector: 'app-home-page',
@@ -15,7 +15,7 @@ import { getFirstSeries, getLatestPuzzle } from '../../puzzle/puzzle-utils';
     >
       <app-exercise
         [date]="latestPuzzle.date"
-        [series]="latestPuzzleFirstSeries"
+        [series]="latestPuzzleFirstSeriesNumber"
         class="min-h-0 shrink"
       />
     </section>
@@ -25,5 +25,5 @@ import { getFirstSeries, getLatestPuzzle } from '../../puzzle/puzzle-utils';
 })
 export class HomePage {
   protected readonly latestPuzzle = getLatestPuzzle();
-  protected readonly latestPuzzleFirstSeries = getFirstSeries(this.latestPuzzle);
+  protected readonly latestPuzzleFirstSeriesNumber = getFirstSeriesNumber(this.latestPuzzle);
 }

@@ -17,7 +17,7 @@ function getExerciseRouteParams(): Record<string, string>[] {
   const params: Record<string, string>[] = [];
   for (const puzzle of PUZZLES) {
     for (const series of puzzle.series) {
-      params.push({ date: puzzle.date, series: String(series) });
+      params.push({ date: puzzle.date, series: String(series.number) });
     }
   }
   return params;

@@ -10,5 +10,5 @@ export const canMatchExercise: CanMatchFn = (_route, segments) => {
     return false;
   }
   // Compared as text: "01" is not a series.
-  return puzzle.series.some((puzzleSeries) => String(puzzleSeries) === series);
+  return puzzle.series.some((puzzleSeries) => String(puzzleSeries.number) === series);
 };

@@ -12,40 +12,53 @@ const TITLE_FORMAT = new Intl.DateTimeFormat('en-US', {
 
 interface ExerciseFile {
   grid: string;
+  exercises: unknown[];
+}
+
+interface PuzzleSeries {
+  number: number;
+  moveCount: number;
 }
 
 interface Puzzle {
   date: string;
   title: string;
-  series: number[];
+  series: PuzzleSeries[];
   initDigits: string;
 }
 
-function readSeriesByDate(): Map<string, number[]> {
-  const seriesByDate = new Map<string, number[]>();
+function readSeriesNumbersByDate(): Map<string, number[]> {
+  const seriesNumbersByDate = new Map<string, number[]>();
   for (const fileName of readdirSync(DATA_FOLDER)) {
     const match = EXERCISE_FILE_NAME.exec(fileName);
     if (match === null) {
       continue;
     }
-    const [, date, series] = match;
-    const dateSeries = seriesByDate.get(date) ?? [];
-    dateSeries.push(Number(series));
-    seriesByDate.set(date, dateSeries);
+    const [, date, seriesNumber] = match;
+    const dateSeriesNumbers = seriesNumbersByDate.get(date) ?? [];
+    dateSeriesNumbers.push(Number(seriesNumber));
+    seriesNumbersByDate.set(date, dateSeriesNumbers);
   }
-  return seriesByDate;
+  return seriesNumbersByDate;
+}
+
+function readExerciseFile(date: string, seriesNumber: number): ExerciseFile {
+  const filePath = `${DATA_FOLDER}/exercises-${date}-${seriesNumber}.json`;
+  return JSON.parse(readFileSync(filePath, 'utf8')) as ExerciseFile;
 }
 
 /** The thumbnail is the starting grid of the first series. */
-function readPuzzle(date: string, series: number[]): Puzzle {
-  const sortedSeries = [...series].sort((first, second) => first - second);
-  const filePath = `${DATA_FOLDER}/exercises-${date}-${sortedSeries[0]}.json`;
-  const file = JSON.parse(readFileSync(filePath, 'utf8')) as ExerciseFile;
+function readPuzzle(date: string, seriesNumbers: number[]): Puzzle {
+  const sortedNumbers = [...seriesNumbers].sort((first, second) => first - second);
+  const files = sortedNumbers.map((seriesNumber) => readExerciseFile(date, seriesNumber));
   return {
     date,
     title: getTitle(date),
-    series: sortedSeries,
-    initDigits: file.grid,
+    series: sortedNumbers.map((seriesNumber, index) => ({
+      number: seriesNumber,
+      moveCount: files[index].exercises.length,
+    })),
+    initDigits: files[0].grid,
   };
 }
 
@@ -54,9 +67,9 @@ function getTitle(date: string): string {
 }
 
 function readPuzzlesNewestFirst(): Puzzle[] {
-  const seriesByDate = readSeriesByDate();
-  const datesNewestFirst = [...seriesByDate.keys()].sort().reverse();
-  return datesNewestFirst.map((date) => readPuzzle(date, seriesByDate.get(date) ?? []));
+  const seriesNumbersByDate = readSeriesNumbersByDate();
+  const datesNewestFirst = [...seriesNumbersByDate.keys()].sort().reverse();
+  return datesNewestFirst.map((date) => readPuzzle(date, seriesNumbersByDate.get(date) ?? []));
 }
 
 function getListFileContent(puzzles: Puzzle[]): string {
