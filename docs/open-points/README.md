@@ -17,3 +17,4 @@ Undecided questions and known gaps. One short entry each; a point that needs mor
 - No AXE audit run yet, no test with a real screen reader (VoiceOver, NVDA), especially the announcements of the `aria-live` region (wrong answer, explanation).
 - To test on a real phone (text and grid readability), and in Safari and Firefox.
 - Apart from `grid.spec.ts`, no test renders a component (the exercise templates are only checked by the build).
+- No test covers the exercise store (wrong answers, solution steps, question and series navigation) nor the URL updates of the pages: checked in the browser only.

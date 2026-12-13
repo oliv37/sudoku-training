@@ -66,7 +66,6 @@ function getDrawnCandidates(
   return candidates;
 }
 
-/** Grey, with a thin red strike. */
 function toEliminatedCandidate(candidate: CellDigit): DrawnCandidate {
   return { candidate, greyed: true, strike: { tone: 'red' } };
 }

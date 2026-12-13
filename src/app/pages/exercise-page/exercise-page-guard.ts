@@ -18,7 +18,6 @@ export const canMatchExercise: CanMatchFn = (_route, segments) => {
   return getQuestionNumbers(series.questionCount).includes(questionNumber);
 };
 
-/** "1" to the question count. */
 function getQuestionNumbers(questionCount: number): string[] {
   const questionNumbers: string[] = [];
   for (let questionNumber = 1; questionNumber <= questionCount; questionNumber++) {

@@ -13,12 +13,12 @@ export interface ExerciseFile {
 }
 
 export interface QuestionFile {
-  /** The grid at this move, same format as `grid`. */
+  /** The grid at this question, same format as `grid`. */
   values: string;
   /** The only candidates to draw. */
   candidates: CellDigit[];
   underlined: CellDigit[];
-  /** Candidates eliminated by the previous moves. */
+  /** Candidates eliminated earlier in the solve. */
   eliminated: CellDigit[];
   target: TargetFile;
   /** The start cell and the right answer. */
@@ -45,7 +45,6 @@ export interface CellTargetFile {
   cell: Cell;
 }
 
-/** An answer and its chain. */
 export interface AnswerFile {
   hypothesis: HypothesisFile;
   steps: StepFile[];

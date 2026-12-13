@@ -67,7 +67,6 @@ export function withNavigation() {
     }),
 
     withMethods((store) => ({
-      /** Called with the `questionNumber` input of the component. */
       setRequestedQuestionNumber: signalMethod<number>((questionNumber) => {
         patchState(store, { requestedQuestionNumber: questionNumber });
       }),

@@ -7,9 +7,8 @@ export interface SolutionStepsState {
 
 /** "‹ Step x of N ›" under the explanation. */
 export interface SolutionStepNav {
-  /** 1..stepCount once the animation is over. */
   shownStep: number;
-  /** Of the badge of the shown step, as on the grid: the color of its branch. */
+  /** The color of its branch, like its badge on the grid. */
   color: string;
   stepCount: number;
   hasPrevious: boolean;

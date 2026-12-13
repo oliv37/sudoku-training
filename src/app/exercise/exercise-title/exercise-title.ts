@@ -42,7 +42,6 @@ export class ExerciseTitle {
   /** "YYYY-MM-DD". */
   readonly date = input.required<string>();
   readonly seriesNumber = input.required<number>();
-  /** The series are numbered 1 to `seriesCount`. */
   readonly seriesCount = input.required<number>();
 
   readonly seriesNumberChange = output<number>();

@@ -16,6 +16,7 @@ The code must be easy to understand for a human reading it. Prefer more lines of
 - Break long expressions and conditions into named intermediate variables or helper functions (e.g. `isExpectedAnswer(digit)` rather than a raw comparison inside a bigger condition).
 - Avoid dense one-liners (`flatMap` + ternary + spread in one expression…) when a short loop or two steps read better.
 - Comments ONLY when they really add something the code cannot say (e.g. a data format that cannot be guessed: `initDigits` = 81 digits row by row, 0 = empty cell). No comment by default: no doc comment that restates a name, a signature or a template, no explanation of an ordinary choice. One line at most. Do not copy the style of the existing long comments.
+- A value in a comment is shown by its generic format (`YYYY-MM-DD`, `RxCy`, `‹ Step x of N ›`), not by data of a real puzzle; add one example in parentheses only when the format is not obvious (`<unit> (e.g. column 5)`).
 - Function and method names start with a verb that says what they do:
   - `get…` returns a piece of information or a computed value that always exists (`getCellCenter`);
   - `find…` searches and may find nothing (`findPuzzle`); a result that may be `null` is not enough;

@@ -22,7 +22,7 @@ Internal coordinates 0..8: a cell is `[row, col]`, a candidate `[row, col, digit
 | `values`       | the grid at this question, same format as `grid` (the digits not in `grid` were placed since)                    |
 | `candidates`   | the only candidates to draw: the useful ones, plus every candidate of the start cell (ADR 0008)                  |
 | `underlined`   | underlined candidates (only 2 places in a row, column or box)                                                    |
-| `eliminated`   | candidates eliminated by the previous moves, drawn small and grey, struck in red                                 |
+| `eliminated`   | candidates eliminated earlier in the solve, drawn small and grey, struck in red                                  |
 | `target`       | red zone: `{"type": "row" \| "column" \| "box", "index": 0-8, "digit": d}` or `{"type": "cell", "cell": [r, c]}` |
 | `hypothesis`   | `{"cell": [r, c], "digit": d, "strikes": [[r, c, d], …]}`: the start cell (green) and the right answer           |
 | `steps`        | the forced placements, see [solution-frames.md](solution-frames.md)                                              |

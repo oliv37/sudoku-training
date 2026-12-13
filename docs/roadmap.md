@@ -17,7 +17,7 @@ This is the overall picture only: the details of a section are settled with the 
 
 ### All puzzles
 
-- At first (few puzzles, a single month): one page `/puzzles` showing every puzzle link.
+- At first (few puzzles, a single month): one page `/puzzles` showing every puzzle link; the home and exercise pages then show only the latest few. One `PuzzleLinks` component for all of them, with a `puzzles` input chosen by each page (not one component per list).
 - Later, when that single list becomes too long to browse comfortably (likely a few hundred links; page weight is not the limit, see the thumbnails), for the long-term pace of one puzzle a day:
   - one page per month with its puzzle links, indexed by search engines;
   - the all-puzzles page shows only the links to the month pages, newest first;
@@ -34,32 +34,28 @@ This is the overall picture only: the details of a section are settled with the 
 
 - `/puzzle/:date` shows the **play** part, with links or buttons to the exercises and the replays.
 - **Play**: the grid with only the starting digits; the user can write digits, candidates, and maybe underline a candidate. The progress is saved: a user who already played a puzzle resumes their game. Details later.
-- **Exercise**: the hard moves of the puzzle, built (`docs/spec/exercise.md`). Maybe later: one short sentence on why the candidate could be eliminated.
-- **Series of moves**: a puzzle has 1 or 2 series (only one for the easier puzzles): a fast one (fewer moves, up to 10 steps per move) and an easy one (more moves, fewer steps per move). Each series has its exercise and its replay.
-- **Replay**: a video-like replay of the solve (YouTube-like, done in JavaScript); one replay per series (the easy one is longer). It ports an artifact already made in Claude Cowork: the user will give its code and instructions, as was done for the exercise.
-- The screen shows no series label, but its number of questions: series 1 has fewer (the fast one), series 2 more (the easy one).
-- The user goes from one series to the other with a link (a kind of previous / next arrow).
-- **URLs**: `/puzzle/2026-11-29/exercise/1/4` (built: series 1, question 4), `/puzzle/2026-11-29/replay/1`. The series are numbered (`/1`, `/2`); there is no URL without a series number.
+- **Exercise**: built (`docs/spec/exercise.md`, `docs/spec/exercise-page.md`). Maybe later: one short sentence on why the candidate could be eliminated.
+- **Series of moves**: a puzzle has 1 or 2 series, rarely 3 (only one for the easier puzzles): a fast one (fewer moves, up to 10 steps per move) and an easy one (more moves, fewer steps per move). Each series has its exercise (built) and its replay.
+- **Replay**: a video-like replay of the solve (YouTube-like, done in JavaScript); one replay per series (the easy one is longer). It ports an artifact already made in Claude Cowork: the user will give its code and instructions, as was done for the exercise. URL: `/puzzle/YYYY-MM-DD/replay/S`, like the exercise's `/puzzle/YYYY-MM-DD/exercise/S/Q`.
 
 ### Data
 
-- Defined by the user in Claude Cowork, given as input files. Built: one exercise file per series, with the date and the true starting grid (`docs/spec/data-format.md`). To come: one file per replay, and the thumbnail image of the grid (probably).
+- Defined by the user in Claude Cowork, given as input files (the exercise files: `docs/spec/data-format.md`). To come: one file per replay, and the thumbnail image of the grid (probably).
 
 ## To decide
 
 - The page of every puzzle: infinite scroll or a "Show more" button; one page with the month links, or two pages (and their URLs); what each puzzle card shows to help choose.
-- The URL of a month page (the puzzle dates keep hyphens: `/puzzle/2026-11-29`; `/puzzles/2026-11` would match).
+- The URL of a month page (the puzzle dates keep hyphens: `/puzzle/YYYY-MM-DD`; `/puzzles/YYYY-MM` would match).
 
 ## Next steps
 
-First the three parts of the puzzle zone, on 2–3 puzzles only:
+First the two parts of the puzzle zone still to build (the exercise is done), on a few puzzles only:
 
-1. Exercise: done; left, the link from one series to the other (once a puzzle has two).
-2. Replay, from the Claude Cowork code.
-3. Play.
+1. Replay, from the Claude Cowork code.
+2. Play.
 
 Meanwhile the home page keeps showing the exercise of the latest puzzle; it gets the new parts as their components are finished. Then, quick once the parts above exist:
 
-4. Patterns.
-5. All puzzles (once there are more puzzles).
-6. Finish the home page.
+3. Patterns.
+4. All puzzles (once there are more puzzles).
+5. Finish the home page.
