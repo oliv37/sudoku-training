@@ -57,7 +57,7 @@ describe('exercise file', () => {
     expect(question.underlined).toEqual([[0, 1, 4]]);
     expect(question.eliminated).toEqual([[2, 3, 7]]);
     expect(question.startCell).toEqual([1, 5]);
-    expect(question.expectedAnswer).toBe(6);
+    expect(question.expectedDigit).toBe(6);
     expect(question.stepCount).toBe(2);
   });
 
@@ -150,7 +150,7 @@ describe('exercise file', () => {
     );
     expect(question.otherAnswers).toEqual([
       {
-        answer: 8,
+        digit: 8,
         solution: [
           { kind: 'hypothesis', placement: [0, 0, 8], eliminations: [] },
           { kind: 'forced', placement: [0, 1, 3], eliminations: [], causeStepNumber: 0 },

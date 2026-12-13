@@ -71,14 +71,14 @@ export function withNavigation() {
         patchState(store, { requestedQuestionNumber: questionNumber });
       }),
 
-      previous(): void {
+      showPreviousQuestion(): void {
         if (!store.hasPrevious()) {
           return;
         }
         patchState(store, (state) => ({ questionIndex: state.questionIndex - 1 }));
       },
 
-      next(): void {
+      showNextQuestion(): void {
         if (!store.hasNext()) {
           return;
         }

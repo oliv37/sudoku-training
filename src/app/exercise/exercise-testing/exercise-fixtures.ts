@@ -40,7 +40,7 @@ export function questionWith({
     eliminated,
     startCell,
     redZone,
-    expectedAnswer: 0,
+    expectedDigit: 0,
     otherAnswers: [],
     solution: [],
     stepCount: 0,

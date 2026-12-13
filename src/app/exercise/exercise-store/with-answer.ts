@@ -100,10 +100,10 @@ export function withAnswer() {
 
 /** The expected answer or one of the other accepted answers. */
 function findAcceptedSolution(question: Question, digit: number): Frame[] | null {
-  if (digit === question.expectedAnswer) {
+  if (digit === question.expectedDigit) {
     return question.solution;
   }
-  const otherAnswer = question.otherAnswers.find((other) => other.answer === digit);
+  const otherAnswer = question.otherAnswers.find((other) => other.digit === digit);
   if (otherAnswer === undefined) {
     return null;
   }

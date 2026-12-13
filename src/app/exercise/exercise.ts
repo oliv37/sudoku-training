@@ -78,7 +78,7 @@ export class Exercise implements OnInit {
     if (!this.store.hasPrevious()) {
       return;
     }
-    this.store.previous();
+    this.store.showPreviousQuestion();
     this.questionNumberChange.emit(this.store.questionNumber());
   }
 
@@ -87,7 +87,7 @@ export class Exercise implements OnInit {
     if (!this.store.hasNext()) {
       return;
     }
-    this.store.next();
+    this.store.showNextQuestion();
     this.questionNumberChange.emit(this.store.questionNumber());
   }
 

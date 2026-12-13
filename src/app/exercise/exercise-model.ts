@@ -20,17 +20,17 @@ export interface Question {
   startCell: Cell;
   redZone: RedZone;
   /** The candidate of the start cell to eliminate. */
-  expectedAnswer: number;
+  expectedDigit: number;
   /** Other candidates also accepted, each with its own solution. */
   otherAnswers: OtherAnswer[];
-  /** The chain of deductions of the expected answer. */
+  /** The chain of deductions of the expected digit. */
   solution: Frame[];
   /** Number of steps of the chain, shown with the question. */
   stepCount: number;
 }
 
 export interface OtherAnswer {
-  answer: number;
+  digit: number;
   solution: Frame[];
   stepCount: number;
 }

@@ -35,7 +35,7 @@ function toQuestion(question: QuestionFile): Question {
     eliminated: question.eliminated,
     startCell: question.hypothesis.cell,
     redZone,
-    expectedAnswer: question.hypothesis.digit,
+    expectedDigit: question.hypothesis.digit,
     otherAnswers: question.otherAnswers.map((answer) => toOtherAnswer(answer, redZone)),
     solution: toSolution(question, redZone),
     stepCount: question.steps.length,
@@ -99,7 +99,7 @@ function getBoxIndex([r, c]: Cell): number {
 
 function toOtherAnswer(answer: AnswerFile, redZone: RedZone): OtherAnswer {
   return {
-    answer: answer.hypothesis.digit,
+    digit: answer.hypothesis.digit,
     solution: toSolution(answer, redZone),
     stepCount: answer.steps.length,
   };
