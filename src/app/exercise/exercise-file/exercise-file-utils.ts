@@ -39,7 +39,6 @@ function toQuestion(question: QuestionFile): Question {
     otherAnswers: question.otherAnswers.map((answer) => toOtherAnswer(answer, redZone)),
     solution: toSolution(question, redZone),
     stepCount: question.steps.length,
-    contradiction: getContradiction(redZone),
   };
 }
 
@@ -96,14 +95,6 @@ function isInUnit([r, c]: Cell, target: UnitTargetFile): boolean {
 
 function getBoxIndex([r, c]: Cell): number {
   return Math.floor(r / 3) * 3 + Math.floor(c / 3);
-}
-
-/** "No 6 left in box 3", "R5C9 has no candidate left". */
-function getContradiction(redZone: RedZone): string {
-  if (redZone.kind === 'cell') {
-    return `${redZone.name} has no candidate left`;
-  }
-  return `No ${redZone.digit} left in ${redZone.name}`;
 }
 
 function toOtherAnswer(answer: AnswerFile, redZone: RedZone): OtherAnswer {

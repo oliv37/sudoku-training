@@ -27,8 +27,6 @@ export interface Question {
   solution: Frame[];
   /** Number of steps of the chain, shown with the question. */
   stepCount: number;
-  /** How the red zone ends up at the end of the chain, e.g. "No 6 left in box 3". */
-  contradiction: string;
 }
 
 export interface OtherAnswer {

@@ -7,7 +7,7 @@ import {
   withLinkedState,
   withMethods,
 } from '@ngrx/signals';
-import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
+import { getExplanationParts } from '../exercise-explanation/exercise-explanation-utils';
 import { getCellCandidates } from '../exercise-cells/exercise-cells-utils';
 import { Frame } from '../exercise-solution/exercise-solution-model';
 import { Question } from '../exercise-model';
@@ -71,7 +71,7 @@ export function withAnswer() {
         if (currentQuestion === null || digit === null) {
           return null;
         }
-        return { explanation: getExplanation(currentQuestion, digit) };
+        return { explanation: getExplanationParts(currentQuestion, digit) };
       });
 
       return { found, solution, candidates, lastWrongDigit, result };
@@ -124,9 +124,4 @@ function getCandidateState(
     return 'inactive';
   }
   return 'idle';
-}
-
-function getExplanation(question: Question, eliminated: number): string {
-  const startCellName = getCellName(question.startCell);
-  return `${question.contradiction}, so ${startCellName} ≠ ${eliminated}.`;
 }

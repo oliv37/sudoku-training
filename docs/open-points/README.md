@@ -14,6 +14,6 @@ Undecided questions and known gaps. One short entry each; a point that needs mor
 
 - Solution diagram checked by eye only (no automatic comparison with the rendering of `renderCard`).
 - `otherAnswers`: handled in the code and unit tested on a made-up case, but no exercise file has one yet.
-- No AXE audit run yet, no test with a real screen reader (VoiceOver, NVDA), especially the verdict announcement (`aria-live` region).
+- No AXE audit run yet, no test with a real screen reader (VoiceOver, NVDA), especially the announcements of the `aria-live` region (wrong answer, explanation).
 - To test on a real phone (text and grid readability), and in Safari and Firefox.
 - Apart from `grid.spec.ts`, no test renders a component (the exercise templates are only checked by the build).

@@ -14,7 +14,7 @@ import { ExerciseNav } from './exercise-nav/exercise-nav';
 import { ExerciseNextActions } from './exercise-next-actions/exercise-next-actions';
 import { ExerciseQuestion } from './exercise-question/exercise-question';
 import { ExerciseSolutionSteps } from './exercise-solution-steps/exercise-solution-steps';
-import { ExerciseVerdict } from './exercise-verdict/exercise-verdict';
+import { ExerciseExplanation } from './exercise-explanation/exercise-explanation';
 
 let nextId = 0;
 
@@ -25,7 +25,7 @@ let nextId = 0;
     ExerciseGrid,
     ExerciseQuestion,
     ExerciseCandidates,
-    ExerciseVerdict,
+    ExerciseExplanation,
     ExerciseSolutionSteps,
     ExerciseNextActions,
   ],
@@ -51,7 +51,7 @@ export class Exercise implements OnInit {
   private readonly injector = inject(Injector);
   private readonly candidates = viewChild.required(ExerciseCandidates);
   // Present only once found.
-  private readonly verdict = viewChild(ExerciseVerdict);
+  private readonly explanation = viewChild(ExerciseExplanation);
   private readonly actions = viewChild(ExerciseNextActions);
 
   ngOnInit(): void {
@@ -64,7 +64,7 @@ export class Exercise implements OnInit {
     afterNextRender(() => this.focusAfterAnswer(digit), { injector: this.injector });
   }
 
-  /** Wrong: the next candidate. Found: "Next question" if there is one, else the verdict. */
+  /** Wrong: the next candidate. Found: "Next question" if there is one, else the explanation. */
   private focusAfterAnswer(digit: number): void {
     if (!this.store.found()) {
       this.candidates().focusEnabledCandidateAfter(digit);
@@ -74,7 +74,7 @@ export class Exercise implements OnInit {
       this.actions()?.focusNextButton();
       return;
     }
-    this.verdict()?.focus();
+    this.explanation()?.focus();
   }
 
   protected reset(): void {

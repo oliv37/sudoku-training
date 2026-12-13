@@ -108,7 +108,6 @@ describe('exercise file', () => {
           [5, 8],
         ],
       });
-      expect(question.contradiction).toBe('No 6 left in box 6');
     });
 
     it('is a single cell left without candidates', () => {
@@ -119,7 +118,6 @@ describe('exercise file', () => {
         digit: null,
         cells: [[4, 8]],
       });
-      expect(question.contradiction).toBe('R5C9 has no candidate left');
     });
   });
 

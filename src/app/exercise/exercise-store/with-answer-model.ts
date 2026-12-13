@@ -1,3 +1,5 @@
+import { ExplanationPart } from '../exercise-explanation/exercise-explanation-model';
+
 export type CandidateState =
   | 'idle' // can still be chosen
   | 'found' // clicked and accepted
@@ -11,8 +13,8 @@ export interface ExerciseCandidate {
 }
 
 export interface ExerciseAnswerResult {
-  /** Why the candidate must be eliminated, e.g. "…, so R3C4 ≠ 7". */
-  explanation: string;
+  /** Why the candidate must be eliminated: "If R1C6 is 8, there is no 6 left in column 5." */
+  explanation: ExplanationPart[];
 }
 
 export interface AnswerSummary {

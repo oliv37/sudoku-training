@@ -44,7 +44,6 @@ export function questionWith({
     otherAnswers: [],
     solution: [],
     stepCount: 0,
-    contradiction: '',
   };
 }
 

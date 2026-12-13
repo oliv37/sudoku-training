@@ -17,12 +17,12 @@
 
 ## Answer
 
-- Click on the digit of `hypothesis` or of one of `otherAnswers` → **"Found!"** + solution diagram (the one of the chosen digit) and the contradiction sentence; all the buttons are then disabled.
+- Click on the digit of `hypothesis` or of one of `otherAnswers` → solution diagram (the one of the chosen digit) and the explanation sentence; all the buttons are then disabled.
 - Click on another candidate → its button turns grey with its digit struck (not red: red is the target zone), and disabled; nothing else shows (no solution). The user keeps looking: no way to give up, at worst they click every button. The focus moves to the next enabled candidate, and screen readers hear "N is wrong, keep looking."
 
 ## Result
 
-- Shows the contradiction sentence, built from `target` ("No 6 left in box 3", "R5C9 has no candidate left"), then "so RxCy ≠ v". `hint` is not shown.
+- Shows only the explanation sentence, built from `target`: "If R1C6 is 8, there is no 6 left in column 5." or "If R8C1 is 9, R8C3 has no candidate left." The digits are in bold, the red zone and the start cell in the badges of the question (red, dashed for a unit; green). No "Found!", and `hint` is not shown.
 - A "Next move →" button (which gets the focus) goes to the next move, or "Last question of this exercise." on the last move; on its left, a secondary "↺ Reset" button puts the move back in question mode to try again.
 - Once found, the question and "N-STEP CHAIN" are visually hidden (kept for screen readers) to make room for the result; on a phone, everything must fit without scrolling.
 

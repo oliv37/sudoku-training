@@ -41,11 +41,11 @@
       [candidates]="store.candidates()"
       (choose)="choose($event)"
     />
-    <!-- Exists before the verdict so screen readers announce it; never `display: contents` -->
+    <!-- Exists before the explanation so screen readers announce it; never `display: contents` -->
     <!-- `result()` is non-null exactly when `found()` is true, here and below -->
     <div aria-live="polite" class="block">
       @if (store.result(); as result) {
-        <app-exercise-verdict [explanation]="result.explanation" />
+        <app-exercise-explanation [parts]="result.explanation" />
       } @else if (store.lastWrongDigit(); as wrongDigit) {
         <!-- The red button says it on screen; its focus moves to the next candidate -->
         <p class="sr-only">{{ wrongDigit }} is wrong, keep looking.</p>
