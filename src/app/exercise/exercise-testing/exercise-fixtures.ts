@@ -60,10 +60,10 @@ export function hypothesis(placement: CellDigit, eliminations: CellDigit[] = [])
 
 export function forced(
   placement: CellDigit,
-  causeStep: number,
+  causeStepNumber: number,
   eliminations: CellDigit[] = [],
 ): ForcedFrame {
-  return { kind: 'forced', placement, eliminations, causeStep };
+  return { kind: 'forced', placement, eliminations, causeStepNumber };
 }
 
 /** Last frame of a chain: the contradiction. */

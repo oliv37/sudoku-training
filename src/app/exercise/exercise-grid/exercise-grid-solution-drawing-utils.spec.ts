@@ -49,8 +49,8 @@ const candidates = {
 };
 const lastCell: RedZone = { kind: 'cell', name: 'R1C9', digit: null, cells: [[0, 8]] };
 const question = questionWith({ candidates, redZone: lastCell });
-const wholeSolution: ShownSolution = { frames, shownStep: 2 };
-const upToStep1: ShownSolution = { frames, shownStep: 1 };
+const wholeSolution: ShownSolution = { frames, shownStepNumber: 2 };
+const upToStep1: ShownSolution = { frames, shownStepNumber: 1 };
 
 /** None when the solution does not mark the candidate. */
 function getCandidateMarks(shownSolution: ShownSolution, candidate: CellDigit): CandidateMarks {

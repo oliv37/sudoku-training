@@ -5,13 +5,13 @@ import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import {
   getBranchTone,
   getBranches,
-  getLastStep,
+  getLastStepNumber,
 } from '../exercise-solution/exercise-solution-utils';
 import { Question, RedZone } from '../exercise-model';
 import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawing-model';
 
-function isNotShownYet(step: number, { shownStep }: ShownSolution): boolean {
-  return step > shownStep;
+function isNotShownYet(stepNumber: number, { shownStepNumber }: ShownSolution): boolean {
+  return stepNumber > shownStepNumber;
 }
 
 /** Keyed by `getCandidateKey`; struck then circled keeps both marks (arrow obstacle). */
@@ -86,7 +86,7 @@ function addLastCandidateFrames(
   redZone: RedZone,
   shownSolution: ShownSolution,
 ): void {
-  const hidden = isNotShownYet(getLastStep(shownSolution.frames), shownSolution);
+  const hidden = isNotShownYet(getLastStepNumber(shownSolution.frames), shownSolution);
   for (const { candidate, marks } of markedCandidates.values()) {
     if (isStruckOnly(marks) && isLastCandidateOfRedZone(candidate, redZone)) {
       marks.frame = { tone: 'red', hidden };
@@ -124,7 +124,7 @@ export function getSolutionArrows(shownSolution: ShownSolution | null): DrawnArr
     if (frame.kind !== 'forced') {
       return;
     }
-    const cause = frames[frame.causeStep];
+    const cause = frames[frame.causeStepNumber];
     if (cause === undefined || cause.kind === 'contradiction') {
       return;
     }

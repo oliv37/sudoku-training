@@ -120,7 +120,7 @@ function toSolution(answer: AnswerFile, redZone: RedZone): Frame[] {
       kind: 'forced',
       placement: [...step.cell, step.digit],
       eliminations: step.strikes,
-      causeStep: step.cause,
+      causeStepNumber: step.cause,
     });
   }
   frames.push({ kind: 'contradiction', cells: redZone.cells });

@@ -25,4 +25,4 @@ The code must be easy to understand for a human reading it. Prefer more lines of
   - another action verb when it is more precise (`readPuzzle`, `placeArrow`, `chooseControlPoint`).
   - Not `xxxOf` (`puzzleOf`, `gridDrawingOf`).
 - Values are named as nouns that say exactly what they hold (`greyedCells`, `markedCandidates` rather than `marks`). Never use a leading `_` just to avoid a name clash (`_` means private or unused).
-- No special value whose meaning must be guessed (e.g. `null` meaning "everything"): group the value with what it depends on (`ShownSolution` = frames + `shownStep`).
+- No special value whose meaning must be guessed (e.g. `null` meaning "everything"): group the value with what it depends on (`ShownSolution` = frames + `shownStepNumber`).

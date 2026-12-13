@@ -131,7 +131,7 @@ describe('exercise file', () => {
     );
     expect(question.solution).toEqual([
       { kind: 'hypothesis', placement: [0, 0, 5], eliminations: [[0, 1, 5]] },
-      { kind: 'forced', placement: [0, 1, 3], eliminations: [[0, 8, 3]], causeStep: 0 },
+      { kind: 'forced', placement: [0, 1, 3], eliminations: [[0, 8, 3]], causeStepNumber: 0 },
       { kind: 'contradiction', cells: [[0, 8]] },
     ]);
   });
@@ -153,7 +153,7 @@ describe('exercise file', () => {
         answer: 8,
         solution: [
           { kind: 'hypothesis', placement: [0, 0, 8], eliminations: [] },
-          { kind: 'forced', placement: [0, 1, 3], eliminations: [], causeStep: 0 },
+          { kind: 'forced', placement: [0, 1, 3], eliminations: [], causeStepNumber: 0 },
           { kind: 'contradiction', cells: [[0, 8]] },
         ],
         stepCount: 1,

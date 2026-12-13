@@ -1,10 +1,10 @@
 import { TONE_COLORS } from '../../grid/grid-theme';
 import { contradiction, forced, hypothesis } from '../exercise-testing/exercise-fixtures';
-import { getBranches, getLastStep, getStepColor } from './exercise-solution-utils';
+import { getBranches, getLastStepNumber, getStepColor } from './exercise-solution-utils';
 import { Frame } from './exercise-solution-model';
 
 describe('exercise solution', () => {
-  describe('getLastStep', () => {
+  describe('getLastStepNumber', () => {
     it('is the last forced placement, the frame before the contradiction', () => {
       const frames = [
         hypothesis([0, 0, 5]),
@@ -12,12 +12,12 @@ describe('exercise solution', () => {
         forced([2, 2, 3], 1),
         contradiction(),
       ];
-      expect(getLastStep(frames)).toBe(2);
+      expect(getLastStepNumber(frames)).toBe(2);
     });
 
     it('is 0 when the hypothesis leads directly to the contradiction', () => {
       const frames = [hypothesis([0, 0, 5]), contradiction()];
-      expect(getLastStep(frames)).toBe(0);
+      expect(getLastStepNumber(frames)).toBe(0);
     });
   });
 
@@ -53,7 +53,7 @@ describe('exercise solution', () => {
     });
 
     it('colors each step like its branch', () => {
-      const colors = [1, 2, 3, 4, 5].map((step) => getStepColor(frames, step));
+      const colors = [1, 2, 3, 4, 5].map((stepNumber) => getStepColor(frames, stepNumber));
       expect(colors).toEqual([
         TONE_COLORS.blue,
         TONE_COLORS.blue,

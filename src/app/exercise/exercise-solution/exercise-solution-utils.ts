@@ -2,15 +2,15 @@ import { Tone } from '../../grid/grid-model';
 import { TONE_COLORS } from '../../grid/grid-theme';
 import { Frame } from './exercise-solution-model';
 
-/** Index of the last forced placement; 0 if there is none. */
-export function getLastStep(frames: Frame[]): number {
-  let last = 0;
+/** The number of the last forced placement; 0 if there is none. */
+export function getLastStepNumber(frames: Frame[]): number {
+  let lastStepNumber = 0;
   frames.forEach((frame, index) => {
     if (frame.kind === 'forced') {
-      last = index;
+      lastStepNumber = index;
     }
   });
-  return last;
+  return lastStepNumber;
 }
 
 /** Indexed like `frames`; each direct consequence of the hypothesis starts a new branch. */
@@ -21,11 +21,11 @@ export function getBranches(frames: Frame[]): number[] {
     if (frame.kind !== 'forced') {
       return;
     }
-    if (frame.causeStep === 0) {
+    if (frame.causeStepNumber === 0) {
       branches[index] = nextBranch;
       nextBranch++;
     } else {
-      branches[index] = branches[frame.causeStep];
+      branches[index] = branches[frame.causeStepNumber];
     }
   });
   return branches;
@@ -39,7 +39,7 @@ export function getBranchTone(branch: number): Tone {
 }
 
 /** The color of its badge on the grid (step 1 or more). */
-export function getStepColor(frames: Frame[], step: number): string {
-  const branch = getBranches(frames)[step];
+export function getStepColor(frames: Frame[], stepNumber: number): string {
+  const branch = getBranches(frames)[stepNumber];
   return TONE_COLORS[getBranchTone(branch)];
 }

@@ -12,8 +12,8 @@ export interface ForcedFrame {
   kind: 'forced';
   placement: CellDigit;
   eliminations: CellDigit[];
-  /** Index of the frame whose placement forces this one. */
-  causeStep: number;
+  /** The step whose placement forces this one; 0 = the hypothesis. */
+  causeStepNumber: number;
 }
 
 /** Last frame: the contradiction, the cells left without candidates. */
@@ -26,6 +26,6 @@ export type Frame = HypothesisFrame | ForcedFrame | ContradictionFrame;
 
 export interface ShownSolution {
   frames: Frame[];
-  /** Frame index drawn up to; 0 = hypothesis only. */
-  shownStep: number;
+  /** The last step drawn; 0 = hypothesis only. */
+  shownStepNumber: number;
 }

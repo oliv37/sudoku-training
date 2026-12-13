@@ -2,7 +2,7 @@
 import exerciseFile from '../../../../public/data/exercises-2026-12-12-1.json';
 import { toArrowsScene } from '../../grid/grid-arrows/grid-arrows-scene-utils';
 import { GridDrawing } from '../../grid/grid-model';
-import { getLastStep } from '../exercise-solution/exercise-solution-utils';
+import { getLastStepNumber } from '../exercise-solution/exercise-solution-utils';
 import { Question } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
@@ -12,7 +12,7 @@ const questions = parseExerciseFile(exerciseFile).questions;
 function getWholeSolutionDrawing(question: Question): Required<GridDrawing> {
   return getGridDrawing(question, {
     frames: question.solution,
-    shownStep: getLastStep(question.solution),
+    shownStepNumber: getLastStepNumber(question.solution),
   });
 }
 

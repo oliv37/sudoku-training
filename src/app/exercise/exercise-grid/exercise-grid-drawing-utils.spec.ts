@@ -9,7 +9,7 @@ import {
 } from '../../grid/grid-model';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { getRowCells } from '../../grid/grid-testing/grid-fixtures';
-import { getLastStep } from '../exercise-solution/exercise-solution-utils';
+import { getLastStepNumber } from '../exercise-solution/exercise-solution-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
 import { hypothesis, questionWith } from '../exercise-testing/exercise-fixtures';
 import { Question } from '../exercise-model';
@@ -33,10 +33,10 @@ function getQuestion(questionNumber: number): Question {
 function getRecordedSolutions(question: Question): [string, ShownSolution | null][] {
   return [
     ['before the answer', null],
-    ['at step 1', { frames: question.solution, shownStep: 1 }],
+    ['at step 1', { frames: question.solution, shownStepNumber: 1 }],
     [
       'with the whole solution',
-      { frames: question.solution, shownStep: getLastStep(question.solution) },
+      { frames: question.solution, shownStepNumber: getLastStepNumber(question.solution) },
     ],
   ];
 }
@@ -147,7 +147,7 @@ describe('exercise grid drawing', () => {
         greyed: true,
         strike: { tone: 'red' },
       };
-      const shownSolution = { frames: [hypothesis([0, 0, 1])], shownStep: 0 };
+      const shownSolution = { frames: [hypothesis([0, 0, 1])], shownStepNumber: 0 };
       expect(getGridDrawing(question, null).candidates.at(-1)).toEqual(eliminated);
       expect(getGridDrawing(question, shownSolution).candidates.at(-1)).toEqual(eliminated);
     });
