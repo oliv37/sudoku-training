@@ -14,3 +14,12 @@ export function getFirstSeriesNumber(puzzle: Puzzle): number {
 export function findPuzzle(date: string): Puzzle | undefined {
   return PUZZLES.find((puzzle) => puzzle.date === date);
 }
+
+/** "/puzzle/YYYY-MM-DD/exercise/S/Q". */
+export function getQuestionPath(
+  date: string,
+  seriesNumber: number,
+  questionNumber: number,
+): string {
+  return `/puzzle/${date}/exercise/${seriesNumber}/${questionNumber}`;
+}

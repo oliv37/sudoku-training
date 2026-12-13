@@ -4,7 +4,7 @@
 >
   <button
     type="button"
-    class="flex size-10 cursor-pointer items-center justify-center rounded-lg text-navy transition-colors hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-chain disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
+    class="flex size-8 cursor-pointer items-center justify-center rounded-lg text-navy transition-colors hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-chain disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
     aria-label="Previous question"
     [disabled]="!hasPrevious()"
     (click)="previous.emit()"
@@ -24,7 +24,7 @@
   </button>
 
   <p class="tabular-nums" aria-hidden="true">
-    {{ date() }} ·
+    Question
     <span class="inline-block text-right" [style.width.ch]="questionNumberWidth()">{{
       questionNumber()
     }}</span>
@@ -34,7 +34,7 @@
 
   <button
     type="button"
-    class="flex size-10 cursor-pointer items-center justify-center rounded-lg text-navy transition-colors hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-chain disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
+    class="flex size-8 cursor-pointer items-center justify-center rounded-lg text-navy transition-colors hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-chain disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
     aria-label="Next question"
     [disabled]="!hasNext()"
     (click)="next.emit()"

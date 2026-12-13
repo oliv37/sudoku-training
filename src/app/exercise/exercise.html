@@ -7,16 +7,22 @@
   </p>
 } @else if (store.question(); as question) {
   <!-- Above the sudoku grid on phones, top of the right column on wide landscape screens -->
-  <app-exercise-nav
-    class="flex-none md:landscape:col-start-2 md:landscape:row-start-1"
-    [date]="store.exerciseDate()"
-    [questionNumber]="store.questionNumber()"
-    [questionCount]="store.questionCount()"
-    [hasPrevious]="store.hasPrevious()"
-    [hasNext]="store.hasNext()"
-    (previous)="showPreviousQuestion()"
-    (next)="showNextQuestion()"
-  />
+  <div class="flex flex-none flex-col gap-3 md:landscape:col-start-2 md:landscape:row-start-1">
+    <app-exercise-title
+      [date]="store.exerciseDate()"
+      [seriesNumber]="seriesNumber()"
+      [seriesCount]="seriesCount()"
+      (seriesNumberChange)="seriesNumberChange.emit($event)"
+    />
+    <app-exercise-nav
+      [questionNumber]="store.questionNumber()"
+      [questionCount]="store.questionCount()"
+      [hasPrevious]="store.hasPrevious()"
+      [hasNext]="store.hasNext()"
+      (previous)="showPreviousQuestion()"
+      (next)="showNextQuestion()"
+    />
+  </div>
 
   <!-- Left column on wide landscape screens: as wide as the height allows -->
   <app-exercise-grid

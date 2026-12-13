@@ -12,6 +12,7 @@ import { ExerciseStore } from './exercise-store/exercise-store';
 import { ExerciseGrid } from './exercise-grid/exercise-grid';
 import { ExerciseCandidates } from './exercise-candidates/exercise-candidates';
 import { ExerciseNav } from './exercise-nav/exercise-nav';
+import { ExerciseTitle } from './exercise-title/exercise-title';
 import { ExerciseNextActions } from './exercise-next-actions/exercise-next-actions';
 import { ExerciseQuestion } from './exercise-question/exercise-question';
 import { ExerciseSolutionSteps } from './exercise-solution-steps/exercise-solution-steps';
@@ -22,6 +23,7 @@ let nextId = 0;
 @Component({
   selector: 'app-exercise',
   imports: [
+    ExerciseTitle,
     ExerciseNav,
     ExerciseGrid,
     ExerciseQuestion,
@@ -43,6 +45,10 @@ let nextId = 0;
 export class Exercise implements OnInit {
   readonly date = input.required<string>();
   readonly seriesNumber = input.required<number>();
+  /** The series of the puzzle are numbered 1 to `seriesCount`: one button each. */
+  readonly seriesCount = input.required<number>();
+  /** A series button was clicked: the parent shows that series. */
+  readonly seriesNumberChange = output<number>();
   /** The question to show first (1 = first); the user then changes question without the parent. */
   readonly questionNumber = input.required<number>();
   /** The question now shown, after ‹ › or "Next": the parent may update the URL. */

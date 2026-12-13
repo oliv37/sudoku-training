@@ -12,7 +12,7 @@ paths:
 
 ## Domains
 
-- `src/app/pages/<name>-page/`: components loaded by a route (`HomePage`, `ExercisePage`, `NotFoundPage`), each lazy-loaded with `loadComponent`; no `Puzzle` prefix, as for the domains. Pages choose what to show: `HomePage` (latest puzzle, first series, question 1) and `ExercisePage` (`/puzzle/:date/exercise/:seriesNumber/:questionNumber`) render `<app-exercise [date] [seriesNumber] [questionNumber]>`, which loads its file, and the puzzle links. `Exercise` changes question by itself and emits `questionNumberChange`: `ExercisePage` puts it in the URL, `HomePage` ignores it. Their code is duplicated on purpose: the home page will change.
+- `src/app/pages/<name>-page/`: components loaded by a route (`HomePage`, `ExercisePage`, `NotFoundPage`), each lazy-loaded with `loadComponent`; no `Puzzle` prefix, as for the domains. Pages choose what to show: `HomePage` (latest puzzle, first series, question 1) and `ExercisePage` (`/puzzle/:date/exercise/:seriesNumber/:questionNumber`) render `<app-exercise [date] [seriesNumber] [seriesCount] [questionNumber]>`, which loads its file, and the puzzle links. `Exercise` changes question by itself and emits `questionNumberChange`: `ExercisePage` puts it in the URL, `HomePage` ignores it. A series button emits `seriesNumberChange`: both pages go to that series' URL. Their code is duplicated on purpose: the home page will change.
 - `src/app/puzzle/`: what is known about the puzzles without loading their files (`puzzle-list.json`) and the links to them.
 - `src/app/exercise/`: the sequence of questions of one puzzle, its layout, its store and the translation of a question into a `GridDrawing`.
 - `src/app/grid/`: generic SVG grid that draws a `GridDrawing`, a port of `renderCard`.

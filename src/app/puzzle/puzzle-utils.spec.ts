@@ -1,4 +1,10 @@
-import { PUZZLES, findPuzzle, getFirstSeriesNumber, getLatestPuzzle } from './puzzle-utils';
+import {
+  PUZZLES,
+  findPuzzle,
+  getFirstSeriesNumber,
+  getLatestPuzzle,
+  getQuestionPath,
+} from './puzzle-utils';
 
 describe('puzzle list', () => {
   it('is sorted newest first', () => {
@@ -13,6 +19,10 @@ describe('puzzle list', () => {
       expect(numbers).toEqual([...numbers].sort((first, second) => first - second));
       expect(getFirstSeriesNumber(puzzle)).toBe(numbers[0]);
     }
+  });
+
+  it('builds the URL of a question of a series', () => {
+    expect(getQuestionPath('2026-12-12', 2, 4)).toBe('/puzzle/2026-12-12/exercise/2/4');
   });
 
   it('finds a puzzle by its date, or nothing', () => {

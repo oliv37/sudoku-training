@@ -2,11 +2,11 @@ import { Component, computed, input, output } from '@angular/core';
 import { SolutionStepNav } from '../exercise-store/with-solution-steps-model';
 
 const ARROW_BUTTON_CLASSES =
-  'flex size-10 cursor-pointer items-center justify-center rounded-lg text-navy transition-colors ' +
+  'flex size-8 cursor-pointer items-center justify-center rounded-lg text-navy transition-colors ' +
   'hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-chain ' +
   'disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
 
-/** "‹ Step 3 of 10 ›": the arrows wait for the end of the animation. */
+/** "‹ Step x of N ›": the arrows wait for the end of the animation. */
 @Component({
   selector: 'app-exercise-solution-steps',
   host: {

@@ -1,6 +1,6 @@
 # Exercise screen (shared component)
 
-- Given a date, a series and a question number, it loads their exercise file (`public/data/exercises-YYYY-MM-DD-N.json`) and starts from that question. While loading: "Loading…" (after 500 ms), or the previous exercise dimmed and disabled when the date or the series changes; if the file cannot be loaded: "Could not load the exercise."
+- Given a date, a series and a question number, it loads their exercise file (`public/data/exercises-YYYY-MM-DD-S.json`) and starts from that question. While loading: "Loading…" (after 500 ms), or the previous exercise dimmed and disabled when the date or the series changes; if the file cannot be loaded: "Could not load the exercise."
 
 - 9×9 grid with the candidates of the file, only the useful ones (small digits, ADR 0008), underlined digits, placed digits in black.
 - The candidates eliminated by the previous moves (`eliminated`): small and grey, with a thin red strike, before and after the answer. The arrows of the solution do not avoid them.
@@ -8,9 +8,15 @@
 - Question: "Which candidate of RxCy must be eliminated to empty the red zone?" (when `target.type == "cell"`: "…to leave RxCy without candidates"). The number of steps ("2-STEP CHAIN") is shown under it.
 - Under the grid: **one button per candidate** of the start cell (read from `candidates`).
 
+## Series
+
+- Above the grid: "December 12, 2026 · Series [1] [2]", one button per series of the puzzle (numbered 1 to N; screen readers hear "Series 1"…). A puzzle with a single series shows only the date. The button of the series shown is outlined (`aria-current="true"`).
+- Another series button: the screen tells its page, which shows that series from its first question (the exercise page by changing its URL, the home page by going to the exercise page).
+- Fits one line on a phone (wraps under the date if not).
+
 ## Navigation between questions
 
-- Above the grid: "‹ YYYY-MM-DD · k / N ›".
+- Under the series: "‹ Question k / N ›".
 - The ‹ / › buttons and the ← / → keys go to the previous / next question **at any time**, without answering (‹ disabled on the first question, › on the last).
 - The question number has a fixed width (no shift from 9 to 10).
 - Changing question shows the new question unanswered, at once; then the screen tells its page the new question number. The exercise page puts it in the URL ([exercise-page.md](exercise-page.md)); the home page keeps its URL.

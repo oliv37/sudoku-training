@@ -9,7 +9,6 @@ import { Component, computed, input, output } from '@angular/core';
   templateUrl: './exercise-nav.html',
 })
 export class ExerciseNav {
-  readonly date = input.required<string>();
   /** 1 = first question. */
   readonly questionNumber = input.required<number>();
   readonly questionCount = input.required<number>();
