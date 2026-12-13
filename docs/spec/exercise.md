@@ -1,6 +1,6 @@
 # Exercise screen (shared component)
 
-- Given a date, it loads the exercise file of that date (`public/data/exercises-YYYY-MM-DD-1.json`, its first series) and starts from its first move. While loading: "Loading…" (after 500 ms), or the previous exercise dimmed and disabled when the date changes; if the file cannot be loaded: "Could not load the exercise."
+- Given a date and a series, it loads their exercise file (`public/data/exercises-YYYY-MM-DD-N.json`) and starts from its first move. While loading: "Loading…" (after 500 ms), or the previous exercise dimmed and disabled when the date or the series changes; if the file cannot be loaded: "Could not load the exercise."
 
 - 9×9 grid with the candidates of the file, only the useful ones (small digits, ADR 0008), underlined digits, placed digits in black.
 - **Start cell in green**, **end zone in red**.

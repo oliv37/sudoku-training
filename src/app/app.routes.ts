@@ -7,7 +7,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home-page/home-page').then((m) => m.HomePage),
   },
   {
-    path: 'puzzle/:date',
+    path: 'puzzle/:date/exercise/:series',
     canMatch: [canMatchPuzzle],
     loadComponent: () => import('./pages/puzzle-page/puzzle-page').then((m) => m.PuzzlePage),
   },

@@ -43,6 +43,7 @@ let nextId = 0;
 })
 export class Exercise implements OnInit {
   readonly date = input.required<string>();
+  readonly series = input.required<number>();
 
   protected readonly store = inject(ExerciseStore);
 
@@ -56,7 +57,7 @@ export class Exercise implements OnInit {
   private readonly actions = viewChild(ExerciseNextActions);
 
   ngOnInit(): void {
-    this.store.loadExercise(this.date);
+    this.store.loadExercise(this.date, this.series);
   }
 
   /** The candidate buttons become disabled: move the focus instead of losing it. */

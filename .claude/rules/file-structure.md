@@ -12,7 +12,7 @@ paths:
 
 ## Domains
 
-- `src/app/pages/<name>-page/`: components loaded by a route (`HomePage`, `PuzzlePage`, `NotFoundPage`), each lazy-loaded with `loadComponent`. Pages choose what to show: `HomePage` (latest puzzle) and `PuzzlePage` (`/puzzle/:date`) render `<app-exercise [date]>`, which loads its file, and the puzzle links. Their code is duplicated on purpose: the home page will change.
+- `src/app/pages/<name>-page/`: components loaded by a route (`HomePage`, `PuzzlePage`, `NotFoundPage`), each lazy-loaded with `loadComponent`. Pages choose what to show: `HomePage` (latest puzzle, first series) and `PuzzlePage` (`/puzzle/:date/exercise/:series`) render `<app-exercise [date] [series]>`, which loads its file, and the puzzle links. Their code is duplicated on purpose: the home page will change.
 - `src/app/puzzle/`: what is known about the puzzles without loading their files (`puzzle-list.json`) and the links to them.
 - `src/app/exercise/`: the sequence of questions of one puzzle, its layout, its store and the translation of a question into a `GridDrawing`.
 - `src/app/grid/`: generic SVG grid that draws a `GridDrawing`, a port of `renderCard`.

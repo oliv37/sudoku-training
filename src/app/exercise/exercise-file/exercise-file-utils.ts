@@ -10,11 +10,8 @@ import {
   UnitTargetFile,
 } from './exercise-file-model';
 
-/** Until the routes choose a series, only the first one is read. */
-const FIRST_SERIES = 1;
-
-export function getExerciseFileUrl(date: string): string {
-  return `/data/exercises-${date}-${FIRST_SERIES}.json`;
+export function getExerciseFileUrl(date: string, series: number): string {
+  return `/data/exercises-${date}-${series}.json`;
 }
 
 /** Not validated: the file comes from our own export. */

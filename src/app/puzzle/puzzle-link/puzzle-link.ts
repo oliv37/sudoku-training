@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Grid } from '../../grid/grid';
 import { GridDrawing, DrawnDigit } from '../../grid/grid-model';
 import { Puzzle } from '../puzzle-model';
+import { getFirstSeries } from '../puzzle-utils';
 
 @Component({
   selector: 'app-puzzle-link',
@@ -26,7 +27,9 @@ export class PuzzleLink {
   readonly puzzle = input.required<Puzzle>();
   readonly current = input.required<boolean>();
 
-  protected readonly path = computed(() => `/puzzle/${this.puzzle().date}`);
+  protected readonly path = computed(
+    () => `/puzzle/${this.puzzle().date}/exercise/${getFirstSeries(this.puzzle())}`,
+  );
   protected readonly ariaCurrent = computed(() => (this.current() ? 'page' : null));
   protected readonly moveCountLabel = computed(() => getMoveCountLabel(this.puzzle().moveCount));
   protected readonly thumbnail = computed(() => getInitDrawing(this.puzzle()));

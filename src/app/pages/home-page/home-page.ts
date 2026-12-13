@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Exercise } from '../../exercise/exercise';
 import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
-import { getLatestPuzzle } from '../../puzzle/puzzle-utils';
+import { getFirstSeries, getLatestPuzzle } from '../../puzzle/puzzle-utils';
 
 @Component({
   selector: 'app-home-page',
@@ -13,12 +13,17 @@ import { getLatestPuzzle } from '../../puzzle/puzzle-utils';
       aria-label="Exercise"
       class="mx-auto flex h-[calc(100dvh-var(--header-height))] min-h-120 w-full max-w-xl flex-col justify-center px-4 py-4 md:landscape:max-w-none md:landscape:pt-8 md:landscape:pb-14"
     >
-      <app-exercise [date]="latestPuzzleDate" class="min-h-0 shrink" />
+      <app-exercise
+        [date]="latestPuzzle.date"
+        [series]="latestPuzzleFirstSeries"
+        class="min-h-0 shrink"
+      />
     </section>
 
     <app-puzzle-links class="px-4 py-8" />
   `,
 })
 export class HomePage {
-  protected readonly latestPuzzleDate = getLatestPuzzle().date;
+  protected readonly latestPuzzle = getLatestPuzzle();
+  protected readonly latestPuzzleFirstSeries = getFirstSeries(this.latestPuzzle);
 }

@@ -30,8 +30,8 @@ function parsedQuestion(question: QuestionFile) {
 }
 
 describe('exercise file', () => {
-  it('is the first series of the puzzle of the date', () => {
-    expect(getExerciseFileUrl('2026-12-12')).toBe('/data/exercises-2026-12-12-1.json');
+  it('is named after the date of the puzzle and the series', () => {
+    expect(getExerciseFileUrl('2026-12-12', 2)).toBe('/data/exercises-2026-12-12-2.json');
   });
 
   it('reads the date and the questions of the exercise', () => {

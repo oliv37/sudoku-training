@@ -7,6 +7,10 @@ export function getLatestPuzzle(): Puzzle {
   return PUZZLES[0];
 }
 
+export function getFirstSeries(puzzle: Puzzle): number {
+  return puzzle.series[0];
+}
+
 export function findPuzzle(date: string): Puzzle | undefined {
   return PUZZLES.find((puzzle) => puzzle.date === date);
 }

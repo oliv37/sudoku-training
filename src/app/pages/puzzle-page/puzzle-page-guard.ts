@@ -1,8 +1,14 @@
 import { CanMatchFn } from '@angular/router';
 import { findPuzzle } from '../../puzzle/puzzle-utils';
 
-/** `puzzle/:date`: an unknown date falls through to the not-found route. */
+/** `puzzle/:date/exercise/:series`: an unknown date or series falls through to the not-found route. */
 export const canMatchPuzzle: CanMatchFn = (_route, segments) => {
   const date = segments[1].path;
-  return findPuzzle(date) !== undefined;
+  const series = segments[3].path;
+  const puzzle = findPuzzle(date);
+  if (puzzle === undefined) {
+    return false;
+  }
+  // Compared as text: "01" is not a series.
+  return puzzle.series.some((puzzleSeries) => String(puzzleSeries) === series);
 };

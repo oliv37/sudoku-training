@@ -3,12 +3,22 @@ import { PUZZLES } from './puzzle/puzzle-utils';
 
 export const serverRoutes: ServerRoute[] = [
   {
-    path: 'puzzle/:date',
+    path: 'puzzle/:date/exercise/:series',
     renderMode: RenderMode.Prerender,
-    getPrerenderParams: async () => PUZZLES.map((puzzle) => ({ date: puzzle.date })),
+    getPrerenderParams: async () => getExerciseRouteParams(),
   },
   {
     path: '**',
     renderMode: RenderMode.Prerender,
   },
 ];
+
+function getExerciseRouteParams(): Record<string, string>[] {
+  const params: Record<string, string>[] = [];
+  for (const puzzle of PUZZLES) {
+    for (const series of puzzle.series) {
+      params.push({ date: puzzle.date, series: String(series) });
+    }
+  }
+  return params;
+}
