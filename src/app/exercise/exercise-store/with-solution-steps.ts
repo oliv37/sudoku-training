@@ -9,8 +9,8 @@ import {
   withState,
 } from '@ngrx/signals';
 import { ShownSolution, Frame } from '../exercise-solution/exercise-solution-model';
-import { getLastStep, getSolutionSteps } from '../exercise-solution/exercise-solution-utils';
-import { ExerciseSolutionStep, SolutionStepsState } from './with-solution-steps-model';
+import { getLastStep, getStepColor } from '../exercise-solution/exercise-solution-utils';
+import { SolutionStepNav, SolutionStepsState } from './with-solution-steps-model';
 
 const STEP_DELAY_MS = 600;
 
@@ -19,7 +19,7 @@ const initialState: SolutionStepsState = {
   animating: false,
 };
 
-/** An animation draws the solution step by step; then the user picks the step to show. */
+/** An animation draws the solution step by step; then the user goes back and forth one step at a time. */
 export function withSolutionSteps() {
   return signalStoreFeature(
     { props: type<{ solution: Signal<Frame[] | null> }>() },
@@ -37,28 +37,43 @@ export function withSolutionSteps() {
         return { frames, shownStep: step };
       }),
 
-      solutionSteps: computed((): ExerciseSolutionStep[] => {
+      /** Null without a solution or without any forced step. */
+      solutionStepNav: computed((): SolutionStepNav | null => {
         const frames = solution();
-        if (frames === null) {
-          return [];
+        const step = shownStep();
+        if (frames === null || step === null) {
+          return null;
         }
-        const shown = shownStep() ?? 0;
-        return getSolutionSteps(frames).map(({ step, color }) => ({
-          step,
-          color,
-          reached: step <= shown,
-          selected: !animating() && step === shown,
-        }));
+        const stepCount = getLastStep(frames);
+        if (stepCount === 0) {
+          return null;
+        }
+        const isAnimating = animating();
+        return {
+          shownStep: step,
+          color: getStepColor(frames, step),
+          stepCount,
+          hasPrevious: !isAnimating && step > 1,
+          hasNext: !isAnimating && step < stepCount,
+        };
       }),
     })),
 
     withMethods((store) => ({
-      /** Ignored while the animation runs. */
-      showUpTo(step: number): void {
-        if (store.animating()) {
+      /** Ignored while the animation runs and on the first step. */
+      showPreviousStep(): void {
+        if (!store.solutionStepNav()?.hasPrevious) {
           return;
         }
-        patchState(store, { shownStep: step });
+        patchState(store, (state) => ({ shownStep: (state.shownStep ?? 1) - 1 }));
+      },
+
+      /** Ignored while the animation runs and on the last step. */
+      showNextStep(): void {
+        if (!store.solutionStepNav()?.hasNext) {
+          return;
+        }
+        patchState(store, (state) => ({ shownStep: (state.shownStep ?? 0) + 1 }));
       },
 
       // Private to the store (leading `_`): only the hook below calls them.
@@ -70,9 +85,9 @@ export function withSolutionSteps() {
         patchState(store, { shownStep: getLastStep(frames), animating: false });
       },
 
-      /** Returns the timer that adds the next steps; it stops itself after the last step. */
+      /** Starts with step 1, not the hypothesis alone; the timer stops itself after the last step. */
       _startAnimation(frames: Frame[]): ReturnType<typeof setInterval> {
-        patchState(store, { shownStep: 0, animating: true });
+        patchState(store, { shownStep: 1, animating: true });
         const last = getLastStep(frames);
         const timer = setInterval(() => {
           const step = (store.shownStep() ?? 0) + 1;
@@ -96,7 +111,8 @@ export function withSolutionSteps() {
               store._hideSolution();
               return;
             }
-            if (getLastStep(frames) === 0 || prefersReducedMotion()) {
+            // Nothing to animate with one step or none: the animation starts at step 1.
+            if (getLastStep(frames) <= 1 || prefersReducedMotion()) {
               store._showWholeSolution(frames);
               return;
             }

@@ -1,56 +1,44 @@
 import { Component, computed, input, output } from '@angular/core';
-import { ExerciseSolutionStep } from '../exercise-store/with-solution-steps-model';
+import { SolutionStepNav } from '../exercise-store/with-solution-steps-model';
 
-const STEP_BASE_CLASSES =
-  'flex size-7 items-center justify-center rounded-full text-xs font-bold tabular-nums ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain';
+const ARROW_BUTTON_CLASSES =
+  'flex size-10 cursor-pointer items-center justify-center rounded-lg text-navy transition-colors ' +
+  'hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-chain ' +
+  'disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
 
-/** Same numbers and colors as on the grid. */
+/** "10 steps ‹ 3 ›": the arrows wait for the end of the animation. */
 @Component({
   selector: 'app-exercise-solution-steps',
   host: {
     role: 'group',
     'aria-label': 'Solution steps',
-    class: 'flex flex-wrap justify-center gap-x-3 gap-y-2',
+    class: 'flex items-center justify-center gap-2 font-mono text-sm text-muted',
   },
-  template: `
-    @for (button of buttons(); track button.step) {
-      <button
-        type="button"
-        [class]="button.classes"
-        [style.background-color]="button.backgroundColor"
-        [disabled]="animating()"
-        [attr.aria-pressed]="button.selected"
-        [attr.aria-label]="button.label"
-        (click)="showUpTo.emit(button.step)"
-      >
-        {{ button.step }}
-      </button>
-    }
-  `,
+  templateUrl: './exercise-solution-steps.html',
 })
 export class ExerciseSolutionSteps {
-  readonly steps = input.required<ExerciseSolutionStep[]>();
-  /** The buttons wait for the end of the animation. */
+  readonly nav = input.required<SolutionStepNav>();
+  /** No announcement for each step of the animation, only once it is over. */
   readonly animating = input(false);
 
-  readonly showUpTo = output<number>();
+  readonly previous = output();
+  readonly next = output();
 
-  protected readonly buttons = computed(() => {
-    const animating = this.animating();
-    return this.steps().map((step) => toStepButton(step, animating));
+  protected readonly arrowButtonClasses = ARROW_BUTTON_CLASSES;
+
+  protected readonly stepCountLabel = computed(() => getStepCountLabel(this.nav().stepCount));
+
+  protected readonly announcement = computed(() => {
+    if (this.animating()) {
+      return '';
+    }
+    return `Step ${this.nav().shownStep} of ${this.nav().stepCount}`;
   });
 }
 
-function toStepButton(step: ExerciseSolutionStep, animating: boolean) {
-  // Steps already drawn take their branch color (set as a style); the others stay grey.
-  const colorClasses = step.reached ? 'text-white' : 'bg-line text-navy';
-  const cursorClasses = animating ? 'cursor-default' : 'cursor-pointer hover:opacity-80';
-  return {
-    step: step.step,
-    selected: step.selected,
-    backgroundColor: step.reached ? step.color : null,
-    classes: `${STEP_BASE_CLASSES} ${colorClasses} ${cursorClasses}`,
-    label: `Show steps 1 to ${step.step}`,
-  };
+function getStepCountLabel(stepCount: number): string {
+  if (stepCount === 1) {
+    return '1 step';
+  }
+  return `${stepCount} steps`;
 }

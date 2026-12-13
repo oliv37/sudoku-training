@@ -1,16 +1,17 @@
 export interface SolutionStepsState {
   /** Last step drawn on the grid (0 = hypothesis only); null = no solution shown. */
   shownStep: number | null;
-  /** The step buttons are not clickable while the steps appear one after the other. */
+  /** The previous / next step buttons wait while the steps appear one after the other. */
   animating: boolean;
 }
 
-export interface ExerciseSolutionStep {
-  step: number;
-  /** Its branch color, as on the grid. */
+/** "10 steps ‹ 3 ›" under the explanation. */
+export interface SolutionStepNav {
+  /** 1..stepCount once the animation is over. */
+  shownStep: number;
+  /** Of the badge of the shown step, as on the grid: the color of its branch. */
   color: string;
-  /** Already drawn on the grid. */
-  reached: boolean;
-  /** Last step drawn once the animation is over (the one the user picked). */
-  selected: boolean;
+  stepCount: number;
+  hasPrevious: boolean;
+  hasNext: boolean;
 }

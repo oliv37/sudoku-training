@@ -1,6 +1,6 @@
 import { TONE_COLORS } from '../../grid/grid-theme';
 import { contradiction, forced, hypothesis } from '../exercise-testing/exercise-fixtures';
-import { getBranches, getLastStep, getSolutionSteps } from './exercise-solution-utils';
+import { getBranches, getLastStep, getStepColor } from './exercise-solution-utils';
 import { Frame } from './exercise-solution-model';
 
 describe('exercise solution', () => {
@@ -52,15 +52,14 @@ describe('exercise solution', () => {
       expect(branches[6]).toBeUndefined();
     });
 
-    it('numbers the steps with the color of their branch', () => {
-      const firstBranch = TONE_COLORS.blue;
-      const secondBranch = TONE_COLORS.violet;
-      expect(getSolutionSteps(frames)).toEqual([
-        { step: 1, color: firstBranch },
-        { step: 2, color: firstBranch },
-        { step: 3, color: secondBranch },
-        { step: 4, color: secondBranch },
-        { step: 5, color: firstBranch },
+    it('colors each step like its branch', () => {
+      const colors = [1, 2, 3, 4, 5].map((step) => getStepColor(frames, step));
+      expect(colors).toEqual([
+        TONE_COLORS.blue,
+        TONE_COLORS.blue,
+        TONE_COLORS.violet,
+        TONE_COLORS.violet,
+        TONE_COLORS.blue,
       ]);
     });
   });

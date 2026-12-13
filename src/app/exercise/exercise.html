@@ -53,11 +53,13 @@
     </div>
 
     @if (store.result()) {
-      @if (store.solutionSteps().length > 0) {
+      <!-- Not for a chain without any forced step -->
+      @if (store.solutionStepNav(); as stepNav) {
         <app-exercise-solution-steps
-          [steps]="store.solutionSteps()"
+          [nav]="stepNav"
           [animating]="store.animating()"
-          (showUpTo)="store.showUpTo($event)"
+          (previous)="store.showPreviousStep()"
+          (next)="store.showNextStep()"
         />
       }
       <app-exercise-next-actions

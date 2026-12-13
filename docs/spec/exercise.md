@@ -28,7 +28,7 @@
 
 ## Step-by-step solution
 
-- On answering, the hypothesis shows at once, then one step every 0.6 s (all at once if the system asks for reduced motion).
-- Under the result sentence: one numbered dot per step (same numbers and branch colors as on the grid). All present from the start, grey while the step is not shown, colored after.
-- Once the animation is over, clicking a dot shows only the steps up to that one (the next ones are hidden on the grid and their dots turn grey again).
+- On answering, the hypothesis and step 1 show at once, then one step every 0.6 s (all at once for a single step, or if the system asks for reduced motion).
+- Under the explanation: "N steps ‹ x ›" (none for a chain without any forced step). x, the last step drawn (1..N), is a round badge in the color of its branch, like the badge of its arrow in the grid.
+- The ‹ › arrows are disabled during the animation; then each one hides or shows one step on the grid (from step 1 to the last). Screen readers hear "Step x of y" after each move, not during the animation. The ← → keys still change the question.
 - The red squares of the conclusion appear only with the last step. No cell is greyed (ADR 0008).

@@ -38,13 +38,8 @@ export function getBranchTone(branch: number): Tone {
   return BRANCH_TONES[branch % BRANCH_TONES.length];
 }
 
-export function getSolutionSteps(frames: Frame[]): { step: number; color: string }[] {
-  const branches = getBranches(frames);
-  const steps: { step: number; color: string }[] = [];
-  frames.forEach((frame, index) => {
-    if (frame.kind === 'forced') {
-      steps.push({ step: index, color: TONE_COLORS[getBranchTone(branches[index])] });
-    }
-  });
-  return steps;
+/** The color of its badge on the grid (step 1 or more). */
+export function getStepColor(frames: Frame[], step: number): string {
+  const branch = getBranches(frames)[step];
+  return TONE_COLORS[getBranchTone(branch)];
 }
