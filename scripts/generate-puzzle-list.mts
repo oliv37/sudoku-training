@@ -12,14 +12,12 @@ const TITLE_FORMAT = new Intl.DateTimeFormat('en-US', {
 
 interface ExerciseFile {
   grid: string;
-  exercises: unknown[];
 }
 
 interface Puzzle {
   date: string;
   title: string;
   series: number[];
-  moveCount: number;
   initDigits: string;
 }
 
@@ -38,7 +36,7 @@ function readSeriesByDate(): Map<string, number[]> {
   return seriesByDate;
 }
 
-/** The number of moves and the thumbnail are those of the first series. */
+/** The thumbnail is the starting grid of the first series. */
 function readPuzzle(date: string, series: number[]): Puzzle {
   const sortedSeries = [...series].sort((first, second) => first - second);
   const filePath = `${DATA_FOLDER}/exercises-${date}-${sortedSeries[0]}.json`;
@@ -47,7 +45,6 @@ function readPuzzle(date: string, series: number[]): Puzzle {
     date,
     title: getTitle(date),
     series: sortedSeries,
-    moveCount: file.exercises.length,
     initDigits: file.grid,
   };
 }

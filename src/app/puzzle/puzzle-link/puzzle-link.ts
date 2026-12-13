@@ -19,7 +19,6 @@ import { getFirstSeries } from '../puzzle-utils';
     >
       <app-grid [drawing]="thumbnail()" aria-hidden="true" class="mb-2" />
       <span class="block font-semibold">{{ puzzle().title }}</span>
-      <span class="block text-sm text-muted">{{ moveCountLabel() }}</span>
     </a>
   `,
 })
@@ -31,15 +30,7 @@ export class PuzzleLink {
     () => `/puzzle/${this.puzzle().date}/exercise/${getFirstSeries(this.puzzle())}`,
   );
   protected readonly ariaCurrent = computed(() => (this.current() ? 'page' : null));
-  protected readonly moveCountLabel = computed(() => getMoveCountLabel(this.puzzle().moveCount));
   protected readonly thumbnail = computed(() => getInitDrawing(this.puzzle()));
-}
-
-function getMoveCountLabel(moveCount: number): string {
-  if (moveCount === 1) {
-    return '1 move';
-  }
-  return `${moveCount} moves`;
 }
 
 function getInitDrawing(puzzle: Puzzle): GridDrawing {
