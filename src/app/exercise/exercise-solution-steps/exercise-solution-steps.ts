@@ -6,7 +6,7 @@ const ARROW_BUTTON_CLASSES =
   'hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-chain ' +
   'disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
 
-/** "10 steps ‹ 3 ›": the arrows wait for the end of the animation. */
+/** "‹ Step 3 of 10 ›": the arrows wait for the end of the animation. */
 @Component({
   selector: 'app-exercise-solution-steps',
   host: {
@@ -26,19 +26,10 @@ export class ExerciseSolutionSteps {
 
   protected readonly arrowButtonClasses = ARROW_BUTTON_CLASSES;
 
-  protected readonly stepCountLabel = computed(() => getStepCountLabel(this.nav().stepCount));
-
   protected readonly announcement = computed(() => {
     if (this.animating()) {
       return '';
     }
     return `Step ${this.nav().shownStep} of ${this.nav().stepCount}`;
   });
-}
-
-function getStepCountLabel(stepCount: number): string {
-  if (stepCount === 1) {
-    return '1 step';
-  }
-  return `${stepCount} steps`;
 }

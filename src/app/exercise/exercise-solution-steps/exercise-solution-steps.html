@@ -1,5 +1,3 @@
-<p aria-hidden="true" class="text-base md:landscape:text-lg">{{ stepCountLabel() }}</p>
-
 <button
   type="button"
   [class]="arrowButtonClasses"
@@ -21,13 +19,16 @@
   </svg>
 </button>
 
-<!-- Like the badge on the arrow of this step in the grid; fixed size: 9 → 10 does not shift the arrows -->
-<span
-  aria-hidden="true"
-  class="flex size-8 items-center justify-center rounded-full font-bold text-white tabular-nums"
-  [style.background-color]="nav().color"
-  >{{ nav().shownStep }}</span
->
+<p aria-hidden="true" class="flex items-center gap-2 text-base md:landscape:text-lg">
+  Step
+  <!-- Like the badge on the arrow of this step in the grid; fixed size: 9 → 10 does not shift the arrows -->
+  <span
+    class="flex size-8 items-center justify-center rounded-full font-bold text-white tabular-nums"
+    [style.background-color]="nav().color"
+    >{{ nav().shownStep }}</span
+  >
+  of {{ nav().stepCount }}
+</p>
 <p class="sr-only" aria-live="polite">{{ announcement() }}</p>
 
 <button
