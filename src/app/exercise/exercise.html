@@ -30,10 +30,10 @@
   <div
     class="flex flex-none flex-col gap-4 md:landscape:col-start-2 md:landscape:row-start-2 md:landscape:gap-6"
   >
-    <!-- Kept for screen readers once answered: it names the candidates group -->
+    <!-- Kept for screen readers once found: it names the candidates group -->
     <app-exercise-question
       [id]="questionId"
-      [class.sr-only]="store.answered()"
+      [class.sr-only]="store.found()"
       [question]="question"
     />
     <app-exercise-candidates
@@ -42,24 +42,23 @@
       (choose)="choose($event)"
     />
     <!-- Exists before the verdict so screen readers announce it; never `display: contents` -->
-    <!-- `result()` is non-null exactly when `answered()` is true, here and below -->
+    <!-- `result()` is non-null exactly when `found()` is true, here and below -->
     <div aria-live="polite" class="block">
       @if (store.result(); as result) {
-        <app-exercise-verdict [found]="result.found" [explanation]="result.explanation" />
+        <app-exercise-verdict [explanation]="result.explanation" />
+      } @else if (store.lastWrongDigit(); as wrongDigit) {
+        <!-- The red button says it on screen; its focus moves to the next candidate -->
+        <p class="sr-only">{{ wrongDigit }} is wrong, keep looking.</p>
       }
     </div>
 
-    @if (store.result(); as result) {
+    @if (store.result()) {
       @if (store.solutionSteps().length > 0) {
         <app-exercise-solution-steps
           [steps]="store.solutionSteps()"
           [animating]="store.animating()"
           (showUpTo)="store.showUpTo($event)"
         />
-      }
-      <!-- Only after a wrong answer -->
-      @if (result.missedClue; as missedClue) {
-        <app-exercise-missed-clue [clue]="missedClue" />
       }
       <app-exercise-next-actions
         [hasNext]="store.hasNext()"

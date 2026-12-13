@@ -29,8 +29,6 @@ export interface Question {
   stepCount: number;
   /** How the red zone ends up at the end of the chain, e.g. "No 6 left in box 3". */
   contradiction: string;
-  /** What should have caught the user's eye, shown after a wrong answer. */
-  missedClue: string | null;
 }
 
 export interface OtherAnswer {

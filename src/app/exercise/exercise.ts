@@ -10,7 +10,6 @@ import {
 import { ExerciseStore } from './exercise-store/exercise-store';
 import { ExerciseGrid } from './exercise-grid/exercise-grid';
 import { ExerciseCandidates } from './exercise-candidates/exercise-candidates';
-import { ExerciseMissedClue } from './exercise-missed-clue/exercise-missed-clue';
 import { ExerciseNav } from './exercise-nav/exercise-nav';
 import { ExerciseNextActions } from './exercise-next-actions/exercise-next-actions';
 import { ExerciseQuestion } from './exercise-question/exercise-question';
@@ -28,7 +27,6 @@ let nextId = 0;
     ExerciseCandidates,
     ExerciseVerdict,
     ExerciseSolutionSteps,
-    ExerciseMissedClue,
     ExerciseNextActions,
   ],
   providers: [ExerciseStore],
@@ -52,7 +50,7 @@ export class Exercise implements OnInit {
 
   private readonly injector = inject(Injector);
   private readonly candidates = viewChild.required(ExerciseCandidates);
-  // Present only once answered.
+  // Present only once found.
   private readonly verdict = viewChild(ExerciseVerdict);
   private readonly actions = viewChild(ExerciseNextActions);
 
@@ -60,14 +58,18 @@ export class Exercise implements OnInit {
     this.store.loadExercise(this.date, this.series);
   }
 
-  /** The candidate buttons become disabled: move the focus instead of losing it. */
+  /** The clicked button becomes disabled: move the focus instead of losing it. */
   protected choose(digit: number): void {
     this.store.choose(digit);
-    afterNextRender(() => this.focusAfterAnswer(), { injector: this.injector });
+    afterNextRender(() => this.focusAfterAnswer(digit), { injector: this.injector });
   }
 
-  /** "Next question" if there is one; on the last question, the verdict. */
-  private focusAfterAnswer(): void {
+  /** Wrong: the next candidate. Found: "Next question" if there is one, else the verdict. */
+  private focusAfterAnswer(digit: number): void {
+    if (!this.store.found()) {
+      this.candidates().focusEnabledCandidateAfter(digit);
+      return;
+    }
     if (this.store.hasNext()) {
       this.actions()?.focusNextButton();
       return;

@@ -17,19 +17,18 @@
 
 ## Answer
 
-- Click on the digit of `hypothesis` or of one of `otherAnswers` → **"Found!"** + solution diagram (the one of the chosen digit), the contradiction sentence, and `hint` if present.
-- Click on another candidate → **immediate stop**: **"Lost"**, the clicked button turns red (struck), the right candidate (`hypothesis`) is circled in green, solution diagram of `hypothesis`.
-- One answer per move: then the buttons are disabled.
+- Click on the digit of `hypothesis` or of one of `otherAnswers` → **"Found!"** + solution diagram (the one of the chosen digit) and the contradiction sentence; all the buttons are then disabled.
+- Click on another candidate → its button turns grey with its digit struck (not red: red is the target zone), and disabled; nothing else shows (no solution). The user keeps looking: no way to give up, at worst they click every button. The focus moves to the next enabled candidate, and screen readers hear "N is wrong, keep looking."
 
 ## Result
 
-- Shows the contradiction sentence, built from `target` ("No 6 left in box 3", "R5C9 has no candidate left"), "so RxCy ≠ v" and, only after a wrong answer, `hint`.
+- Shows the contradiction sentence, built from `target` ("No 6 left in box 3", "R5C9 has no candidate left"), then "so RxCy ≠ v". `hint` is not shown.
 - A "Next move →" button (which gets the focus) goes to the next move, or "Last question of this exercise." on the last move; on its left, a secondary "↺ Reset" button puts the move back in question mode to try again.
-- Once answered, the question and "N-STEP CHAIN" are visually hidden (kept for screen readers) to make room for the result and the clue; on a phone, everything must fit without scrolling.
+- Once found, the question and "N-STEP CHAIN" are visually hidden (kept for screen readers) to make room for the result; on a phone, everything must fit without scrolling.
 
 ## Step-by-step solution
 
 - On answering, the hypothesis shows at once, then one step every 0.6 s (all at once if the system asks for reduced motion).
-- Under the result sentence (Found!/Lost) and above the clue: one numbered dot per step (same numbers and branch colors as on the grid). All present from the start, grey while the step is not shown, colored after.
+- Under the result sentence: one numbered dot per step (same numbers and branch colors as on the grid). All present from the start, grey while the step is not shown, colored after.
 - Once the animation is over, clicking a dot shows only the steps up to that one (the next ones are hidden on the grid and their dots turn grey again).
 - The red squares of the conclusion appear only with the last step. No cell is greyed (ADR 0008).

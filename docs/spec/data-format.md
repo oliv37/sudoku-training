@@ -27,7 +27,7 @@ Internal coordinates 0..8: a cell is `[row, col]`, a candidate `[row, col, digit
 | `hypothesis`   | `{"cell": [r, c], "digit": d, "strikes": [[r, c, d], …]}`: the start cell (green) and the right answer           |
 | `steps`        | the forced placements, see [solution-frames.md](solution-frames.md)                                              |
 | `otherAnswers` | other accepted candidates of the start cell: `[{"hypothesis": {…}, "steps": […]}]`; often empty                  |
-| `hint`         | "What should have caught your eye:" sentence, or `null`                                                          |
+| `hint`         | what should have caught the eye, or `null`; not shown by the app                                                 |
 
 - A unit `target`: `digit` has no place left in that row, column or box. A cell `target`: that cell has no candidate left.
 - Every other answer empties the same red zone (`target`); its `hypothesis.cell` is the start cell.

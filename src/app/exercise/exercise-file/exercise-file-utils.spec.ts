@@ -42,7 +42,7 @@ describe('exercise file', () => {
     expect(exercise.questions.length).toBe(2);
   });
 
-  it('reads the start cell, the expected answer and the texts of a question', () => {
+  it('reads the start cell, the expected answer and the marks of a question', () => {
     const question = parsedQuestion(
       questionFileWith({
         underlined: [[0, 1, 4]],
@@ -52,7 +52,6 @@ describe('exercise file', () => {
           { cell: [2, 2], digit: 3, strikes: [], cause: 0 },
           { cell: [3, 3], digit: 4, strikes: [], cause: 1 },
         ],
-        hint: 'Look at box 3',
       }),
     );
     expect(question.underlined).toEqual([[0, 1, 4]]);
@@ -60,7 +59,6 @@ describe('exercise file', () => {
     expect(question.startCell).toEqual([1, 5]);
     expect(question.expectedAnswer).toBe(6);
     expect(question.stepCount).toBe(2);
-    expect(question.missedClue).toBe('Look at box 3');
   });
 
   it('reads the placed digits and the candidates of the 81 cells, row by row', () => {

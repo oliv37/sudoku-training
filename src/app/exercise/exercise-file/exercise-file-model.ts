@@ -26,6 +26,7 @@ export interface QuestionFile {
   steps: StepFile[];
   /** Each one empties the same red zone (`target`). */
   otherAnswers: AnswerFile[];
+  /** Not shown by the app. */
   hint: string | null;
 }
 

@@ -45,7 +45,6 @@ export function questionWith({
     solution: [],
     stepCount: 0,
     contradiction: '',
-    missedClue: null,
   };
 }
 

@@ -40,7 +40,6 @@ function toQuestion(question: QuestionFile): Question {
     solution: toSolution(question, redZone),
     stepCount: question.steps.length,
     contradiction: getContradiction(redZone),
-    missedClue: question.hint,
   };
 }
 

@@ -2,17 +2,17 @@ import { Component, ElementRef, computed, input, output, viewChildren } from '@a
 import { CandidateState, ExerciseCandidate } from '../exercise-store/with-answer-model';
 
 const BUTTON_BASE_CLASSES =
-  'h-11 min-w-11 rounded-lg border-2 px-3 text-xl font-bold text-navy tabular-nums ' +
+  'h-11 min-w-11 rounded-lg border-2 px-3 text-xl font-bold tabular-nums ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain ' +
   'md:landscape:h-16 md:landscape:min-w-16 md:landscape:rounded-xl md:landscape:text-3xl';
 
 const BUTTON_STATE_CLASSES: Record<CandidateState, string> = {
   // Hover fade only on unanswered buttons: result colors (and back to idle) appear instantly.
-  idle: 'cursor-pointer border-line bg-white hover:border-navy hover:transition-colors',
-  found: 'border-hyp bg-hyp-bg',
-  wrong: 'border-bad bg-bad-bg line-through',
-  answer: 'border-hyp bg-white ring-2 ring-hyp ring-offset-2',
-  inactive: 'border-line bg-white opacity-40',
+  idle: 'cursor-pointer border-line bg-white text-navy hover:border-navy hover:transition-colors',
+  found: 'border-hyp bg-hyp-bg text-navy',
+  // Grey, not red: red is the target zone of the grid.
+  wrong: 'border-line bg-line/40 text-muted line-through',
+  inactive: 'border-line bg-white text-navy opacity-40',
 };
 
 /** What screen readers say before the digit, since the colors are not seen. */
@@ -20,7 +20,6 @@ const STATE_LABELS: Record<CandidateState, string> = {
   idle: 'Eliminate',
   found: 'Correct:',
   wrong: 'Wrong:',
-  answer: 'Expected answer:',
   inactive: 'Candidate',
 };
 
@@ -61,6 +60,18 @@ export class ExerciseCandidates {
   focusFirstCandidate(): void {
     const firstButton = this.candidateButtons()[0];
     firstButton?.nativeElement.focus();
+  }
+
+  /** After a wrong answer, its button is disabled: the next one still enabled, else the first. */
+  focusEnabledCandidateAfter(digit: number): void {
+    const elements = this.candidateButtons();
+    const enabledIndexes = this.buttons()
+      .map((button, index) => ({ button, index }))
+      .filter(({ button }) => !button.disabled);
+    const next = enabledIndexes.find(({ button }) => button.digit > digit) ?? enabledIndexes[0];
+    if (next !== undefined) {
+      elements[next.index].nativeElement.focus();
+    }
   }
 }
 

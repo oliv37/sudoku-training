@@ -18,40 +18,33 @@ import {
   ExerciseCandidate,
 } from './with-answer-model';
 
+/** A wrong digit only marks its button: the user keeps looking until an accepted one. */
 export function withAnswer() {
   return signalStoreFeature(
     { props: type<{ question: Signal<Question | null> }>() },
 
+    // Both back to empty for every new question.
     withLinkedState(({ question }) => ({
-      /** Back to null for every new question. */
-      answer: linkedSignal<Question | null, number | null>({
+      foundDigit: linkedSignal<Question | null, number | null>({
         source: question,
         computation: () => null,
       }),
+      wrongDigits: linkedSignal<Question | null, number[]>({
+        source: question,
+        computation: () => [],
+      }),
     })),
 
-    withComputed(({ question, answer }) => {
-      const answered = computed(() => answer() !== null);
+    withComputed(({ question, foundDigit, wrongDigits }) => {
+      const found = computed(() => foundDigit() !== null);
 
-      /** The one place that decides whether the answer is accepted. */
-      const acceptedSolution = computed((): Frame[] | null => {
-        const currentQuestion = question();
-        const chosenDigit = answer();
-        if (currentQuestion === null || chosenDigit === null) {
-          return null;
-        }
-        return findAcceptedSolution(currentQuestion, chosenDigit);
-      });
-
-      const found = computed(() => acceptedSolution() !== null);
-
-      /** The chosen candidate's if accepted, else the expected answer's. */
       const solution = computed((): Frame[] | null => {
         const currentQuestion = question();
-        if (currentQuestion === null || !answered()) {
+        const digit = foundDigit();
+        if (currentQuestion === null || digit === null) {
           return null;
         }
-        return acceptedSolution() ?? currentQuestion.solution;
+        return findAcceptedSolution(currentQuestion, digit);
       });
 
       const candidates = computed((): ExerciseCandidate[] => {
@@ -59,50 +52,47 @@ export function withAnswer() {
         if (currentQuestion === null) {
           return [];
         }
-        const chosenDigit = answer();
-        const isFound = found();
+        const summary: AnswerSummary = { foundDigit: foundDigit(), wrongDigits: wrongDigits() };
         const digits = getCellCandidates(currentQuestion, currentQuestion.startCell);
-        return digits.map((digit) => ({
-          digit,
-          state: getCandidateState(digit, {
-            chosenDigit,
-            found: isFound,
-            expectedDigit: currentQuestion.expectedAnswer,
-          }),
-        }));
+        return digits.map((digit) => ({ digit, state: getCandidateState(digit, summary) }));
+      });
+
+      /** Announced to screen readers: the button itself loses the focus. */
+      const lastWrongDigit = computed((): number | null => {
+        if (found()) {
+          return null;
+        }
+        return wrongDigits().at(-1) ?? null;
       });
 
       const result = computed((): ExerciseAnswerResult | null => {
         const currentQuestion = question();
-        const chosenDigit = answer();
-        if (currentQuestion === null || chosenDigit === null) {
+        const digit = foundDigit();
+        if (currentQuestion === null || digit === null) {
           return null;
         }
-        const isFound = found();
-        return {
-          found: isFound,
-          explanation: getExplanation(
-            currentQuestion,
-            getEliminatedDigit(currentQuestion, chosenDigit, isFound),
-          ),
-          missedClue: isFound ? null : currentQuestion.missedClue,
-        };
+        return { explanation: getExplanation(currentQuestion, digit) };
       });
 
-      return { answered, found, solution, candidates, result };
+      return { found, solution, candidates, lastWrongDigit, result };
     }),
 
     withMethods((store) => ({
-      /** Only the first click counts. */
+      /** Ignored once found, and for a digit already marked wrong. */
       choose(digit: number): void {
-        if (store.answered()) {
+        const currentQuestion = store.question();
+        if (currentQuestion === null || store.found() || store.wrongDigits().includes(digit)) {
           return;
         }
-        patchState(store, { answer: digit });
+        if (findAcceptedSolution(currentQuestion, digit) !== null) {
+          patchState(store, { foundDigit: digit });
+          return;
+        }
+        patchState(store, (state) => ({ wrongDigits: [...state.wrongDigits, digit] }));
       },
 
       reset(): void {
-        patchState(store, { answer: null });
+        patchState(store, { foundDigit: null, wrongDigits: [] });
       },
     })),
   );
@@ -122,27 +112,18 @@ function findAcceptedSolution(question: Question, digit: number): Frame[] | null
 
 function getCandidateState(
   digit: number,
-  { chosenDigit, found, expectedDigit }: AnswerSummary,
+  { foundDigit, wrongDigits }: AnswerSummary,
 ): CandidateState {
-  if (chosenDigit === null) {
-    return 'idle';
+  if (digit === foundDigit) {
+    return 'found';
   }
-  if (digit === chosenDigit) {
-    return found ? 'found' : 'wrong';
+  if (wrongDigits.includes(digit)) {
+    return 'wrong';
   }
-  // After a wrong answer, point at the expected one.
-  if (!found && digit === expectedDigit) {
-    return 'answer';
+  if (foundDigit !== null) {
+    return 'inactive';
   }
-  return 'inactive';
-}
-
-/** The chosen digit if accepted, else the expected one. */
-function getEliminatedDigit(question: Question, chosenDigit: number, found: boolean): number {
-  if (found) {
-    return chosenDigit;
-  }
-  return question.expectedAnswer;
+  return 'idle';
 }
 
 function getExplanation(question: Question, eliminated: number): string {
