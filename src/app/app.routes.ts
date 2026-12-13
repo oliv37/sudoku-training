@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { canMatchPuzzle } from './pages/puzzle-page/puzzle-page-guard';
+import { canMatchExercise } from './pages/exercise-page/exercise-page-guard';
 
 export const routes: Routes = [
   {
@@ -8,8 +8,8 @@ export const routes: Routes = [
   },
   {
     path: 'puzzle/:date/exercise/:series',
-    canMatch: [canMatchPuzzle],
-    loadComponent: () => import('./pages/puzzle-page/puzzle-page').then((m) => m.PuzzlePage),
+    canMatch: [canMatchExercise],
+    loadComponent: () => import('./pages/exercise-page/exercise-page').then((m) => m.ExercisePage),
   },
   {
     path: '**',

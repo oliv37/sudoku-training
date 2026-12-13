@@ -2,7 +2,7 @@ import { CanMatchFn } from '@angular/router';
 import { findPuzzle } from '../../puzzle/puzzle-utils';
 
 /** `puzzle/:date/exercise/:series`: an unknown date or series falls through to the not-found route. */
-export const canMatchPuzzle: CanMatchFn = (_route, segments) => {
+export const canMatchExercise: CanMatchFn = (_route, segments) => {
   const date = segments[1].path;
   const series = segments[3].path;
   const puzzle = findPuzzle(date);

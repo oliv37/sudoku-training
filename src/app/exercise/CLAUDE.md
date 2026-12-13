@@ -9,7 +9,7 @@ An exercise is the sequence of questions of one puzzle. Vocabulary: a "question"
 
 The CSS grid on the `Exercise` host places the parts:
 
-- Height: the exercise of the home and puzzle pages fits in `100dvh - header`, with a minimum height (the page scrolls below it). This constraint is local to the home and puzzle pages (`pages/`), not site-wide.
+- Height: the exercise of the home and exercise pages fits in `100dvh - header`, with a minimum height (the page scrolls below it). This constraint is local to these pages (`pages/`), not site-wide.
 - Phones and portrait tablets: stacked (question navigation, sudoku grid, question).
 - `md:landscape:`: side by side. The sudoku grid fills the height on the left; on the right, aligned to the top: question navigation, then the question, candidates and result.
 

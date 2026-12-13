@@ -3,7 +3,7 @@ import { Exercise } from '../../exercise/exercise';
 import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
 
 @Component({
-  selector: 'app-puzzle-page',
+  selector: 'app-exercise-page',
   imports: [Exercise, PuzzleLinks],
   host: { class: 'block' },
   template: `
@@ -18,7 +18,7 @@ import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
     <app-puzzle-links [currentPuzzleDate]="date()" class="px-4 py-8" />
   `,
 })
-export class PuzzlePage {
+export class ExercisePage {
   readonly date = input.required<string>();
   readonly series = input.required({ transform: numberAttribute });
 }
