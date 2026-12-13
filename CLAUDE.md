@@ -6,7 +6,7 @@ Angular web app to train at sudoku with exercises taken from real puzzles alread
 
 - Product vision and next steps (what is not built yet): `docs/roadmap.md`.
 - Product spec of what is built, one file per screen or subject: `docs/spec/`. Read the relevant file before working on a feature.
-- Why things are the way they are: `docs/decisions/`, one ADR per decision (`NNNN-short-title.md`: Context, Decision, Consequences). An ADR is not edited afterwards: a new one replaces it, and the old one gets `Status: replaced by NNNN`. Exception: a renaming (vocabulary, file paths, file names) is applied to the existing ADRs too, without changing what they decide.
+- Why things are the way they are: `docs/decisions/`, one ADR per decision (`NNNN-short-title.md`: Context, Decision, Consequences). An ADR is not edited afterwards: a new one replaces it, and the old one is deleted (it stays in the git history). Exception: a renaming (vocabulary, file paths, file names) is applied to the existing ADRs too, without changing what they decide.
 - Open questions and known gaps: `docs/open-points/`.
 - Code conventions: `.claude/rules/` (loaded with the files they apply to). Domain rules: `src/app/<domain>/CLAUDE.md`.
 
@@ -30,5 +30,5 @@ Angular web app to train at sudoku with exercises taken from real puzzles alread
 
 ## Vocabulary
 
-- "puzzle": a magazine puzzle, the problem to solve; its exercise file (`public/data/exercices-*.json`) holds the questions taken from it. "grid": the 9×9 drawing (`src/app/grid/`).
+- "puzzle": a magazine puzzle, the problem to solve; each of its exercise files (`public/data/exercises-YYYY-MM-DD-N.json`, N = series) holds questions taken from it. "grid": the 9×9 drawing (`src/app/grid/`).
 - Coordinates: 0..8 `[row, col]` internally, displayed as `RxCy` (1..9).

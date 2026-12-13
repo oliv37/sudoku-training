@@ -1,9 +1,10 @@
-# Solution diagram (`frames`)
+# Solution diagram (`hypothesis`, `steps`)
 
-Drawn by `Grid` (see `src/app/grid/CLAUDE.md`). Ordered list; the steps are numbered continuously.
+Drawn by `Grid` (see `src/app/grid/CLAUDE.md`). The steps are numbered from 1, in the order of `steps`.
 
-- `frames[0]`: `{"kind": "hyp", "circle": [r, c, v], "strikes": [[r, c, d], …]}`, the hypothesis: suppose `v` in `(r, c)` (green circle); `strikes` = candidates struck by this placement.
-- `frames[1..n]`: `{"kind": "dom", "circle": [r, c, v], "strikes": […], "cause": k, "why": "nu" | "caché ligne 3" | …}`, step i: `v` is forced in `(r, c)` (blue circle numbered i); **arrow** from the circle of `frames[k]` to this circle; `why` = naked or hidden single (unit in French).
-- last: `{"kind": "bad", "cells": [[r, c], …], "unit": "bloc 3" | null}`, the zone that empties (red outline).
+- `hypothesis`: `{"cell": [r, c], "digit": v, "strikes": [[r, c, d], …]}`: suppose `v` in `(r, c)` (green circle); `strikes` = candidates struck by this placement.
+- `steps[i - 1]`: `{"cell": [r, c], "digit": v, "strikes": […], "cause": k}`, step i: `v` is forced in `(r, c)` (circle numbered i); **arrow** from the circle of step `k` (0 = the hypothesis) to this circle.
+- Branches: a step whose `cause` is 0 starts a new branch; the others take the branch of their cause. One color per branch.
+- The contradiction is not in the file: the red zone of `target` empties (red outline), shown with the last step.
 
 The drawing follows the reference renderer `renderCard` (see [ADR 0004](../decisions/0004-declarative-port-of-render-card.md)).

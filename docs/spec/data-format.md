@@ -1,31 +1,33 @@
 # Data format
 
-The exercises are produced by `python3 sudoku_training.py grille-YYYY-MM-DD.json export` (outside this project), one file per puzzle. To add a puzzle, drop its file in `public/data/`, then run `pnpm generate-puzzle-list` (why: ADR 0006) and commit the updated `puzzle-list.json`.
+The exercises are produced by the user's tool in Claude Cowork (outside this project), one file per series of a puzzle. To add one, drop its file in `public/data/`, then run `pnpm generate-puzzle-list` (why: ADR 0006) and commit the updated `puzzle-list.json`. Why this format: ADR 0007.
 
-## Exercice file
+## Exercise file
 
-`exercices-YYYY-MM-DD.json`, loaded on demand (never all at once):
+`exercises-YYYY-MM-DD-N.json` (N = series number, from 1), loaded on demand (never all at once):
 
 ```json
-{"nom": "2026-11-14", "titre": "November 14 grid", "exos": [ … ]}
+{"date": "2026-12-12", "series": 1, "grid": "001200009…", "exercises": [ … ]}
 ```
 
-## A question (`exos[i]`)
+- `grid`: the starting grid (digits of the magazine), 81 digits row by row, `0` = empty cell.
+- `exercises`: the questions, in solving order.
 
-Internal coordinates 0..8, `[row, col]`; displayed as `RxCy` (1..9).
+Internal coordinates 0..8: a cell is `[row, col]`, a candidate `[row, col, digit]`; displayed as `RxCy` (1..9). Boxes are numbered 0..8, left to right then top to bottom.
 
-| Field            | Content                                                                                                     |
-| ---------------- | ----------------------------------------------------------------------------------------------------------- |
-| `coup`           | move number in the exercise (1..N), in solving order                                                        |
-| `vals`           | 81 values, row by row, 0 = empty cell                                                                       |
-| `givens`         | 81 × 0/1: 1 = digit given at the start (the other values were placed by the previous moves)                 |
-| `cands`          | candidates of the empty cells: `{"r,c": [1,4,7]}`                                                           |
-| `under`          | underlined digits `[r, c, digit]` (candidate with only 2 places in a row, column or box)                    |
-| `depart`         | start cell `[r, c]` (green)                                                                                 |
-| `reponse`        | the candidate of the start cell to eliminate                                                                |
-| `autresReponses` | other accepted candidates (same end zone): `[{"v": 8, "frames": […], "etapes": 8}]`; often empty            |
-| `arrivee`        | red zone: `{"type": "unit" \| "cell", "nom": "box 3" \| "R5C9", "chiffre": 6 \| null, "cases": [[r,c], …]}` |
-| `texte`          | sentence of the contradiction, e.g. `"No 6 left in box 3"`, `"R5C9 has no candidate left"`                  |
-| `frames`         | the solution diagram, see [solution-frames.md](solution-frames.md)                                          |
-| `etapes`         | number of steps of the chain                                                                                |
-| `piste`          | "What should have caught your eye:" sentence, or `null`                                                     |
+## A question (`exercises[i]`)
+
+| Field          | Content                                                                                                          |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `values`       | the grid at this move, same format as `grid` (the digits not in `grid` were placed since)                        |
+| `candidates`   | the only candidates to draw: the useful ones, plus every candidate of the start cell (ADR 0008)                  |
+| `underlined`   | underlined candidates (only 2 places in a row, column or box)                                                    |
+| `eliminated`   | candidates eliminated by the previous moves, drawn small, grey and struck                                        |
+| `target`       | red zone: `{"type": "row" \| "column" \| "box", "index": 0-8, "digit": d}` or `{"type": "cell", "cell": [r, c]}` |
+| `hypothesis`   | `{"cell": [r, c], "digit": d, "strikes": [[r, c, d], …]}`: the start cell (green) and the right answer           |
+| `steps`        | the forced placements, see [solution-frames.md](solution-frames.md)                                              |
+| `otherAnswers` | other accepted candidates of the start cell: `[{"hypothesis": {…}, "steps": […]}]`; often empty                  |
+| `hint`         | "What should have caught your eye:" sentence, or `null`                                                          |
+
+- A unit `target`: `digit` has no place left in that row, column or box. A cell `target`: that cell has no candidate left.
+- Every other answer empties the same red zone (`target`); its `hypothesis.cell` is the start cell.

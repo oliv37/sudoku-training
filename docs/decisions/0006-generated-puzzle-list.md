@@ -13,4 +13,4 @@ The pages need to know every puzzle at build time: the dates of `/puzzle/:date` 
 ## Consequences
 
 - Adding a puzzle: drop its file in `public/data/`, run `pnpm generate-puzzle-list`, commit `puzzle-list.json`.
-- The script reads the French fields of the puzzle file (`exos`, `vals`): a change in the export format also touches it, not only `exercise-file/` (0005).
+- The script reads the exercise file: a change in its format also touches it, not only `exercise-file/` (0007).
