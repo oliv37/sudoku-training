@@ -13,7 +13,7 @@ export interface ExerciseCandidate {
 }
 
 export interface ExerciseAnswerResult {
-  /** Why the candidate must be eliminated: "If R1C6 is 8, there is no 6 left in column 5." */
+  /** Why the candidate must be eliminated: "If RxCy is d, there is no d' left in <unit> (e.g. column 5)." */
   explanation: ExplanationPart[];
 }
 

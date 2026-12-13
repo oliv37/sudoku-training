@@ -8,7 +8,7 @@ The first exercise files came from a Python export with French/English field nam
 
 ## Decision
 
-- One file per series: `public/data/exercises-YYYY-MM-DD-N.json` (N = series number, from 1). The old `exercices-YYYY-MM-DD.json` files are deleted, not converted: the data starts again from the December 12, 2026 puzzle.
+- One file per series: `public/data/exercises-YYYY-MM-DD-S.json` (S = series number, from 1). The old `exercices-YYYY-MM-DD.json` files are deleted, not converted: the data starts again from the December 12, 2026 puzzle.
 - English field names, only the data of the exercise: [docs/spec/data-format.md](../spec/data-format.md). What the app can compute (title, contradiction sentence, number of steps, red zone cells) is not in the file; nor is anything about rendering (colors, sentences).
 - The hypothesis and the forced steps are separate fields (`hypothesis`, `steps`); the contradiction is no longer a frame, the app builds it from `target`.
 - Each other answer has its own chain (`otherAnswers[i]`: `hypothesis` + `steps`) and empties the same red zone (`target` of the question).

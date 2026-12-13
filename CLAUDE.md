@@ -30,5 +30,5 @@ Angular web app to train at sudoku with exercises taken from real puzzles alread
 
 ## Vocabulary
 
-- "puzzle": a magazine puzzle, the problem to solve; each of its exercise files (`public/data/exercises-YYYY-MM-DD-N.json`, N = series) holds questions taken from it. "grid": the 9×9 drawing (`src/app/grid/`).
+- "puzzle": a magazine puzzle, the problem to solve; each of its exercise files (`public/data/exercises-YYYY-MM-DD-S.json`, S = series) holds questions taken from it. "grid": the 9×9 drawing (`src/app/grid/`).
 - Coordinates: 0..8 `[row, col]` internally, displayed as `RxCy` (1..9).

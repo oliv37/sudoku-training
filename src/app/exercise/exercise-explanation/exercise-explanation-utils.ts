@@ -2,7 +2,7 @@ import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { Question } from '../exercise-model';
 import { ExplanationPart, ExplanationStyle } from './exercise-explanation-model';
 
-/** "If R1C6 is 8, there is no 6 left in column 5." or "If R8C1 is 9, R8C3 has no candidate left." */
+/** "If RxCy is d, there is no d' left in <unit> (e.g. column 5)." or "If RxCy is d, RxCy has no candidate left." */
 export function getExplanationParts(question: Question, eliminated: number): ExplanationPart[] {
   return [
     part('If ', 'plain'),

@@ -4,7 +4,7 @@ The exercises are produced by the user's tool in Claude Cowork (outside this pro
 
 ## Exercise file
 
-`exercises-YYYY-MM-DD-N.json` (N = series number, from 1), loaded on demand (never all at once):
+`exercises-YYYY-MM-DD-S.json` (S = series number, from 1), loaded on demand (never all at once):
 
 ```json
 {"date": "2026-12-12", "series": 1, "grid": "001200009…", "exercises": [ … ]}

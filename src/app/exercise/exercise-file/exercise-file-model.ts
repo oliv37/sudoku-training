@@ -2,7 +2,7 @@
 import { Cell, CellDigit } from '../../grid/grid-model';
 
 export interface ExerciseFile {
-  /** "2026-12-12". */
+  /** "YYYY-MM-DD". */
   date: string;
   /** 1, 2…: a puzzle can have several series of exercises. */
   series: number;

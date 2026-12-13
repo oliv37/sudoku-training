@@ -2,7 +2,7 @@ import { Cell, CellDigit } from '../grid/grid-model';
 import { Frame } from './exercise-solution/exercise-solution-model';
 
 export interface ExerciseContent {
-  /** "2026-11-14". */
+  /** "YYYY-MM-DD". */
   date: string;
   /** In solving order. */
   questions: Question[];
@@ -38,7 +38,7 @@ export interface OtherAnswer {
 /** The red zone: a unit or a single cell that must lose its candidates. */
 export interface RedZone {
   kind: 'unit' | 'cell';
-  /** "box 3", "row 9", "R5C9"… */
+  /** "row N", "column N", "box N" or "RxCy". */
   name: string;
   /** The digit that disappears from a unit; null for a cell (all its candidates disappear). */
   digit: number | null;

@@ -5,7 +5,7 @@ export interface SolutionStepsState {
   animating: boolean;
 }
 
-/** "10 steps ‹ 3 ›" under the explanation. */
+/** "‹ Step x of N ›" under the explanation. */
 export interface SolutionStepNav {
   /** 1..stepCount once the animation is over. */
   shownStep: number;
