@@ -10,13 +10,7 @@ import { getFirstSeries } from '../puzzle-utils';
   imports: [RouterLink, Grid],
   host: { class: 'block' },
   template: `
-    <a
-      [routerLink]="path()"
-      [attr.aria-current]="ariaCurrent()"
-      class="block rounded-lg p-2 transition-colors hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-chain"
-      [class.ring-2]="current()"
-      [class.ring-navy]="current()"
-    >
+    <a [routerLink]="path()" [attr.aria-current]="ariaCurrent()" [class]="linkClasses()">
       <app-grid [drawing]="thumbnail()" aria-hidden="true" class="mb-2" />
       <span class="block font-semibold">{{ puzzle().title }}</span>
     </a>
@@ -31,7 +25,20 @@ export class PuzzleLink {
   );
   // "true", not "page": on the home page, the link does not lead to the current URL.
   protected readonly ariaCurrent = computed(() => (this.current() ? 'true' : null));
+  protected readonly linkClasses = computed(() => getLinkClasses(this.current()));
   protected readonly thumbnail = computed(() => getInitDrawing(this.puzzle()));
+}
+
+const LINK_CLASSES =
+  'block rounded-lg p-2 transition-colors hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain';
+// A full blue ring: a lighter one would fall under the 3:1 contrast of a state indicator.
+const CURRENT_LINK_CLASSES = `${LINK_CLASSES} bg-chain/8 ring-2 ring-chain`;
+
+function getLinkClasses(current: boolean): string {
+  if (current) {
+    return CURRENT_LINK_CLASSES;
+  }
+  return LINK_CLASSES;
 }
 
 function getInitDrawing(puzzle: Puzzle): GridDrawing {
