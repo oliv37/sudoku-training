@@ -21,8 +21,6 @@ import { Component, ElementRef, input, output, viewChild } from '@angular/core';
       >
         Next →
       </button>
-    } @else {
-      <p class="text-base font-semibold md:landscape:text-xl">Last question of this exercise.</p>
     }
   `,
 })
