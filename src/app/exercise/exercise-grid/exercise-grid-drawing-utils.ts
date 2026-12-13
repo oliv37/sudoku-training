@@ -66,7 +66,7 @@ function getDrawnCandidates(
   return candidates;
 }
 
-/** Grey and struck; the strike tone is not drawn on a greyed candidate. */
+/** Grey, with a thin red strike. */
 function toEliminatedCandidate(candidate: CellDigit): DrawnCandidate {
   return { candidate, greyed: true, strike: { tone: 'red' } };
 }

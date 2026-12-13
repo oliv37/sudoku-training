@@ -5,8 +5,8 @@ export const THEME = {
   thinLine: '#2b2d30',
   thickLine: '#123a66',
   candidate: '#1d3557',
-  /** Greyed candidates, with their underline and strike. */
-  greyedCandidate: '#a3b4c8',
+  /** Greyed candidates and their underline (about 5:1 on white: AA for text). */
+  greyedCandidate: '#5a7290',
   /** Large digits of the filled cells. */
   digit: '#0f2a4a',
   underline: '#111111',

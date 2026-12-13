@@ -34,7 +34,7 @@ export interface DrawnCandidate {
   frame?: CandidateFrame;
 }
 
-/** Diagonal line across the candidate (grey and thinner on a greyed candidate). */
+/** Diagonal line across the candidate, in its tone (thinner on a greyed candidate). */
 export interface CandidateStrike {
   tone: Tone;
   /** Not drawn, but still an obstacle for the arrows: nothing moves when it is shown. */

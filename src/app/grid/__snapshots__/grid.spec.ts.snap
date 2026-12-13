@@ -78,10 +78,10 @@ exports[`grid > renders every kind of element as before 1`] = `
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="116" y="29" | 1
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="144" y="29" | 2
     line stroke-linecap="round" stroke-width="2.4" stroke="#111111" x1="136" x2="152" y1="34" y2="34"
-    text fill="#a3b4c8" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="268" y="29" | 3
-    line stroke-linecap="round" stroke-width="2.4" stroke="#a3b4c8" x1="260" x2="276" y1="34" y2="34"
-    text fill="#a3b4c8" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="212" y="56" | 4
-    line stroke-linecap="round" stroke-width="2" stroke="#a3b4c8" x1="203" x2="221" y1="57" y2="39"
+    text fill="#5a7290" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="268" y="29" | 3
+    line stroke-linecap="round" stroke-width="2.4" stroke="#5a7290" x1="260" x2="276" y1="34" y2="34"
+    text fill="#5a7290" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="212" y="56" | 4
+    line stroke-linecap="round" stroke-width="2" stroke="#e0342a" x1="203" x2="221" y1="57" y2="39"
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="48" y="152" | 5
     line stroke-linecap="round" stroke-width="3" stroke="#e0342a" x1="39" x2="57" y1="153" y2="135"
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="76" y="152" | 6

@@ -26,7 +26,7 @@ export interface CandidateShape {
   /** Baseline of the text, below the centre so the digit looks centred. */
   textY: number;
   digit: number;
-  /** Drawn in grey, with its underline and strike (the strike also thinner). */
+  /** Drawn in grey with its underline; its strike keeps its tone but is thinner. */
   greyed: boolean;
   underlined: boolean;
   /** Where the underline goes, under the digit (drawn only when `underlined`). */
