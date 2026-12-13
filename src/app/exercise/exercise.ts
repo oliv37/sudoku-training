@@ -62,7 +62,6 @@ export class Exercise implements OnInit {
   private readonly injector = inject(Injector);
   private readonly candidates = viewChild.required(ExerciseCandidates);
   // Present only once found.
-  private readonly explanation = viewChild(ExerciseExplanation);
   private readonly actions = viewChild(ExerciseNextActions);
 
   constructor() {
@@ -91,7 +90,19 @@ export class Exercise implements OnInit {
     this.questionNumberChange.emit(this.store.questionNumber());
   }
 
-  protected showFirstQuestion(): void {
+  /** The button disappears with the answer: move the focus instead of losing it. */
+  protected showNextQuestionAndFocusFirstCandidate(): void {
+    this.showNextQuestion();
+    this.focusFirstCandidate();
+  }
+
+  /** The button disappears with the answer: move the focus instead of losing it. */
+  protected showFirstQuestionAndFocusFirstCandidate(): void {
+    this.showFirstQuestion();
+    this.focusFirstCandidate();
+  }
+
+  private showFirstQuestion(): void {
     this.store.showFirstQuestion();
     this.questionNumberChange.emit(this.store.questionNumber());
   }
@@ -102,21 +113,26 @@ export class Exercise implements OnInit {
     afterNextRender(() => this.focusAfterAnswer(digit), { injector: this.injector });
   }
 
-  /** Wrong: the next candidate. Found: "Next" if there is one, else the explanation. */
+  /** Wrong: the next candidate. Found: "Next question" if there is one, else "First question". */
   private focusAfterAnswer(digit: number): void {
     if (!this.store.found()) {
       this.candidates().focusEnabledCandidateAfter(digit);
       return;
     }
     if (this.store.hasNextQuestion()) {
-      this.actions()?.focusNextButton();
+      this.actions()?.focusNextQuestionButton();
       return;
     }
-    this.explanation()?.focus();
+    this.actions()?.focusFirstQuestionButton();
   }
 
   protected resetAnswer(): void {
     this.store.resetAnswer();
+    this.focusFirstCandidate();
+  }
+
+  /** After the next render: the candidates of a new question or of a reset one. */
+  private focusFirstCandidate(): void {
     afterNextRender(() => this.candidates().focusFirstCandidate(), { injector: this.injector });
   }
 }

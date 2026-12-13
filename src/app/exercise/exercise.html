@@ -72,8 +72,8 @@
       <app-exercise-next-actions
         [hasNext]="store.hasNextQuestion()"
         (resetAnswer)="resetAnswer()"
-        (next)="showNextQuestion()"
-        (first)="showFirstQuestion()"
+        (nextQuestion)="showNextQuestionAndFocusFirstCandidate()"
+        (firstQuestion)="showFirstQuestionAndFocusFirstCandidate()"
       />
     }
   </div>

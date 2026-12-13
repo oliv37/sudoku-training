@@ -12,15 +12,20 @@ const SECONDARY_BUTTON_CLASSES =
     </button>
     @if (hasNext()) {
       <button
-        #nextButton
+        #nextQuestionButton
         type="button"
         class="cursor-pointer rounded-lg border-2 border-navy bg-navy px-4 py-1 text-sm font-semibold text-white transition-colors hover:border-chain hover:bg-chain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain md:landscape:px-5 md:landscape:py-1.5 md:landscape:text-base"
-        (click)="next.emit()"
+        (click)="nextQuestion.emit()"
       >
         Next question <span aria-hidden="true">→</span>
       </button>
     } @else {
-      <button type="button" [class]="secondaryButtonClasses" (click)="first.emit()">
+      <button
+        #firstQuestionButton
+        type="button"
+        [class]="secondaryButtonClasses"
+        (click)="firstQuestion.emit()"
+      >
         <span aria-hidden="true">⏮</span> First question
       </button>
     }
@@ -31,15 +36,24 @@ export class ExerciseNextActions {
 
   /** Named `resetAnswer`, not `reset`, which is a native DOM event. */
   readonly resetAnswer = output();
-  readonly next = output();
-  readonly first = output();
+  readonly nextQuestion = output();
+  readonly firstQuestion = output();
 
   protected readonly secondaryButtonClasses = SECONDARY_BUTTON_CLASSES;
 
-  private readonly nextButton = viewChild<ElementRef<HTMLButtonElement>>('nextButton');
+  private readonly nextQuestionButton =
+    viewChild<ElementRef<HTMLButtonElement>>('nextQuestionButton');
+
+  private readonly firstQuestionButton =
+    viewChild<ElementRef<HTMLButtonElement>>('firstQuestionButton');
 
   /** Called by the parent once answered, when a next question exists. */
-  focusNextButton(): void {
-    this.nextButton()?.nativeElement.focus();
+  focusNextQuestionButton(): void {
+    this.nextQuestionButton()?.nativeElement.focus();
+  }
+
+  /** Called by the parent once answered, on the last question. */
+  focusFirstQuestionButton(): void {
+    this.firstQuestionButton()?.nativeElement.focus();
   }
 }

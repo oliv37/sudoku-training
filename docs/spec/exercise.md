@@ -29,7 +29,7 @@
 ## Result
 
 - Shows only the explanation sentence, built from `target`: "If R1C6 is 8, there is no 6 left in column 5." or "If R8C1 is 9, R8C3 has no candidate left." The digits are in bold, the red zone and the start cell in the badges of the question (red, dashed for a unit; green). No "Found!", and `hint` is not shown.
-- A "Next question →" button (it gets the focus) goes to the next question; on the last question, a secondary "⏮ First question" button replaces it and goes back to question 1 (the focus stays on the explanation). On their left, a secondary "↺ Reset" button puts the question back unanswered to try again.
+- A "Next question →" button (it gets the focus) goes to the next question; on the last question, a secondary "⏮ First question" button replaces it, gets the focus and goes back to question 1. After either one, the focus moves to the first candidate of the new question. On their left, a secondary "↺ Reset" button puts the question back unanswered to try again.
 - Once found, the question and "N-STEP CHAIN" are visually hidden (kept for screen readers) to make room for the result; on a phone, everything must fit without scrolling.
 
 ## Step-by-step solution
