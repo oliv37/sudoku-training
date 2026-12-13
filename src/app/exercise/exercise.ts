@@ -64,7 +64,7 @@ export class Exercise implements OnInit {
     afterNextRender(() => this.focusAfterAnswer(digit), { injector: this.injector });
   }
 
-  /** Wrong: the next candidate. Found: "Next question" if there is one, else the explanation. */
+  /** Wrong: the next candidate. Found: "Next" if there is one, else the explanation. */
   private focusAfterAnswer(digit: number): void {
     if (!this.store.found()) {
       this.candidates().focusEnabledCandidateAfter(digit);

@@ -16,9 +16,10 @@ import { Component, ElementRef, input, output, viewChild } from '@angular/core';
         #nextButton
         type="button"
         class="cursor-pointer rounded-lg border-2 border-navy bg-navy px-4 py-1 text-sm font-semibold text-white transition-colors hover:border-chain hover:bg-chain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain md:landscape:px-5 md:landscape:py-1.5 md:landscape:text-base"
+        aria-label="Next question"
         (click)="next.emit()"
       >
-        Next question →
+        Next →
       </button>
     } @else {
       <p class="text-base font-semibold md:landscape:text-xl">Last question of this exercise.</p>

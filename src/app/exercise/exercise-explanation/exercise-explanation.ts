@@ -35,7 +35,7 @@ export class ExerciseExplanation {
 
   private readonly explanation = viewChild.required<ElementRef<HTMLElement>>('explanation');
 
-  /** Called by the parent on the last question, where there is no "Next question" button. */
+  /** Called by the parent on the last question, where there is no "Next" button. */
   focus(): void {
     this.explanation().nativeElement.focus();
   }
