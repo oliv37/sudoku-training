@@ -1,6 +1,6 @@
 # Exercise screen (shared component)
 
-- Given a date and a series, it loads their exercise file (`public/data/exercises-YYYY-MM-DD-N.json`) and starts from its first move. While loading: "Loading…" (after 500 ms), or the previous exercise dimmed and disabled when the date or the series changes; if the file cannot be loaded: "Could not load the exercise."
+- Given a date, a series and a question number, it loads their exercise file (`public/data/exercises-YYYY-MM-DD-N.json`) and starts from that question. While loading: "Loading…" (after 500 ms), or the previous exercise dimmed and disabled when the date or the series changes; if the file cannot be loaded: "Could not load the exercise."
 
 - 9×9 grid with the candidates of the file, only the useful ones (small digits, ADR 0008), underlined digits, placed digits in black.
 - The candidates eliminated by the previous moves (`eliminated`): small and grey, with a thin red strike, before and after the answer. The arrows of the solution do not avoid them.
@@ -8,12 +8,12 @@
 - Question: "Which candidate of RxCy must be eliminated to empty the red zone?" (when `target.type == "cell"`: "…to leave RxCy without candidates"). The number of steps ("2-STEP CHAIN") is shown under it.
 - Under the grid: **one button per candidate** of the start cell (read from `candidates`).
 
-## Navigation between moves
+## Navigation between questions
 
 - Above the grid: "‹ YYYY-MM-DD · k / N ›".
-- The ‹ / › buttons and the ← / → keys go to the previous / next move **at any time**, without answering (‹ disabled on the first move, › on the last).
-- The move number has a fixed width (no shift from 9 to 10).
-- Changing move shows the new move in question mode. No move number in the URL for now.
+- The ‹ / › buttons and the ← / → keys go to the previous / next question **at any time**, without answering (‹ disabled on the first question, › on the last).
+- The question number has a fixed width (no shift from 9 to 10).
+- Changing question shows the new question unanswered, at once; then the screen tells its page the new question number. The exercise page puts it in the URL ([exercise-page.md](exercise-page.md)); the home page keeps its URL.
 
 ## Answer
 
@@ -23,12 +23,12 @@
 ## Result
 
 - Shows only the explanation sentence, built from `target`: "If R1C6 is 8, there is no 6 left in column 5." or "If R8C1 is 9, R8C3 has no candidate left." The digits are in bold, the red zone and the start cell in the badges of the question (red, dashed for a unit; green). No "Found!", and `hint` is not shown.
-- A "Next →" button (named "Next question" for screen readers; it gets the focus) goes to the next move, or "Last question of this exercise." on the last move; on its left, a secondary "↺ Reset" button puts the move back in question mode to try again.
+- A "Next →" button (named "Next question" for screen readers; it gets the focus) goes to the next question, or "Last question of this exercise." on the last question; on its left, a secondary "↺ Reset" button puts the question back unanswered to try again.
 - Once found, the question and "N-STEP CHAIN" are visually hidden (kept for screen readers) to make room for the result; on a phone, everything must fit without scrolling.
 
 ## Step-by-step solution
 
 - On answering, the hypothesis and step 1 show at once, then one step every 0.6 s (all at once for a single step, or if the system asks for reduced motion).
 - Under the explanation: "‹ Step x of N ›" (none for a chain without any forced step). x, the last step drawn (1..N), is a round badge in the color of its branch, like the badge of its arrow in the grid.
-- The ‹ › arrows are disabled during the animation; then each one hides or shows one step on the grid (from step 1 to the last). Screen readers hear "Step x of y" after each move, not during the animation. The ← → keys still change the question.
+- The ‹ › arrows are disabled during the animation; then each one hides or shows one step on the grid (from step 1 to the last). Screen readers hear "Step x of y" after each click, not during the animation. The ← → keys still change the question.
 - The red squares of the conclusion appear only with the last step. No cell is greyed (ADR 0008).

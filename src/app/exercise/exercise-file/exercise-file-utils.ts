@@ -10,8 +10,8 @@ import {
   UnitTargetFile,
 } from './exercise-file-model';
 
-export function getExerciseFileUrl(date: string, series: number): string {
-  return `/data/exercises-${date}-${series}.json`;
+export function getExerciseFileUrl(date: string, seriesNumber: number): string {
+  return `/data/exercises-${date}-${seriesNumber}.json`;
 }
 
 /** Not validated: the file comes from our own export. */

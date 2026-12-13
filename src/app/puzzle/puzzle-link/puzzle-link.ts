@@ -21,7 +21,7 @@ export class PuzzleLink {
   readonly current = input.required<boolean>();
 
   protected readonly path = computed(
-    () => `/puzzle/${this.puzzle().date}/exercise/${getFirstSeriesNumber(this.puzzle())}`,
+    () => `/puzzle/${this.puzzle().date}/exercise/${getFirstSeriesNumber(this.puzzle())}/1`,
   );
   // "true", not "page": on the home page, the link does not lead to the current URL.
   protected readonly ariaCurrent = computed(() => (this.current() ? 'true' : null));

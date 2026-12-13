@@ -15,7 +15,8 @@ import { getFirstSeriesNumber, getLatestPuzzle } from '../../puzzle/puzzle-utils
     >
       <app-exercise
         [date]="latestPuzzle.date"
-        [series]="latestPuzzleFirstSeriesNumber"
+        [seriesNumber]="latestPuzzleFirstSeriesNumber"
+        [questionNumber]="1"
         class="min-h-0 shrink"
       />
     </section>

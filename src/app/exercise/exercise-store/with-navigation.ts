@@ -1,23 +1,34 @@
 import { computed, linkedSignal } from '@angular/core';
 import {
   patchState,
+  signalMethod,
   signalStoreFeature,
   type,
   withComputed,
   withLinkedState,
   withMethods,
+  withState,
 } from '@ngrx/signals';
 import { ExerciseContent, Question } from '../exercise-model';
+
+/** The question asked by the page (1 = first); the user then changes question inside the store. */
+interface NavigationState {
+  requestedQuestionNumber: number;
+}
+
+const initialState: NavigationState = { requestedQuestionNumber: 1 };
 
 export function withNavigation() {
   return signalStoreFeature(
     { state: type<{ exercise: ExerciseContent | null }>() },
 
-    withLinkedState(({ exercise }) => ({
-      /** Back to 0 for every new exercise. */
-      questionIndex: linkedSignal<ExerciseContent | null, number>({
-        source: exercise,
-        computation: () => 0,
+    withState(initialState),
+
+    withLinkedState(({ exercise, requestedQuestionNumber }) => ({
+      /** Back to the requested question for every new exercise or request. */
+      questionIndex: linkedSignal({
+        source: () => ({ loadedExercise: exercise(), number: requestedQuestionNumber() }),
+        computation: ({ loadedExercise, number }) => getQuestionIndex(loadedExercise, number),
       }),
     })),
 
@@ -56,6 +67,11 @@ export function withNavigation() {
     }),
 
     withMethods((store) => ({
+      /** Called with the `questionNumber` input of the component. */
+      setRequestedQuestionNumber: signalMethod<number>((questionNumber) => {
+        patchState(store, { requestedQuestionNumber: questionNumber });
+      }),
+
       previous(): void {
         if (!store.hasPrevious()) {
           return;
@@ -71,4 +87,12 @@ export function withNavigation() {
       },
     })),
   );
+}
+
+/** A question number out of the exercise falls back to the first question. */
+function getQuestionIndex(exercise: ExerciseContent | null, questionNumber: number): number {
+  if (exercise === null || questionNumber < 1 || questionNumber > exercise.questions.length) {
+    return 0;
+  }
+  return questionNumber - 1;
 }

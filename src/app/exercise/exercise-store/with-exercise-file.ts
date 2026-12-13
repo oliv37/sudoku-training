@@ -36,8 +36,8 @@ export function withExerciseFile() {
 
     withMethods(({ _injector, _exerciseResource }) => ({
       /** Both must already be set: `httpResource` reads the prerendered data only at creation. */
-      loadExercise(date: Signal<string>, series: Signal<number>): void {
-        const exerciseResource = httpResource(() => getExerciseFileUrl(date(), series()), {
+      loadExercise(date: Signal<string>, seriesNumber: Signal<number>): void {
+        const exerciseResource = httpResource(() => getExerciseFileUrl(date(), seriesNumber()), {
           parse: parseExerciseFile,
           injector: _injector,
         });

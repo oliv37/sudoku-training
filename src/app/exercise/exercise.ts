@@ -5,6 +5,7 @@ import {
   afterNextRender,
   inject,
   input,
+  output,
   viewChild,
 } from '@angular/core';
 import { ExerciseStore } from './exercise-store/exercise-store';
@@ -41,7 +42,11 @@ let nextId = 0;
 })
 export class Exercise implements OnInit {
   readonly date = input.required<string>();
-  readonly series = input.required<number>();
+  readonly seriesNumber = input.required<number>();
+  /** The question to show first (1 = first); the user then changes question without the parent. */
+  readonly questionNumber = input.required<number>();
+  /** The question now shown, after ‹ › or "Next": the parent may update the URL. */
+  readonly questionNumberChange = output<number>();
 
   protected readonly store = inject(ExerciseStore);
 
@@ -54,8 +59,30 @@ export class Exercise implements OnInit {
   private readonly explanation = viewChild(ExerciseExplanation);
   private readonly actions = viewChild(ExerciseNextActions);
 
+  constructor() {
+    this.store.setRequestedQuestionNumber(this.questionNumber);
+  }
+
   ngOnInit(): void {
-    this.store.loadExercise(this.date, this.series);
+    this.store.loadExercise(this.date, this.seriesNumber);
+  }
+
+  /** Ignored on the first question (← key). */
+  protected showPreviousQuestion(): void {
+    if (!this.store.hasPrevious()) {
+      return;
+    }
+    this.store.previous();
+    this.questionNumberChange.emit(this.store.questionNumber());
+  }
+
+  /** Ignored on the last question (→ key). */
+  protected showNextQuestion(): void {
+    if (!this.store.hasNext()) {
+      return;
+    }
+    this.store.next();
+    this.questionNumberChange.emit(this.store.questionNumber());
   }
 
   /** The clicked button becomes disabled: move the focus instead of losing it. */

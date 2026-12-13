@@ -1,4 +1,5 @@
-import { Component, input, numberAttribute } from '@angular/core';
+import { Component, inject, input, numberAttribute } from '@angular/core';
+import { Router } from '@angular/router';
 import { Exercise } from '../../exercise/exercise';
 import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
 
@@ -12,7 +13,13 @@ import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
       aria-label="Exercise"
       class="mx-auto flex h-[calc(100dvh-var(--header-height))] min-h-120 w-full max-w-xl flex-col justify-center px-4 py-4 md:landscape:max-w-none md:landscape:pt-8 md:landscape:pb-14"
     >
-      <app-exercise [date]="date()" [series]="series()" class="min-h-0 shrink" />
+      <app-exercise
+        [date]="date()"
+        [seriesNumber]="seriesNumber()"
+        [questionNumber]="questionNumber()"
+        (questionNumberChange)="showQuestionUrl($event)"
+        class="min-h-0 shrink"
+      />
     </section>
 
     <app-puzzle-links [currentPuzzleDate]="date()" class="px-4 py-8" />
@@ -20,5 +27,19 @@ import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
 })
 export class ExercisePage {
   readonly date = input.required<string>();
-  readonly series = input.required({ transform: numberAttribute });
+  readonly seriesNumber = input.required({ transform: numberAttribute });
+  readonly questionNumber = input.required({ transform: numberAttribute });
+
+  private readonly router = inject(Router);
+
+  /** The question is already shown: only the URL (and the history) follow. */
+  protected showQuestionUrl(questionNumber: number): void {
+    void this.router.navigate([
+      '/puzzle',
+      this.date(),
+      'exercise',
+      this.seriesNumber(),
+      questionNumber,
+    ]);
+  }
 }
