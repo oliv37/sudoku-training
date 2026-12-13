@@ -56,7 +56,11 @@ function getCircledCandidates(candidates: DrawnCandidate[]): CellDigit[] {
   return candidates.filter(({ circle }) => circle !== undefined).map(({ candidate }) => candidate);
 }
 
-/** Circled ones included: their strike is not drawn, but still in the way. */
+/** Circled ones included: their strike is not drawn, but still in the way. Greyed ones are not. */
 function getStruckCandidates(candidates: DrawnCandidate[]): CellDigit[] {
-  return candidates.filter(({ strike }) => strike !== undefined).map(({ candidate }) => candidate);
+  return candidates.filter(isStruckObstacle).map(({ candidate }) => candidate);
+}
+
+function isStruckObstacle({ strike, greyed = false }: DrawnCandidate): boolean {
+  return strike !== undefined && !greyed;
 }

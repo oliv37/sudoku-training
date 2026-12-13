@@ -32,6 +32,7 @@ function toQuestion(question: QuestionFile): Question {
     digits: toDigits(question.values),
     candidates: toCandidatesByCell(question.candidates),
     underlined: question.underlined,
+    eliminated: question.eliminated,
     startCell: question.hypothesis.cell,
     redZone,
     expectedAnswer: question.hypothesis.digit,

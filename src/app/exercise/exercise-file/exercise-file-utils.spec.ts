@@ -46,6 +46,7 @@ describe('exercise file', () => {
     const question = parsedQuestion(
       questionFileWith({
         underlined: [[0, 1, 4]],
+        eliminated: [[2, 3, 7]],
         hypothesis: { cell: [1, 5], digit: 6, strikes: [] },
         steps: [
           { cell: [2, 2], digit: 3, strikes: [], cause: 0 },
@@ -55,6 +56,7 @@ describe('exercise file', () => {
       }),
     );
     expect(question.underlined).toEqual([[0, 1, 4]]);
+    expect(question.eliminated).toEqual([[2, 3, 7]]);
     expect(question.startCell).toEqual([1, 5]);
     expect(question.expectedAnswer).toBe(6);
     expect(question.stepCount).toBe(2);

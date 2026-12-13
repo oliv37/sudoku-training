@@ -26,7 +26,7 @@ export interface DrawnDigit {
 export interface DrawnCandidate {
   candidate: CellDigit;
   underlined?: boolean;
-  /** Drawn in grey, with its marks (e.g. a cell that does not matter right now). */
+  /** Drawn in grey, with its marks (e.g. a candidate already eliminated); its strike is no obstacle for the arrows. */
   greyed?: boolean;
   strike?: CandidateStrike;
   /** A circled candidate is never drawn struck, even when it has a strike. */

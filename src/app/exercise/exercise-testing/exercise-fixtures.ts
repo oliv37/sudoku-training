@@ -11,12 +11,14 @@ export function questionWith({
   digits = {},
   candidates = {},
   underlined = [],
+  eliminated = [],
   startCell = [0, 0],
   redZone = { kind: 'cell', name: 'R9C9', digit: null, cells: [[8, 8]] },
 }: {
   digits?: Record<string, number>;
   candidates?: Record<string, number[]>;
   underlined?: CellDigit[];
+  eliminated?: CellDigit[];
   startCell?: Cell;
   redZone?: RedZone;
 }): Question {
@@ -35,6 +37,7 @@ export function questionWith({
     digits: digitsByCell,
     candidates: candidatesByCell,
     underlined,
+    eliminated,
     startCell,
     redZone,
     expectedAnswer: 0,

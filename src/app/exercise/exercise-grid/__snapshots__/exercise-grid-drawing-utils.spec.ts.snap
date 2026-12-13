@@ -39,6 +39,16 @@ candidate R3C4 8 strike(red)
 candidate R7C5 6 underlined strike(red hidden) frame(red hidden)
 candidate R7C5 8 underlined circle(violet hidden)
 candidate R7C6 8 underlined strike(red)
+candidate R1C1 7 greyed strike(red)
+candidate R1C2 4 greyed strike(red)
+candidate R1C2 7 greyed strike(red)
+candidate R1C5 5 greyed strike(red)
+candidate R1C7 4 greyed strike(red)
+candidate R1C8 4 greyed strike(red)
+candidate R2C2 4 greyed strike(red)
+candidate R2C3 4 greyed strike(red)
+candidate R7C5 5 greyed strike(red)
+candidate R9C5 5 greyed strike(red)
 zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
 zone green solid R1C6
 arrow R1C6 8 -> R3C4 6 blue label 1
@@ -84,6 +94,16 @@ candidate R3C4 8
 candidate R7C5 6 underlined
 candidate R7C5 8 underlined
 candidate R7C6 8 underlined
+candidate R1C1 7 greyed strike(red)
+candidate R1C2 4 greyed strike(red)
+candidate R1C2 7 greyed strike(red)
+candidate R1C5 5 greyed strike(red)
+candidate R1C7 4 greyed strike(red)
+candidate R1C8 4 greyed strike(red)
+candidate R2C2 4 greyed strike(red)
+candidate R2C3 4 greyed strike(red)
+candidate R7C5 5 greyed strike(red)
+candidate R9C5 5 greyed strike(red)
 zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
 zone green solid R1C6"
 `;
@@ -127,6 +147,16 @@ candidate R3C4 8 strike(red)
 candidate R7C5 6 underlined strike(red) frame(red)
 candidate R7C5 8 underlined circle(violet)
 candidate R7C6 8 underlined strike(red)
+candidate R1C1 7 greyed strike(red)
+candidate R1C2 4 greyed strike(red)
+candidate R1C2 7 greyed strike(red)
+candidate R1C5 5 greyed strike(red)
+candidate R1C7 4 greyed strike(red)
+candidate R1C8 4 greyed strike(red)
+candidate R2C2 4 greyed strike(red)
+candidate R2C3 4 greyed strike(red)
+candidate R7C5 5 greyed strike(red)
+candidate R9C5 5 greyed strike(red)
 zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
 zone green solid R1C6
 arrow R1C6 8 -> R3C4 6 blue label 1
@@ -183,6 +213,19 @@ candidate R8C3 6 strike(red hidden) frame(red hidden)
 candidate R8C3 9 strike(red) frame(red hidden)
 candidate R8C4 6 underlined circle(blue hidden)
 candidate R8C6 5 underlined circle(blue hidden)
+candidate R1C1 7 greyed strike(red)
+candidate R1C2 4 greyed strike(red)
+candidate R1C2 7 greyed strike(red)
+candidate R1C5 5 greyed strike(red)
+candidate R1C7 4 greyed strike(red)
+candidate R1C8 4 greyed strike(red)
+candidate R2C2 4 greyed strike(red)
+candidate R2C3 4 greyed strike(red)
+candidate R7C5 5 greyed strike(red)
+candidate R8C8 5 greyed strike(red)
+candidate R9C5 5 greyed strike(red)
+candidate R9C8 5 greyed strike(red)
+candidate R9C9 5 greyed strike(red)
 zone red-hatched solid R8C3
 zone green solid R8C1
 arrow R8C1 9 -> R1C1 5 blue label 1
@@ -243,6 +286,19 @@ candidate R8C3 6
 candidate R8C3 9
 candidate R8C4 6 underlined
 candidate R8C6 5 underlined
+candidate R1C1 7 greyed strike(red)
+candidate R1C2 4 greyed strike(red)
+candidate R1C2 7 greyed strike(red)
+candidate R1C5 5 greyed strike(red)
+candidate R1C7 4 greyed strike(red)
+candidate R1C8 4 greyed strike(red)
+candidate R2C2 4 greyed strike(red)
+candidate R2C3 4 greyed strike(red)
+candidate R7C5 5 greyed strike(red)
+candidate R8C8 5 greyed strike(red)
+candidate R9C5 5 greyed strike(red)
+candidate R9C8 5 greyed strike(red)
+candidate R9C9 5 greyed strike(red)
 zone red-hatched solid R8C3
 zone green solid R8C1"
 `;
@@ -297,6 +353,19 @@ candidate R8C3 6 strike(red) frame(red)
 candidate R8C3 9 strike(red) frame(red)
 candidate R8C4 6 underlined circle(blue)
 candidate R8C6 5 underlined circle(blue)
+candidate R1C1 7 greyed strike(red)
+candidate R1C2 4 greyed strike(red)
+candidate R1C2 7 greyed strike(red)
+candidate R1C5 5 greyed strike(red)
+candidate R1C7 4 greyed strike(red)
+candidate R1C8 4 greyed strike(red)
+candidate R2C2 4 greyed strike(red)
+candidate R2C3 4 greyed strike(red)
+candidate R7C5 5 greyed strike(red)
+candidate R8C8 5 greyed strike(red)
+candidate R9C5 5 greyed strike(red)
+candidate R9C8 5 greyed strike(red)
+candidate R9C9 5 greyed strike(red)
 zone red-hatched solid R8C3
 zone green solid R8C1
 arrow R8C1 9 -> R1C1 5 blue label 1
@@ -366,6 +435,23 @@ candidate R7C9 5 underlined circle(violet hidden)
 candidate R9C3 2 underlined strike(red hidden)
 candidate R9C3 5 underlined circle(blue hidden)
 candidate R9C4 5 underlined strike(red hidden)
+candidate R1C1 7 greyed strike(red)
+candidate R1C2 4 greyed strike(red)
+candidate R1C2 7 greyed strike(red)
+candidate R1C5 5 greyed strike(red)
+candidate R1C7 4 greyed strike(red)
+candidate R1C8 4 greyed strike(red)
+candidate R2C2 4 greyed strike(red)
+candidate R2C3 4 greyed strike(red)
+candidate R4C3 9 greyed strike(red)
+candidate R6C2 9 greyed strike(red)
+candidate R6C3 9 greyed strike(red)
+candidate R7C5 5 greyed strike(red)
+candidate R8C1 9 greyed strike(red)
+candidate R8C8 5 greyed strike(red)
+candidate R9C5 5 greyed strike(red)
+candidate R9C8 5 greyed strike(red)
+candidate R9C9 5 greyed strike(red)
 zone red-hatched dashed R7C1 R7C2 R7C3 R7C4 R7C5 R7C6 R7C7 R7C8 R7C9
 zone green solid R6C9
 arrow R6C9 7 -> R4C1 7 blue label 1
@@ -439,6 +525,23 @@ candidate R7C9 5 underlined
 candidate R9C3 2 underlined
 candidate R9C3 5 underlined
 candidate R9C4 5 underlined
+candidate R1C1 7 greyed strike(red)
+candidate R1C2 4 greyed strike(red)
+candidate R1C2 7 greyed strike(red)
+candidate R1C5 5 greyed strike(red)
+candidate R1C7 4 greyed strike(red)
+candidate R1C8 4 greyed strike(red)
+candidate R2C2 4 greyed strike(red)
+candidate R2C3 4 greyed strike(red)
+candidate R4C3 9 greyed strike(red)
+candidate R6C2 9 greyed strike(red)
+candidate R6C3 9 greyed strike(red)
+candidate R7C5 5 greyed strike(red)
+candidate R8C1 9 greyed strike(red)
+candidate R8C8 5 greyed strike(red)
+candidate R9C5 5 greyed strike(red)
+candidate R9C8 5 greyed strike(red)
+candidate R9C9 5 greyed strike(red)
 zone red-hatched dashed R7C1 R7C2 R7C3 R7C4 R7C5 R7C6 R7C7 R7C8 R7C9
 zone green solid R6C9"
 `;
@@ -502,6 +605,23 @@ candidate R7C9 5 underlined circle(violet)
 candidate R9C3 2 underlined strike(red)
 candidate R9C3 5 underlined circle(blue)
 candidate R9C4 5 underlined strike(red)
+candidate R1C1 7 greyed strike(red)
+candidate R1C2 4 greyed strike(red)
+candidate R1C2 7 greyed strike(red)
+candidate R1C5 5 greyed strike(red)
+candidate R1C7 4 greyed strike(red)
+candidate R1C8 4 greyed strike(red)
+candidate R2C2 4 greyed strike(red)
+candidate R2C3 4 greyed strike(red)
+candidate R4C3 9 greyed strike(red)
+candidate R6C2 9 greyed strike(red)
+candidate R6C3 9 greyed strike(red)
+candidate R7C5 5 greyed strike(red)
+candidate R8C1 9 greyed strike(red)
+candidate R8C8 5 greyed strike(red)
+candidate R9C5 5 greyed strike(red)
+candidate R9C8 5 greyed strike(red)
+candidate R9C9 5 greyed strike(red)
 zone red-hatched dashed R7C1 R7C2 R7C3 R7C4 R7C5 R7C6 R7C7 R7C8 R7C9
 zone green solid R6C9
 arrow R6C9 7 -> R4C1 7 blue label 1

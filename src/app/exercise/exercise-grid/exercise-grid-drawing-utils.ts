@@ -1,4 +1,5 @@
 import {
+  CellDigit,
   GridDrawing,
   DrawnCandidate,
   DrawnDigit,
@@ -20,7 +21,10 @@ export function getGridDrawing(
   const markedCandidates = getMarkedCandidates(question, shownSolution);
   return {
     digits: getDrawnDigits(question),
-    candidates: getDrawnCandidates(question, markedCandidates),
+    candidates: [
+      ...getDrawnCandidates(question, markedCandidates),
+      ...question.eliminated.map(toEliminatedCandidate),
+    ],
     zones: getDrawnZones(question),
     arrows: getSolutionArrows(shownSolution),
   };
@@ -60,6 +64,11 @@ function getDrawnCandidates(
     }
   }
   return candidates;
+}
+
+/** Grey and struck; the strike tone is not drawn on a greyed candidate. */
+function toEliminatedCandidate(candidate: CellDigit): DrawnCandidate {
+  return { candidate, greyed: true, strike: { tone: 'red' } };
 }
 
 /** The red zone, then the green start cell on top of it. */

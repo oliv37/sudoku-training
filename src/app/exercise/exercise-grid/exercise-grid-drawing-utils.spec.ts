@@ -11,7 +11,7 @@ import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { getRowCells } from '../../grid/grid-testing/grid-fixtures';
 import { getLastStep } from '../exercise-solution/exercise-solution-utils';
 import { ShownSolution } from '../exercise-solution/exercise-solution-model';
-import { questionWith } from '../exercise-testing/exercise-fixtures';
+import { hypothesis, questionWith } from '../exercise-testing/exercise-fixtures';
 import { Question } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
@@ -138,6 +138,18 @@ describe('exercise grid drawing', () => {
       const [one, two] = getGridDrawing(question, null).candidates;
       expect(one.underlined).toBe(false);
       expect(two.underlined).toBe(true);
+    });
+
+    it('end with the eliminated ones, grey and struck, before and after the answer', () => {
+      const question = questionWith({ candidates: { '0,0': [1] }, eliminated: [[0, 0, 4]] });
+      const eliminated: DrawnCandidate = {
+        candidate: [0, 0, 4],
+        greyed: true,
+        strike: { tone: 'red' },
+      };
+      const shownSolution = { frames: [hypothesis([0, 0, 1])], shownStep: 0 };
+      expect(getGridDrawing(question, null).candidates.at(-1)).toEqual(eliminated);
+      expect(getGridDrawing(question, shownSolution).candidates.at(-1)).toEqual(eliminated);
     });
   });
 

@@ -73,6 +73,21 @@ describe('grid arrows scene', () => {
     expect(hiddenCircle.arrows[0].curvePath).toBe(visibleCircle.arrows[0].curvePath);
   });
 
+  it('bends an arrow away from a struck candidate, but not from a greyed struck one', () => {
+    const arrow: DrawnArrow = { from: [4, 1, 5], to: [4, 6, 5], tone: 'blue' };
+    const alone = toArrowsScene(createDrawingWithArrows([arrow]));
+    const struck = toArrowsScene({
+      ...createDrawingWithArrows([arrow]),
+      candidates: [{ candidate: [4, 4, 5], strike: { tone: 'red' } }],
+    });
+    const greyedStruck = toArrowsScene({
+      ...createDrawingWithArrows([arrow]),
+      candidates: [{ candidate: [4, 4, 5], greyed: true, strike: { tone: 'red' } }],
+    });
+    expect(struck.arrows[0].curvePath).not.toBe(alone.arrows[0].curvePath);
+    expect(greyedStruck.arrows[0].curvePath).toBe(alone.arrows[0].curvePath);
+  });
+
   it('routes the next arrows around a hidden arrow as around a visible one', () => {
     const first: DrawnArrow = { from: [4, 1, 5], to: [4, 6, 5], tone: 'blue', label: '1' };
     const second: DrawnArrow = { from: [4, 2, 5], to: [4, 7, 5], tone: 'blue', label: '2' };

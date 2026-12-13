@@ -15,6 +15,8 @@ export interface Question {
   candidates: number[][];
   /** Candidates with only 2 places left in a row, column or box. */
   underlined: CellDigit[];
+  /** Candidates eliminated by the previous moves: drawn small, grey and struck. */
+  eliminated: CellDigit[];
   startCell: Cell;
   redZone: RedZone;
   /** The candidate of the start cell to eliminate. */
