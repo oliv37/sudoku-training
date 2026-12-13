@@ -12,19 +12,17 @@ import { Question } from '../exercise-model';
     <h2
       class="text-center text-base leading-relaxed font-semibold md:landscape:text-2xl md:landscape:leading-relaxed"
     >
-      Which candidate of
+      Which candidate in
       <span class="whitespace-nowrap rounded-md border-2 border-hyp bg-hyp-bg px-1.5">{{
         startCellName()
       }}</span>
-      must be eliminated to
+      leads to a contradiction in
       @if (question().redZone.kind === 'cell') {
-        leave
         <span class="whitespace-nowrap rounded-md border-2 border-bad bg-bad-bg px-1.5">{{
           question().redZone.name
-        }}</span>
-        without candidates?
+        }}</span>?
       } @else {
-        empty the
+        the
         <span
           class="whitespace-nowrap rounded-md border-2 border-dashed border-bad bg-bad-bg px-1.5"
           >red zone</span

@@ -5,7 +5,7 @@
 - 9×9 grid with the candidates of the file, only the useful ones (small digits, ADR 0008), underlined digits, placed digits in black.
 - The candidates eliminated earlier in the solve (`eliminated`): small and grey, with a thin red strike, before and after the answer. The arrows of the solution do not avoid them.
 - **Start cell in green**, **end zone in red**.
-- Question: "Which candidate of RxCy must be eliminated to empty the red zone?" (when `target.type == "cell"`: "…to leave RxCy without candidates"). The number of steps ("2-STEP CHAIN") is shown under it.
+- Question: "Which candidate in RxCy leads to a contradiction in the red zone?" (when `target.type == "cell"`, the cell instead of "the red zone": "…in RxCy?"). The number of steps ("2-STEP CHAIN") is shown under it.
 - Under the grid: **one button per candidate** of the start cell (read from `candidates`).
 
 ## Series

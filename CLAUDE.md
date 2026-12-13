@@ -1,6 +1,6 @@
 # Sudoku Training
 
-Angular web app to train at sudoku with exercises taken from real puzzles already solved (level 13, magazine): at key moments of a solve, the user looks for the right deduction, then the app shows the reasoning. Today's exercise: find which candidate of the green start cell must be eliminated to empty the red zone. The exercise files (one JSON per puzzle) come from a tool outside this project.
+Angular web app to train at sudoku with exercises taken from real puzzles already solved (level 13, magazine): at key moments of a solve, the user looks for the right deduction, then the app shows the reasoning. Today's exercise: find which candidate of the green start cell leads to a contradiction in the red zone (so it can be eliminated). The exercise files (one JSON per series of a puzzle) come from a tool outside this project.
 
 ## Where to look
 
