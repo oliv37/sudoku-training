@@ -46,12 +46,17 @@ This is the overall picture only: the details of a section are settled with the 
 
 - The page of every puzzle: infinite scroll or a "Show more" button; one page with the month links, or two pages (and their URLs); what each puzzle card shows to help choose.
 - The URL of a month page (the puzzle dates keep hyphens: `/puzzle/YYYY-MM-DD`; `/puzzles/YYYY-MM` would match).
+- The folders of the play and replay parts: one domain each (`replay/`, `play/`) next to `exercise/`, assembled by `pages/`, with `puzzle/` holding what is known about a puzzle without its files? Not confirmed yet: ask before creating them, and before deciding who loads the data a part shares with another (e.g. the starting grid).
 
 ## Next steps
 
 First the two parts of the puzzle zone still to build (the exercise is done), on a few puzzles only:
 
-1. Replay, from the Claude Cowork code.
+1. Replay, from the Claude Cowork code. How to start, as was done for the exercise:
+   - the user drops at the root the code of the Cowork artifact, its instructions and a sample replay file;
+   - review the replay file format first (English, only the useful fields, `replays-YYYY-MM-DD-S.json`?), then write it in `docs/spec/data-format.md` and an ADR;
+   - decide the folders (see "To decide"), the page (`ReplayPage`, `/puzzle/YYYY-MM-DD/replay/S`) and the links between the exercise and the replay of a series;
+   - port it in small commits (read the file, draw a move on the generic grid, autoplay with play / pause and speed, navigation, links); keep the artifact's constants if its rendering must be matched, and check the port with a snapshot (as for `renderCard`, ADR 0004); what the grid cannot draw yet becomes a new property of `GridDrawing` (ADR 0003).
 2. Play.
 
 Meanwhile the home page keeps showing the exercise of the latest puzzle; it gets the new parts as their components are finished. Then, quick once the parts above exist:

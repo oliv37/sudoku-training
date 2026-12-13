@@ -24,5 +24,6 @@ The code must be easy to understand for a human reading it. Prefer more lines of
   - `is…` / `has…` return a boolean (`isExpectedAnswer`);
   - another action verb when it is more precise (`readPuzzle`, `placeArrow`, `chooseControlPoint`).
   - Not `xxxOf` (`puzzleOf`, `gridDrawingOf`).
+- Naming consistency: a number that identifies something is `xxxNumber` (`seriesNumber`, `questionNumber`, `shownStepNumber`), a total is `xxxCount`; a method or flag names what it acts on (`chooseAnswer`, `showNextQuestion`, `hasNextQuestion`). When renaming, rename all the siblings the same way, or none.
 - Values are named as nouns that say exactly what they hold (`greyedCells`, `markedCandidates` rather than `marks`). Never use a leading `_` just to avoid a name clash (`_` means private or unused).
 - No special value whose meaning must be guessed (e.g. `null` meaning "everything"): group the value with what it depends on (`ShownSolution` = frames + `shownStepNumber`).
