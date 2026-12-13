@@ -13,4 +13,5 @@ export interface SolutionStepNav {
   stepCount: number;
   hasPrevious: boolean;
   hasNext: boolean;
+  canReplay: boolean;
 }

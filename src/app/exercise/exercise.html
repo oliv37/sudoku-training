@@ -66,6 +66,7 @@
           [animating]="store.animating()"
           (previous)="store.showPreviousStep()"
           (next)="store.showNextStep()"
+          (replay)="store.replaySteps()"
         />
       }
       <app-exercise-next-actions

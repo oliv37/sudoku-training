@@ -55,58 +55,86 @@ export function withSolutionSteps() {
           stepCount,
           hasPrevious: !isAnimating && stepNumber > 1,
           hasNext: !isAnimating && stepNumber < stepCount,
+          canReplay: !isAnimating && stepCount > 1,
         };
       }),
     })),
 
-    withMethods((store) => ({
-      /** Ignored while the animation runs and on the first step. */
-      showPreviousStep(): void {
-        if (!store.solutionStepNav()?.hasPrevious) {
+    withMethods((store) => {
+      // The timer of the animation running, if any.
+      let animationTimer: ReturnType<typeof setInterval> | null = null;
+
+      function stopAnimation(): void {
+        if (animationTimer === null) {
           return;
         }
-        patchState(store, (state) => ({ shownStepNumber: (state.shownStepNumber ?? 1) - 1 }));
-      },
+        clearInterval(animationTimer);
+        animationTimer = null;
+      }
 
-      /** Ignored while the animation runs and on the last step. */
-      showNextStep(): void {
-        if (!store.solutionStepNav()?.hasNext) {
-          return;
-        }
-        patchState(store, (state) => ({ shownStepNumber: (state.shownStepNumber ?? 0) + 1 }));
-      },
-
-      // Private to the store (leading `_`): only the hook below calls them.
-      _hideSolution(): void {
-        patchState(store, { shownStepNumber: null, animating: false });
-      },
-
-      _showWholeSolution(frames: Frame[]): void {
-        patchState(store, { shownStepNumber: getLastStepNumber(frames), animating: false });
-      },
-
-      /** Starts with step 1, not the hypothesis alone; the timer stops itself after the last step. */
-      _startAnimation(frames: Frame[]): ReturnType<typeof setInterval> {
+      /** Starts with step 1, not the hypothesis alone; stops by itself after the last step. */
+      function startAnimation(frames: Frame[]): void {
+        stopAnimation();
         patchState(store, { shownStepNumber: 1, animating: true });
         const lastStepNumber = getLastStepNumber(frames);
-        const timer = setInterval(() => {
+        animationTimer = setInterval(() => {
           const stepNumber = (store.shownStepNumber() ?? 0) + 1;
           patchState(store, { shownStepNumber: stepNumber });
           if (stepNumber >= lastStepNumber) {
-            clearInterval(timer);
+            stopAnimation();
             patchState(store, { animating: false });
           }
         }, STEP_DELAY_MS);
-        return timer;
-      },
-    })),
+      }
+
+      return {
+        /** Ignored while the animation runs and on the first step. */
+        showPreviousStep(): void {
+          if (!store.solutionStepNav()?.hasPrevious) {
+            return;
+          }
+          patchState(store, (state) => ({ shownStepNumber: (state.shownStepNumber ?? 1) - 1 }));
+        },
+
+        /** Ignored while the animation runs and on the last step. */
+        showNextStep(): void {
+          if (!store.solutionStepNav()?.hasNext) {
+            return;
+          }
+          patchState(store, (state) => ({ shownStepNumber: (state.shownStepNumber ?? 0) + 1 }));
+        },
+
+        /** From step 1 again; ignored while the animation runs. */
+        replaySteps(): void {
+          const frames = store.solution();
+          if (frames === null || !store.solutionStepNav()?.canReplay) {
+            return;
+          }
+          startAnimation(frames);
+        },
+
+        // Private to the store (leading `_`): only the hooks below call them.
+        _hideSolution(): void {
+          patchState(store, { shownStepNumber: null, animating: false });
+        },
+
+        _showWholeSolution(frames: Frame[]): void {
+          patchState(store, { shownStepNumber: getLastStepNumber(frames), animating: false });
+        },
+
+        _startAnimation: startAnimation,
+        _stopAnimation: stopAnimation,
+      };
+    }),
 
     withHooks((store) => ({
       onInit(): void {
         // Restarts or stops whenever the solution changes (answer, reset, other question).
-        effect((onCleanup) => {
+        effect(() => {
           const frames = store.solution();
           untracked(() => {
+            // Answer reset or other question before the end: stop the steps still to come.
+            store._stopAnimation();
             if (frames === null) {
               store._hideSolution();
               return;
@@ -116,11 +144,13 @@ export function withSolutionSteps() {
               store._showWholeSolution(frames);
               return;
             }
-            const timer = store._startAnimation(frames);
-            // Answer reset or other question before the end: stop the steps still to come.
-            onCleanup(() => clearInterval(timer));
+            store._startAnimation(frames);
           });
         });
+      },
+
+      onDestroy(): void {
+        store._stopAnimation();
       },
     })),
   );

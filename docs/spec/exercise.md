@@ -36,5 +36,6 @@
 
 - On answering, the hypothesis and step 1 show at once, then one step every 0.6 s (all at once for a single step, or if the system asks for reduced motion).
 - Under the explanation: "‹ Step x of N ›" (none for a chain without any forced step). x, the last step drawn (1..N), is a round badge in the color of its branch, like the badge of its arrow in the grid.
+- At the end of that line, a ▶ button ("Replay the steps") plays the animation again from step 1; disabled during the animation and for a single step.
 - The ‹ › arrows are disabled during the animation; then each one hides or shows one step on the grid (from step 1 to the last). Screen readers hear "Step x of y" after each click, not during the animation. The ← → keys still change the question.
 - The red squares of the conclusion appear only with the last step. No cell is greyed (ADR 0008).
