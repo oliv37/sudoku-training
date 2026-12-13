@@ -1,4 +1,4 @@
-import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
+import exerciseFile from '../../../../public/data/exercises-2026-12-12-1.json';
 import {
   GridDrawing,
   Cell,
@@ -18,8 +18,8 @@ import { getGridDrawing } from './exercise-grid-drawing-utils';
 
 const questions = parseExerciseFile(exerciseFile).questions;
 
-/** A box with one branch, a column with hidden singles, a single cell with a long chain. */
-const RECORDED_QUESTION_NUMBERS = [1, 6, 11];
+/** A column with two branches, a single cell, a row with a long chain in two branches. */
+const RECORDED_QUESTION_NUMBERS = [1, 2, 4];
 
 function getQuestion(questionNumber: number): Question {
   // Questions are numbered from 1, in the order of the file.
@@ -133,7 +133,7 @@ describe('exercise grid drawing', () => {
       ]);
     });
 
-    it('are underlined when listed in `under`', () => {
+    it('are underlined when listed in `underlined`', () => {
       const question = questionWith({ candidates: { '0,0': [1, 2] }, underlined: [[0, 0, 2]] });
       const [one, two] = getGridDrawing(question, null).candidates;
       expect(one.underlined).toBe(false);

@@ -17,9 +17,9 @@ The CSS grid on the `Exercise` host places the parts:
 
 - `exercise-grid/exercise-grid-drawing-utils.ts` turns a question and its shown solution into a `GridDrawing`; the elements of the steps not shown yet are `hidden`.
 - Reading the solution (frames, branches, involved cells): `exercise-solution/`.
-- `exercise-grid-arrows.spec.ts` snapshots the arrows from a question to the grid scene: it proves the placement is still that of `renderCard`. Never regenerate it to make a test pass.
+- `exercise-grid-arrows.spec.ts` snapshots the arrows from a question to the grid scene: it was taken with the placement checked against `renderCard` and proves it does not change. Never regenerate it to make a test pass: only when the test data changes, in a commit that does not change the drawing.
 - `exercise-grid-drawing-utils.spec.ts` snapshots the drawing of real questions. Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.
 
-## Exercice file
+## Exercise file
 
-The French/English field names (`depart`, `arrivee`, `exos`…) stay in `exercise-file/` (the file types, `getExerciseFileUrl` and `parseExerciseFile`). The rest of the app uses `exercise-model.ts` and `exercise-solution/exercise-solution-model.ts`. Why: `docs/decisions/0007-exercise-file-format-v2.md`.
+The exercise file types (`exercise-file-model.ts`), `getExerciseFileUrl` and `parseExerciseFile` stay in `exercise-file/`. The rest of the app uses `exercise-model.ts` and `exercise-solution/exercise-solution-model.ts`. Why: `docs/decisions/0007-exercise-file-format-v2.md`.

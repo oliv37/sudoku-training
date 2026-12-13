@@ -3,9 +3,7 @@ import { Question, RedZone } from '../exercise-model';
 import {
   ContradictionFrame,
   ForcedFrame,
-  ForcedReason,
   HypothesisFrame,
-  Unit,
 } from '../exercise-solution/exercise-solution-model';
 
 /** Digits and candidates keyed "r,c"; the fields not given are left empty. */
@@ -59,19 +57,12 @@ export function hypothesis(placement: CellDigit, eliminations: CellDigit[] = [])
   return { kind: 'hypothesis', placement, eliminations };
 }
 
-/** A naked single unless `reason` says otherwise. */
 export function forced(
   placement: CellDigit,
   causeStep: number,
   eliminations: CellDigit[] = [],
-  reason: ForcedReason = { kind: 'naked-single' },
 ): ForcedFrame {
-  return { kind: 'forced', placement, eliminations, causeStep, reason };
-}
-
-/** The reason of a hidden single in a unit (index 0..8). */
-export function hiddenSingleIn(kind: Unit['kind'], index: number): ForcedReason {
-  return { kind: 'hidden-single', unit: { kind, index } };
+  return { kind: 'forced', placement, eliminations, causeStep };
 }
 
 /** Last frame of a chain: the contradiction. */

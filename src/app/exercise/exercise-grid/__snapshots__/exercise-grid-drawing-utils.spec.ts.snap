@@ -1,1802 +1,517 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`exercise grid drawing > of questions of the exercise file > draws question 1 at step 1 as before 1`] = `
-"digit R1C2 5
-digit R1C3 6
-digit R1C4 4
-digit R1C9 3
-digit R2C2 2
-digit R2C4 5
-digit R2C8 7
-digit R3C1 1
+"digit R1C3 1
+digit R1C4 2
+digit R1C9 9
+digit R2C1 2
+digit R2C5 7
+digit R2C6 1
+digit R2C9 6
+digit R3C5 9
 digit R3C6 3
 digit R3C7 5
-digit R4C1 5
-digit R4C5 9
-digit R4C6 4
-digit R4C7 1
-digit R5C3 1
-digit R5C4 7
-digit R5C5 5
-digit R5C6 2
-digit R6C1 2
-digit R6C3 4
-digit R6C4 1
-digit R6C5 3
-digit R6C9 5
-digit R7C3 2
-digit R7C4 9
-digit R7C8 5
-digit R7C9 6
-digit R8C2 1
-digit R8C3 5
-digit R8C8 9
-digit R9C1 9
-digit R9C6 5
-digit R9C7 4
-candidate R1C1 7 greyed
-candidate R1C1 8 greyed
-candidate R1C5 1 greyed
-candidate R1C5 2 greyed
-candidate R1C5 7 greyed
-candidate R1C5 8 greyed
-candidate R1C6 1 greyed
-candidate R1C6 7 greyed
-candidate R1C6 8 greyed strike(red)
-candidate R1C6 9 underlined greyed
-candidate R1C7 2 underlined
-candidate R1C7 8
-candidate R1C7 9 underlined
-candidate R1C8 1 underlined
-candidate R1C8 2
-candidate R1C8 8
-candidate R2C1 3 underlined greyed
-candidate R2C1 4 underlined greyed
-candidate R2C1 8 greyed
-candidate R2C3 3 underlined greyed
-candidate R2C3 8 greyed
-candidate R2C3 9 underlined greyed
-candidate R2C5 1 greyed
-candidate R2C5 6 greyed strike(red)
-candidate R2C5 8 greyed
-candidate R2C6 1 strike(red)
-candidate R2C6 6 circle(green bold)
-candidate R2C6 8 strike(red)
-candidate R2C6 9 underlined strike(red)
-candidate R2C7 6 underlined strike(red) frame(red hidden)
-candidate R2C7 8
-candidate R2C7 9
-candidate R2C9 1 underlined
-candidate R2C9 4 underlined
-candidate R2C9 8
-candidate R2C9 9
-candidate R3C2 4 underlined greyed
-candidate R3C2 7 greyed
-candidate R3C2 8 greyed
-candidate R3C3 7 greyed
-candidate R3C3 8 greyed
-candidate R3C3 9 underlined greyed
-candidate R3C4 2 greyed
-candidate R3C4 6 greyed strike(red)
-candidate R3C4 8 greyed
-candidate R3C5 2 greyed
-candidate R3C5 6 greyed strike(red)
-candidate R3C5 7 greyed
-candidate R3C5 8 greyed
-candidate R3C8 2
-candidate R3C8 4 underlined
-candidate R3C8 6 underlined strike(red hidden) frame(red hidden)
-candidate R3C8 8
-candidate R3C9 2
-candidate R3C9 4
-candidate R3C9 8
-candidate R3C9 9 underlined
-candidate R4C2 3 greyed
-candidate R4C2 6 greyed
-candidate R4C2 7 greyed
-candidate R4C2 8 greyed
-candidate R4C3 3 greyed
-candidate R4C3 7 greyed
-candidate R4C3 8 greyed
-candidate R4C4 6 underlined greyed
-candidate R4C4 8 underlined greyed strike(red)
-candidate R4C8 2 underlined greyed
-candidate R4C8 3 greyed
-candidate R4C8 6 greyed strike(red hidden)
-candidate R4C8 8 greyed
-candidate R4C9 2 underlined greyed
-candidate R4C9 7 underlined greyed
-candidate R4C9 8 greyed
-candidate R5C1 3 greyed
-candidate R5C1 6 underlined greyed
-candidate R5C1 8 greyed
-candidate R5C2 3 greyed
-candidate R5C2 6 greyed
-candidate R5C2 8 greyed
-candidate R5C2 9 underlined greyed
-candidate R5C7 3 greyed
-candidate R5C7 6 underlined greyed strike(red hidden)
-candidate R5C7 8 greyed
-candidate R5C7 9 greyed
-candidate R5C8 3 greyed
-candidate R5C8 4 underlined greyed
-candidate R5C8 6 greyed strike(red hidden)
-candidate R5C8 8 greyed
-candidate R5C9 4 underlined greyed
-candidate R5C9 8 greyed
-candidate R5C9 9 greyed
-candidate R6C2 7 underlined greyed
-candidate R6C2 9 underlined greyed
-candidate R6C6 6 underlined strike(red)
-candidate R6C6 8 underlined circle(blue)
-candidate R6C7 7 underlined greyed
-candidate R6C7 9 underlined greyed
-candidate R6C8 6 underlined circle(blue hidden)
-candidate R6C8 8 underlined strike(red)
-candidate R7C1 3 greyed
-candidate R7C1 4 greyed
-candidate R7C1 7 greyed
-candidate R7C1 8 greyed
-candidate R7C2 3 greyed
-candidate R7C2 4 underlined greyed
-candidate R7C2 7 greyed
-candidate R7C2 8 greyed
-candidate R7C5 1 underlined greyed
-candidate R7C5 4 underlined greyed
-candidate R7C5 7 greyed
-candidate R7C5 8 greyed
-candidate R7C6 1 underlined greyed
-candidate R7C6 7 greyed
-candidate R7C6 8 greyed strike(red)
-candidate R7C7 3 greyed
-candidate R7C7 7 greyed
-candidate R7C7 8 greyed
-candidate R8C1 3 greyed
-candidate R8C1 4 underlined greyed
-candidate R8C1 6 underlined greyed
-candidate R8C1 7 greyed
-candidate R8C1 8 greyed
-candidate R8C4 2 greyed
-candidate R8C4 3 underlined greyed
-candidate R8C4 6 greyed
-candidate R8C4 8 greyed
-candidate R8C5 2 greyed
-candidate R8C5 4 underlined greyed
-candidate R8C5 6 greyed
-candidate R8C5 7 greyed
-candidate R8C5 8 greyed
-candidate R8C6 6 greyed strike(red)
-candidate R8C6 7 greyed
-candidate R8C6 8 greyed strike(red)
-candidate R8C7 2 underlined greyed
-candidate R8C7 3 greyed
-candidate R8C7 7 greyed
-candidate R8C7 8 greyed
-candidate R8C9 2 greyed
-candidate R8C9 7 greyed
-candidate R8C9 8 greyed
-candidate R9C2 3 greyed
-candidate R9C2 6 underlined greyed
-candidate R9C2 7 greyed
-candidate R9C2 8 greyed
-candidate R9C3 3 greyed
-candidate R9C3 7 greyed
-candidate R9C3 8 greyed
-candidate R9C4 2 greyed
-candidate R9C4 3 underlined greyed
-candidate R9C4 6 greyed
-candidate R9C4 8 greyed
-candidate R9C5 2 greyed
-candidate R9C5 6 greyed
-candidate R9C5 7 greyed
-candidate R9C5 8 greyed
-candidate R9C8 1 underlined greyed
-candidate R9C8 2 greyed
-candidate R9C8 3 greyed
-candidate R9C8 8 greyed
-candidate R9C9 1 underlined greyed
-candidate R9C9 2 greyed
-candidate R9C9 7 greyed
-candidate R9C9 8 greyed
-zone red-hatched dashed R1C7 R1C8 R1C9 R2C7 R2C8 R2C9 R3C7 R3C8 R3C9
-zone green solid R2C6
-arrow R2C6 6 -> R6C6 8 blue label 1
-arrow R6C6 8 -> R6C8 6 blue label 2 hidden"
+digit R3C8 2
+digit R3C9 1
+digit R4C2 5
+digit R4C6 6
+digit R5C1 4
+digit R5C4 9
+digit R5C6 7
+digit R5C9 3
+digit R6C4 4
+digit R6C6 2
+digit R6C8 6
+digit R7C1 3
+digit R7C3 7
+digit R7C4 1
+digit R8C5 2
+digit R8C9 8
+digit R9C1 8
+digit R9C6 9
+digit R9C7 6
+candidate R1C5 6 underlined strike(red) frame(red hidden)
+candidate R1C6 4 underlined strike(red)
+candidate R1C6 5 underlined strike(red)
+candidate R1C6 8 underlined circle(green bold)
+candidate R3C4 6 underlined circle(blue)
+candidate R3C4 8 strike(red)
+candidate R7C5 6 underlined strike(red hidden) frame(red hidden)
+candidate R7C5 8 underlined circle(violet hidden)
+candidate R7C6 8 underlined greyed strike(red)
+zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
+zone green solid R1C6
+arrow R1C6 8 -> R3C4 6 blue label 1
+arrow R1C6 8 -> R7C5 8 violet label 2 hidden"
 `;
 
 exports[`exercise grid drawing > of questions of the exercise file > draws question 1 before the answer as before 1`] = `
-"digit R1C2 5
-digit R1C3 6
-digit R1C4 4
-digit R1C9 3
-digit R2C2 2
-digit R2C4 5
-digit R2C8 7
-digit R3C1 1
+"digit R1C3 1
+digit R1C4 2
+digit R1C9 9
+digit R2C1 2
+digit R2C5 7
+digit R2C6 1
+digit R2C9 6
+digit R3C5 9
 digit R3C6 3
 digit R3C7 5
-digit R4C1 5
-digit R4C5 9
-digit R4C6 4
-digit R4C7 1
-digit R5C3 1
-digit R5C4 7
-digit R5C5 5
-digit R5C6 2
-digit R6C1 2
-digit R6C3 4
-digit R6C4 1
-digit R6C5 3
-digit R6C9 5
-digit R7C3 2
-digit R7C4 9
-digit R7C8 5
-digit R7C9 6
-digit R8C2 1
-digit R8C3 5
-digit R8C8 9
-digit R9C1 9
-digit R9C6 5
-digit R9C7 4
-candidate R1C1 7
-candidate R1C1 8
-candidate R1C5 1
-candidate R1C5 2
-candidate R1C5 7
-candidate R1C5 8
-candidate R1C6 1
-candidate R1C6 7
-candidate R1C6 8
-candidate R1C6 9 underlined
-candidate R1C7 2 underlined
-candidate R1C7 8
-candidate R1C7 9 underlined
-candidate R1C8 1 underlined
-candidate R1C8 2
-candidate R1C8 8
-candidate R2C1 3 underlined
-candidate R2C1 4 underlined
-candidate R2C1 8
-candidate R2C3 3 underlined
-candidate R2C3 8
-candidate R2C3 9 underlined
-candidate R2C5 1
-candidate R2C5 6
-candidate R2C5 8
-candidate R2C6 1
-candidate R2C6 6
-candidate R2C6 8
-candidate R2C6 9 underlined
-candidate R2C7 6 underlined
-candidate R2C7 8
-candidate R2C7 9
-candidate R2C9 1 underlined
-candidate R2C9 4 underlined
-candidate R2C9 8
-candidate R2C9 9
-candidate R3C2 4 underlined
-candidate R3C2 7
-candidate R3C2 8
-candidate R3C3 7
-candidate R3C3 8
-candidate R3C3 9 underlined
-candidate R3C4 2
-candidate R3C4 6
+digit R3C8 2
+digit R3C9 1
+digit R4C2 5
+digit R4C6 6
+digit R5C1 4
+digit R5C4 9
+digit R5C6 7
+digit R5C9 3
+digit R6C4 4
+digit R6C6 2
+digit R6C8 6
+digit R7C1 3
+digit R7C3 7
+digit R7C4 1
+digit R8C5 2
+digit R8C9 8
+digit R9C1 8
+digit R9C6 9
+digit R9C7 6
+candidate R1C5 6 underlined
+candidate R1C6 4 underlined
+candidate R1C6 5 underlined
+candidate R1C6 8 underlined
+candidate R3C4 6 underlined
 candidate R3C4 8
-candidate R3C5 2
-candidate R3C5 6
-candidate R3C5 7
-candidate R3C5 8
-candidate R3C8 2
-candidate R3C8 4 underlined
-candidate R3C8 6 underlined
-candidate R3C8 8
-candidate R3C9 2
-candidate R3C9 4
-candidate R3C9 8
-candidate R3C9 9 underlined
-candidate R4C2 3
-candidate R4C2 6
-candidate R4C2 7
-candidate R4C2 8
-candidate R4C3 3
-candidate R4C3 7
-candidate R4C3 8
-candidate R4C4 6 underlined
-candidate R4C4 8 underlined
-candidate R4C8 2 underlined
-candidate R4C8 3
-candidate R4C8 6
-candidate R4C8 8
-candidate R4C9 2 underlined
-candidate R4C9 7 underlined
-candidate R4C9 8
-candidate R5C1 3
-candidate R5C1 6 underlined
-candidate R5C1 8
-candidate R5C2 3
-candidate R5C2 6
-candidate R5C2 8
-candidate R5C2 9 underlined
-candidate R5C7 3
-candidate R5C7 6 underlined
-candidate R5C7 8
-candidate R5C7 9
-candidate R5C8 3
-candidate R5C8 4 underlined
-candidate R5C8 6
-candidate R5C8 8
-candidate R5C9 4 underlined
-candidate R5C9 8
-candidate R5C9 9
-candidate R6C2 7 underlined
-candidate R6C2 9 underlined
-candidate R6C6 6 underlined
-candidate R6C6 8 underlined
-candidate R6C7 7 underlined
-candidate R6C7 9 underlined
-candidate R6C8 6 underlined
-candidate R6C8 8 underlined
-candidate R7C1 3
-candidate R7C1 4
-candidate R7C1 7
-candidate R7C1 8
-candidate R7C2 3
-candidate R7C2 4 underlined
-candidate R7C2 7
-candidate R7C2 8
-candidate R7C5 1 underlined
-candidate R7C5 4 underlined
-candidate R7C5 7
-candidate R7C5 8
-candidate R7C6 1 underlined
-candidate R7C6 7
-candidate R7C6 8
-candidate R7C7 3
-candidate R7C7 7
-candidate R7C7 8
-candidate R8C1 3
-candidate R8C1 4 underlined
-candidate R8C1 6 underlined
-candidate R8C1 7
-candidate R8C1 8
-candidate R8C4 2
-candidate R8C4 3 underlined
-candidate R8C4 6
-candidate R8C4 8
-candidate R8C5 2
-candidate R8C5 4 underlined
-candidate R8C5 6
-candidate R8C5 7
-candidate R8C5 8
-candidate R8C6 6
-candidate R8C6 7
-candidate R8C6 8
-candidate R8C7 2 underlined
-candidate R8C7 3
-candidate R8C7 7
-candidate R8C7 8
-candidate R8C9 2
-candidate R8C9 7
-candidate R8C9 8
-candidate R9C2 3
-candidate R9C2 6 underlined
-candidate R9C2 7
-candidate R9C2 8
-candidate R9C3 3
-candidate R9C3 7
-candidate R9C3 8
-candidate R9C4 2
-candidate R9C4 3 underlined
-candidate R9C4 6
-candidate R9C4 8
-candidate R9C5 2
-candidate R9C5 6
-candidate R9C5 7
-candidate R9C5 8
-candidate R9C8 1 underlined
-candidate R9C8 2
-candidate R9C8 3
-candidate R9C8 8
-candidate R9C9 1 underlined
-candidate R9C9 2
-candidate R9C9 7
-candidate R9C9 8
-zone red-hatched dashed R1C7 R1C8 R1C9 R2C7 R2C8 R2C9 R3C7 R3C8 R3C9
-zone green solid R2C6"
+candidate R7C5 6 underlined
+candidate R7C5 8 underlined
+candidate R7C6 8 underlined
+zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
+zone green solid R1C6"
 `;
 
 exports[`exercise grid drawing > of questions of the exercise file > draws question 1 with the whole solution as before 1`] = `
-"digit R1C2 5
-digit R1C3 6
-digit R1C4 4
-digit R1C9 3
-digit R2C2 2
-digit R2C4 5
-digit R2C8 7
-digit R3C1 1
+"digit R1C3 1
+digit R1C4 2
+digit R1C9 9
+digit R2C1 2
+digit R2C5 7
+digit R2C6 1
+digit R2C9 6
+digit R3C5 9
 digit R3C6 3
 digit R3C7 5
-digit R4C1 5
-digit R4C5 9
-digit R4C6 4
-digit R4C7 1
-digit R5C3 1
-digit R5C4 7
-digit R5C5 5
-digit R5C6 2
-digit R6C1 2
-digit R6C3 4
-digit R6C4 1
-digit R6C5 3
-digit R6C9 5
-digit R7C3 2
-digit R7C4 9
-digit R7C8 5
-digit R7C9 6
-digit R8C2 1
-digit R8C3 5
-digit R8C8 9
-digit R9C1 9
-digit R9C6 5
-digit R9C7 4
-candidate R1C1 7 greyed
-candidate R1C1 8 greyed
-candidate R1C5 1 greyed
-candidate R1C5 2 greyed
-candidate R1C5 7 greyed
-candidate R1C5 8 greyed
-candidate R1C6 1 greyed
-candidate R1C6 7 greyed
-candidate R1C6 8 greyed strike(red)
-candidate R1C6 9 underlined greyed
-candidate R1C7 2 underlined
-candidate R1C7 8
-candidate R1C7 9 underlined
-candidate R1C8 1 underlined
-candidate R1C8 2
-candidate R1C8 8
-candidate R2C1 3 underlined greyed
-candidate R2C1 4 underlined greyed
-candidate R2C1 8 greyed
-candidate R2C3 3 underlined greyed
-candidate R2C3 8 greyed
-candidate R2C3 9 underlined greyed
-candidate R2C5 1 greyed
-candidate R2C5 6 greyed strike(red)
-candidate R2C5 8 greyed
-candidate R2C6 1 strike(red)
-candidate R2C6 6 circle(green bold)
-candidate R2C6 8 strike(red)
-candidate R2C6 9 underlined strike(red)
-candidate R2C7 6 underlined strike(red) frame(red)
-candidate R2C7 8
-candidate R2C7 9
-candidate R2C9 1 underlined
-candidate R2C9 4 underlined
-candidate R2C9 8
-candidate R2C9 9
-candidate R3C2 4 underlined greyed
-candidate R3C2 7 greyed
-candidate R3C2 8 greyed
-candidate R3C3 7 greyed
-candidate R3C3 8 greyed
-candidate R3C3 9 underlined greyed
-candidate R3C4 2 greyed
-candidate R3C4 6 greyed strike(red)
-candidate R3C4 8 greyed
-candidate R3C5 2 greyed
-candidate R3C5 6 greyed strike(red)
-candidate R3C5 7 greyed
-candidate R3C5 8 greyed
-candidate R3C8 2
-candidate R3C8 4 underlined
-candidate R3C8 6 underlined strike(red) frame(red)
-candidate R3C8 8
-candidate R3C9 2
-candidate R3C9 4
-candidate R3C9 8
-candidate R3C9 9 underlined
-candidate R4C2 3 greyed
-candidate R4C2 6 greyed
-candidate R4C2 7 greyed
-candidate R4C2 8 greyed
-candidate R4C3 3 greyed
-candidate R4C3 7 greyed
-candidate R4C3 8 greyed
-candidate R4C4 6 underlined greyed
-candidate R4C4 8 underlined greyed strike(red)
-candidate R4C8 2 underlined greyed
-candidate R4C8 3 greyed
-candidate R4C8 6 greyed strike(red)
-candidate R4C8 8 greyed
-candidate R4C9 2 underlined greyed
-candidate R4C9 7 underlined greyed
-candidate R4C9 8 greyed
-candidate R5C1 3 greyed
-candidate R5C1 6 underlined greyed
-candidate R5C1 8 greyed
-candidate R5C2 3 greyed
-candidate R5C2 6 greyed
-candidate R5C2 8 greyed
-candidate R5C2 9 underlined greyed
-candidate R5C7 3 greyed
-candidate R5C7 6 underlined greyed strike(red)
-candidate R5C7 8 greyed
-candidate R5C7 9 greyed
-candidate R5C8 3 greyed
-candidate R5C8 4 underlined greyed
-candidate R5C8 6 greyed strike(red)
-candidate R5C8 8 greyed
-candidate R5C9 4 underlined greyed
-candidate R5C9 8 greyed
-candidate R5C9 9 greyed
-candidate R6C2 7 underlined greyed
-candidate R6C2 9 underlined greyed
-candidate R6C6 6 underlined strike(red)
-candidate R6C6 8 underlined circle(blue)
-candidate R6C7 7 underlined greyed
-candidate R6C7 9 underlined greyed
-candidate R6C8 6 underlined circle(blue)
-candidate R6C8 8 underlined strike(red)
-candidate R7C1 3 greyed
-candidate R7C1 4 greyed
-candidate R7C1 7 greyed
-candidate R7C1 8 greyed
-candidate R7C2 3 greyed
-candidate R7C2 4 underlined greyed
-candidate R7C2 7 greyed
-candidate R7C2 8 greyed
-candidate R7C5 1 underlined greyed
-candidate R7C5 4 underlined greyed
-candidate R7C5 7 greyed
-candidate R7C5 8 greyed
-candidate R7C6 1 underlined greyed
-candidate R7C6 7 greyed
-candidate R7C6 8 greyed strike(red)
-candidate R7C7 3 greyed
-candidate R7C7 7 greyed
-candidate R7C7 8 greyed
-candidate R8C1 3 greyed
-candidate R8C1 4 underlined greyed
-candidate R8C1 6 underlined greyed
-candidate R8C1 7 greyed
-candidate R8C1 8 greyed
-candidate R8C4 2 greyed
-candidate R8C4 3 underlined greyed
-candidate R8C4 6 greyed
-candidate R8C4 8 greyed
-candidate R8C5 2 greyed
-candidate R8C5 4 underlined greyed
-candidate R8C5 6 greyed
-candidate R8C5 7 greyed
-candidate R8C5 8 greyed
-candidate R8C6 6 greyed strike(red)
-candidate R8C6 7 greyed
-candidate R8C6 8 greyed strike(red)
-candidate R8C7 2 underlined greyed
-candidate R8C7 3 greyed
-candidate R8C7 7 greyed
-candidate R8C7 8 greyed
-candidate R8C9 2 greyed
-candidate R8C9 7 greyed
-candidate R8C9 8 greyed
-candidate R9C2 3 greyed
-candidate R9C2 6 underlined greyed
-candidate R9C2 7 greyed
-candidate R9C2 8 greyed
-candidate R9C3 3 greyed
-candidate R9C3 7 greyed
-candidate R9C3 8 greyed
-candidate R9C4 2 greyed
-candidate R9C4 3 underlined greyed
-candidate R9C4 6 greyed
-candidate R9C4 8 greyed
-candidate R9C5 2 greyed
-candidate R9C5 6 greyed
-candidate R9C5 7 greyed
-candidate R9C5 8 greyed
-candidate R9C8 1 underlined greyed
-candidate R9C8 2 greyed
-candidate R9C8 3 greyed
-candidate R9C8 8 greyed
-candidate R9C9 1 underlined greyed
-candidate R9C9 2 greyed
-candidate R9C9 7 greyed
-candidate R9C9 8 greyed
-zone red-hatched dashed R1C7 R1C8 R1C9 R2C7 R2C8 R2C9 R3C7 R3C8 R3C9
-zone green solid R2C6
-arrow R2C6 6 -> R6C6 8 blue label 1
-arrow R6C6 8 -> R6C8 6 blue label 2"
+digit R3C8 2
+digit R3C9 1
+digit R4C2 5
+digit R4C6 6
+digit R5C1 4
+digit R5C4 9
+digit R5C6 7
+digit R5C9 3
+digit R6C4 4
+digit R6C6 2
+digit R6C8 6
+digit R7C1 3
+digit R7C3 7
+digit R7C4 1
+digit R8C5 2
+digit R8C9 8
+digit R9C1 8
+digit R9C6 9
+digit R9C7 6
+candidate R1C5 6 underlined strike(red) frame(red)
+candidate R1C6 4 underlined strike(red)
+candidate R1C6 5 underlined strike(red)
+candidate R1C6 8 underlined circle(green bold)
+candidate R3C4 6 underlined circle(blue)
+candidate R3C4 8 strike(red)
+candidate R7C5 6 underlined strike(red) frame(red)
+candidate R7C5 8 underlined circle(violet)
+candidate R7C6 8 underlined greyed strike(red)
+zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
+zone green solid R1C6
+arrow R1C6 8 -> R3C4 6 blue label 1
+arrow R1C6 8 -> R7C5 8 violet label 2"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 6 at step 1 as before 1`] = `
-"digit R1C2 5
-digit R1C3 6
-digit R1C4 4
-digit R1C9 3
-digit R2C2 2
-digit R2C4 5
-digit R2C8 7
-digit R3C1 1
+exports[`exercise grid drawing > of questions of the exercise file > draws question 2 at step 1 as before 1`] = `
+"digit R1C3 1
+digit R1C4 2
+digit R1C9 9
+digit R2C1 2
+digit R2C5 7
+digit R2C6 1
+digit R2C9 6
+digit R3C5 9
 digit R3C6 3
 digit R3C7 5
-digit R4C1 5
-digit R4C5 9
-digit R4C6 4
-digit R4C7 1
-digit R5C3 1
-digit R5C4 7
-digit R5C5 5
-digit R5C6 2
-digit R6C1 2
-digit R6C3 4
-digit R6C4 1
-digit R6C5 3
-digit R6C9 5
-digit R7C3 2
-digit R7C4 9
-digit R7C8 5
-digit R7C9 6
-digit R8C2 1
-digit R8C3 5
-digit R8C8 9
-digit R9C1 9
-digit R9C6 5
-digit R9C7 4
-candidate R1C1 7 circle(blue)
-candidate R1C1 8 strike(red)
-candidate R1C5 1
-candidate R1C5 2
-candidate R1C5 7 strike(red)
-candidate R1C5 8
-candidate R1C6 1 greyed
-candidate R1C6 7 greyed strike(red)
-candidate R1C6 9 underlined greyed
-candidate R1C7 2 underlined greyed
-candidate R1C7 8 greyed
-candidate R1C7 9 underlined greyed
-candidate R1C8 1 underlined greyed
-candidate R1C8 2 greyed
-candidate R2C1 3 underlined greyed
-candidate R2C1 4 underlined greyed
-candidate R2C1 8 greyed strike(red)
-candidate R2C3 3 underlined greyed
-candidate R2C3 8 greyed
-candidate R2C3 9 underlined greyed
-candidate R2C5 1
-candidate R2C5 6 underlined strike(red hidden) frame(red hidden)
-candidate R2C5 8
-candidate R2C6 1 greyed
-candidate R2C6 8 greyed
-candidate R2C6 9 underlined greyed
-candidate R2C7 6 underlined circle(orange hidden)
-candidate R2C7 8 strike(red hidden)
-candidate R2C7 9 strike(red hidden)
-candidate R2C9 1 underlined greyed
-candidate R2C9 4 underlined greyed
-candidate R2C9 8 greyed
-candidate R2C9 9 greyed
-candidate R3C2 4 underlined
-candidate R3C2 7 strike(red)
-candidate R3C2 8
-candidate R3C3 7 strike(red)
-candidate R3C3 8
-candidate R3C3 9 underlined
-candidate R3C4 2 greyed
-candidate R3C4 6 greyed
-candidate R3C4 8 greyed
-candidate R3C5 2 strike(red hidden)
-candidate R3C5 6 strike(red hidden) frame(red hidden)
-candidate R3C5 7 circle(blue hidden)
-candidate R3C5 8 strike(red hidden)
-candidate R3C8 2 greyed
-candidate R3C8 4 underlined greyed
-candidate R3C8 6 underlined greyed strike(red hidden)
-candidate R3C8 8 greyed
-candidate R3C9 2 greyed
-candidate R3C9 4 greyed
-candidate R3C9 8 greyed
-candidate R3C9 9 underlined greyed
-candidate R4C2 3
-candidate R4C2 6 strike(red hidden)
-candidate R4C2 7
-candidate R4C2 8
-candidate R4C3 3 greyed
-candidate R4C3 7 greyed
-candidate R4C3 8 greyed
-candidate R4C4 6 underlined greyed
-candidate R4C4 8 underlined greyed
-candidate R4C8 2 underlined greyed
-candidate R4C8 3 greyed
-candidate R4C8 6 greyed
-candidate R4C8 8 greyed
-candidate R4C9 2 underlined greyed
-candidate R4C9 7 underlined greyed
-candidate R4C9 8 greyed
-candidate R5C1 3 strike(red hidden)
-candidate R5C1 6 underlined circle(orange hidden)
-candidate R5C1 8 strike(red)
-candidate R5C2 3
-candidate R5C2 6 strike(red hidden)
-candidate R5C2 8
-candidate R5C2 9 underlined
-candidate R5C7 3
-candidate R5C7 6 underlined strike(red hidden)
-candidate R5C7 8
-candidate R5C7 9
-candidate R5C8 3 greyed
-candidate R5C8 4 underlined greyed
-candidate R5C8 6 greyed strike(red hidden)
-candidate R5C8 8 greyed
-candidate R5C9 4 underlined greyed
-candidate R5C9 8 greyed
-candidate R5C9 9 greyed
-candidate R6C2 7 underlined greyed
-candidate R6C2 9 underlined greyed
-candidate R6C6 6 underlined greyed
-candidate R6C6 8 underlined greyed
-candidate R6C7 7 underlined greyed
-candidate R6C7 9 underlined greyed
-candidate R6C8 6 underlined greyed
-candidate R6C8 8 underlined greyed
-candidate R7C1 3 greyed
-candidate R7C1 4 greyed
-candidate R7C1 7 greyed strike(red)
-candidate R7C1 8 greyed strike(red)
-candidate R7C2 3 greyed
-candidate R7C2 4 underlined greyed
-candidate R7C2 8 greyed strike(red)
-candidate R7C5 1 underlined
-candidate R7C5 4 underlined strike(red hidden)
-candidate R7C5 7 strike(red hidden)
-candidate R7C5 8
-candidate R7C6 1 underlined greyed
-candidate R7C6 7 greyed
-candidate R7C6 8 greyed
-candidate R7C7 3 greyed
-candidate R7C7 7 greyed
-candidate R7C7 8 greyed
-candidate R8C1 3 strike(red)
-candidate R8C1 4 underlined strike(red)
-candidate R8C1 6 underlined strike(red)
-candidate R8C1 7 strike(red)
-candidate R8C1 8 circle(green bold)
-candidate R8C4 2 greyed
-candidate R8C4 3 underlined greyed
-candidate R8C4 6 greyed
-candidate R8C4 8 greyed strike(red)
-candidate R8C5 2 strike(red hidden)
-candidate R8C5 4 underlined circle(violet hidden)
-candidate R8C5 6 strike(red hidden) frame(red hidden)
-candidate R8C5 7 strike(red hidden)
-candidate R8C5 8 strike(red)
-candidate R8C6 6 underlined greyed
-candidate R8C6 7 greyed
-candidate R8C6 8 greyed strike(red)
-candidate R8C7 2 underlined greyed
-candidate R8C7 3 greyed
-candidate R8C7 7 greyed
-candidate R8C7 8 greyed strike(red)
-candidate R8C9 2 greyed
-candidate R8C9 7 greyed
-candidate R8C9 8 greyed strike(red)
-candidate R9C2 3 strike(red hidden)
-candidate R9C2 6 underlined circle(orange hidden)
-candidate R9C2 7 strike(red hidden)
-candidate R9C2 8 strike(red)
-candidate R9C3 3 greyed
-candidate R9C3 7 greyed
-candidate R9C3 8 greyed strike(red)
-candidate R9C4 2 greyed
-candidate R9C4 3 underlined greyed
-candidate R9C4 6 greyed strike(red hidden)
-candidate R9C4 8 greyed
-candidate R9C5 2
-candidate R9C5 6 strike(red hidden) frame(red hidden)
-candidate R9C5 7 strike(red hidden)
-candidate R9C5 8
-candidate R9C8 1 underlined greyed
-candidate R9C8 2 greyed
-candidate R9C8 3 greyed
-candidate R9C8 8 greyed
-candidate R9C9 1 underlined greyed
-candidate R9C9 7 greyed
-candidate R9C9 8 greyed
-zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
+digit R3C8 2
+digit R3C9 1
+digit R4C2 5
+digit R4C6 6
+digit R5C1 4
+digit R5C4 9
+digit R5C6 7
+digit R5C9 3
+digit R6C4 4
+digit R6C6 2
+digit R6C8 6
+digit R7C1 3
+digit R7C3 7
+digit R7C4 1
+digit R7C6 8
+digit R8C5 2
+digit R8C9 8
+digit R9C1 8
+digit R9C6 9
+digit R9C7 6
+candidate R1C1 5 underlined circle(blue)
+candidate R1C1 6 strike(red)
+candidate R1C6 5 underlined greyed strike(red)
+candidate R3C1 6 circle(blue hidden)
+candidate R3C1 7 underlined strike(red hidden)
+candidate R3C2 4 underlined strike(red hidden)
+candidate R3C2 7 underlined circle(blue hidden)
+candidate R3C3 4 underlined circle(blue hidden)
+candidate R3C4 6 underlined greyed strike(red hidden)
+candidate R8C1 1 strike(red)
+candidate R8C1 5 underlined strike(red)
+candidate R8C1 6 strike(red)
+candidate R8C1 9 circle(green bold)
+candidate R8C3 4 strike(red hidden) frame(red hidden)
+candidate R8C3 5 strike(red hidden) frame(red hidden)
+candidate R8C3 6 strike(red hidden) frame(red hidden)
+candidate R8C3 9 strike(red) frame(red hidden)
+candidate R8C4 6 underlined circle(blue hidden)
+candidate R8C6 5 underlined circle(blue hidden)
+zone red-hatched solid R8C3
 zone green solid R8C1
-arrow R8C1 8 -> R1C1 7 blue label 1
-arrow R1C1 7 -> R3C5 7 blue label 2 hidden
-arrow R8C1 8 -> R8C5 4 violet label 3 hidden
-arrow R8C1 8 -> R5C1 6 orange label 4 hidden
-arrow R5C1 6 -> R9C2 6 orange label 5 hidden
-arrow R5C1 6 -> R2C7 6 orange label 6 hidden"
+arrow R8C1 9 -> R1C1 5 blue label 1
+arrow R1C1 5 -> R8C6 5 blue label 2 hidden
+arrow R1C1 5 -> R3C1 6 blue label 3 hidden
+arrow R3C1 6 -> R3C2 7 blue label 4 hidden
+arrow R3C2 7 -> R3C3 4 blue label 5 hidden
+arrow R3C1 6 -> R8C4 6 blue label 6 hidden"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 6 before the answer as before 1`] = `
-"digit R1C2 5
-digit R1C3 6
-digit R1C4 4
-digit R1C9 3
-digit R2C2 2
-digit R2C4 5
-digit R2C8 7
-digit R3C1 1
+exports[`exercise grid drawing > of questions of the exercise file > draws question 2 before the answer as before 1`] = `
+"digit R1C3 1
+digit R1C4 2
+digit R1C9 9
+digit R2C1 2
+digit R2C5 7
+digit R2C6 1
+digit R2C9 6
+digit R3C5 9
 digit R3C6 3
 digit R3C7 5
-digit R4C1 5
-digit R4C5 9
-digit R4C6 4
-digit R4C7 1
-digit R5C3 1
-digit R5C4 7
-digit R5C5 5
-digit R5C6 2
-digit R6C1 2
-digit R6C3 4
-digit R6C4 1
-digit R6C5 3
-digit R6C9 5
-digit R7C3 2
-digit R7C4 9
-digit R7C8 5
-digit R7C9 6
-digit R8C2 1
-digit R8C3 5
-digit R8C8 9
-digit R9C1 9
-digit R9C6 5
-digit R9C7 4
-candidate R1C1 7
-candidate R1C1 8
-candidate R1C5 1
-candidate R1C5 2
-candidate R1C5 7
-candidate R1C5 8
-candidate R1C6 1
-candidate R1C6 7
-candidate R1C6 9 underlined
-candidate R1C7 2 underlined
-candidate R1C7 8
-candidate R1C7 9 underlined
-candidate R1C8 1 underlined
-candidate R1C8 2
-candidate R2C1 3 underlined
-candidate R2C1 4 underlined
-candidate R2C1 8
-candidate R2C3 3 underlined
-candidate R2C3 8
-candidate R2C3 9 underlined
-candidate R2C5 1
-candidate R2C5 6 underlined
-candidate R2C5 8
-candidate R2C6 1
-candidate R2C6 8
-candidate R2C6 9 underlined
-candidate R2C7 6 underlined
-candidate R2C7 8
-candidate R2C7 9
-candidate R2C9 1 underlined
-candidate R2C9 4 underlined
-candidate R2C9 8
-candidate R2C9 9
+digit R3C8 2
+digit R3C9 1
+digit R4C2 5
+digit R4C6 6
+digit R5C1 4
+digit R5C4 9
+digit R5C6 7
+digit R5C9 3
+digit R6C4 4
+digit R6C6 2
+digit R6C8 6
+digit R7C1 3
+digit R7C3 7
+digit R7C4 1
+digit R7C6 8
+digit R8C5 2
+digit R8C9 8
+digit R9C1 8
+digit R9C6 9
+digit R9C7 6
+candidate R1C1 5 underlined
+candidate R1C1 6
+candidate R1C6 5 underlined
+candidate R3C1 6
+candidate R3C1 7 underlined
 candidate R3C2 4 underlined
-candidate R3C2 7
-candidate R3C2 8
-candidate R3C3 7
-candidate R3C3 8
-candidate R3C3 9 underlined
-candidate R3C4 2
-candidate R3C4 6
-candidate R3C4 8
-candidate R3C5 2
-candidate R3C5 6
-candidate R3C5 7
-candidate R3C5 8
-candidate R3C8 2
-candidate R3C8 4 underlined
-candidate R3C8 6 underlined
-candidate R3C8 8
-candidate R3C9 2
-candidate R3C9 4
-candidate R3C9 8
-candidate R3C9 9 underlined
-candidate R4C2 3
-candidate R4C2 6
-candidate R4C2 7
-candidate R4C2 8
-candidate R4C3 3
-candidate R4C3 7
-candidate R4C3 8
-candidate R4C4 6 underlined
-candidate R4C4 8 underlined
-candidate R4C8 2 underlined
-candidate R4C8 3
-candidate R4C8 6
-candidate R4C8 8
-candidate R4C9 2 underlined
-candidate R4C9 7 underlined
-candidate R4C9 8
-candidate R5C1 3
-candidate R5C1 6 underlined
-candidate R5C1 8
-candidate R5C2 3
-candidate R5C2 6
-candidate R5C2 8
-candidate R5C2 9 underlined
-candidate R5C7 3
-candidate R5C7 6 underlined
-candidate R5C7 8
-candidate R5C7 9
-candidate R5C8 3
-candidate R5C8 4 underlined
-candidate R5C8 6
-candidate R5C8 8
-candidate R5C9 4 underlined
-candidate R5C9 8
-candidate R5C9 9
-candidate R6C2 7 underlined
-candidate R6C2 9 underlined
-candidate R6C6 6 underlined
-candidate R6C6 8 underlined
-candidate R6C7 7 underlined
-candidate R6C7 9 underlined
-candidate R6C8 6 underlined
-candidate R6C8 8 underlined
-candidate R7C1 3
-candidate R7C1 4
-candidate R7C1 7
-candidate R7C1 8
-candidate R7C2 3
-candidate R7C2 4 underlined
-candidate R7C2 8
-candidate R7C5 1 underlined
-candidate R7C5 4 underlined
-candidate R7C5 7
-candidate R7C5 8
-candidate R7C6 1 underlined
-candidate R7C6 7
-candidate R7C6 8
-candidate R7C7 3
-candidate R7C7 7
-candidate R7C7 8
-candidate R8C1 3
-candidate R8C1 4 underlined
-candidate R8C1 6 underlined
-candidate R8C1 7
-candidate R8C1 8
-candidate R8C4 2
-candidate R8C4 3 underlined
-candidate R8C4 6
-candidate R8C4 8
-candidate R8C5 2
-candidate R8C5 4 underlined
-candidate R8C5 6
-candidate R8C5 7
-candidate R8C5 8
-candidate R8C6 6 underlined
-candidate R8C6 7
-candidate R8C6 8
-candidate R8C7 2 underlined
-candidate R8C7 3
-candidate R8C7 7
-candidate R8C7 8
-candidate R8C9 2
-candidate R8C9 7
-candidate R8C9 8
-candidate R9C2 3
-candidate R9C2 6 underlined
-candidate R9C2 7
-candidate R9C2 8
-candidate R9C3 3
-candidate R9C3 7
-candidate R9C3 8
-candidate R9C4 2
-candidate R9C4 3 underlined
-candidate R9C4 6
-candidate R9C4 8
-candidate R9C5 2
-candidate R9C5 6
-candidate R9C5 7
-candidate R9C5 8
-candidate R9C8 1 underlined
-candidate R9C8 2
-candidate R9C8 3
-candidate R9C8 8
-candidate R9C9 1 underlined
-candidate R9C9 7
-candidate R9C9 8
-zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
+candidate R3C2 7 underlined
+candidate R3C3 4 underlined
+candidate R3C4 6 underlined
+candidate R8C1 1
+candidate R8C1 5 underlined
+candidate R8C1 6
+candidate R8C1 9
+candidate R8C3 4
+candidate R8C3 5
+candidate R8C3 6
+candidate R8C3 9
+candidate R8C4 6 underlined
+candidate R8C6 5 underlined
+zone red-hatched solid R8C3
 zone green solid R8C1"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 6 with the whole solution as before 1`] = `
-"digit R1C2 5
-digit R1C3 6
-digit R1C4 4
-digit R1C9 3
-digit R2C2 2
-digit R2C4 5
-digit R2C8 7
-digit R3C1 1
+exports[`exercise grid drawing > of questions of the exercise file > draws question 2 with the whole solution as before 1`] = `
+"digit R1C3 1
+digit R1C4 2
+digit R1C9 9
+digit R2C1 2
+digit R2C5 7
+digit R2C6 1
+digit R2C9 6
+digit R3C5 9
 digit R3C6 3
 digit R3C7 5
-digit R4C1 5
-digit R4C5 9
-digit R4C6 4
-digit R4C7 1
-digit R5C3 1
-digit R5C4 7
-digit R5C5 5
-digit R5C6 2
-digit R6C1 2
-digit R6C3 4
-digit R6C4 1
-digit R6C5 3
-digit R6C9 5
-digit R7C3 2
-digit R7C4 9
-digit R7C8 5
-digit R7C9 6
-digit R8C2 1
-digit R8C3 5
-digit R8C8 9
-digit R9C1 9
-digit R9C6 5
-digit R9C7 4
-candidate R1C1 7 circle(blue)
-candidate R1C1 8 strike(red)
-candidate R1C5 1
-candidate R1C5 2
-candidate R1C5 7 strike(red)
-candidate R1C5 8
-candidate R1C6 1 greyed
-candidate R1C6 7 greyed strike(red)
-candidate R1C6 9 underlined greyed
-candidate R1C7 2 underlined greyed
-candidate R1C7 8 greyed
-candidate R1C7 9 underlined greyed
-candidate R1C8 1 underlined greyed
-candidate R1C8 2 greyed
-candidate R2C1 3 underlined greyed
-candidate R2C1 4 underlined greyed
-candidate R2C1 8 greyed strike(red)
-candidate R2C3 3 underlined greyed
-candidate R2C3 8 greyed
-candidate R2C3 9 underlined greyed
-candidate R2C5 1
-candidate R2C5 6 underlined strike(red) frame(red)
-candidate R2C5 8
-candidate R2C6 1 greyed
-candidate R2C6 8 greyed
-candidate R2C6 9 underlined greyed
-candidate R2C7 6 underlined circle(orange)
-candidate R2C7 8 strike(red)
-candidate R2C7 9 strike(red)
-candidate R2C9 1 underlined greyed
-candidate R2C9 4 underlined greyed
-candidate R2C9 8 greyed
-candidate R2C9 9 greyed
-candidate R3C2 4 underlined
-candidate R3C2 7 strike(red)
-candidate R3C2 8
-candidate R3C3 7 strike(red)
-candidate R3C3 8
-candidate R3C3 9 underlined
-candidate R3C4 2 greyed
-candidate R3C4 6 greyed
-candidate R3C4 8 greyed
-candidate R3C5 2 strike(red)
-candidate R3C5 6 strike(red) frame(red)
-candidate R3C5 7 circle(blue)
-candidate R3C5 8 strike(red)
-candidate R3C8 2 greyed
-candidate R3C8 4 underlined greyed
-candidate R3C8 6 underlined greyed strike(red)
-candidate R3C8 8 greyed
-candidate R3C9 2 greyed
-candidate R3C9 4 greyed
-candidate R3C9 8 greyed
-candidate R3C9 9 underlined greyed
-candidate R4C2 3
-candidate R4C2 6 strike(red)
-candidate R4C2 7
-candidate R4C2 8
-candidate R4C3 3 greyed
-candidate R4C3 7 greyed
-candidate R4C3 8 greyed
-candidate R4C4 6 underlined greyed
-candidate R4C4 8 underlined greyed
-candidate R4C8 2 underlined greyed
-candidate R4C8 3 greyed
-candidate R4C8 6 greyed
-candidate R4C8 8 greyed
-candidate R4C9 2 underlined greyed
-candidate R4C9 7 underlined greyed
-candidate R4C9 8 greyed
-candidate R5C1 3 strike(red)
-candidate R5C1 6 underlined circle(orange)
-candidate R5C1 8 strike(red)
-candidate R5C2 3
-candidate R5C2 6 strike(red)
-candidate R5C2 8
-candidate R5C2 9 underlined
-candidate R5C7 3
-candidate R5C7 6 underlined strike(red)
-candidate R5C7 8
-candidate R5C7 9
-candidate R5C8 3 greyed
-candidate R5C8 4 underlined greyed
-candidate R5C8 6 greyed strike(red)
-candidate R5C8 8 greyed
-candidate R5C9 4 underlined greyed
-candidate R5C9 8 greyed
-candidate R5C9 9 greyed
-candidate R6C2 7 underlined greyed
-candidate R6C2 9 underlined greyed
-candidate R6C6 6 underlined greyed
-candidate R6C6 8 underlined greyed
-candidate R6C7 7 underlined greyed
-candidate R6C7 9 underlined greyed
-candidate R6C8 6 underlined greyed
-candidate R6C8 8 underlined greyed
-candidate R7C1 3 greyed
-candidate R7C1 4 greyed
-candidate R7C1 7 greyed strike(red)
-candidate R7C1 8 greyed strike(red)
-candidate R7C2 3 greyed
-candidate R7C2 4 underlined greyed
-candidate R7C2 8 greyed strike(red)
-candidate R7C5 1 underlined
-candidate R7C5 4 underlined strike(red)
-candidate R7C5 7 strike(red)
-candidate R7C5 8
-candidate R7C6 1 underlined greyed
-candidate R7C6 7 greyed
-candidate R7C6 8 greyed
-candidate R7C7 3 greyed
-candidate R7C7 7 greyed
-candidate R7C7 8 greyed
-candidate R8C1 3 strike(red)
-candidate R8C1 4 underlined strike(red)
-candidate R8C1 6 underlined strike(red)
-candidate R8C1 7 strike(red)
-candidate R8C1 8 circle(green bold)
-candidate R8C4 2 greyed
-candidate R8C4 3 underlined greyed
-candidate R8C4 6 greyed
-candidate R8C4 8 greyed strike(red)
-candidate R8C5 2 strike(red)
-candidate R8C5 4 underlined circle(violet)
-candidate R8C5 6 strike(red) frame(red)
-candidate R8C5 7 strike(red)
-candidate R8C5 8 strike(red)
-candidate R8C6 6 underlined greyed
-candidate R8C6 7 greyed
-candidate R8C6 8 greyed strike(red)
-candidate R8C7 2 underlined greyed
-candidate R8C7 3 greyed
-candidate R8C7 7 greyed
-candidate R8C7 8 greyed strike(red)
-candidate R8C9 2 greyed
-candidate R8C9 7 greyed
-candidate R8C9 8 greyed strike(red)
-candidate R9C2 3 strike(red)
-candidate R9C2 6 underlined circle(orange)
-candidate R9C2 7 strike(red)
-candidate R9C2 8 strike(red)
-candidate R9C3 3 greyed
-candidate R9C3 7 greyed
-candidate R9C3 8 greyed strike(red)
-candidate R9C4 2 greyed
-candidate R9C4 3 underlined greyed
-candidate R9C4 6 greyed strike(red)
-candidate R9C4 8 greyed
-candidate R9C5 2
-candidate R9C5 6 strike(red) frame(red)
-candidate R9C5 7 strike(red)
-candidate R9C5 8
-candidate R9C8 1 underlined greyed
-candidate R9C8 2 greyed
-candidate R9C8 3 greyed
-candidate R9C8 8 greyed
-candidate R9C9 1 underlined greyed
-candidate R9C9 7 greyed
-candidate R9C9 8 greyed
-zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
+digit R3C8 2
+digit R3C9 1
+digit R4C2 5
+digit R4C6 6
+digit R5C1 4
+digit R5C4 9
+digit R5C6 7
+digit R5C9 3
+digit R6C4 4
+digit R6C6 2
+digit R6C8 6
+digit R7C1 3
+digit R7C3 7
+digit R7C4 1
+digit R7C6 8
+digit R8C5 2
+digit R8C9 8
+digit R9C1 8
+digit R9C6 9
+digit R9C7 6
+candidate R1C1 5 underlined circle(blue)
+candidate R1C1 6 strike(red)
+candidate R1C6 5 underlined greyed strike(red)
+candidate R3C1 6 circle(blue)
+candidate R3C1 7 underlined strike(red)
+candidate R3C2 4 underlined strike(red)
+candidate R3C2 7 underlined circle(blue)
+candidate R3C3 4 underlined circle(blue)
+candidate R3C4 6 underlined greyed strike(red)
+candidate R8C1 1 strike(red)
+candidate R8C1 5 underlined strike(red)
+candidate R8C1 6 strike(red)
+candidate R8C1 9 circle(green bold)
+candidate R8C3 4 strike(red) frame(red)
+candidate R8C3 5 strike(red) frame(red)
+candidate R8C3 6 strike(red) frame(red)
+candidate R8C3 9 strike(red) frame(red)
+candidate R8C4 6 underlined circle(blue)
+candidate R8C6 5 underlined circle(blue)
+zone red-hatched solid R8C3
 zone green solid R8C1
-arrow R8C1 8 -> R1C1 7 blue label 1
-arrow R1C1 7 -> R3C5 7 blue label 2
-arrow R8C1 8 -> R8C5 4 violet label 3
-arrow R8C1 8 -> R5C1 6 orange label 4
-arrow R5C1 6 -> R9C2 6 orange label 5
-arrow R5C1 6 -> R2C7 6 orange label 6"
+arrow R8C1 9 -> R1C1 5 blue label 1
+arrow R1C1 5 -> R8C6 5 blue label 2
+arrow R1C1 5 -> R3C1 6 blue label 3
+arrow R3C1 6 -> R3C2 7 blue label 4
+arrow R3C2 7 -> R3C3 4 blue label 5
+arrow R3C1 6 -> R8C4 6 blue label 6"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 11 at step 1 as before 1`] = `
-"digit R1C2 5
-digit R1C3 6
-digit R1C4 4
-digit R1C9 3
-digit R2C2 2
-digit R2C4 5
-digit R2C8 7
-digit R3C1 1
+exports[`exercise grid drawing > of questions of the exercise file > draws question 4 at step 1 as before 1`] = `
+"digit R1C3 1
+digit R1C4 2
+digit R1C9 9
+digit R2C1 2
+digit R2C5 7
+digit R2C6 1
+digit R2C9 6
+digit R3C5 9
 digit R3C6 3
 digit R3C7 5
-digit R4C1 5
-digit R4C5 9
-digit R4C6 4
-digit R4C7 1
-digit R5C3 1
-digit R5C4 7
-digit R5C5 5
-digit R5C6 2
-digit R6C1 2
-digit R6C2 9
-digit R6C3 4
-digit R6C4 1
-digit R6C5 3
-digit R6C7 7
-digit R6C9 5
-digit R7C3 2
-digit R7C4 9
-digit R7C8 5
-digit R7C9 6
-digit R8C2 1
-digit R8C3 5
-digit R8C8 9
-digit R9C1 9
-digit R9C6 5
-digit R9C7 4
-candidate R1C1 7 circle(blue hidden)
-candidate R1C1 8 strike(red hidden)
-candidate R1C5 1 strike(red)
-candidate R1C5 2 strike(red)
-candidate R1C5 7 strike(red hidden)
-candidate R1C5 8 circle(blue hidden)
-candidate R1C6 1 strike(red)
-candidate R1C6 7 strike(red hidden)
-candidate R1C6 9 underlined circle(violet hidden)
-candidate R1C7 2 underlined circle(green bold)
-candidate R1C7 8 strike(red)
-candidate R1C7 9 underlined strike(red)
-candidate R1C8 1 underlined circle(blue)
-candidate R1C8 2 strike(red)
-candidate R2C1 3 underlined greyed
-candidate R2C1 4 underlined greyed
-candidate R2C1 8 greyed
-candidate R2C3 3 underlined greyed
-candidate R2C3 8 greyed
-candidate R2C3 9 underlined greyed
-candidate R2C5 1 strike(red hidden)
-candidate R2C5 6 underlined circle(blue hidden)
-candidate R2C5 8 strike(red hidden)
-candidate R2C6 1 circle(blue hidden)
-candidate R2C6 8 strike(red hidden)
-candidate R2C6 9 underlined strike(red hidden)
-candidate R2C7 6 underlined greyed strike(red hidden)
-candidate R2C7 8 greyed
-candidate R2C7 9 greyed
-candidate R2C9 1 underlined greyed strike(red)
-candidate R2C9 4 underlined greyed
-candidate R2C9 8 greyed
-candidate R2C9 9 greyed
-candidate R3C2 4 underlined greyed
-candidate R3C2 7 greyed strike(red hidden)
-candidate R3C2 8 greyed
-candidate R3C3 7 greyed strike(red hidden)
-candidate R3C3 8 greyed
-candidate R3C3 9 underlined greyed
-candidate R3C4 2 strike(red hidden) frame(red hidden)
-candidate R3C4 6 strike(red hidden) frame(red hidden)
-candidate R3C4 8 strike(red hidden) frame(red hidden)
-candidate R3C5 2 greyed
-candidate R3C5 6 greyed strike(red hidden)
-candidate R3C5 7 greyed
-candidate R3C5 8 greyed strike(red hidden)
-candidate R3C8 2 greyed strike(red)
-candidate R3C8 4 underlined greyed
-candidate R3C8 6 underlined greyed
-candidate R3C8 8 greyed
-candidate R3C9 2 underlined greyed strike(red)
-candidate R3C9 4 greyed
-candidate R3C9 8 greyed
-candidate R3C9 9 underlined greyed
-candidate R4C2 3 greyed
-candidate R4C2 6 greyed
-candidate R4C2 7 underlined greyed
-candidate R4C2 8 greyed
-candidate R4C3 3 greyed
-candidate R4C3 7 underlined greyed
-candidate R4C3 8 greyed
-candidate R4C4 6 underlined greyed
-candidate R4C4 8 underlined greyed
-candidate R4C8 2 underlined greyed
-candidate R4C8 3 greyed
-candidate R4C8 6 greyed
-candidate R4C8 8 greyed
-candidate R4C9 2 underlined greyed
-candidate R4C9 8 greyed
-candidate R5C1 3 greyed
-candidate R5C1 6 underlined greyed
-candidate R5C1 8 greyed
-candidate R5C2 3 greyed
-candidate R5C2 6 greyed
-candidate R5C2 8 greyed
-candidate R5C7 3 greyed
-candidate R5C7 6 underlined greyed
-candidate R5C7 8 greyed
-candidate R5C7 9 underlined greyed
-candidate R5C8 3 greyed
-candidate R5C8 4 underlined greyed
-candidate R5C8 6 greyed
-candidate R5C8 8 greyed
-candidate R5C9 4 underlined greyed
-candidate R5C9 8 greyed
-candidate R5C9 9 underlined greyed
-candidate R6C6 6 underlined greyed
-candidate R6C6 8 underlined greyed
-candidate R6C8 6 underlined greyed
-candidate R6C8 8 underlined greyed
-candidate R7C1 3
-candidate R7C1 4
-candidate R7C1 7 strike(red hidden)
-candidate R7C1 8
-candidate R7C2 3 greyed
-candidate R7C2 4 underlined greyed
-candidate R7C2 8 greyed
-candidate R7C5 1 underlined circle(blue hidden)
-candidate R7C5 4 underlined strike(red hidden)
-candidate R7C5 7 strike(red hidden)
-candidate R7C5 8 strike(red hidden)
-candidate R7C6 1 underlined strike(red hidden)
-candidate R7C6 7 circle(blue hidden)
-candidate R7C6 8 strike(red hidden)
-candidate R7C7 3 greyed
-candidate R7C7 8 greyed
-candidate R8C1 3
-candidate R8C1 4 underlined strike(red hidden)
-candidate R8C1 6 underlined
-candidate R8C1 7 strike(red hidden)
-candidate R8C4 2 circle(blue hidden)
-candidate R8C4 3 underlined strike(red hidden)
-candidate R8C4 6 strike(red hidden)
-candidate R8C4 8 strike(red hidden)
-candidate R8C5 2 strike(red hidden)
-candidate R8C5 4 underlined circle(blue hidden)
-candidate R8C5 6 strike(red hidden)
-candidate R8C5 8 strike(red hidden)
-candidate R8C6 6 underlined
-candidate R8C6 7 strike(red hidden)
-candidate R8C6 8
-candidate R8C7 2 underlined strike(red)
-candidate R8C7 3
-candidate R8C7 8
-candidate R8C9 7 underlined circle(blue hidden)
-candidate R8C9 8 strike(red hidden)
-candidate R9C2 3 greyed
-candidate R9C2 6 underlined greyed
-candidate R9C2 7 greyed
-candidate R9C2 8 greyed
-candidate R9C3 3 greyed
-candidate R9C3 7 greyed
-candidate R9C3 8 greyed
-candidate R9C4 2 greyed strike(red hidden)
-candidate R9C4 3 underlined greyed
-candidate R9C4 6 greyed
-candidate R9C4 8 greyed
-candidate R9C5 2 greyed strike(red hidden)
-candidate R9C5 6 greyed strike(red hidden)
-candidate R9C5 7 greyed strike(red hidden)
-candidate R9C5 8 greyed strike(red hidden)
-candidate R9C8 1 underlined strike(red)
-candidate R9C8 2 underlined
-candidate R9C8 3
-candidate R9C8 8
-candidate R9C9 1 underlined circle(blue hidden)
-candidate R9C9 7 underlined strike(red hidden)
-candidate R9C9 8 strike(red hidden)
-zone red-hatched solid R3C4
-zone green solid R1C7
-arrow R1C7 2 -> R1C8 1 blue label 1
-arrow R1C7 2 -> R1C6 9 violet label 2 hidden
-arrow R1C8 1 -> R9C9 1 blue label 3 hidden
-arrow R9C9 1 -> R8C9 7 blue label 4 hidden
-arrow R8C9 7 -> R7C6 7 blue label 5 hidden
-arrow R7C6 7 -> R1C1 7 blue label 6 hidden
-arrow R1C1 7 -> R1C5 8 blue label 7 hidden
-arrow R1C5 8 -> R2C6 1 blue label 8 hidden
-arrow R2C6 1 -> R2C5 6 blue label 9 hidden
-arrow R7C6 7 -> R7C5 1 blue label 10 hidden
-arrow R7C5 1 -> R8C5 4 blue label 11 hidden
-arrow R8C5 4 -> R8C4 2 blue label 12 hidden"
+digit R3C8 2
+digit R3C9 1
+digit R4C2 5
+digit R4C6 6
+digit R5C1 4
+digit R5C3 6
+digit R5C4 9
+digit R5C6 7
+digit R5C9 3
+digit R6C4 4
+digit R6C6 2
+digit R6C8 6
+digit R7C1 3
+digit R7C3 7
+digit R7C4 1
+digit R7C6 8
+digit R8C5 2
+digit R8C9 8
+digit R9C1 8
+digit R9C6 9
+digit R9C7 6
+candidate R1C1 6 greyed strike(red hidden)
+candidate R1C2 6 greyed strike(red hidden)
+candidate R1C5 6 underlined circle(blue hidden)
+candidate R2C4 5 underlined circle(blue hidden)
+candidate R2C4 8 strike(red hidden)
+candidate R3C1 6 circle(blue hidden)
+candidate R3C1 7 underlined strike(red)
+candidate R3C4 6 underlined strike(red hidden)
+candidate R3C4 8 circle(blue hidden)
+candidate R4C1 7 circle(blue)
+candidate R4C3 2 underlined circle(blue hidden)
+candidate R4C7 7 greyed strike(red)
+candidate R4C8 7 greyed strike(red)
+candidate R4C9 7 greyed strike(red)
+candidate R5C2 2 underlined greyed strike(red hidden)
+candidate R5C7 2 underlined circle(blue hidden)
+candidate R6C9 5 underlined strike(red)
+candidate R6C9 7 circle(green bold)
+candidate R7C2 2 strike(red hidden) frame(red hidden)
+candidate R7C2 6 underlined circle(blue hidden)
+candidate R7C5 6 underlined strike(red hidden)
+candidate R7C7 2 strike(red hidden) frame(red hidden)
+candidate R7C9 2 strike(red hidden) frame(red hidden)
+candidate R7C9 5 underlined circle(violet hidden)
+candidate R9C3 2 underlined strike(red hidden)
+candidate R9C3 5 underlined circle(blue hidden)
+candidate R9C4 5 underlined greyed strike(red hidden)
+zone red-hatched dashed R7C1 R7C2 R7C3 R7C4 R7C5 R7C6 R7C7 R7C8 R7C9
+zone green solid R6C9
+arrow R6C9 7 -> R4C1 7 blue label 1
+arrow R4C1 7 -> R3C1 6 blue label 2 hidden
+arrow R3C1 6 -> R3C4 8 blue label 3 hidden
+arrow R3C4 8 -> R2C4 5 blue label 4 hidden
+arrow R3C1 6 -> R1C5 6 blue label 5 hidden
+arrow R6C9 7 -> R7C9 5 violet label 6 hidden
+arrow R1C5 6 -> R7C2 6 blue label 7 hidden
+arrow R2C4 5 -> R9C3 5 blue label 8 hidden
+arrow R9C3 5 -> R4C3 2 blue label 9 hidden
+arrow R4C3 2 -> R5C7 2 blue label 10 hidden"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 11 before the answer as before 1`] = `
-"digit R1C2 5
-digit R1C3 6
-digit R1C4 4
-digit R1C9 3
-digit R2C2 2
-digit R2C4 5
-digit R2C8 7
-digit R3C1 1
+exports[`exercise grid drawing > of questions of the exercise file > draws question 4 before the answer as before 1`] = `
+"digit R1C3 1
+digit R1C4 2
+digit R1C9 9
+digit R2C1 2
+digit R2C5 7
+digit R2C6 1
+digit R2C9 6
+digit R3C5 9
 digit R3C6 3
 digit R3C7 5
-digit R4C1 5
-digit R4C5 9
-digit R4C6 4
-digit R4C7 1
-digit R5C3 1
-digit R5C4 7
-digit R5C5 5
-digit R5C6 2
-digit R6C1 2
-digit R6C2 9
-digit R6C3 4
-digit R6C4 1
-digit R6C5 3
-digit R6C7 7
-digit R6C9 5
-digit R7C3 2
-digit R7C4 9
-digit R7C8 5
-digit R7C9 6
-digit R8C2 1
-digit R8C3 5
-digit R8C8 9
-digit R9C1 9
-digit R9C6 5
-digit R9C7 4
-candidate R1C1 7
-candidate R1C1 8
-candidate R1C5 1
-candidate R1C5 2
-candidate R1C5 7
-candidate R1C5 8
-candidate R1C6 1
-candidate R1C6 7
-candidate R1C6 9 underlined
-candidate R1C7 2 underlined
-candidate R1C7 8
-candidate R1C7 9 underlined
-candidate R1C8 1 underlined
-candidate R1C8 2
-candidate R2C1 3 underlined
-candidate R2C1 4 underlined
-candidate R2C1 8
-candidate R2C3 3 underlined
-candidate R2C3 8
-candidate R2C3 9 underlined
-candidate R2C5 1
-candidate R2C5 6 underlined
-candidate R2C5 8
-candidate R2C6 1
-candidate R2C6 8
-candidate R2C6 9 underlined
-candidate R2C7 6 underlined
-candidate R2C7 8
-candidate R2C7 9
-candidate R2C9 1 underlined
-candidate R2C9 4 underlined
-candidate R2C9 8
-candidate R2C9 9
-candidate R3C2 4 underlined
-candidate R3C2 7
-candidate R3C2 8
-candidate R3C3 7
-candidate R3C3 8
-candidate R3C3 9 underlined
-candidate R3C4 2
-candidate R3C4 6
+digit R3C8 2
+digit R3C9 1
+digit R4C2 5
+digit R4C6 6
+digit R5C1 4
+digit R5C3 6
+digit R5C4 9
+digit R5C6 7
+digit R5C9 3
+digit R6C4 4
+digit R6C6 2
+digit R6C8 6
+digit R7C1 3
+digit R7C3 7
+digit R7C4 1
+digit R7C6 8
+digit R8C5 2
+digit R8C9 8
+digit R9C1 8
+digit R9C6 9
+digit R9C7 6
+candidate R1C1 6
+candidate R1C2 6
+candidate R1C5 6 underlined
+candidate R2C4 5 underlined
+candidate R2C4 8
+candidate R3C1 6
+candidate R3C1 7 underlined
+candidate R3C4 6 underlined
 candidate R3C4 8
-candidate R3C5 2
-candidate R3C5 6
-candidate R3C5 7
-candidate R3C5 8
-candidate R3C8 2
-candidate R3C8 4 underlined
-candidate R3C8 6 underlined
-candidate R3C8 8
-candidate R3C9 2 underlined
-candidate R3C9 4
-candidate R3C9 8
-candidate R3C9 9 underlined
-candidate R4C2 3
-candidate R4C2 6
-candidate R4C2 7 underlined
-candidate R4C2 8
-candidate R4C3 3
-candidate R4C3 7 underlined
-candidate R4C3 8
-candidate R4C4 6 underlined
-candidate R4C4 8 underlined
-candidate R4C8 2 underlined
-candidate R4C8 3
-candidate R4C8 6
-candidate R4C8 8
-candidate R4C9 2 underlined
-candidate R4C9 8
-candidate R5C1 3
-candidate R5C1 6 underlined
-candidate R5C1 8
-candidate R5C2 3
-candidate R5C2 6
-candidate R5C2 8
-candidate R5C7 3
-candidate R5C7 6 underlined
-candidate R5C7 8
-candidate R5C7 9 underlined
-candidate R5C8 3
-candidate R5C8 4 underlined
-candidate R5C8 6
-candidate R5C8 8
-candidate R5C9 4 underlined
-candidate R5C9 8
-candidate R5C9 9 underlined
-candidate R6C6 6 underlined
-candidate R6C6 8 underlined
-candidate R6C8 6 underlined
-candidate R6C8 8 underlined
-candidate R7C1 3
-candidate R7C1 4
-candidate R7C1 7
-candidate R7C1 8
-candidate R7C2 3
-candidate R7C2 4 underlined
-candidate R7C2 8
-candidate R7C5 1 underlined
-candidate R7C5 4 underlined
-candidate R7C5 7
-candidate R7C5 8
-candidate R7C6 1 underlined
-candidate R7C6 7
-candidate R7C6 8
-candidate R7C7 3
-candidate R7C7 8
-candidate R8C1 3
-candidate R8C1 4 underlined
-candidate R8C1 6 underlined
-candidate R8C1 7
-candidate R8C4 2
-candidate R8C4 3 underlined
-candidate R8C4 6
-candidate R8C4 8
-candidate R8C5 2
-candidate R8C5 4 underlined
-candidate R8C5 6
-candidate R8C5 8
-candidate R8C6 6 underlined
-candidate R8C6 7
-candidate R8C6 8
-candidate R8C7 2 underlined
-candidate R8C7 3
-candidate R8C7 8
-candidate R8C9 7 underlined
-candidate R8C9 8
-candidate R9C2 3
-candidate R9C2 6 underlined
-candidate R9C2 7
-candidate R9C2 8
-candidate R9C3 3
-candidate R9C3 7
-candidate R9C3 8
-candidate R9C4 2
-candidate R9C4 3 underlined
-candidate R9C4 6
-candidate R9C4 8
-candidate R9C5 2
-candidate R9C5 6
-candidate R9C5 7
-candidate R9C5 8
-candidate R9C8 1 underlined
-candidate R9C8 2 underlined
-candidate R9C8 3
-candidate R9C8 8
-candidate R9C9 1 underlined
-candidate R9C9 7 underlined
-candidate R9C9 8
-zone red-hatched solid R3C4
-zone green solid R1C7"
+candidate R4C1 7
+candidate R4C3 2 underlined
+candidate R4C7 7
+candidate R4C8 7
+candidate R4C9 7
+candidate R5C2 2 underlined
+candidate R5C7 2 underlined
+candidate R6C9 5 underlined
+candidate R6C9 7
+candidate R7C2 2
+candidate R7C2 6 underlined
+candidate R7C5 6 underlined
+candidate R7C7 2
+candidate R7C9 2
+candidate R7C9 5 underlined
+candidate R9C3 2 underlined
+candidate R9C3 5 underlined
+candidate R9C4 5 underlined
+zone red-hatched dashed R7C1 R7C2 R7C3 R7C4 R7C5 R7C6 R7C7 R7C8 R7C9
+zone green solid R6C9"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 11 with the whole solution as before 1`] = `
-"digit R1C2 5
-digit R1C3 6
-digit R1C4 4
-digit R1C9 3
-digit R2C2 2
-digit R2C4 5
-digit R2C8 7
-digit R3C1 1
+exports[`exercise grid drawing > of questions of the exercise file > draws question 4 with the whole solution as before 1`] = `
+"digit R1C3 1
+digit R1C4 2
+digit R1C9 9
+digit R2C1 2
+digit R2C5 7
+digit R2C6 1
+digit R2C9 6
+digit R3C5 9
 digit R3C6 3
 digit R3C7 5
-digit R4C1 5
-digit R4C5 9
-digit R4C6 4
-digit R4C7 1
-digit R5C3 1
-digit R5C4 7
-digit R5C5 5
-digit R5C6 2
-digit R6C1 2
-digit R6C2 9
-digit R6C3 4
-digit R6C4 1
-digit R6C5 3
-digit R6C7 7
-digit R6C9 5
-digit R7C3 2
-digit R7C4 9
-digit R7C8 5
-digit R7C9 6
-digit R8C2 1
-digit R8C3 5
-digit R8C8 9
-digit R9C1 9
-digit R9C6 5
-digit R9C7 4
-candidate R1C1 7 circle(blue)
-candidate R1C1 8 strike(red)
-candidate R1C5 1 strike(red)
-candidate R1C5 2 strike(red)
-candidate R1C5 7 strike(red)
-candidate R1C5 8 circle(blue)
-candidate R1C6 1 strike(red)
-candidate R1C6 7 strike(red)
-candidate R1C6 9 underlined circle(violet)
-candidate R1C7 2 underlined circle(green bold)
-candidate R1C7 8 strike(red)
-candidate R1C7 9 underlined strike(red)
-candidate R1C8 1 underlined circle(blue)
-candidate R1C8 2 strike(red)
-candidate R2C1 3 underlined greyed
-candidate R2C1 4 underlined greyed
-candidate R2C1 8 greyed
-candidate R2C3 3 underlined greyed
-candidate R2C3 8 greyed
-candidate R2C3 9 underlined greyed
-candidate R2C5 1 strike(red)
-candidate R2C5 6 underlined circle(blue)
-candidate R2C5 8 strike(red)
-candidate R2C6 1 circle(blue)
-candidate R2C6 8 strike(red)
-candidate R2C6 9 underlined strike(red)
-candidate R2C7 6 underlined greyed strike(red)
-candidate R2C7 8 greyed
-candidate R2C7 9 greyed
-candidate R2C9 1 underlined greyed strike(red)
-candidate R2C9 4 underlined greyed
-candidate R2C9 8 greyed
-candidate R2C9 9 greyed
-candidate R3C2 4 underlined greyed
-candidate R3C2 7 greyed strike(red)
-candidate R3C2 8 greyed
-candidate R3C3 7 greyed strike(red)
-candidate R3C3 8 greyed
-candidate R3C3 9 underlined greyed
-candidate R3C4 2 strike(red) frame(red)
-candidate R3C4 6 strike(red) frame(red)
-candidate R3C4 8 strike(red) frame(red)
-candidate R3C5 2 greyed
-candidate R3C5 6 greyed strike(red)
-candidate R3C5 7 greyed
-candidate R3C5 8 greyed strike(red)
-candidate R3C8 2 greyed strike(red)
-candidate R3C8 4 underlined greyed
-candidate R3C8 6 underlined greyed
-candidate R3C8 8 greyed
-candidate R3C9 2 underlined greyed strike(red)
-candidate R3C9 4 greyed
-candidate R3C9 8 greyed
-candidate R3C9 9 underlined greyed
-candidate R4C2 3 greyed
-candidate R4C2 6 greyed
-candidate R4C2 7 underlined greyed
-candidate R4C2 8 greyed
-candidate R4C3 3 greyed
-candidate R4C3 7 underlined greyed
-candidate R4C3 8 greyed
-candidate R4C4 6 underlined greyed
-candidate R4C4 8 underlined greyed
-candidate R4C8 2 underlined greyed
-candidate R4C8 3 greyed
-candidate R4C8 6 greyed
-candidate R4C8 8 greyed
-candidate R4C9 2 underlined greyed
-candidate R4C9 8 greyed
-candidate R5C1 3 greyed
-candidate R5C1 6 underlined greyed
-candidate R5C1 8 greyed
-candidate R5C2 3 greyed
-candidate R5C2 6 greyed
-candidate R5C2 8 greyed
-candidate R5C7 3 greyed
-candidate R5C7 6 underlined greyed
-candidate R5C7 8 greyed
-candidate R5C7 9 underlined greyed
-candidate R5C8 3 greyed
-candidate R5C8 4 underlined greyed
-candidate R5C8 6 greyed
-candidate R5C8 8 greyed
-candidate R5C9 4 underlined greyed
-candidate R5C9 8 greyed
-candidate R5C9 9 underlined greyed
-candidate R6C6 6 underlined greyed
-candidate R6C6 8 underlined greyed
-candidate R6C8 6 underlined greyed
-candidate R6C8 8 underlined greyed
-candidate R7C1 3
-candidate R7C1 4
-candidate R7C1 7 strike(red)
-candidate R7C1 8
-candidate R7C2 3 greyed
-candidate R7C2 4 underlined greyed
-candidate R7C2 8 greyed
-candidate R7C5 1 underlined circle(blue)
-candidate R7C5 4 underlined strike(red)
-candidate R7C5 7 strike(red)
-candidate R7C5 8 strike(red)
-candidate R7C6 1 underlined strike(red)
-candidate R7C6 7 circle(blue)
-candidate R7C6 8 strike(red)
-candidate R7C7 3 greyed
-candidate R7C7 8 greyed
-candidate R8C1 3
-candidate R8C1 4 underlined strike(red)
-candidate R8C1 6 underlined
-candidate R8C1 7 strike(red)
-candidate R8C4 2 circle(blue)
-candidate R8C4 3 underlined strike(red)
-candidate R8C4 6 strike(red)
-candidate R8C4 8 strike(red)
-candidate R8C5 2 strike(red)
-candidate R8C5 4 underlined circle(blue)
-candidate R8C5 6 strike(red)
-candidate R8C5 8 strike(red)
-candidate R8C6 6 underlined
-candidate R8C6 7 strike(red)
-candidate R8C6 8
-candidate R8C7 2 underlined strike(red)
-candidate R8C7 3
-candidate R8C7 8
-candidate R8C9 7 underlined circle(blue)
-candidate R8C9 8 strike(red)
-candidate R9C2 3 greyed
-candidate R9C2 6 underlined greyed
-candidate R9C2 7 greyed
-candidate R9C2 8 greyed
-candidate R9C3 3 greyed
-candidate R9C3 7 greyed
-candidate R9C3 8 greyed
-candidate R9C4 2 greyed strike(red)
-candidate R9C4 3 underlined greyed
-candidate R9C4 6 greyed
-candidate R9C4 8 greyed
-candidate R9C5 2 greyed strike(red)
-candidate R9C5 6 greyed strike(red)
-candidate R9C5 7 greyed strike(red)
-candidate R9C5 8 greyed strike(red)
-candidate R9C8 1 underlined strike(red)
-candidate R9C8 2 underlined
-candidate R9C8 3
-candidate R9C8 8
-candidate R9C9 1 underlined circle(blue)
-candidate R9C9 7 underlined strike(red)
-candidate R9C9 8 strike(red)
-zone red-hatched solid R3C4
-zone green solid R1C7
-arrow R1C7 2 -> R1C8 1 blue label 1
-arrow R1C7 2 -> R1C6 9 violet label 2
-arrow R1C8 1 -> R9C9 1 blue label 3
-arrow R9C9 1 -> R8C9 7 blue label 4
-arrow R8C9 7 -> R7C6 7 blue label 5
-arrow R7C6 7 -> R1C1 7 blue label 6
-arrow R1C1 7 -> R1C5 8 blue label 7
-arrow R1C5 8 -> R2C6 1 blue label 8
-arrow R2C6 1 -> R2C5 6 blue label 9
-arrow R7C6 7 -> R7C5 1 blue label 10
-arrow R7C5 1 -> R8C5 4 blue label 11
-arrow R8C5 4 -> R8C4 2 blue label 12"
+digit R3C8 2
+digit R3C9 1
+digit R4C2 5
+digit R4C6 6
+digit R5C1 4
+digit R5C3 6
+digit R5C4 9
+digit R5C6 7
+digit R5C9 3
+digit R6C4 4
+digit R6C6 2
+digit R6C8 6
+digit R7C1 3
+digit R7C3 7
+digit R7C4 1
+digit R7C6 8
+digit R8C5 2
+digit R8C9 8
+digit R9C1 8
+digit R9C6 9
+digit R9C7 6
+candidate R1C1 6 greyed strike(red)
+candidate R1C2 6 greyed strike(red)
+candidate R1C5 6 underlined circle(blue)
+candidate R2C4 5 underlined circle(blue)
+candidate R2C4 8 strike(red)
+candidate R3C1 6 circle(blue)
+candidate R3C1 7 underlined strike(red)
+candidate R3C4 6 underlined strike(red)
+candidate R3C4 8 circle(blue)
+candidate R4C1 7 circle(blue)
+candidate R4C3 2 underlined circle(blue)
+candidate R4C7 7 greyed strike(red)
+candidate R4C8 7 greyed strike(red)
+candidate R4C9 7 greyed strike(red)
+candidate R5C2 2 underlined greyed strike(red)
+candidate R5C7 2 underlined circle(blue)
+candidate R6C9 5 underlined strike(red)
+candidate R6C9 7 circle(green bold)
+candidate R7C2 2 strike(red) frame(red)
+candidate R7C2 6 underlined circle(blue)
+candidate R7C5 6 underlined strike(red)
+candidate R7C7 2 strike(red) frame(red)
+candidate R7C9 2 strike(red) frame(red)
+candidate R7C9 5 underlined circle(violet)
+candidate R9C3 2 underlined strike(red)
+candidate R9C3 5 underlined circle(blue)
+candidate R9C4 5 underlined greyed strike(red)
+zone red-hatched dashed R7C1 R7C2 R7C3 R7C4 R7C5 R7C6 R7C7 R7C8 R7C9
+zone green solid R6C9
+arrow R6C9 7 -> R4C1 7 blue label 1
+arrow R4C1 7 -> R3C1 6 blue label 2
+arrow R3C1 6 -> R3C4 8 blue label 3
+arrow R3C4 8 -> R2C4 5 blue label 4
+arrow R3C1 6 -> R1C5 6 blue label 5
+arrow R6C9 7 -> R7C9 5 violet label 6
+arrow R1C5 6 -> R7C2 6 blue label 7
+arrow R2C4 5 -> R9C3 5 blue label 8
+arrow R9C3 5 -> R4C3 2 blue label 9
+arrow R4C3 2 -> R5C7 2 blue label 10"
 `;

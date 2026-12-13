@@ -1,11 +1,11 @@
 # Exercise screen (shared component)
 
-- Given a date, it loads the exercise file of that date (`public/data/exercices-YYYY-MM-DD.json`) and starts from its first move. While loading: "Loading…" (after 500 ms), or the previous exercise dimmed and disabled when the date changes; if the file cannot be loaded: "Could not load the exercise."
+- Given a date, it loads the exercise file of that date (`public/data/exercises-YYYY-MM-DD-1.json`, its first series) and starts from its first move. While loading: "Loading…" (after 500 ms), or the previous exercise dimmed and disabled when the date changes; if the file cannot be loaded: "Could not load the exercise."
 
-- 9×9 grid with every candidate (small digits), underlined digits, placed digits in black.
+- 9×9 grid with the candidates of the file, only the useful ones (small digits, ADR 0008), underlined digits, placed digits in black.
 - **Start cell in green**, **end zone in red**.
-- Question: "Which candidate of RxCy must be eliminated to empty the red zone?" (when `arrivee.type == "cell"`: "…to leave RxCy without candidates"). The number of steps ("2-STEP CHAIN") is shown under it.
-- Under the grid: **one button per candidate** of the start cell (read from `cands`).
+- Question: "Which candidate of RxCy must be eliminated to empty the red zone?" (when `target.type == "cell"`: "…to leave RxCy without candidates"). The number of steps ("2-STEP CHAIN") is shown under it.
+- Under the grid: **one button per candidate** of the start cell (read from `candidates`).
 
 ## Navigation between moves
 
@@ -16,13 +16,13 @@
 
 ## Answer
 
-- Click on `reponse` or one of `autresReponses` → **"Found!"** + solution diagram (the one of the chosen digit), `texte`, and `piste` if present.
-- Click on another candidate → **immediate stop**: **"Lost"**, the clicked button turns red (struck), the right candidate (`reponse`) is circled in green, solution diagram of `reponse`.
+- Click on the digit of `hypothesis` or of one of `otherAnswers` → **"Found!"** + solution diagram (the one of the chosen digit), the contradiction sentence, and `hint` if present.
+- Click on another candidate → **immediate stop**: **"Lost"**, the clicked button turns red (struck), the right candidate (`hypothesis`) is circled in green, solution diagram of `hypothesis`.
 - One answer per move: then the buttons are disabled.
 
 ## Result
 
-- Shows `texte`, "so RxCy ≠ v" and, only after a wrong answer, `piste`.
+- Shows the contradiction sentence, built from `target` ("No 6 left in box 3", "R5C9 has no candidate left"), "so RxCy ≠ v" and, only after a wrong answer, `hint`.
 - A "Next move →" button (which gets the focus) goes to the next move, or "Last question of this exercise." on the last move; on its left, a secondary "↺ Reset" button puts the move back in question mode to try again.
 - Once answered, the question and "N-STEP CHAIN" are visually hidden (kept for screen readers) to make room for the result and the clue; on a phone, everything must fit without scrolling.
 

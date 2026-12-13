@@ -1,12 +1,6 @@
 import { Cell } from '../../grid/grid-model';
 import { TONE_COLORS } from '../../grid/grid-theme';
-import {
-  contradiction,
-  forced,
-  hiddenSingleIn,
-  hypothesis,
-  questionWith,
-} from '../exercise-testing/exercise-fixtures';
+import { contradiction, forced, hypothesis } from '../exercise-testing/exercise-fixtures';
 import {
   getBranches,
   getInvolvedCells,
@@ -79,47 +73,10 @@ describe('exercise solution', () => {
 
   describe('involved cells', () => {
     it('are the red zone and the cells of the chain', () => {
-      const question = questionWith({ candidates: {} });
       const frames = [hypothesis([0, 0, 5]), forced([1, 1, 2], 0), contradiction()];
       const redZone: Cell[] = [[8, 8]];
 
-      expect(getInvolvedCells(question, frames, redZone)).toEqual(new Set(['8,8', '0,0', '1,1']));
-    });
-
-    it('include, for a hidden single in a row, the cells of the row that still hold the digit', () => {
-      // 7 is forced in R2C5 because no other cell of row 2 can hold it.
-      const question = questionWith({
-        candidates: { '1,4': [7, 8], '1,6': [2, 7], '1,8': [3], '2,4': [7] },
-      });
-      const frames = [
-        hypothesis([0, 0, 5]),
-        forced([1, 4, 7], 0, [], hiddenSingleIn('row', 1)),
-        contradiction(),
-      ];
-
-      expect(getInvolvedCells(question, frames, [])).toEqual(new Set(['0,0', '1,4', '1,6']));
-    });
-
-    it('include, for a hidden single in a column, the cells of the column that still hold the digit', () => {
-      const question = questionWith({ candidates: { '2,4': [9], '6,4': [1, 9], '6,5': [9] } });
-      const frames = [
-        hypothesis([0, 0, 5]),
-        forced([2, 4, 9], 0, [], hiddenSingleIn('column', 4)),
-        contradiction(),
-      ];
-
-      expect(getInvolvedCells(question, frames, [])).toEqual(new Set(['0,0', '2,4', '6,4']));
-    });
-
-    it('include, for a hidden single in a box, the cells of the box that still hold the digit', () => {
-      const question = questionWith({ candidates: { '6,6': [4], '8,8': [4, 6], '5,8': [4] } });
-      const frames = [
-        hypothesis([0, 0, 5]),
-        forced([7, 7, 4], 0, [], hiddenSingleIn('box', 8)),
-        contradiction(),
-      ];
-
-      expect(getInvolvedCells(question, frames, [])).toEqual(new Set(['0,0', '7,7', '6,6', '8,8']));
+      expect(getInvolvedCells(frames, redZone)).toEqual(new Set(['8,8', '0,0', '1,1']));
     });
   });
 });

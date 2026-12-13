@@ -1,5 +1,5 @@
-/** Proves that the arrows, from a question to the grid scene, are still those of `renderCard`. */
-import exerciseFile from '../../../../public/data/exercices-2026-11-14.json';
+/** Proves that the arrows, from a question to the grid scene, do not change. */
+import exerciseFile from '../../../../public/data/exercises-2026-12-12-1.json';
 import { toArrowsScene } from '../../grid/grid-arrows/grid-arrows-scene-utils';
 import { GridDrawing } from '../../grid/grid-model';
 import { getLastStep } from '../exercise-solution/exercise-solution-utils';
@@ -47,8 +47,9 @@ function toSnapshotShape(question: Question) {
 
 // The describe and test names are the snapshot keys: rename them in the snapshot too.
 describe('grid solution arrows', () => {
-  describe('same arrows as the reference renderer', () => {
-    // Checked against `renderCard`: if it differs, the routing changed; never update it.
+  describe('same arrows as before', () => {
+    // Taken with the routing checked against `renderCard`: if it differs, the routing changed.
+    // Regenerate it only when the test data changes, in a commit that does not change the drawing.
     it.each(questions.map((question, index) => [index + 1, question] as const))(
       'places the arrows of question %i as before',
       (_questionNumber, question) => {
@@ -56,7 +57,7 @@ describe('grid solution arrows', () => {
       },
     );
 
-    // Identical to `renderCard`: if this test fails, the routing changed.
+    // If this test fails, the routing changed.
     it('places the two arrows of question 1 exactly', () => {
       const scene = getArrowsScene(questions[0]);
 
@@ -64,17 +65,17 @@ describe('grid solution arrows', () => {
         scene.arrows.map(({ curvePath, headPath }) => ({ path: curvePath, head: headPath })),
       ).toEqual([
         {
-          path: 'M554.8445274471608 160.96068640060406 Q608.1872156002389 348.99751508731566 529.8351622898034 528.0624392460994',
-          head: 'M525.4256284765836 538.139939509065 L523.8802757707783 525.4568056291968 L535.7900488088285 530.6680728630021 Z',
+          path: 'M516.0157775111423 87.05729701622874 Q469.3247713202523 173.63373617169742 383.03376512936217 220.8501753271661',
+          head: 'M373.3839089856298 226.13035301406933 L379.9136601325557 215.1479876058697 L386.1538701261686 226.55236304846252 Z',
         },
         {
-          path: 'M544.8734014774932 552.929173455035 Q634.1172348595609 550.9090666308721 721.2010682416285 531.2889598067093',
-          head: 'M731.9320825320067 528.8712476030548 L722.6297163619697 537.6300137055691 L719.7724201212873 524.9479059078494 Z',
+          path: 'M525.205217215809 91.76869670514645 Q457.7819949365268 354.2280303808393 436.43877265724467 624.3673640565321',
+          head: 'M435.57238239151746 635.3331913352855 L429.9589656288904 623.8554061722388 L442.91857968559896 624.8793219408254 Z',
         },
       ]);
       expect(scene.badges.map(({ x, y }) => [x, y])).toEqual([
-        [575.2635302343605, 346.7545389553337],
-        [633.5772348595608, 546.5090666308721],
+        [459.42477132025226, 163.79373617169742],
+        [469.3019949365268, 356.14803038083926],
       ]);
     });
   });

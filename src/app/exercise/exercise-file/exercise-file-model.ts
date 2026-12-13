@@ -1,73 +1,66 @@
-/** The exercise file as exported by the Python script: docs/spec/data-format.md. */
+/** The exercise file as exported by the user's tool: docs/spec/data-format.md. */
 import { Cell, CellDigit } from '../../grid/grid-model';
 
 export interface ExerciseFile {
-  nom: string;
-  titre: string;
+  /** "2026-12-12". */
+  date: string;
+  /** 1, 2…: a puzzle can have several series of exercises. */
+  series: number;
+  /** The starting grid: 81 digits, row by row, "0" = empty cell. */
+  grid: string;
   /** In solving order. */
-  exos: QuestionFile[];
+  exercises: QuestionFile[];
 }
 
 export interface QuestionFile {
-  /** Number of the question in the exercise (1..N). */
-  coup: number;
-  /** 81 values, row by row, 0 = empty. */
-  vals: number[];
-  /** 81 × 0/1: 1 = given at the start. */
-  givens: number[];
-  /** Candidates of the empty cells, keyed "r,c" (0..8). */
-  cands: Record<string, number[]>;
-  under: CellDigit[];
-  depart: Cell;
-  reponse: number;
-  autresReponses: OtherAnswerFile[];
-  arrivee: ArrivalFile;
-  texte: string;
-  frames: FrameFile[];
-  etapes: number;
-  piste: string | null;
+  /** The grid at this move, same format as `grid`. */
+  values: string;
+  /** The only candidates to draw. */
+  candidates: CellDigit[];
+  underlined: CellDigit[];
+  /** Candidates eliminated by the previous moves. */
+  eliminated: CellDigit[];
+  target: TargetFile;
+  /** The start cell and the right answer. */
+  hypothesis: HypothesisFile;
+  steps: StepFile[];
+  /** Each one empties the same red zone (`target`). */
+  otherAnswers: AnswerFile[];
+  hint: string | null;
 }
 
-export interface OtherAnswerFile {
-  v: number;
-  frames: FrameFile[];
-  etapes: number;
+/** The red zone: a unit where `digit` has no place left, or a cell left without candidates. */
+export type TargetFile = UnitTargetFile | CellTargetFile;
+
+export interface UnitTargetFile {
+  type: 'row' | 'column' | 'box';
+  /** 0..8; boxes numbered left to right, then top to bottom. */
+  index: number;
+  digit: number;
 }
 
-/** The red zone. */
-export interface ArrivalFile {
-  type: 'unit' | 'cell';
-  /** "box 3", "row 9", "R5C9"… */
-  nom: string;
-  chiffre: number | null;
-  cases: Cell[];
+export interface CellTargetFile {
+  type: 'cell';
+  cell: Cell;
 }
 
-/** Frame 0: the hypothesis. */
-export interface HypFrameFile {
-  kind: 'hyp';
-  circle: CellDigit;
+/** An answer and its chain. */
+export interface AnswerFile {
+  hypothesis: HypothesisFile;
+  steps: StepFile[];
+}
+
+export interface HypothesisFile {
+  cell: Cell;
+  digit: number;
   strikes: CellDigit[];
 }
 
-/** Frames 1..n: the forced placements. */
-export interface DomFrameFile {
-  kind: 'dom';
-  circle: CellDigit;
+/** A forced placement. */
+export interface StepFile {
+  cell: Cell;
+  digit: number;
   strikes: CellDigit[];
-  /** Index of the frame that causes this one. */
+  /** 0 = the hypothesis, k = step k (counted from 1). */
   cause: number;
-  /** "nu" (naked single) or "caché ligne 3" / "caché colonne 2" / "caché bloc 5" (hidden single). */
-  why: string;
 }
-
-/** Last frame: the contradiction. */
-export interface BadFrameFile {
-  kind: 'bad';
-  cells: Cell[];
-  strikes: CellDigit[];
-  /** "bloc 3", "ligne 9"…, null for a single cell. */
-  unit: string | null;
-}
-
-export type FrameFile = HypFrameFile | DomFrameFile | BadFrameFile;

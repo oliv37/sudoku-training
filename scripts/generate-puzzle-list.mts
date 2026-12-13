@@ -2,7 +2,8 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const DATA_FOLDER = 'public/data';
 const OUTPUT_FILE = 'src/app/puzzle/puzzle-list.json';
-const PUZZLE_FILE_NAME = /^exercices-(\d{4}-\d{2}-\d{2})\.json$/;
+// Until the series are listed, a puzzle is known by its first series.
+const PUZZLE_FILE_NAME = /^exercises-(\d{4}-\d{2}-\d{2})-1\.json$/;
 const TITLE_FORMAT = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   day: 'numeric',
@@ -11,7 +12,8 @@ const TITLE_FORMAT = new Intl.DateTimeFormat('en-US', {
 });
 
 interface PuzzleFile {
-  exos: { vals: number[] }[];
+  grid: string;
+  exercises: unknown[];
 }
 
 interface Puzzle {
@@ -33,13 +35,13 @@ function readPuzzleDatesNewestFirst(): string[] {
 }
 
 function readPuzzle(date: string): Puzzle {
-  const filePath = `${DATA_FOLDER}/exercices-${date}.json`;
+  const filePath = `${DATA_FOLDER}/exercises-${date}-1.json`;
   const file = JSON.parse(readFileSync(filePath, 'utf8')) as PuzzleFile;
   return {
     date,
     title: getTitle(date),
-    moveCount: file.exos.length,
-    initDigits: file.exos[0].vals.join(''),
+    moveCount: file.exercises.length,
+    initDigits: file.grid,
   };
 }
 

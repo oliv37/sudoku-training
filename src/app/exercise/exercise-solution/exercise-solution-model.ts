@@ -14,16 +14,6 @@ export interface ForcedFrame {
   eliminations: CellDigit[];
   /** Index of the frame whose placement forces this one. */
   causeStep: number;
-  reason: ForcedReason;
-}
-
-/** Why a placement is forced: the only candidate of its cell, or the only place of its digit in a unit. */
-export type ForcedReason = { kind: 'naked-single' } | { kind: 'hidden-single'; unit: Unit };
-
-export interface Unit {
-  kind: 'row' | 'column' | 'box';
-  /** 0..8; boxes numbered row by row. */
-  index: number;
 }
 
 /** Last frame: the contradiction, the cells left without candidates. */

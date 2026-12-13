@@ -21,7 +21,7 @@ export function getGreyedCells(
     return greyedCells;
   }
   // Those of the whole solution, whatever the step shown: the greyed cells do not change.
-  const involvedCells = getInvolvedCells(question, shownSolution.frames, question.redZone.cells);
+  const involvedCells = getInvolvedCells(shownSolution.frames, question.redZone.cells);
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
       if (!involvedCells.has(getCellKey([r, c]))) {
