@@ -1,4 +1,4 @@
-import realExerciseFile from '../../../../public/data/exercises-2026-12-12-1.json';
+import realExerciseFile from '../../../../public/data/puzzle/2026-12-12/v1_0/exercises-2026-12-12-1.json';
 import { getExerciseFileUrl, parseExerciseFile } from './exercise-file-utils';
 import { ExerciseFile, QuestionFile } from './exercise-file-model';
 
@@ -30,8 +30,12 @@ function parsedQuestion(question: QuestionFile) {
 }
 
 describe('exercise file', () => {
-  it('is named after the date of the puzzle and the series', () => {
-    expect(getExerciseFileUrl('2026-12-12', 2)).toBe('/data/exercises-2026-12-12-2.json');
+  it('is in the version folder of its puzzle, named after its date and series', () => {
+    const puzzle = { date: '2026-12-12', title: '', version: 'v1_2', series: [], initDigits: '' };
+
+    expect(getExerciseFileUrl(puzzle, 2)).toBe(
+      '/data/puzzle/2026-12-12/v1_2/exercises-2026-12-12-2.json',
+    );
   });
 
   it('reads the date and the questions of the exercise', () => {

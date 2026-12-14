@@ -1,6 +1,12 @@
 # Data format
 
-The exercises are produced by the user's tool in Claude Cowork (outside this project), one file per series of a puzzle. To add one, drop its file in `public/data/`, then run `pnpm generate-puzzle-list` (why: ADR 0006) and commit the updated `puzzle-list.json`. Why this format: ADR 0007.
+The exercises are produced by the user's tool in Claude Cowork (outside this project), one file per series of a puzzle. To add a puzzle, drop all its files in `public/data/puzzle/YYYY-MM-DD/v1_0/`, then run `pnpm generate-puzzle-list` (why: ADR 0006) and commit the updated `puzzle-list.json`. Why this format: ADR 0007.
+
+A published file is never changed (why: ADR 0010):
+
+- New version of a puzzle in the same format (series regenerated…): all its files go into a new folder, with the next minor version (`v1_0` → `v1_1`).
+- New format: the new puzzles are published with the next major version (`v2_0`), in the same commit as its parser; the older ones stay in their version, so the app keeps a parser for each format.
+- The old folders stay, so that the tabs still open on the old app keep working. The script reads only the latest folder of each puzzle, versions compared as numbers (`v1_10` after `v1_9`).
 
 ## Exercise file
 
