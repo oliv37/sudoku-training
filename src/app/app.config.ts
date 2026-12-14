@@ -5,6 +5,7 @@ import {
   provideRouter,
   withComponentInputBinding,
   withInMemoryScrolling,
+  withNavigationErrorHandler,
   withPreloading,
 } from '@angular/router';
 import {
@@ -13,6 +14,7 @@ import {
   withHttpTransferCacheOptions,
 } from '@angular/platform-browser';
 import { routes } from './app.routes';
+import { reloadOnChunkLoadError } from './app-chunk-reload';
 import { dataFileCacheInterceptor } from './data/data-file-cache';
 
 export const appConfig: ApplicationConfig = {
@@ -23,6 +25,7 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
       withPreloading(PreloadAllModules),
+      withNavigationErrorHandler(reloadOnChunkLoadError),
     ),
     provideHttpClient(withInterceptors([dataFileCacheInterceptor])),
     provideClientHydration(
