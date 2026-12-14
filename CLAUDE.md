@@ -2,6 +2,10 @@
 
 Angular web app to train at sudoku with exercises taken from real puzzles already solved (level 13, magazine): at key moments of a solve, the user looks for the right deduction, then the app shows the reasoning. Today's exercise: find which candidate of the green start cell leads to a contradiction in the red zone (so it can be eliminated). The exercise files (one JSON per series of a puzzle) come from a tool outside this project.
 
+## Product principle
+
+- Navigation must feel instant, YouTube-like: the user should never feel a page change. Every feature plans its cache, preload and placeholder (skeleton placed like the content, no empty flash, no layout shift).
+
 ## Where to look
 
 - Product vision and next steps (what is not built yet): `docs/roadmap.md`.
