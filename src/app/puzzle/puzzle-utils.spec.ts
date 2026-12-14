@@ -3,6 +3,8 @@ import {
   findPuzzle,
   getFirstSeriesNumber,
   getLatestPuzzle,
+  getLatestPuzzles,
+  getPuzzleFileUrls,
   getQuestionPath,
 } from './puzzle-utils';
 
@@ -11,6 +13,29 @@ describe('puzzle list', () => {
     const dates = PUZZLES.map((puzzle) => puzzle.date);
     expect(dates).toEqual([...dates].sort().reverse());
     expect(getLatestPuzzle()).toBe(PUZZLES[0]);
+  });
+
+  it('lists the file of every series of a puzzle', () => {
+    const puzzle = {
+      date: '2026-12-12',
+      title: '',
+      version: 'v1_1',
+      series: [
+        { number: 1, questionCount: 3 },
+        { number: 2, questionCount: 5 },
+      ],
+      initDigits: '',
+    };
+
+    expect(getPuzzleFileUrls(puzzle)).toEqual([
+      '/data/puzzle/2026-12-12/v1_1/exercises-2026-12-12-1.json',
+      '/data/puzzle/2026-12-12/v1_1/exercises-2026-12-12-2.json',
+    ]);
+  });
+
+  it('gives the latest puzzles, newest first, at most the count asked', () => {
+    expect(getLatestPuzzles(2)).toEqual(PUZZLES.slice(0, 2));
+    expect(getLatestPuzzles(PUZZLES.length + 5)).toEqual(PUZZLES);
   });
 
   it('gives each puzzle its series in order, the first one first', () => {

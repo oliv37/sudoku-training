@@ -8,7 +8,7 @@ import {
 } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { firstValueFrom } from 'rxjs';
-import { dataFileCacheInterceptor } from './data-file-cache';
+import { DataFileCache, dataFileCacheInterceptor } from './data-file-cache';
 
 const DATA_FILE_URL = '/data/exercises-2026-01-01-1.json';
 const DATA_FILE_CONTENT = { date: '2026-01-01' };
@@ -80,6 +80,23 @@ describe('dataFileCacheInterceptor', () => {
       httpTesting.expectOne(otherUrl).flush({});
       await response;
     }
+  });
+
+  it('preloads a data file for the next request', async () => {
+    TestBed.inject(DataFileCache).preloadFile(DATA_FILE_URL);
+    httpTesting.expectOne(DATA_FILE_URL).flush(DATA_FILE_CONTENT);
+
+    const cachedContent = await firstValueFrom(httpClient.get(DATA_FILE_URL));
+
+    expect(cachedContent).toEqual(DATA_FILE_CONTENT);
+  });
+
+  it('does not preload a data file already loaded', async () => {
+    await loadDataFile();
+
+    TestBed.inject(DataFileCache).preloadFile(DATA_FILE_URL);
+
+    httpTesting.expectNone(DATA_FILE_URL);
   });
 
   it('gives a data file already loaded to a new httpResource', async () => {

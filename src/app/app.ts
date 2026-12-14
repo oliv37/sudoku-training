@@ -1,6 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, afterNextRender, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { DataFileCache } from './data/data-file-cache';
+import { getLatestPuzzles, getPuzzleFileUrls } from './puzzle/puzzle-utils';
+
+const PRELOADED_PUZZLE_COUNT = 5;
 
 @Component({
   selector: 'app-root',
@@ -24,4 +28,18 @@ import { RouterLink, RouterOutlet } from '@angular/router';
     </main>
   `,
 })
-export class App {}
+export class App {
+  private readonly dataFileCache = inject(DataFileCache);
+
+  constructor() {
+    afterNextRender(() => this.preloadLatestPuzzles());
+  }
+
+  private preloadLatestPuzzles(): void {
+    for (const puzzle of getLatestPuzzles(PRELOADED_PUZZLE_COUNT)) {
+      for (const url of getPuzzleFileUrls(puzzle)) {
+        this.dataFileCache.preloadFile(url);
+      }
+    }
+  }
+}
