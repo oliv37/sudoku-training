@@ -18,6 +18,7 @@ Angular web app to train at sudoku with exercises taken from real puzzles alread
 - After a feature, update the spec files it changes, and remove from `docs/roadmap.md` what is now built.
 - Before shortening a doc or a rule file, list each rule that would disappear and let the user decide: never drop one as "generic".
 - Hooks run the checks: fix what lint or tests report (ask first if a fix changes behavior or a rule seems wrong). Never bypass a git hook (`--no-verify`).
+- Comments: none by default, in every file (code, templates, config, hooks, CI). Add one only when the code cannot say it (`.claude/rules/code-readability.md`); a change the user asks for does not need a comment explaining it.
 - Edit files with the Edit / Write tools, not with shell commands (`sed`, heredoc…): only those trigger the formatting hook.
 - While working on a feature, run only the related specs (`pnpm test --include=src/app/grid`, `--filter=<regex>` for test names); the pre-push hook runs them all. After a small template or style tweak, run nothing: say what changed.
 - After moving or renaming files, check that the app compiles (`npx tsc -p tsconfig.app.json --noEmit`, or the dev server logs): lint passing does not prove it.
