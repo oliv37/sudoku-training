@@ -15,6 +15,7 @@ import { ExerciseNav } from './exercise-nav/exercise-nav';
 import { ExerciseTitle } from './exercise-title/exercise-title';
 import { ExerciseNextActions } from './exercise-next-actions/exercise-next-actions';
 import { ExerciseSkeleton } from './exercise-skeleton/exercise-skeleton';
+import { ExerciseLoadError } from './exercise-load-error/exercise-load-error';
 import { ExerciseQuestion } from './exercise-question/exercise-question';
 import { ExerciseSolutionSteps } from './exercise-solution-steps/exercise-solution-steps';
 import { ExerciseExplanation } from './exercise-explanation/exercise-explanation';
@@ -33,12 +34,14 @@ let nextId = 0;
     ExerciseSolutionSteps,
     ExerciseNextActions,
     ExerciseSkeleton,
+    ExerciseLoadError,
   ],
   providers: [ExerciseStore],
   // Stacked; a CSS grid on wide landscape screens (layout in this domain's CLAUDE.md).
   host: {
     class:
       'flex flex-col gap-4 md:landscape:grid md:landscape:h-full md:landscape:grid-cols-[auto_minmax(20rem,28rem)] md:landscape:grid-rows-[auto_auto_1fr] md:landscape:justify-center md:landscape:gap-x-10 md:landscape:gap-y-8 md:landscape:@container-size',
+    '(window:online)': 'retryLoadOnceOnline()',
   },
   templateUrl: './exercise.html',
 })
@@ -70,6 +73,12 @@ export class Exercise implements OnInit {
 
   ngOnInit(): void {
     this.store.loadExercise(this.date, this.seriesNumber);
+  }
+
+  protected retryLoadOnceOnline(): void {
+    if (this.store.hasLoadError()) {
+      this.store.retryLoad();
+    }
   }
 
   /** Ignored on the first question (← key). */

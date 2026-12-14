@@ -17,6 +17,7 @@ export function withExerciseFile() {
       /** Null while a file loads: the skeleton is shown. */
       exercise: computed(() => findLoadedExercise(_exerciseResource())),
       hasLoadError: computed(() => _exerciseResource()?.error() !== undefined),
+      isLoading: computed(() => _exerciseResource()?.isLoading() ?? false),
     })),
 
     withMethods(({ _injector, _exerciseResource }) => ({
@@ -27,6 +28,10 @@ export function withExerciseFile() {
           injector: _injector,
         });
         _exerciseResource.set(exerciseResource);
+      },
+
+      retryLoad(): void {
+        _exerciseResource()?.reload();
       },
     })),
   );
