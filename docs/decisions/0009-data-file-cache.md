@@ -17,5 +17,3 @@ Each page creates its own `Exercise`, its own store and its own `httpResource`. 
 
 - Stores and components do not change: a domain that loads a file from `/data/` gets the cache for free.
 - `httpResource` always resolves through a `Promise`: an answer from the cache arrives just after the first render, within the same task, so no empty state is painted.
-- A file read from the prerendered page (hydration) sends no request, so it is not kept: the next page that needs it requests it once.
-- No size limit: the files weigh a few KB.

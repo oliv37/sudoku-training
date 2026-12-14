@@ -34,7 +34,7 @@ This is the overall picture only: the details of a section are settled with the 
 
 - `/puzzle/:date` shows the **play** part, with links or buttons to the exercises and the replays.
 - **Play**: the grid with only the starting digits; the user can write digits, candidates, and maybe underline a candidate. The progress is saved: a user who already played a puzzle resumes their game. Details later.
-- **Exercise**: built (`docs/spec/exercise.md`, `docs/spec/exercise-page.md`). Maybe later: one short sentence on why the candidate could be eliminated.
+- **Exercise**: maybe later, one short sentence on why the candidate could be eliminated.
 - **Series of moves**: a puzzle has 1 or 2 series, rarely 3 (only one for the easier puzzles): a fast one (fewer moves, up to 10 steps per move) and an easy one (more moves, fewer steps per move). Each series has its exercise (built) and its replay.
 - **Replay**: a video-like replay of the solve (YouTube-like, done in JavaScript); one replay per series (the easy one is longer). It ports an artifact already made in Claude Cowork: the user will give its code and instructions, as was done for the exercise. URL: `/puzzle/YYYY-MM-DD/replay/S`, like the exercise's `/puzzle/YYYY-MM-DD/exercise/S/Q`.
 
