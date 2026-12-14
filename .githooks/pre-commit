@@ -1,3 +1,0 @@
-#!/bin/sh
-# Lint is fast enough to run on every commit.
-pnpm lint
