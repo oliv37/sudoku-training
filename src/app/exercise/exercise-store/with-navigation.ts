@@ -1,4 +1,4 @@
-import { computed, linkedSignal } from '@angular/core';
+import { Signal, computed, linkedSignal } from '@angular/core';
 import {
   patchState,
   signalMethod,
@@ -20,7 +20,7 @@ const initialState: NavigationState = { requestedQuestionNumber: 1 };
 
 export function withNavigation() {
   return signalStoreFeature(
-    { state: type<{ exercise: ExerciseContent | null }>() },
+    { props: type<{ exercise: Signal<ExerciseContent | null> }>() },
 
     withState(initialState),
 

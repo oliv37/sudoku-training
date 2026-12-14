@@ -1,12 +1,6 @@
-import { Injector, Signal, computed, inject, linkedSignal, signal } from '@angular/core';
+import { Injector, Signal, computed, inject, signal } from '@angular/core';
 import { HttpResourceRef, httpResource } from '@angular/common/http';
-import {
-  signalStoreFeature,
-  withComputed,
-  withLinkedState,
-  withMethods,
-  withProps,
-} from '@ngrx/signals';
+import { signalStoreFeature, withComputed, withMethods, withProps } from '@ngrx/signals';
 import { getExerciseFileUrl, parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { ExerciseContent } from '../exercise-model';
 
@@ -18,19 +12,9 @@ export function withExerciseFile() {
       _exerciseResource: signal<HttpResourceRef<ExerciseContent | undefined> | null>(null),
     })),
 
-    withLinkedState(({ _exerciseResource }) => ({
-      /** The previous exercise stays shown while the next one loads. */
-      exercise: linkedSignal<ExerciseContent | undefined, ExerciseContent | null>({
-        source: () => _exerciseResource()?.value(),
-        computation: (newExercise, previous) => getExercise(newExercise, previous?.value),
-      }),
-    })),
-
-    withComputed(({ _exerciseResource, exercise }) => ({
-      isReplacingExercise: computed(() => {
-        const isLoading = _exerciseResource()?.isLoading() ?? false;
-        return isLoading && exercise() !== null;
-      }),
+    withComputed(({ _exerciseResource }) => ({
+      /** Null while a file loads: the skeleton is shown. */
+      exercise: computed(() => findLoadedExercise(_exerciseResource())),
       hasLoadError: computed(() => _exerciseResource()?.error() !== undefined),
     })),
 
@@ -47,16 +31,11 @@ export function withExerciseFile() {
   );
 }
 
-/** Undefined: `newExercise` while a file loads, `previousExercise` on the very first load. */
-function getExercise(
-  newExercise: ExerciseContent | undefined,
-  previousExercise: ExerciseContent | null | undefined,
+function findLoadedExercise(
+  exerciseResource: HttpResourceRef<ExerciseContent | undefined> | null,
 ): ExerciseContent | null {
-  if (newExercise !== undefined) {
-    return newExercise;
+  if (exerciseResource === null || !exerciseResource.hasValue()) {
+    return null;
   }
-  if (previousExercise !== undefined) {
-    return previousExercise;
-  }
-  return null;
+  return exerciseResource.value();
 }

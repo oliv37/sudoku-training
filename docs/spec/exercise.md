@@ -1,6 +1,6 @@
 # Exercise screen (shared component)
 
-- Given a date, a series and a question number, it loads their exercise file (`public/data/exercises-YYYY-MM-DD-S.json`) and starts from that question. While loading: "Loading…" (after 500 ms), or the previous exercise dimmed and disabled when the date or the series changes; if the file cannot be loaded: "Could not load the exercise."
+- Given a date, a series and a question number, it loads their exercise file (`public/data/exercises-YYYY-MM-DD-S.json`) and starts from that question; a file already loaded during the visit is not requested again (ADR 0009). While loading: at once, a skeleton placed like the exercise (the empty grid, pulsing grey bars for the title, the navigation and the question, three grey candidate squares; "Loading the exercise…" for screen readers), so that the exercise fills it in without an empty flash, also when the date or the series changes; if the file cannot be loaded: "Could not load the exercise."
 
 - 9×9 grid with the candidates of the file, only the useful ones (small digits, ADR 0008), underlined digits, placed digits in black.
 - The candidates eliminated earlier in the solve (`eliminated`): small and grey, with a thin red strike, before and after the answer. The arrows of the solution do not avoid them.

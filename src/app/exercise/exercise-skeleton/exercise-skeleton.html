@@ -1,0 +1,45 @@
+<p class="sr-only">Loading the exercise…</p>
+
+<!-- Same places and sizes as the blocks of `exercise.html` and `ExerciseGrid` -->
+<div
+  aria-hidden="true"
+  class="flex flex-none flex-col items-center gap-3 md:landscape:col-start-2 md:landscape:row-start-1"
+>
+  <div
+    class="h-6 w-48 animate-pulse rounded-md bg-line/50 motion-reduce:animate-none md:landscape:h-7"
+  ></div>
+  <div class="h-8 w-36 animate-pulse rounded-md bg-line/50 motion-reduce:animate-none"></div>
+</div>
+
+<div
+  aria-hidden="true"
+  class="flex min-h-0 shrink flex-col md:landscape:col-start-1 md:landscape:row-span-full md:landscape:row-start-1 md:landscape:h-full md:landscape:w-[min(100cqh,calc(100cqw-20rem-2.5rem))] md:landscape:justify-center"
+>
+  <div class="aspect-square min-h-0 w-full shrink @container-size">
+    <app-grid
+      [drawing]="emptyDrawing"
+      class="mx-auto aspect-square w-[min(100cqw,100cqh)] overflow-hidden rounded-lg shadow-[0_1px_0_var(--color-line),0_6px_18px_color-mix(in_srgb,var(--color-navy)_12%,transparent)]"
+    />
+  </div>
+</div>
+
+<div
+  aria-hidden="true"
+  class="flex flex-none flex-col items-center gap-4 md:landscape:col-start-2 md:landscape:row-start-2 md:landscape:gap-6"
+>
+  <div class="flex w-full flex-col items-center gap-2 md:landscape:gap-3">
+    <div
+      class="h-13 w-full max-w-80 animate-pulse rounded-md bg-line/50 motion-reduce:animate-none md:landscape:h-20"
+    ></div>
+    <div
+      class="h-4 w-28 animate-pulse rounded-md bg-line/50 motion-reduce:animate-none md:landscape:h-5"
+    ></div>
+  </div>
+  <div class="flex gap-2 md:landscape:gap-3">
+    @for (candidateNumber of candidateNumbers; track candidateNumber) {
+      <div
+        class="size-11 animate-pulse rounded-lg bg-line/50 motion-reduce:animate-none md:landscape:size-16 md:landscape:rounded-xl"
+      ></div>
+    }
+  </div>
+</div>
