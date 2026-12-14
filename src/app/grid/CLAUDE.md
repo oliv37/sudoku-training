@@ -2,13 +2,12 @@
 
 Generic SVG grid: it draws a `GridDrawing` and knows nothing about exercises, solutions or steps, nor do its tests. Why: `docs/decisions/0003-generic-grid.md`.
 
-- Inputs: `drawing` (digits, candidates and their marks, zones, arrows) and `label`. A new kind of mark, zone or color is a new property or tone of `GridDrawing`, not a new input.
+- A new kind of mark, zone or color is a new property or tone of `GridDrawing`, not a new input.
 - An element with `hidden` keeps its place (still an obstacle for the arrows) but is not drawn.
-- `Grid` has no store: it holds no state.
 
 ## Geometry
 
-- Pure functions (`grid-coordinates/`, `grid-scene/`, the `-utils.ts` files of `grid-arrows/`) compute the scene; the templates render it with `@for` / `@if`. No `ElementRef`, no imperative DOM.
+- Pure functions compute the scene; the templates only render it. No `ElementRef`, no imperative DOM.
 - It is a port of `renderCard` (`docs/decisions/0004-declarative-port-of-render-card.md`): keep the same constants and the same operations in the same order. The arrows snapshot checks it (see `src/app/exercise/CLAUDE.md`).
 
 ## SVG layers
