@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import {
@@ -19,8 +19,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideClientHydration(
       withEventReplay(),
-      // The dev server sends the exercise files with `no-cache`.
-      withHttpTransferCacheOptions({ includeNonCacheableRequests: true }),
+      // The dev server sends the exercise files with `no-cache`; the build does not.
+      ...(isDevMode() ? [withHttpTransferCacheOptions({ includeNonCacheableRequests: true })] : []),
     ),
   ],
 };
