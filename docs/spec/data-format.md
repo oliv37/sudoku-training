@@ -6,7 +6,7 @@ A published file is never changed (why: ADR 0010):
 
 - New version of a puzzle in the same format (series regenerated…): all its files go into a new folder, with the next minor version (`v1_0` → `v1_1`).
 - New format: the new puzzles are published with the next major version (`v2_0`), in the same commit as its parser; the older ones stay in their version, so the app keeps a parser for each format.
-- The old folders stay, so that the tabs still open on the old app keep working. The script reads only the latest folder of each puzzle, versions compared as numbers (`v1_10` after `v1_9`).
+- The old folders stay, so that the tabs still open on the old app keep working.
 
 ## Exercise file
 

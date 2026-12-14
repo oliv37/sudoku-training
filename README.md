@@ -37,30 +37,9 @@ Then open <http://localhost:4200/>.
 | `pnpm test`  | Unit tests (Vitest)                                                           |
 | `pnpm watch` | Development build in watch mode                                               |
 
-## Project structure
-
-```
-src/
-  index.html, styles.css        global page, theme tokens (colors, fonts)
-  app/
-    app.ts, app.routes.ts       shell (header) and routes (all lazy-loaded)
-    pages/                      components loaded by a route
-    puzzle/                     the puzzle list and the links to every puzzle
-    exercise/                   an exercise: the questions of one puzzle, navigation between them
-    grid/                       reusable SVG sudoku grid (knows nothing about exercises)
-public/
-  data/                         exercise files, one per puzzle
-docs/                           spec, decisions (ADR), open points
-```
-
 Documentation map: [CLAUDE.md](CLAUDE.md). Code conventions: [.claude/rules/](.claude/rules/).
 
 ## Deployment
 
 `pnpm build` produces a fully static site in `dist/sudoku-training/browser/`:
 upload that folder to any static host (GitHub Pages, Netlify, Cloudflare Pages, an S3 bucket…).
-
-## Commits
-
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org)
-(`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`…).
