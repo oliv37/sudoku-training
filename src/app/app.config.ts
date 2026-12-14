@@ -1,5 +1,5 @@
 import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import {
   provideClientHydration,
@@ -7,6 +7,7 @@ import {
   withHttpTransferCacheOptions,
 } from '@angular/platform-browser';
 import { routes } from './app.routes';
+import { dataFileCacheInterceptor } from './data/data-file-cache';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -16,7 +17,7 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
     ),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([dataFileCacheInterceptor])),
     provideClientHydration(
       withEventReplay(),
       // The dev server sends the exercise files with `no-cache`; the build does not.
