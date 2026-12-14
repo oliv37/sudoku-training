@@ -1,5 +1,5 @@
 /** Proves that the arrows, from a question to the grid scene, do not change. */
-import exerciseFile from '../../../../public/data/exercises-2026-12-12-1.json';
+import exerciseFile from '../../../../public/data/puzzle/2026-12-12/v1_0/exercises-2026-12-12-1.json';
 import { toArrowsScene } from '../../grid/grid-arrows/grid-arrows-scene-utils';
 import { GridDrawing } from '../../grid/grid-model';
 import { getLastStepNumber } from '../exercise-solution/exercise-solution-utils';

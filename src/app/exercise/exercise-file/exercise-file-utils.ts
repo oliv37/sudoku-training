@@ -1,5 +1,6 @@
 import { Cell, CellDigit } from '../../grid/grid-model';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
+import { Puzzle } from '../../puzzle/puzzle-model';
 import { ExerciseContent, Question, OtherAnswer, RedZone } from '../exercise-model';
 import { Frame } from '../exercise-solution/exercise-solution-model';
 import {
@@ -10,8 +11,10 @@ import {
   UnitTargetFile,
 } from './exercise-file-model';
 
-export function getExerciseFileUrl(date: string, seriesNumber: number): string {
-  return `/data/exercises-${date}-${seriesNumber}.json`;
+/** "/data/puzzle/YYYY-MM-DD/vX_Y/exercises-YYYY-MM-DD-S.json". */
+export function getExerciseFileUrl(puzzle: Puzzle, seriesNumber: number): string {
+  const folder = `/data/puzzle/${puzzle.date}/${puzzle.version}`;
+  return `${folder}/exercises-${puzzle.date}-${seriesNumber}.json`;
 }
 
 /** Not validated: the file comes from our own export. */

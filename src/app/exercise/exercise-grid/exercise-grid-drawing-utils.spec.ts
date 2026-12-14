@@ -1,4 +1,4 @@
-import exerciseFile from '../../../../public/data/exercises-2026-12-12-1.json';
+import exerciseFile from '../../../../public/data/puzzle/2026-12-12/v1_0/exercises-2026-12-12-1.json';
 import {
   GridDrawing,
   Cell,

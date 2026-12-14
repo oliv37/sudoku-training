@@ -2,6 +2,7 @@ import { Injector, Signal, computed, inject, signal } from '@angular/core';
 import { HttpResourceRef, httpResource } from '@angular/common/http';
 import { signalStoreFeature, withComputed, withMethods, withProps } from '@ngrx/signals';
 import { getExerciseFileUrl, parseExerciseFile } from '../exercise-file/exercise-file-utils';
+import { findPuzzle } from '../../puzzle/puzzle-utils';
 import { ExerciseContent } from '../exercise-model';
 
 export function withExerciseFile() {
@@ -21,7 +22,7 @@ export function withExerciseFile() {
     withMethods(({ _injector, _exerciseResource }) => ({
       /** Both must already be set: `httpResource` reads the prerendered data only at creation. */
       loadExercise(date: Signal<string>, seriesNumber: Signal<number>): void {
-        const exerciseResource = httpResource(() => getExerciseFileUrl(date(), seriesNumber()), {
+        const exerciseResource = httpResource(() => getPuzzleFileUrl(date(), seriesNumber()), {
           parse: parseExerciseFile,
           injector: _injector,
         });
@@ -29,6 +30,15 @@ export function withExerciseFile() {
       },
     })),
   );
+}
+
+/** Thrown inside the request: an unknown puzzle puts the resource in error, as a missing file would. */
+function getPuzzleFileUrl(date: string, seriesNumber: number): string {
+  const puzzle = findPuzzle(date);
+  if (puzzle === undefined) {
+    throw new Error(`No puzzle on ${date}`);
+  }
+  return getExerciseFileUrl(puzzle, seriesNumber);
 }
 
 function findLoadedExercise(
