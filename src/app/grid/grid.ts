@@ -15,7 +15,7 @@ let nextHatchId = 0;
 
 @Component({
   selector: 'app-grid',
-  host: { class: 'block' },
+  host: { class: 'block select-none' },
   imports: [
     GridZoneBackgrounds,
     GridLines,
