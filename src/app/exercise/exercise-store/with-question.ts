@@ -10,15 +10,11 @@ import {
   withState,
 } from '@ngrx/signals';
 import { ExerciseContent, Question } from '../exercise-model';
+import { QuestionState } from './with-question-model';
 
-/** The question asked by the page (1 = first); the user then changes question inside the store. */
-interface NavigationState {
-  requestedQuestionNumber: number;
-}
+const initialState: QuestionState = { requestedQuestionNumber: 1 };
 
-const initialState: NavigationState = { requestedQuestionNumber: 1 };
-
-export function withNavigation() {
+export function withQuestion() {
   return signalStoreFeature(
     { props: type<{ exercise: Signal<ExerciseContent | null> }>() },
 
@@ -27,8 +23,8 @@ export function withNavigation() {
     withLinkedState(({ exercise, requestedQuestionNumber }) => ({
       /** Back to the requested question for every new exercise or request. */
       questionIndex: linkedSignal({
-        source: () => ({ loadedExercise: exercise(), number: requestedQuestionNumber() }),
-        computation: ({ loadedExercise, number }) => getQuestionIndex(loadedExercise, number),
+        source: () => ({ exercise: exercise(), questionNumber: requestedQuestionNumber() }),
+        computation: ({ exercise, questionNumber }) => getQuestionIndex(exercise, questionNumber),
       }),
     })),
 
@@ -39,14 +35,6 @@ export function withNavigation() {
           return 0;
         }
         return loadedExercise.questions.length;
-      });
-
-      const exerciseDate = computed(() => {
-        const loadedExercise = exercise();
-        if (loadedExercise === null) {
-          return '';
-        }
-        return loadedExercise.date;
       });
 
       const question = computed((): Question | null => {
@@ -65,7 +53,6 @@ export function withNavigation() {
 
       return {
         questionCount,
-        exerciseDate,
         question,
         questionNumber,
         hasPreviousQuestion,
@@ -74,7 +61,7 @@ export function withNavigation() {
     }),
 
     withMethods((store) => ({
-      setRequestedQuestionNumber: signalMethod<number>((questionNumber) => {
+      _setRequestedQuestionNumber: signalMethod<number>((questionNumber) => {
         patchState(store, { requestedQuestionNumber: questionNumber });
       }),
 

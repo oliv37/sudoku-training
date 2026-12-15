@@ -1,13 +1,22 @@
-import { signalStore } from '@ngrx/signals';
+import { Injector } from '@angular/core';
+import { signalStore, withMethods } from '@ngrx/signals';
 import { withAnswer } from './with-answer';
 import { withExerciseFile } from './with-exercise-file';
-import { withNavigation } from './with-navigation';
+import { withQuestion } from './with-question';
 import { withSolutionSteps } from './with-solution-steps';
+import { ExerciseInputs } from './exercise-store-model';
 
 /** Each feature builds on the previous one. */
 export const ExerciseStore = signalStore(
   withExerciseFile(),
-  withNavigation(),
+  withQuestion(),
   withAnswer(),
   withSolutionSteps(),
+
+  withMethods((store) => ({
+    initExercise(inputs: ExerciseInputs, injector: Injector): void {
+      store._loadExercise(inputs.date, inputs.seriesNumber, injector);
+      store._setRequestedQuestionNumber(inputs.questionNumber, { injector });
+    },
+  })),
 );

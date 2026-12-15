@@ -67,12 +67,11 @@ export class Exercise implements OnInit {
   // Present only once found.
   private readonly actions = viewChild(ExerciseNextActions);
 
-  constructor() {
-    this.store.setRequestedQuestionNumber(this.questionNumber);
-  }
-
   ngOnInit(): void {
-    this.store.loadExercise(this.date, this.seriesNumber);
+    this.store.initExercise(
+      { date: this.date, seriesNumber: this.seriesNumber, questionNumber: this.questionNumber },
+      this.injector,
+    );
   }
 
   protected retryLoadOnceOnline(): void {

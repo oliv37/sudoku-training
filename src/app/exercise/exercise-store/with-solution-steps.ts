@@ -113,7 +113,7 @@ export function withSolutionSteps() {
           startAnimation(frames);
         },
 
-        // Private to the store (leading `_`): only the hooks below call them.
+        // Only the hooks below call them.
         _hideSolution(): void {
           patchState(store, { shownStepNumber: null, animating: false });
         },

@@ -1,4 +1,4 @@
-import { Injector, Signal, computed, inject, signal } from '@angular/core';
+import { Injector, Signal, computed, signal } from '@angular/core';
 import { HttpResourceRef, httpResource } from '@angular/common/http';
 import { signalStoreFeature, withComputed, withMethods, withProps } from '@ngrx/signals';
 import { getExerciseFileUrl, parseExerciseFile } from '../exercise-file/exercise-file-utils';
@@ -7,26 +7,43 @@ import { ExerciseContent } from '../exercise-model';
 
 export function withExerciseFile() {
   return signalStoreFeature(
-    // Private to the store.
     withProps(() => ({
-      _injector: inject(Injector),
       _exerciseResource: signal<HttpResourceRef<ExerciseContent | undefined> | null>(null),
     })),
 
     withComputed(({ _exerciseResource }) => ({
       /** Null while a file loads: the skeleton is shown. */
-      exercise: computed(() => findLoadedExercise(_exerciseResource())),
+      exercise: computed(() => findExercise(_exerciseResource())),
       hasLoadError: computed(() => _exerciseResource()?.error() !== undefined),
       isLoading: computed(() => _exerciseResource()?.isLoading() ?? false),
     })),
 
-    withMethods(({ _injector, _exerciseResource }) => ({
-      /** Both must already be set: `httpResource` reads the prerendered data only at creation. */
-      loadExercise(date: Signal<string>, seriesNumber: Signal<number>): void {
-        const exerciseResource = httpResource(() => getPuzzleFileUrl(date(), seriesNumber()), {
-          parse: parseExerciseFile,
-          injector: _injector,
-        });
+    withComputed(({ exercise }) => ({
+      exerciseDate: computed(() => {
+        const loadedExercise = exercise();
+        if (loadedExercise === null) {
+          return '';
+        }
+        return loadedExercise.date;
+      }),
+    })),
+
+    withMethods(({ _exerciseResource }) => ({
+      _loadExercise(date: Signal<string>, seriesNumber: Signal<number>, injector: Injector): void {
+        const exerciseResource = httpResource(
+          () => {
+            const exerciseFileUrl = findExerciseFileUrl(date(), seriesNumber());
+            if (exerciseFileUrl === null) {
+              // Thrown inside the request: an unknown puzzle puts the resource in error, as a missing file would.
+              throw new Error(`No puzzle on ${date()}`);
+            }
+            return exerciseFileUrl;
+          },
+          {
+            parse: parseExerciseFile,
+            injector,
+          },
+        );
         _exerciseResource.set(exerciseResource);
       },
 
@@ -37,16 +54,15 @@ export function withExerciseFile() {
   );
 }
 
-/** Thrown inside the request: an unknown puzzle puts the resource in error, as a missing file would. */
-function getPuzzleFileUrl(date: string, seriesNumber: number): string {
+function findExerciseFileUrl(date: string, seriesNumber: number): string | null {
   const puzzle = findPuzzle(date);
   if (puzzle === undefined) {
-    throw new Error(`No puzzle on ${date}`);
+    return null;
   }
   return getExerciseFileUrl(puzzle, seriesNumber);
 }
 
-function findLoadedExercise(
+function findExercise(
   exerciseResource: HttpResourceRef<ExerciseContent | undefined> | null,
 ): ExerciseContent | null {
   if (exerciseResource === null || !exerciseResource.hasValue()) {
