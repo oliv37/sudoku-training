@@ -1,5 +1,5 @@
 import { Component, ElementRef, computed, input, output, viewChildren } from '@angular/core';
-import { CandidateState, ExerciseCandidate } from '../exercise-store/with-answer-model';
+import { CandidateState, CandidateWithState } from '../exercise-store/with-answer-model';
 
 const BUTTON_BASE_CLASSES =
   'h-11 min-w-11 rounded-lg border-2 px-3 text-xl font-bold tabular-nums ' +
@@ -9,7 +9,7 @@ const BUTTON_BASE_CLASSES =
 const BUTTON_STATE_CLASSES: Record<CandidateState, string> = {
   // Hover fade only on unanswered buttons: result colors (and back to idle) appear instantly.
   idle: 'cursor-pointer border-line bg-white text-navy hover:border-navy hover:transition-colors',
-  found: 'border-hyp bg-hyp-bg text-navy',
+  correct: 'border-hyp bg-hyp-bg text-navy',
   // Grey, not red: red is the target zone of the grid.
   wrong: 'border-line bg-line/40 text-muted line-through',
   inactive: 'border-line bg-white text-navy opacity-40',
@@ -18,7 +18,7 @@ const BUTTON_STATE_CLASSES: Record<CandidateState, string> = {
 /** What screen readers say before the digit, since the colors are not seen. */
 const STATE_LABELS: Record<CandidateState, string> = {
   idle: 'Eliminate',
-  found: 'Correct:',
+  correct: 'Correct:',
   wrong: 'Wrong:',
   inactive: 'Candidate',
 };
@@ -46,7 +46,7 @@ const STATE_LABELS: Record<CandidateState, string> = {
   `,
 })
 export class ExerciseCandidates {
-  readonly candidates = input.required<ExerciseCandidate[]>();
+  readonly candidates = input.required<CandidateWithState[]>();
   /** Id of the element that names the group (the question). */
   readonly labelledBy = input.required<string>();
   readonly chooseAnswer = output<number>();
@@ -75,7 +75,7 @@ export class ExerciseCandidates {
   }
 }
 
-function toCandidateButton(candidate: ExerciseCandidate) {
+function toCandidateButton(candidate: CandidateWithState) {
   return {
     digit: candidate.digit,
     disabled: candidate.state !== 'idle',

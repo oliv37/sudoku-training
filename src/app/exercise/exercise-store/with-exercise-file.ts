@@ -11,24 +11,24 @@ export function withExerciseFile() {
       _exerciseResource: signal<HttpResourceRef<ExerciseContent | undefined> | null>(null),
     })),
 
-    withComputed(({ _exerciseResource }) => ({
+    withComputed((store) => ({
       /** Null while a file loads: the skeleton is shown. */
-      exercise: computed(() => findExercise(_exerciseResource())),
-      hasLoadError: computed(() => _exerciseResource()?.error() !== undefined),
-      isLoading: computed(() => _exerciseResource()?.isLoading() ?? false),
+      exercise: computed(() => findExercise(store._exerciseResource())),
+      hasLoadError: computed(() => store._exerciseResource()?.error() !== undefined),
+      isLoading: computed(() => store._exerciseResource()?.isLoading() ?? false),
     })),
 
-    withComputed(({ exercise }) => ({
+    withComputed((store) => ({
       exerciseDate: computed(() => {
-        const loadedExercise = exercise();
-        if (loadedExercise === null) {
+        const exercise = store.exercise();
+        if (exercise === null) {
           return '';
         }
-        return loadedExercise.date;
+        return exercise.date;
       }),
     })),
 
-    withMethods(({ _exerciseResource }) => ({
+    withMethods((store) => ({
       _loadExercise(date: Signal<string>, seriesNumber: Signal<number>, injector: Injector): void {
         const exerciseResource = httpResource(
           () => {
@@ -44,11 +44,11 @@ export function withExerciseFile() {
             injector,
           },
         );
-        _exerciseResource.set(exerciseResource);
+        store._exerciseResource.set(exerciseResource);
       },
 
       retryLoad(): void {
-        _exerciseResource()?.reload();
+        store._exerciseResource()?.reload();
       },
     })),
   );

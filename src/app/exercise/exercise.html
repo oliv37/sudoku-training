@@ -34,26 +34,25 @@
     <!-- Kept for screen readers once found: it names the candidates group -->
     <app-exercise-question
       [id]="questionId"
-      [class.sr-only]="store.found()"
+      [class.sr-only]="store.isCorrectAnswerFound()"
       [question]="question"
     />
     <app-exercise-candidates
       [labelledBy]="questionId"
-      [candidates]="store.candidates()"
+      [candidates]="store.candidateStates()"
       (chooseAnswer)="chooseAnswer($event)"
     />
     <!-- Exists before the explanation so screen readers announce it; never `display: contents` -->
-    <!-- `result()` is non-null exactly when `found()` is true, here and below -->
     <div aria-live="polite" class="block">
-      @if (store.result(); as result) {
-        <app-exercise-explanation [parts]="result.explanation" />
+      @if (store.solutionExplanation(); as solutionExplanation) {
+        <app-exercise-explanation [parts]="solutionExplanation" />
       } @else if (store.lastWrongDigit(); as wrongDigit) {
         <!-- The red button says it on screen; its focus moves to the next candidate -->
         <p class="sr-only">{{ wrongDigit }} is wrong, keep looking.</p>
       }
     </div>
 
-    @if (store.result()) {
+    @if (store.isCorrectAnswerFound()) {
       <!-- Not for a chain without any forced step -->
       @if (store.solutionStepNav(); as stepNav) {
         <app-exercise-solution-steps

@@ -19,21 +19,21 @@ export function withQuestion() {
 
     withState(initialState),
 
-    withComputed(({ exercise, questionNumber }) => {
+    withComputed((store) => {
       const questionCount = computed(() => {
-        const loadedExercise = exercise();
-        if (loadedExercise === null) {
+        const exercise = store.exercise();
+        if (exercise === null) {
           return 0;
         }
-        return loadedExercise.questions.length;
+        return exercise.questions.length;
       });
 
-      const question = computed(() => findQuestion(exercise(), questionNumber()));
+      const question = computed(() => findQuestion(store.exercise(), store.questionNumber()));
 
-      const isQuestionNotFound = computed(() => exercise() !== null && question() === null);
+      const isQuestionNotFound = computed(() => store.exercise() !== null && question() === null);
 
-      const hasPreviousQuestion = computed(() => questionNumber() > 1);
-      const hasNextQuestion = computed(() => questionNumber() < questionCount());
+      const hasPreviousQuestion = computed(() => store.questionNumber() > 1);
+      const hasNextQuestion = computed(() => store.questionNumber() < questionCount());
 
       return {
         questionCount,

@@ -125,7 +125,7 @@ export class Exercise implements OnInit {
 
   /** Wrong: the next candidate. Found: "Next question" if there is one, else "First question". */
   private focusAfterAnswer(digit: number): void {
-    if (!this.store.found()) {
+    if (!this.store.isCorrectAnswerFound()) {
       this.candidates().focusEnabledCandidateAfter(digit);
       return;
     }

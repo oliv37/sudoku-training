@@ -11,95 +11,134 @@ import { getExplanationParts } from '../exercise-explanation/exercise-explanatio
 import { getCellCandidates } from '../exercise-cells/exercise-cells-utils';
 import { Frame } from '../exercise-solution/exercise-solution-model';
 import { Question } from '../exercise-model';
-import {
-  AnswerSummary,
-  CandidateState,
-  ExerciseAnswerResult,
-  ExerciseCandidate,
-} from './with-answer-model';
+import { ExplanationPart } from '../exercise-explanation/exercise-explanation-model';
+import { Candidate, CandidateState, CandidateWithState } from './with-answer-model';
 
 /** A wrong digit only marks its button: the user keeps looking until an accepted one. */
 export function withAnswer() {
   return signalStoreFeature(
     { props: type<{ question: Signal<Question | null> }>() },
 
-    // Both back to empty for every new question.
-    withLinkedState(({ question }) => ({
-      foundDigit: linkedSignal<Question | null, number | null>({
-        source: question,
-        computation: () => null,
+    // Both back to unanswered for every new question.
+    withLinkedState((store) => ({
+      candidates: linkedSignal<Question | null, Candidate[]>({
+        source: store.question,
+        computation: (question) => toCandidates(question),
       }),
-      wrongDigits: linkedSignal<Question | null, number[]>({
-        source: question,
-        computation: () => [],
+      lastSelectedDigit: linkedSignal<Question | null, number | null>({
+        source: store.question,
+        computation: () => null,
       }),
     })),
 
-    withComputed(({ question, foundDigit, wrongDigits }) => {
-      const found = computed(() => foundDigit() !== null);
+    withComputed((store) => {
+      const selectedCorrectCandidate = computed(
+        (): Candidate | null => store.candidates().find(isSelectedAndCorrect) ?? null,
+      );
 
-      const solution = computed((): Frame[] | null => {
-        const currentQuestion = question();
-        const digit = foundDigit();
-        if (currentQuestion === null || digit === null) {
+      const isCorrectAnswerFound = computed(() => selectedCorrectCandidate() !== null);
+
+      const solutionFrames = computed((): Frame[] | null => {
+        const question = store.question();
+        const candidate = selectedCorrectCandidate();
+        if (question === null || candidate === null) {
           return null;
         }
-        return findAcceptedSolution(currentQuestion, digit);
+        return findSolution(question, candidate.digit);
       });
 
-      const candidates = computed((): ExerciseCandidate[] => {
-        const currentQuestion = question();
-        if (currentQuestion === null) {
-          return [];
-        }
-        const summary: AnswerSummary = { foundDigit: foundDigit(), wrongDigits: wrongDigits() };
-        const digits = getCellCandidates(currentQuestion, currentQuestion.startCell);
-        return digits.map((digit) => ({ digit, state: getCandidateState(digit, summary) }));
-      });
+      const candidateStates = computed((): CandidateWithState[] =>
+        store.candidates().map((candidate) => ({
+          digit: candidate.digit,
+          state: getCandidateState(candidate, isCorrectAnswerFound()),
+        })),
+      );
 
       /** Announced to screen readers: the button itself loses the focus. */
       const lastWrongDigit = computed((): number | null => {
-        if (found()) {
+        if (isCorrectAnswerFound()) {
           return null;
         }
-        return wrongDigits().at(-1) ?? null;
+        return store.lastSelectedDigit();
       });
 
-      const result = computed((): ExerciseAnswerResult | null => {
-        const currentQuestion = question();
-        const digit = foundDigit();
-        if (currentQuestion === null || digit === null) {
+      /** Why the candidate must be eliminated: "If RxCy is d, there is no d' left in <unit> (e.g. column 5)." */
+      const solutionExplanation = computed((): ExplanationPart[] | null => {
+        const question = store.question();
+        const candidate = selectedCorrectCandidate();
+        if (question === null || candidate === null) {
           return null;
         }
-        return { explanation: getExplanationParts(currentQuestion, digit) };
+        return getExplanationParts(question, candidate.digit);
       });
 
-      return { found, solution, candidates, lastWrongDigit, result };
+      return {
+        isCorrectAnswerFound,
+        solutionFrames,
+        candidateStates,
+        lastWrongDigit,
+        solutionExplanation,
+      };
     }),
 
     withMethods((store) => ({
-      /** Ignored once found, and for a digit already marked wrong. */
+      /** Ignored once found, and for a digit already chosen. */
       chooseAnswer(digit: number): void {
-        const currentQuestion = store.question();
-        if (currentQuestion === null || store.found() || store.wrongDigits().includes(digit)) {
+        const candidate = findCandidate(store.candidates(), digit);
+        if (candidate === undefined || candidate.selected || store.isCorrectAnswerFound()) {
           return;
         }
-        if (findAcceptedSolution(currentQuestion, digit) !== null) {
-          patchState(store, { foundDigit: digit });
-          return;
-        }
-        patchState(store, (state) => ({ wrongDigits: [...state.wrongDigits, digit] }));
+        patchState(store, (state) => ({
+          candidates: selectCandidate(state.candidates, digit),
+          lastSelectedDigit: digit,
+        }));
       },
 
       resetAnswer(): void {
-        patchState(store, { foundDigit: null, wrongDigits: [] });
+        patchState(store, (state) => ({
+          candidates: unselectCandidates(state.candidates),
+          lastSelectedDigit: null,
+        }));
       },
     })),
   );
 }
 
+function toCandidates(question: Question | null): Candidate[] {
+  if (question === null) {
+    return [];
+  }
+  const digits = getCellCandidates(question, question.startCell);
+  return digits.map((digit) => ({
+    digit,
+    selected: false,
+    correct: findSolution(question, digit) !== null,
+  }));
+}
+
+function findCandidate(candidates: Candidate[], digit: number): Candidate | undefined {
+  return candidates.find((candidate) => candidate.digit === digit);
+}
+
+function isSelectedAndCorrect(candidate: Candidate): boolean {
+  return candidate.selected && candidate.correct;
+}
+
+function selectCandidate(candidates: Candidate[], digit: number): Candidate[] {
+  return candidates.map((candidate) => {
+    if (candidate.digit !== digit) {
+      return candidate;
+    }
+    return { ...candidate, selected: true };
+  });
+}
+
+function unselectCandidates(candidates: Candidate[]): Candidate[] {
+  return candidates.map((candidate) => ({ ...candidate, selected: false }));
+}
+
 /** The expected answer or one of the other accepted answers. */
-function findAcceptedSolution(question: Question, digit: number): Frame[] | null {
+function findSolution(question: Question, digit: number): Frame[] | null {
   if (digit === question.expectedDigit) {
     return question.solution;
   }
@@ -110,17 +149,14 @@ function findAcceptedSolution(question: Question, digit: number): Frame[] | null
   return otherAnswer.solution;
 }
 
-function getCandidateState(
-  digit: number,
-  { foundDigit, wrongDigits }: AnswerSummary,
-): CandidateState {
-  if (digit === foundDigit) {
-    return 'found';
+function getCandidateState(candidate: Candidate, isCorrectAnswerFound: boolean): CandidateState {
+  if (candidate.selected && candidate.correct) {
+    return 'correct';
   }
-  if (wrongDigits.includes(digit)) {
+  if (candidate.selected && !candidate.correct) {
     return 'wrong';
   }
-  if (foundDigit !== null) {
+  if (!candidate.selected && isCorrectAnswerFound) {
     return 'inactive';
   }
   return 'idle';

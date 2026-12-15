@@ -22,40 +22,40 @@ const initialState: SolutionStepsState = {
 /** An animation draws the solution step by step; then the user goes back and forth one step at a time. */
 export function withSolutionSteps() {
   return signalStoreFeature(
-    { props: type<{ solution: Signal<Frame[] | null> }>() },
+    { props: type<{ solutionFrames: Signal<Frame[] | null> }>() },
 
     withState(initialState),
 
-    withComputed(({ solution, shownStepNumber, animating }) => ({
+    withComputed((store) => ({
       /** Null = nothing drawn. */
       shownSolution: computed((): ShownSolution | null => {
-        const frames = solution();
-        const stepNumber = shownStepNumber();
-        if (frames === null || stepNumber === null) {
+        const frames = store.solutionFrames();
+        const shownStepNumber = store.shownStepNumber();
+        if (frames === null || shownStepNumber === null) {
           return null;
         }
-        return { frames, shownStepNumber: stepNumber };
+        return { frames, shownStepNumber };
       }),
 
       /** Null without a solution or without any forced step. */
       solutionStepNav: computed((): SolutionStepNav | null => {
-        const frames = solution();
-        const stepNumber = shownStepNumber();
-        if (frames === null || stepNumber === null) {
+        const frames = store.solutionFrames();
+        const shownStepNumber = store.shownStepNumber();
+        if (frames === null || shownStepNumber === null) {
           return null;
         }
         const stepCount = getLastStepNumber(frames);
         if (stepCount === 0) {
           return null;
         }
-        const isAnimating = animating();
+        const animating = store.animating();
         return {
-          shownStepNumber: stepNumber,
-          color: getStepColor(frames, stepNumber),
+          shownStepNumber,
+          color: getStepColor(frames, shownStepNumber),
           stepCount,
-          hasPrevious: !isAnimating && stepNumber > 1,
-          hasNext: !isAnimating && stepNumber < stepCount,
-          canReplay: !isAnimating && stepCount > 1,
+          hasPrevious: !animating && shownStepNumber > 1,
+          hasNext: !animating && shownStepNumber < stepCount,
+          canReplay: !animating && stepCount > 1,
         };
       }),
     })),
@@ -106,7 +106,7 @@ export function withSolutionSteps() {
 
         /** From step 1 again; ignored while the animation runs. */
         replaySteps(): void {
-          const frames = store.solution();
+          const frames = store.solutionFrames();
           if (frames === null || !store.solutionStepNav()?.canReplay) {
             return;
           }
@@ -131,7 +131,7 @@ export function withSolutionSteps() {
       onInit(): void {
         // Restarts or stops whenever the solution changes (answer, reset, other question).
         effect(() => {
-          const frames = store.solution();
+          const frames = store.solutionFrames();
           untracked(() => {
             // Answer reset or other question before the end: stop the steps still to come.
             store._stopAnimation();
