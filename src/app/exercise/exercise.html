@@ -39,8 +39,8 @@
     />
     <app-exercise-candidates
       [labelledBy]="questionId"
-      [candidates]="store.candidateStates()"
-      (chooseAnswer)="chooseAnswer($event)"
+      [candidates]="store.candidatesWithState()"
+      (selectAnswer)="selectAnswer($event)"
     />
     <!-- Exists before the explanation so screen readers announce it; never `display: contents` -->
     <div aria-live="polite" class="block">

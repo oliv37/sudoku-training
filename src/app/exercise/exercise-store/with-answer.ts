@@ -47,7 +47,7 @@ export function withAnswer() {
         return findSolution(question, candidate.digit);
       });
 
-      const candidateStates = computed((): CandidateWithState[] =>
+      const candidatesWithState = computed((): CandidateWithState[] =>
         store.candidates().map((candidate) => ({
           digit: candidate.digit,
           state: getCandidateState(candidate, isCorrectAnswerFound()),
@@ -75,7 +75,7 @@ export function withAnswer() {
       return {
         isCorrectAnswerFound,
         solutionFrames,
-        candidateStates,
+        candidatesWithState,
         lastWrongDigit,
         solutionExplanation,
       };
@@ -83,7 +83,7 @@ export function withAnswer() {
 
     withMethods((store) => ({
       /** Ignored once found, and for a digit already chosen. */
-      chooseAnswer(digit: number): void {
+      selectAnswer(digit: number): void {
         const candidate = findCandidate(store.candidates(), digit);
         if (candidate === undefined || candidate.selected || store.isCorrectAnswerFound()) {
           return;

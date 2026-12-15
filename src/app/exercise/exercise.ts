@@ -118,8 +118,8 @@ export class Exercise implements OnInit {
   }
 
   /** The clicked button becomes disabled: move the focus instead of losing it. */
-  protected chooseAnswer(digit: number): void {
-    this.store.chooseAnswer(digit);
+  protected selectAnswer(digit: number): void {
+    this.store.selectAnswer(digit);
     afterNextRender(() => this.focusAfterAnswer(digit), { injector: this.injector });
   }
 
