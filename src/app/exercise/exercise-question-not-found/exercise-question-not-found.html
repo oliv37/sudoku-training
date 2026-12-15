@@ -1,0 +1,30 @@
+<!-- Same places and sizes as the grid of `exercise.html` and `ExerciseGrid` -->
+<div
+  aria-hidden="true"
+  class="flex min-h-0 shrink flex-col md:landscape:col-start-1 md:landscape:row-span-full md:landscape:row-start-1 md:landscape:h-full md:landscape:w-[min(100cqh,calc(100cqw-20rem-2.5rem))] md:landscape:justify-center"
+>
+  <div class="aspect-square min-h-0 w-full shrink @container-size">
+    <app-grid
+      [drawing]="emptyDrawing"
+      class="mx-auto aspect-square w-[min(100cqw,100cqh)] overflow-hidden rounded-lg shadow-[0_1px_0_var(--color-line),0_6px_18px_color-mix(in_srgb,var(--color-navy)_12%,transparent)]"
+    />
+  </div>
+</div>
+
+<div
+  class="flex flex-none flex-col items-center gap-3 text-center md:landscape:col-start-2 md:landscape:row-span-full md:landscape:row-start-1 md:landscape:self-center md:landscape:gap-4"
+>
+  <div role="alert" class="flex flex-col gap-1">
+    <h2 class="text-base font-semibold text-navy md:landscape:text-xl">Question not found</h2>
+    <p class="text-sm text-muted md:landscape:text-base">
+      This exercise has no question {{ questionNumber() }}.
+    </p>
+  </div>
+  <button
+    type="button"
+    class="cursor-pointer rounded-lg border-2 border-navy bg-navy px-4 py-1 text-sm font-semibold text-white transition-colors hover:border-chain hover:bg-chain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain md:landscape:px-5 md:landscape:py-1.5 md:landscape:text-base"
+    (click)="showFirstQuestion.emit()"
+  >
+    First question
+  </button>
+</div>

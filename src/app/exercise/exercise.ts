@@ -16,6 +16,7 @@ import { ExerciseTitle } from './exercise-title/exercise-title';
 import { ExerciseNextActions } from './exercise-next-actions/exercise-next-actions';
 import { ExerciseSkeleton } from './exercise-skeleton/exercise-skeleton';
 import { ExerciseLoadError } from './exercise-load-error/exercise-load-error';
+import { ExerciseQuestionNotFound } from './exercise-question-not-found/exercise-question-not-found';
 import { ExerciseQuestion } from './exercise-question/exercise-question';
 import { ExerciseSolutionSteps } from './exercise-solution-steps/exercise-solution-steps';
 import { ExerciseExplanation } from './exercise-explanation/exercise-explanation';
@@ -35,6 +36,7 @@ let nextId = 0;
     ExerciseNextActions,
     ExerciseSkeleton,
     ExerciseLoadError,
+    ExerciseQuestionNotFound,
   ],
   providers: [ExerciseStore],
   // Stacked; a CSS grid on wide landscape screens (layout in this domain's CLAUDE.md).

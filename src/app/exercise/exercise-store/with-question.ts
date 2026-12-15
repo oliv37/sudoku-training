@@ -1,18 +1,17 @@
-import { Signal, computed, linkedSignal } from '@angular/core';
+import { Signal, computed } from '@angular/core';
 import {
   patchState,
   signalMethod,
   signalStoreFeature,
   type,
   withComputed,
-  withLinkedState,
   withMethods,
   withState,
 } from '@ngrx/signals';
 import { ExerciseContent, Question } from '../exercise-model';
 import { QuestionState } from './with-question-model';
 
-const initialState: QuestionState = { requestedQuestionNumber: 1 };
+const initialState: QuestionState = { questionNumber: 1 };
 
 export function withQuestion() {
   return signalStoreFeature(
@@ -20,15 +19,7 @@ export function withQuestion() {
 
     withState(initialState),
 
-    withLinkedState(({ exercise, requestedQuestionNumber }) => ({
-      /** Back to the requested question for every new exercise or request. */
-      questionIndex: linkedSignal({
-        source: () => ({ exercise: exercise(), questionNumber: requestedQuestionNumber() }),
-        computation: ({ exercise, questionNumber }) => getQuestionIndex(exercise, questionNumber),
-      }),
-    })),
-
-    withComputed(({ exercise, questionIndex }) => {
+    withComputed(({ exercise, questionNumber }) => {
       const questionCount = computed(() => {
         const loadedExercise = exercise();
         if (loadedExercise === null) {
@@ -37,59 +28,51 @@ export function withQuestion() {
         return loadedExercise.questions.length;
       });
 
-      const question = computed((): Question | null => {
-        const loadedExercise = exercise();
-        if (loadedExercise === null) {
-          return null;
-        }
-        return loadedExercise.questions[questionIndex()];
-      });
+      const question = computed(() => findQuestion(exercise(), questionNumber()));
 
-      /** 1 = first question. */
-      const questionNumber = computed(() => questionIndex() + 1);
+      const isQuestionNotFound = computed(() => exercise() !== null && question() === null);
 
-      const hasPreviousQuestion = computed(() => questionIndex() > 0);
-      const hasNextQuestion = computed(() => questionIndex() < questionCount() - 1);
+      const hasPreviousQuestion = computed(() => questionNumber() > 1);
+      const hasNextQuestion = computed(() => questionNumber() < questionCount());
 
       return {
         questionCount,
         question,
-        questionNumber,
+        isQuestionNotFound,
         hasPreviousQuestion,
         hasNextQuestion,
       };
     }),
 
     withMethods((store) => ({
-      _setRequestedQuestionNumber: signalMethod<number>((questionNumber) => {
-        patchState(store, { requestedQuestionNumber: questionNumber });
+      _setQuestionNumber: signalMethod<number>((questionNumber) => {
+        patchState(store, { questionNumber });
       }),
 
       showPreviousQuestion(): void {
         if (!store.hasPreviousQuestion()) {
           return;
         }
-        patchState(store, (state) => ({ questionIndex: state.questionIndex - 1 }));
+        patchState(store, (state) => ({ questionNumber: state.questionNumber - 1 }));
       },
 
       showFirstQuestion(): void {
-        patchState(store, { questionIndex: 0 });
+        patchState(store, { questionNumber: 1 });
       },
 
       showNextQuestion(): void {
         if (!store.hasNextQuestion()) {
           return;
         }
-        patchState(store, (state) => ({ questionIndex: state.questionIndex + 1 }));
+        patchState(store, (state) => ({ questionNumber: state.questionNumber + 1 }));
       },
     })),
   );
 }
 
-/** A question number out of the exercise falls back to the first question. */
-function getQuestionIndex(exercise: ExerciseContent | null, questionNumber: number): number {
+function findQuestion(exercise: ExerciseContent | null, questionNumber: number): Question | null {
   if (exercise === null || questionNumber < 1 || questionNumber > exercise.questions.length) {
-    return 0;
+    return null;
   }
-  return questionNumber - 1;
+  return exercise.questions[questionNumber - 1];
 }

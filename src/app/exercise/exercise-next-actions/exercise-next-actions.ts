@@ -15,7 +15,7 @@ const SECONDARY_BUTTON_CLASSES =
         #nextQuestionButton
         type="button"
         class="cursor-pointer rounded-lg border-2 border-navy bg-navy px-4 py-1 text-sm font-semibold text-white transition-colors hover:border-chain hover:bg-chain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain md:landscape:px-5 md:landscape:py-1.5 md:landscape:text-base"
-        (click)="nextQuestion.emit()"
+        (click)="showNextQuestion.emit()"
       >
         Next question <span aria-hidden="true">→</span>
       </button>
@@ -24,7 +24,7 @@ const SECONDARY_BUTTON_CLASSES =
         #firstQuestionButton
         type="button"
         [class]="secondaryButtonClasses"
-        (click)="firstQuestion.emit()"
+        (click)="showFirstQuestion.emit()"
       >
         <span aria-hidden="true">⏮</span> First question
       </button>
@@ -36,8 +36,8 @@ export class ExerciseNextActions {
 
   /** Named `resetAnswer`, not `reset`, which is a native DOM event. */
   readonly resetAnswer = output();
-  readonly nextQuestion = output();
-  readonly firstQuestion = output();
+  readonly showNextQuestion = output();
+  readonly showFirstQuestion = output();
 
   protected readonly secondaryButtonClasses = SECONDARY_BUTTON_CLASSES;
 

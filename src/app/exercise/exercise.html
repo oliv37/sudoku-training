@@ -67,11 +67,16 @@
       <app-exercise-next-actions
         [hasNext]="store.hasNextQuestion()"
         (resetAnswer)="resetAnswer()"
-        (nextQuestion)="showNextQuestionAndFocusFirstCandidate()"
-        (firstQuestion)="showFirstQuestionAndFocusFirstCandidate()"
+        (showNextQuestion)="showNextQuestionAndFocusFirstCandidate()"
+        (showFirstQuestion)="showFirstQuestionAndFocusFirstCandidate()"
       />
     }
   </div>
+} @else if (store.isQuestionNotFound()) {
+  <app-exercise-question-not-found
+    [questionNumber]="store.questionNumber()"
+    (showFirstQuestion)="showFirstQuestionAndFocusFirstCandidate()"
+  />
 } @else {
   <app-exercise-skeleton />
 }

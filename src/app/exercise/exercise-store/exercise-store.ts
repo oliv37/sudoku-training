@@ -16,7 +16,7 @@ export const ExerciseStore = signalStore(
   withMethods((store) => ({
     initExercise(inputs: ExerciseInputs, injector: Injector): void {
       store._loadExercise(inputs.date, inputs.seriesNumber, injector);
-      store._setRequestedQuestionNumber(inputs.questionNumber, { injector });
+      store._setQuestionNumber(inputs.questionNumber, { injector });
     },
   })),
 );

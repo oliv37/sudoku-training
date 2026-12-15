@@ -3,6 +3,7 @@
 - Given a date, a series and a question number, it loads the exercise file of that series and starts from that question.
 - While loading: at once, a skeleton placed like the exercise (the empty grid, pulsing grey bars for the title, the navigation and the question, three grey candidate squares; "Loading the exercise…" for screen readers), so that the exercise fills it in without an empty flash, also when the date or the series changes.
 - If the file cannot be loaded (e.g. offline): the empty grid, "Could not load the exercise", "Check your connection, then try again." and a "Try again" button (a spinner while the file is requested again, the message staying). The file is also requested again on its own when the connection comes back.
+- If the file has no such question: the empty grid, "Question not found", "This exercise has no question N." and a "First question" button that shows question 1.
 
 - 9×9 grid with the candidates of the file, only the useful ones (small digits, ADR 0008), underlined digits, placed digits in black.
 - The candidates eliminated earlier in the solve (`eliminated`): small and grey, with a thin red strike, before and after the answer. The arrows of the solution do not avoid them.
