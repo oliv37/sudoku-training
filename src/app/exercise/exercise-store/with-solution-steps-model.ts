@@ -1,10 +1,3 @@
-export interface SolutionStepsState {
-  /** Last step drawn on the grid (0 = hypothesis only); null = no solution shown. */
-  currentStepNumber: number | null;
-  /** The previous / next step buttons wait while the steps appear one after the other. */
-  animating: boolean;
-}
-
 /** Where the user is in the steps of the displayed solution. */
 export interface SolutionSteps {
   currentStepNumber: number;

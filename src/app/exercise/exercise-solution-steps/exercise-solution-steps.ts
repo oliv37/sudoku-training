@@ -18,7 +18,7 @@ const BUTTON_CLASSES =
 })
 export class ExerciseSolutionSteps {
   readonly solutionSteps = input.required<SolutionSteps>();
-  /** No announcement for each step of the animation, only once it is over. */
+  /** The buttons wait, and no step is announced, until the animation is over. */
   readonly animating = input(false);
 
   readonly previous = output();

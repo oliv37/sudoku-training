@@ -4,6 +4,7 @@ import { withAnswer } from './with-answer';
 import { withExerciseFile } from './with-exercise-file';
 import { withQuestion } from './with-question';
 import { withSolution } from './with-solution';
+import { withSolutionAnimation } from './with-solution-animation';
 import { withSolutionSteps } from './with-solution-steps';
 import { ExerciseInputs } from './exercise-store-model';
 
@@ -14,6 +15,7 @@ export const ExerciseStore = signalStore(
   withAnswer(),
   withSolution(),
   withSolutionSteps(),
+  withSolutionAnimation(),
 
   withMethods((store) => ({
     initExercise(inputs: ExerciseInputs, injector: Injector): void {
