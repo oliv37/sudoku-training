@@ -1,6 +1,17 @@
 import { TONE_COLORS } from '../../grid/grid-theme';
-import { contradiction, forced, hypothesis } from '../exercise-testing/exercise-fixtures';
-import { getBranches, getLastStepNumber, getStepColor } from './exercise-solution-utils';
+import {
+  contradiction,
+  forced,
+  hypothesis,
+  questionWith,
+} from '../exercise-testing/exercise-fixtures';
+import { Question } from '../exercise-model';
+import {
+  findSolution,
+  getBranches,
+  getLastStepNumber,
+  getStepColor,
+} from './exercise-solution-utils';
 import { Frame } from './exercise-solution-model';
 
 describe('exercise solution', () => {
@@ -61,6 +72,29 @@ describe('exercise solution', () => {
         TONE_COLORS.violet,
         TONE_COLORS.blue,
       ]);
+    });
+  });
+
+  describe('findSolution', () => {
+    const expectedSolution = [hypothesis([0, 0, 8]), forced([0, 1, 2], 0), contradiction()];
+    const otherSolution = [hypothesis([0, 0, 5]), forced([1, 0, 3], 0), contradiction()];
+    const question: Question = {
+      ...questionWith({ candidates: { '0,0': [4, 5, 8] } }),
+      expectedDigit: 8,
+      solution: expectedSolution,
+      otherAnswers: [{ digit: 5, solution: otherSolution, stepCount: 1 }],
+    };
+
+    it('is the solution of the expected digit', () => {
+      expect(findSolution(question, 8)).toBe(expectedSolution);
+    });
+
+    it('is the solution of another accepted digit', () => {
+      expect(findSolution(question, 5)).toBe(otherSolution);
+    });
+
+    it('is null for a digit that is not accepted', () => {
+      expect(findSolution(question, 4)).toBeNull();
     });
   });
 });
