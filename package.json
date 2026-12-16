@@ -11,6 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "knip": "knip",
+    "commitlint": "commitlint",
     "generate-puzzle-list": "node scripts/generate-puzzle-list.mts",
     "prepare": "git config core.hooksPath .githooks"
   },
