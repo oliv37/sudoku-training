@@ -40,7 +40,7 @@ export interface UnitTargetFile {
   digit: number;
 }
 
-export interface CellTargetFile {
+interface CellTargetFile {
   type: 'cell';
   cell: Cell;
 }
@@ -50,14 +50,14 @@ export interface AnswerFile {
   steps: StepFile[];
 }
 
-export interface HypothesisFile {
+interface HypothesisFile {
   cell: Cell;
   digit: number;
   strikes: CellDigit[];
 }
 
 /** A forced placement. */
-export interface StepFile {
+interface StepFile {
   cell: Cell;
   digit: number;
   strikes: CellDigit[];
