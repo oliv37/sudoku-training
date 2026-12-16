@@ -12,6 +12,10 @@ const QUESTION_COUNT = exerciseFile.exercises.length;
 const WRONG_DIGIT = 4;
 const OTHER_WRONG_DIGIT = 5;
 const CORRECT_DIGIT = 8;
+// Question 2: 6 steps, the animation lasts long enough to act in the middle of it.
+const ANIMATED_QUESTION_NUMBER = 2;
+const ANIMATED_STEP_COUNT = 6;
+const STEP_DELAY_MS = 600;
 
 describe('ExerciseStore', () => {
   let store: InstanceType<typeof ExerciseStore>;
@@ -23,7 +27,6 @@ describe('ExerciseStore', () => {
     TestBed.configureTestingModule({
       providers: [ExerciseStore, provideHttpClient(), provideHttpClientTesting()],
     });
-    store = TestBed.inject(ExerciseStore);
     httpTesting = TestBed.inject(HttpTestingController);
     date = signal(DATE);
     questionNumber = signal(1);
@@ -31,9 +34,13 @@ describe('ExerciseStore', () => {
 
   afterEach(() => {
     httpTesting.verify();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
 
+  /** Created here, not in `beforeEach`: it reads the reduced motion setting once, at creation. */
   function initExercise(): void {
+    store = TestBed.inject(ExerciseStore);
     store.initExercise({ date, seriesNumber: signal(1), questionNumber }, TestBed.inject(Injector));
     TestBed.tick();
   }
@@ -295,6 +302,169 @@ describe('ExerciseStore', () => {
 
       expect(store.solution()).toBeNull();
       expect(store.solutionExplanation()).toBeNull();
+    });
+  });
+
+  describe('solution steps', () => {
+    async function loadAnimatedQuestion(): Promise<void> {
+      questionNumber.set(ANIMATED_QUESTION_NUMBER);
+      await loadExercise();
+      vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    }
+
+    /** The effect of the animation runs on the tick. */
+    function selectCorrectAnswer(): void {
+      const question = store.question();
+      if (question === null) {
+        throw new Error('No question shown');
+      }
+      store.selectAnswer(question.expectedDigit);
+      TestBed.tick();
+    }
+
+    function waitForSteps(stepCount: number): void {
+      vi.advanceTimersByTime(stepCount * STEP_DELAY_MS);
+    }
+
+    function finishAnimation(): void {
+      waitForSteps(ANIMATED_STEP_COUNT);
+    }
+
+    it('draws nothing before the answer', async () => {
+      await loadAnimatedQuestion();
+
+      expect(store.displayedSolution()).toBeNull();
+      expect(store.solutionSteps()).toBeNull();
+    });
+
+    it('draws step 1 at once, then one step every 0.6 s, with the step buttons blocked', async () => {
+      await loadAnimatedQuestion();
+
+      selectCorrectAnswer();
+
+      expect(store.animating()).toBe(true);
+      expect(store.displayedSolution()?.currentStepNumber).toBe(1);
+      expect(store.solutionSteps()).toMatchObject({
+        currentStepNumber: 1,
+        stepCount: ANIMATED_STEP_COUNT,
+        hasPreviousStep: false,
+        hasNextStep: false,
+        canReplaySteps: false,
+      });
+
+      waitForSteps(1);
+      expect(store.solutionSteps()?.currentStepNumber).toBe(2);
+    });
+
+    it('stops on the last step and frees the step buttons', async () => {
+      await loadAnimatedQuestion();
+      selectCorrectAnswer();
+
+      finishAnimation();
+
+      expect(store.animating()).toBe(false);
+      expect(store.solutionSteps()).toMatchObject({
+        currentStepNumber: ANIMATED_STEP_COUNT,
+        hasPreviousStep: true,
+        hasNextStep: false,
+        canReplaySteps: true,
+      });
+    });
+
+    it('ignores the previous and next steps while animating', async () => {
+      await loadAnimatedQuestion();
+      selectCorrectAnswer();
+      waitForSteps(1);
+
+      store.showPreviousStep();
+      store.showNextStep();
+
+      expect(store.solutionSteps()?.currentStepNumber).toBe(2);
+    });
+
+    it('goes back and forth one step at a time, between step 1 and the last', async () => {
+      await loadAnimatedQuestion();
+      selectCorrectAnswer();
+      finishAnimation();
+
+      store.showNextStep();
+      expect(store.solutionSteps()?.currentStepNumber).toBe(ANIMATED_STEP_COUNT);
+
+      for (let stepCount = 1; stepCount < ANIMATED_STEP_COUNT; stepCount++) {
+        store.showPreviousStep();
+      }
+      expect(store.solutionSteps()?.currentStepNumber).toBe(1);
+
+      store.showPreviousStep();
+      expect(store.solutionSteps()?.currentStepNumber).toBe(1);
+
+      store.showNextStep();
+      expect(store.solutionSteps()?.currentStepNumber).toBe(2);
+    });
+
+    it('replays the steps from step 1', async () => {
+      await loadAnimatedQuestion();
+      selectCorrectAnswer();
+      finishAnimation();
+
+      store.replaySteps();
+
+      expect(store.animating()).toBe(true);
+      expect(store.solutionSteps()?.currentStepNumber).toBe(1);
+
+      finishAnimation();
+      expect(store.solutionSteps()?.currentStepNumber).toBe(ANIMATED_STEP_COUNT);
+    });
+
+    it('stops the animation when the answer is reset', async () => {
+      await loadAnimatedQuestion();
+      selectCorrectAnswer();
+
+      store.resetAnswer();
+      TestBed.tick();
+      finishAnimation();
+
+      expect(store.animating()).toBe(false);
+      expect(store.displayedSolution()).toBeNull();
+    });
+
+    it('stops the animation on another question', async () => {
+      await loadAnimatedQuestion();
+      selectCorrectAnswer();
+
+      store.showNextQuestion();
+      TestBed.tick();
+      finishAnimation();
+
+      expect(store.animating()).toBe(false);
+      expect(store.displayedSolution()).toBeNull();
+      expect(store.currentStepNumber()).toBeNull();
+    });
+
+    describe('when the system asks for reduced motion', () => {
+      beforeEach(() => {
+        vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
+      });
+
+      it('draws every step at once', async () => {
+        await loadAnimatedQuestion();
+
+        selectCorrectAnswer();
+
+        expect(store.canAnimateSteps).toBe(false);
+        expect(store.animating()).toBe(false);
+        expect(store.solutionSteps()?.currentStepNumber).toBe(ANIMATED_STEP_COUNT);
+      });
+
+      it('ignores the replay', async () => {
+        await loadAnimatedQuestion();
+        selectCorrectAnswer();
+
+        store.replaySteps();
+
+        expect(store.animating()).toBe(false);
+        expect(store.solutionSteps()?.currentStepNumber).toBe(ANIMATED_STEP_COUNT);
+      });
     });
   });
 });
