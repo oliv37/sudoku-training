@@ -1,5 +1,12 @@
 import { Signal, effect, untracked } from '@angular/core';
-import { patchState, signalStoreFeature, type, withHooks, withMethods } from '@ngrx/signals';
+import {
+  patchState,
+  signalStoreFeature,
+  type,
+  withHooks,
+  withMethods,
+  withProps,
+} from '@ngrx/signals';
 import { Frame } from '../exercise-solution/exercise-solution-model';
 import { getLastStepNumber } from '../exercise-solution/exercise-solution-utils';
 import { SolutionSteps } from './with-solution-steps-model';
@@ -16,6 +23,11 @@ export function withSolutionStepsAnimation() {
         solutionSteps: Signal<SolutionSteps | null>;
       }>(),
     },
+
+    withProps(() => ({
+      /** Read once: a change of the system setting applies at the next page load. */
+      canAnimateSteps: !prefersReducedMotion(),
+    })),
 
     withMethods((store) => {
       // The timer of the animation running, if any.
@@ -46,10 +58,14 @@ export function withSolutionStepsAnimation() {
       }
 
       return {
-        /** From step 1 again; ignored while the animation runs. */
+        /** From step 1 again; ignored while the animation runs and without animation. */
         replaySteps(): void {
           const solution = store.solution();
-          if (solution === null || !store.solutionSteps()?.canReplaySteps) {
+          if (
+            solution === null ||
+            !store.canAnimateSteps ||
+            !store.solutionSteps()?.canReplaySteps
+          ) {
             return;
           }
           startAnimation(solution);
@@ -76,7 +92,7 @@ export function withSolutionStepsAnimation() {
               return;
             }
             // Nothing to animate with one step or none: the animation starts at step 1.
-            if (getLastStepNumber(solution) <= 1 || prefersReducedMotion()) {
+            if (getLastStepNumber(solution) <= 1 || !store.canAnimateSteps) {
               store._showWholeSolution(solution);
               return;
             }

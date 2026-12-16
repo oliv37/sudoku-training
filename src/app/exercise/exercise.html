@@ -60,6 +60,7 @@
         <app-exercise-solution-steps
           [solutionSteps]="solutionSteps"
           [animating]="store.animating()"
+          [canAnimateSteps]="store.canAnimateSteps"
           (previous)="store.showPreviousStep()"
           (next)="store.showNextStep()"
           (replay)="store.replaySteps()"

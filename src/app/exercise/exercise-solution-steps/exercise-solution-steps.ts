@@ -20,6 +20,8 @@ export class ExerciseSolutionSteps {
   readonly solutionSteps = input.required<SolutionSteps>();
   /** No announcement for each step of the animation, only once it is over. */
   readonly animating = input(false);
+  /** False if the system asks for reduced motion: nothing to replay. */
+  readonly canAnimateSteps = input(true);
 
   readonly previous = output();
   readonly next = output();
