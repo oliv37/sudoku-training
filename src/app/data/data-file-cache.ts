@@ -18,21 +18,28 @@ export class DataFileCache {
   private readonly httpClient = inject(HttpClient);
 
   /** Shared while in flight, then replayed at once; forgotten on error, so the next request retries. */
-  getResponse(
-    url: string,
-    send: () => Observable<HttpEvent<unknown>>,
-  ): Observable<HttpEvent<unknown>> {
+  intercept(request: HttpRequest<unknown>, next: HttpHandlerFn): Observable<HttpEvent<unknown>> {
+    if (!isDataFileRequest(request)) {
+      return next(request);
+    }
+    const url = request.urlWithParams;
     const cachedResponse = this.responses.get(url);
     if (cachedResponse !== undefined) {
       return cachedResponse;
     }
-    const response = send().pipe(tap({ error: () => this.responses.delete(url) }), shareReplay(1));
+    const response = next(request).pipe(
+      tap({ error: () => this.responses.delete(url) }),
+      shareReplay(1),
+    );
     this.responses.set(url, response);
     return response;
   }
 
   /** Browser only (`afterNextRender`): during prerender, the file would be copied into the page. */
   preloadFile(url: string): void {
+    if (!isDataFileUrl(url)) {
+      throw new Error(`Not a data file: ${url}`);
+    }
     if (this.responses.has(url)) {
       return;
     }
@@ -44,13 +51,12 @@ export class DataFileCache {
 export const dataFileCacheInterceptor: HttpInterceptorFn = (
   request: HttpRequest<unknown>,
   next: HttpHandlerFn,
-) => {
-  if (!isDataFileRequest(request)) {
-    return next(request);
-  }
-  return inject(DataFileCache).getResponse(request.urlWithParams, () => next(request));
-};
+) => inject(DataFileCache).intercept(request, next);
 
 function isDataFileRequest(request: HttpRequest<unknown>): boolean {
-  return request.method === 'GET' && request.url.startsWith(DATA_FILE_PATH);
+  return request.method === 'GET' && isDataFileUrl(request.url);
+}
+
+function isDataFileUrl(url: string): boolean {
+  return url.startsWith(DATA_FILE_PATH);
 }

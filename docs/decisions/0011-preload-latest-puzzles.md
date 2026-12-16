@@ -9,7 +9,7 @@ The data file cache (0009) keeps a file only once something requested it: the fi
 ## Decision
 
 - `getPuzzleFileUrls(puzzle)` (`puzzle-utils.ts`) lists every file of a puzzle: today the exercise file of each series, later its other files (replay…).
-- `DataFileCache.preloadFile(url)` loads one file of any kind; a file already in the cache is not requested again, a failed preload is ignored (the page requests the file again).
+- `DataFileCache.preloadFile(url)` loads one data file of any kind (it throws for a URL outside `/data/`); a file already in the cache is not requested again, a failed preload is ignored (the page requests the file again).
 - `App` preloads every file of the 5 latest puzzles (`PRELOADED_PUZZLE_COUNT`) in `afterNextRender`, whatever the first page shown: never during prerender, or the files would be copied into every page.
 
 ## Consequences

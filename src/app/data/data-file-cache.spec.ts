@@ -99,6 +99,23 @@ describe('dataFileCacheInterceptor', () => {
     httpTesting.expectNone(DATA_FILE_URL);
   });
 
+  it('preloads a data file again after a failed preload', () => {
+    const dataFileCache = TestBed.inject(DataFileCache);
+    dataFileCache.preloadFile(DATA_FILE_URL);
+    httpTesting.expectOne(DATA_FILE_URL).flush(null, { status: 500, statusText: 'Server Error' });
+
+    dataFileCache.preloadFile(DATA_FILE_URL);
+
+    httpTesting.expectOne(DATA_FILE_URL).flush(DATA_FILE_CONTENT);
+  });
+
+  it('refuses to preload a file outside the data files', () => {
+    const otherUrl = '/other/file.json';
+
+    expect(() => TestBed.inject(DataFileCache).preloadFile(otherUrl)).toThrow();
+    httpTesting.expectNone(otherUrl);
+  });
+
   it('gives a data file already loaded to a new httpResource', async () => {
     await loadDataFile();
 
