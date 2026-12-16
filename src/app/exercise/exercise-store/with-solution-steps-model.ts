@@ -5,13 +5,13 @@ export interface SolutionStepsState {
   animating: boolean;
 }
 
-/** "‹ Step x of N ›" under the explanation. */
-export interface SolutionStepNav {
+/** Where the user is in the steps of the displayed solution. */
+export interface SolutionSteps {
   currentStepNumber: number;
   /** The color of its branch, like its badge on the grid. */
-  color: string;
+  currentStepColor: string;
   stepCount: number;
-  hasPrevious: boolean;
-  hasNext: boolean;
-  canReplay: boolean;
+  hasPreviousStep: boolean;
+  hasNextStep: boolean;
+  canReplaySteps: boolean;
 }

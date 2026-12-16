@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { SolutionStepNav } from '../exercise-store/with-solution-steps-model';
+import { SolutionSteps } from '../exercise-store/with-solution-steps-model';
 
 const BUTTON_CLASSES =
   'flex size-8 cursor-pointer items-center justify-center rounded-lg text-navy transition-colors ' +
@@ -17,7 +17,7 @@ const BUTTON_CLASSES =
   templateUrl: './exercise-solution-steps.html',
 })
 export class ExerciseSolutionSteps {
-  readonly nav = input.required<SolutionStepNav>();
+  readonly solutionSteps = input.required<SolutionSteps>();
   /** No announcement for each step of the animation, only once it is over. */
   readonly animating = input(false);
 
@@ -31,6 +31,7 @@ export class ExerciseSolutionSteps {
     if (this.animating()) {
       return '';
     }
-    return `Step ${this.nav().currentStepNumber} of ${this.nav().stepCount}`;
+    const solutionSteps = this.solutionSteps();
+    return `Step ${solutionSteps.currentStepNumber} of ${solutionSteps.stepCount}`;
   });
 }

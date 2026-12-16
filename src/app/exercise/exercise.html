@@ -56,9 +56,9 @@
 
     @if (store.isCorrectAnswerFound()) {
       <!-- Not for a chain without any forced step -->
-      @if (store.solutionStepNav(); as stepNav) {
+      @if (store.solutionSteps(); as solutionSteps) {
         <app-exercise-solution-steps
-          [nav]="stepNav"
+          [solutionSteps]="solutionSteps"
           [animating]="store.animating()"
           (previous)="store.showPreviousStep()"
           (next)="store.showNextStep()"

@@ -10,7 +10,7 @@ import {
 } from '@ngrx/signals';
 import { DisplayedSolution, Frame } from '../exercise-solution/exercise-solution-model';
 import { getLastStepNumber, getStepColor } from '../exercise-solution/exercise-solution-utils';
-import { SolutionStepNav, SolutionStepsState } from './with-solution-steps-model';
+import { SolutionSteps, SolutionStepsState } from './with-solution-steps-model';
 
 const STEP_DELAY_MS = 600;
 
@@ -38,7 +38,7 @@ export function withSolutionSteps() {
       }),
 
       /** Null without a solution or without any forced step. */
-      solutionStepNav: computed((): SolutionStepNav | null => {
+      solutionSteps: computed((): SolutionSteps | null => {
         const solution = store.solution();
         const currentStepNumber = store.currentStepNumber();
         if (solution === null || currentStepNumber === null) {
@@ -51,11 +51,11 @@ export function withSolutionSteps() {
         const animating = store.animating();
         return {
           currentStepNumber,
-          color: getStepColor(solution, currentStepNumber),
+          currentStepColor: getStepColor(solution, currentStepNumber),
           stepCount,
-          hasPrevious: !animating && currentStepNumber > 1,
-          hasNext: !animating && currentStepNumber < stepCount,
-          canReplay: !animating && stepCount > 1,
+          hasPreviousStep: !animating && currentStepNumber > 1,
+          hasNextStep: !animating && currentStepNumber < stepCount,
+          canReplaySteps: !animating && stepCount > 1,
         };
       }),
     })),
@@ -90,7 +90,7 @@ export function withSolutionSteps() {
       return {
         /** Ignored while the animation runs and on the first step. */
         showPreviousStep(): void {
-          if (!store.solutionStepNav()?.hasPrevious) {
+          if (!store.solutionSteps()?.hasPreviousStep) {
             return;
           }
           patchState(store, (state) => ({ currentStepNumber: (state.currentStepNumber ?? 1) - 1 }));
@@ -98,7 +98,7 @@ export function withSolutionSteps() {
 
         /** Ignored while the animation runs and on the last step. */
         showNextStep(): void {
-          if (!store.solutionStepNav()?.hasNext) {
+          if (!store.solutionSteps()?.hasNextStep) {
             return;
           }
           patchState(store, (state) => ({ currentStepNumber: (state.currentStepNumber ?? 0) + 1 }));
@@ -107,7 +107,7 @@ export function withSolutionSteps() {
         /** From step 1 again; ignored while the animation runs. */
         replaySteps(): void {
           const solution = store.solution();
-          if (solution === null || !store.solutionStepNav()?.canReplay) {
+          if (solution === null || !store.solutionSteps()?.canReplaySteps) {
             return;
           }
           startAnimation(solution);
