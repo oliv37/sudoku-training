@@ -18,16 +18,6 @@ export function withExerciseFile() {
       isLoading: computed(() => store._exerciseResource()?.isLoading() ?? false),
     })),
 
-    withComputed((store) => ({
-      exerciseDate: computed(() => {
-        const exercise = store.exercise();
-        if (exercise === null) {
-          return '';
-        }
-        return exercise.date;
-      }),
-    })),
-
     withMethods((store) => ({
       _loadExercise(date: Signal<string>, seriesNumber: Signal<number>, injector: Injector): void {
         const exerciseResource = httpResource(

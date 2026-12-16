@@ -4,7 +4,7 @@
   <!-- Above the sudoku grid on phones, top of the right column on wide landscape screens -->
   <div class="flex flex-none flex-col gap-3 md:landscape:col-start-2 md:landscape:row-start-1">
     <app-exercise-title
-      [date]="store.exerciseDate()"
+      [date]="date()"
       [seriesNumber]="seriesNumber()"
       [seriesCount]="seriesCount()"
       (seriesNumberChange)="seriesNumberChange.emit($event)"
