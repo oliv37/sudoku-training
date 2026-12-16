@@ -4,6 +4,7 @@ Undecided questions and known gaps. One short entry each; a point that needs mor
 
 ## To decide
 
+- [Project tooling still to set up](tooling.md): supply chain, end-to-end and accessibility tests, coverage.
 - [Single color source and branch contrast](single-color-source.md): the grid colors exist both in Tailwind tokens and in `grid-theme.ts`; white on the 3rd and 4th branch colors is below WCAG AA.
 - Visual tests: the SVG snapshots (`grid.spec.ts`) compare code, not images, and break on every refactor with no visible change. Options: screenshot comparison (Vitest browser mode + `toMatchScreenshot`, local fonts, references generated in the same environment as the CI), or a one-off before / after comparison for a single migration.
 - Size of the data file cache (ADR 0009): it keeps every file opened during the visit, with no limit. Fine for the exercise files (about 20–30 KB each in memory), maybe not for the replay files if they are much larger. Option, once their size is known: keep only the N most recently used files (LRU, a few lines in `DataFileCache`).
