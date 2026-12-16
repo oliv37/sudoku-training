@@ -1,6 +1,7 @@
 #!/bin/sh
 # Run once before pushing rather than on every commit. Stops at the first failure.
 set -e
+pnpm format:check
 pnpm lint
 # --watch=false: otherwise Vitest waits for changes and the push never ends.
 pnpm test --watch=false

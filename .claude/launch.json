@@ -4,10 +4,7 @@
     {
       "name": "start",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "run",
-        "start"
-      ],
+      "runtimeArgs": ["run", "start"],
       "port": 4200
     }
   ]

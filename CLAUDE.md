@@ -32,10 +32,10 @@ Angular web app to train at sudoku with exercises taken from real puzzles alread
 
 ## Commands
 
-- `pnpm start` (dev server), `pnpm build` (prerendered static output in `dist/sudoku-training/browser`), `pnpm test` (Vitest), `pnpm lint` (ESLint, config in `eslint.config.js`).
-- Git hook (`.githooks/pre-push`, enabled by `pnpm install`): lint, then tests, before each push.
+- `pnpm start` (dev server), `pnpm build` (prerendered static output in `dist/sudoku-training/browser`), `pnpm test` (Vitest), `pnpm lint` (ESLint, config in `eslint.config.js`), `pnpm format` / `pnpm format:check` (Prettier, whole project).
+- Git hook (`.githooks/pre-push`, enabled by `pnpm install`): format check, lint, then tests, before each push.
 - Claude Code hook (`.claude/settings.json`): Prettier formats every file after an Edit / Write (`.prettierignore` excludes the exercise data).
-- CI (`.github/workflows/ci.yml`): lint, test and build on every push, on any branch.
+- CI (`.github/workflows/ci.yml`): format check, lint, test and build on every push, on any branch.
 - Renovate (`.github/renovate.json`): weekly dependency update pull requests ([ADR 0012](docs/decisions/0012-renovate.md)).
 
 ## Vocabulary
