@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { Grid } from '../../grid/grid';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
-import { ShownSolution } from '../exercise-solution/exercise-solution-model';
+import { DisplayedSolution } from '../exercise-solution/exercise-solution-model';
 import { Question } from '../exercise-model';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
 
@@ -25,11 +25,11 @@ export class ExerciseGrid {
   /** 1 = first question. */
   readonly questionNumber = input.required<number>();
   /** Null before the user answers. */
-  readonly shownSolution = input<ShownSolution | null>(null);
+  readonly displayedSolution = input<DisplayedSolution | null>(null);
 
   /** Rebuilt at each animation step: only the hidden flags change, so nothing moves. */
   protected readonly drawing = computed(() =>
-    getGridDrawing(this.question(), this.shownSolution()),
+    getGridDrawing(this.question(), this.displayedSolution()),
   );
 
   /** For screen readers. */
@@ -37,7 +37,7 @@ export class ExerciseGrid {
     const question = this.question();
     const startCellName = getCellName(question.startCell);
     const label = `Sudoku grid, question ${this.questionNumber()}. Green start cell ${startCellName}, red zone ${question.redZone.name}.`;
-    if (this.shownSolution() === null) {
+    if (this.displayedSolution() === null) {
       return label;
     }
     return `${label} Solution diagram shown.`;

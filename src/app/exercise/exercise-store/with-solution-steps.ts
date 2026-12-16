@@ -8,14 +8,14 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
-import { ShownSolution, Frame } from '../exercise-solution/exercise-solution-model';
+import { DisplayedSolution, Frame } from '../exercise-solution/exercise-solution-model';
 import { getLastStepNumber, getStepColor } from '../exercise-solution/exercise-solution-utils';
 import { SolutionStepNav, SolutionStepsState } from './with-solution-steps-model';
 
 const STEP_DELAY_MS = 600;
 
 const initialState: SolutionStepsState = {
-  shownStepNumber: null,
+  currentStepNumber: null,
   animating: false,
 };
 
@@ -28,20 +28,20 @@ export function withSolutionSteps() {
 
     withComputed((store) => ({
       /** Null = nothing drawn. */
-      shownSolution: computed((): ShownSolution | null => {
+      displayedSolution: computed((): DisplayedSolution | null => {
         const solution = store.solution();
-        const shownStepNumber = store.shownStepNumber();
-        if (solution === null || shownStepNumber === null) {
+        const currentStepNumber = store.currentStepNumber();
+        if (solution === null || currentStepNumber === null) {
           return null;
         }
-        return { frames: solution, shownStepNumber };
+        return { frames: solution, currentStepNumber };
       }),
 
       /** Null without a solution or without any forced step. */
       solutionStepNav: computed((): SolutionStepNav | null => {
         const solution = store.solution();
-        const shownStepNumber = store.shownStepNumber();
-        if (solution === null || shownStepNumber === null) {
+        const currentStepNumber = store.currentStepNumber();
+        if (solution === null || currentStepNumber === null) {
           return null;
         }
         const stepCount = getLastStepNumber(solution);
@@ -50,11 +50,11 @@ export function withSolutionSteps() {
         }
         const animating = store.animating();
         return {
-          shownStepNumber,
-          color: getStepColor(solution, shownStepNumber),
+          currentStepNumber,
+          color: getStepColor(solution, currentStepNumber),
           stepCount,
-          hasPrevious: !animating && shownStepNumber > 1,
-          hasNext: !animating && shownStepNumber < stepCount,
+          hasPrevious: !animating && currentStepNumber > 1,
+          hasNext: !animating && currentStepNumber < stepCount,
           canReplay: !animating && stepCount > 1,
         };
       }),
@@ -75,11 +75,11 @@ export function withSolutionSteps() {
       /** Starts with step 1, not the hypothesis alone; stops by itself after the last step. */
       function startAnimation(frames: Frame[]): void {
         stopAnimation();
-        patchState(store, { shownStepNumber: 1, animating: true });
+        patchState(store, { currentStepNumber: 1, animating: true });
         const lastStepNumber = getLastStepNumber(frames);
         animationTimer = setInterval(() => {
-          const stepNumber = (store.shownStepNumber() ?? 0) + 1;
-          patchState(store, { shownStepNumber: stepNumber });
+          const stepNumber = (store.currentStepNumber() ?? 0) + 1;
+          patchState(store, { currentStepNumber: stepNumber });
           if (stepNumber >= lastStepNumber) {
             stopAnimation();
             patchState(store, { animating: false });
@@ -93,7 +93,7 @@ export function withSolutionSteps() {
           if (!store.solutionStepNav()?.hasPrevious) {
             return;
           }
-          patchState(store, (state) => ({ shownStepNumber: (state.shownStepNumber ?? 1) - 1 }));
+          patchState(store, (state) => ({ currentStepNumber: (state.currentStepNumber ?? 1) - 1 }));
         },
 
         /** Ignored while the animation runs and on the last step. */
@@ -101,7 +101,7 @@ export function withSolutionSteps() {
           if (!store.solutionStepNav()?.hasNext) {
             return;
           }
-          patchState(store, (state) => ({ shownStepNumber: (state.shownStepNumber ?? 0) + 1 }));
+          patchState(store, (state) => ({ currentStepNumber: (state.currentStepNumber ?? 0) + 1 }));
         },
 
         /** From step 1 again; ignored while the animation runs. */
@@ -115,11 +115,11 @@ export function withSolutionSteps() {
 
         // Only the hooks below call them.
         _hideSolution(): void {
-          patchState(store, { shownStepNumber: null, animating: false });
+          patchState(store, { currentStepNumber: null, animating: false });
         },
 
         _showWholeSolution(frames: Frame[]): void {
-          patchState(store, { shownStepNumber: getLastStepNumber(frames), animating: false });
+          patchState(store, { currentStepNumber: getLastStepNumber(frames), animating: false });
         },
 
         _startAnimation: startAnimation,

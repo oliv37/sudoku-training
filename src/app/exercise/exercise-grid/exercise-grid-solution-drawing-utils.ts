@@ -1,7 +1,7 @@
 /** The elements of the steps not shown yet are hidden: the grid keeps them in place. */
 import { CellDigit, DrawnArrow } from '../../grid/grid-model';
 import { getCandidateKey } from '../../grid/grid-cells/grid-cells-utils';
-import { ShownSolution } from '../exercise-solution/exercise-solution-model';
+import { DisplayedSolution } from '../exercise-solution/exercise-solution-model';
 import {
   getBranchTone,
   getBranches,
@@ -10,22 +10,22 @@ import {
 import { Question, RedZone } from '../exercise-model';
 import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawing-model';
 
-function isNotShownYet(stepNumber: number, { shownStepNumber }: ShownSolution): boolean {
-  return stepNumber > shownStepNumber;
+function isAfterCurrentStep(stepNumber: number, { currentStepNumber }: DisplayedSolution): boolean {
+  return stepNumber > currentStepNumber;
 }
 
 /** Keyed by `getCandidateKey`; struck then circled keeps both marks (arrow obstacle). */
 export function getMarkedCandidates(
   question: Question,
-  shownSolution: ShownSolution | null,
+  displayedSolution: DisplayedSolution | null,
 ): Map<string, MarkedCandidate> {
   const markedCandidates = new Map<string, MarkedCandidate>();
-  if (shownSolution === null) {
+  if (displayedSolution === null) {
     return markedCandidates;
   }
-  addCircles(markedCandidates, shownSolution);
-  addStrikes(markedCandidates, shownSolution);
-  addLastCandidateFrames(markedCandidates, question.redZone, shownSolution);
+  addCircles(markedCandidates, displayedSolution);
+  addStrikes(markedCandidates, displayedSolution);
+  addLastCandidateFrames(markedCandidates, question.redZone, displayedSolution);
   return markedCandidates;
 }
 
@@ -44,16 +44,16 @@ function getOrCreateMarks(
 
 function addCircles(
   markedCandidates: Map<string, MarkedCandidate>,
-  shownSolution: ShownSolution,
+  displayedSolution: DisplayedSolution,
 ): void {
-  const branches = getBranches(shownSolution.frames);
-  shownSolution.frames.forEach((frame, index) => {
+  const branches = getBranches(displayedSolution.frames);
+  displayedSolution.frames.forEach((frame, index) => {
     if (frame.kind === 'contradiction') {
       return;
     }
     const isHypothesis = frame.kind === 'hypothesis';
     const tone = isHypothesis ? 'green' : getBranchTone(branches[index]);
-    const hidden = isNotShownYet(index, shownSolution);
+    const hidden = isAfterCurrentStep(index, displayedSolution);
     getOrCreateMarks(markedCandidates, frame.placement).circle = {
       tone,
       bold: isHypothesis,
@@ -65,16 +65,19 @@ function addCircles(
 /** Each eliminated candidate struck once, at the first step that eliminates it. */
 function addStrikes(
   markedCandidates: Map<string, MarkedCandidate>,
-  shownSolution: ShownSolution,
+  displayedSolution: DisplayedSolution,
 ): void {
-  shownSolution.frames.forEach((frame, index) => {
+  displayedSolution.frames.forEach((frame, index) => {
     if (frame.kind === 'contradiction') {
       return;
     }
     for (const candidate of frame.eliminations) {
       const candidateMarks = getOrCreateMarks(markedCandidates, candidate);
       if (candidateMarks.strike === undefined) {
-        candidateMarks.strike = { tone: 'red', hidden: isNotShownYet(index, shownSolution) };
+        candidateMarks.strike = {
+          tone: 'red',
+          hidden: isAfterCurrentStep(index, displayedSolution),
+        };
       }
     }
   });
@@ -84,9 +87,9 @@ function addStrikes(
 function addLastCandidateFrames(
   markedCandidates: Map<string, MarkedCandidate>,
   redZone: RedZone,
-  shownSolution: ShownSolution,
+  displayedSolution: DisplayedSolution,
 ): void {
-  const hidden = isNotShownYet(getLastStepNumber(shownSolution.frames), shownSolution);
+  const hidden = isAfterCurrentStep(getLastStepNumber(displayedSolution.frames), displayedSolution);
   for (const { candidate, marks } of markedCandidates.values()) {
     if (isStruckOnly(marks) && isLastCandidateOfRedZone(candidate, redZone)) {
       marks.frame = { tone: 'red', hidden };
@@ -113,11 +116,11 @@ function isLastCandidateOfRedZone([r, c, digit]: CellDigit, redZone: RedZone): b
 }
 
 /** In step order: the arrows are routed in that order. */
-export function getSolutionArrows(shownSolution: ShownSolution | null): DrawnArrow[] {
-  if (shownSolution === null) {
+export function getSolutionArrows(displayedSolution: DisplayedSolution | null): DrawnArrow[] {
+  if (displayedSolution === null) {
     return [];
   }
-  const { frames } = shownSolution;
+  const { frames } = displayedSolution;
   const branches = getBranches(frames);
   const arrows: DrawnArrow[] = [];
   frames.forEach((frame, index) => {
@@ -133,7 +136,7 @@ export function getSolutionArrows(shownSolution: ShownSolution | null): DrawnArr
       to: frame.placement,
       tone: getBranchTone(branches[index]),
       label: String(index),
-      hidden: isNotShownYet(index, shownSolution),
+      hidden: isAfterCurrentStep(index, displayedSolution),
     });
   });
   return arrows;

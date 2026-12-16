@@ -10,7 +10,7 @@ import {
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { getRowCells } from '../../grid/grid-testing/grid-fixtures';
 import { getLastStepNumber } from '../exercise-solution/exercise-solution-utils';
-import { ShownSolution } from '../exercise-solution/exercise-solution-model';
+import { DisplayedSolution } from '../exercise-solution/exercise-solution-model';
 import { hypothesis, questionWith } from '../exercise-testing/exercise-fixtures';
 import { Question } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
@@ -30,13 +30,13 @@ function getQuestion(questionNumber: number): Question {
   return question;
 }
 
-function getRecordedSolutions(question: Question): [string, ShownSolution | null][] {
+function getRecordedSolutions(question: Question): [string, DisplayedSolution | null][] {
   return [
     ['before the answer', null],
-    ['at step 1', { frames: question.solution, shownStepNumber: 1 }],
+    ['at step 1', { frames: question.solution, currentStepNumber: 1 }],
     [
       'with the whole solution',
-      { frames: question.solution, shownStepNumber: getLastStepNumber(question.solution) },
+      { frames: question.solution, currentStepNumber: getLastStepNumber(question.solution) },
     ],
   ];
 }
@@ -147,9 +147,9 @@ describe('exercise grid drawing', () => {
         greyed: true,
         strike: { tone: 'red' },
       };
-      const shownSolution = { frames: [hypothesis([0, 0, 1])], shownStepNumber: 0 };
+      const displayedSolution = { frames: [hypothesis([0, 0, 1])], currentStepNumber: 0 };
       expect(getGridDrawing(question, null).candidates.at(-1)).toEqual(eliminated);
-      expect(getGridDrawing(question, shownSolution).candidates.at(-1)).toEqual(eliminated);
+      expect(getGridDrawing(question, displayedSolution).candidates.at(-1)).toEqual(eliminated);
     });
   });
 
@@ -183,9 +183,9 @@ describe('exercise grid drawing', () => {
   describe('of questions of the exercise file', () => {
     for (const questionNumber of RECORDED_QUESTION_NUMBERS) {
       const question = getQuestion(questionNumber);
-      for (const [moment, shownSolution] of getRecordedSolutions(question)) {
+      for (const [moment, displayedSolution] of getRecordedSolutions(question)) {
         it(`draws question ${questionNumber} ${moment} as before`, () => {
-          expect(toDrawingLines(getGridDrawing(question, shownSolution))).toMatchSnapshot();
+          expect(toDrawingLines(getGridDrawing(question, displayedSolution))).toMatchSnapshot();
         });
       }
     }

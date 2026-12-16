@@ -12,7 +12,7 @@ const questions = parseExerciseFile(exerciseFile).questions;
 function getWholeSolutionDrawing(question: Question): Required<GridDrawing> {
   return getGridDrawing(question, {
     frames: question.solution,
-    shownStepNumber: getLastStepNumber(question.solution),
+    currentStepNumber: getLastStepNumber(question.solution),
   });
 }
 

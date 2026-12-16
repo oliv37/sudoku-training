@@ -24,8 +24,8 @@ export interface ContradictionFrame {
 
 export type Frame = HypothesisFrame | ForcedFrame | ContradictionFrame;
 
-export interface ShownSolution {
+export interface DisplayedSolution {
   frames: Frame[];
   /** The last step drawn; 0 = hypothesis only. */
-  shownStepNumber: number;
+  currentStepNumber: number;
 }

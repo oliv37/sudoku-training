@@ -1,7 +1,7 @@
 import { CellDigit } from '../../grid/grid-model';
 import { getCandidateKey } from '../../grid/grid-cells/grid-cells-utils';
 import { getRowCells } from '../../grid/grid-testing/grid-fixtures';
-import { Frame, ShownSolution } from '../exercise-solution/exercise-solution-model';
+import { Frame, DisplayedSolution } from '../exercise-solution/exercise-solution-model';
 import {
   contradiction,
   forced,
@@ -49,12 +49,15 @@ const candidates = {
 };
 const lastCell: RedZone = { kind: 'cell', name: 'R1C9', digit: null, cells: [[0, 8]] };
 const question = questionWith({ candidates, redZone: lastCell });
-const wholeSolution: ShownSolution = { frames, shownStepNumber: 2 };
-const upToStep1: ShownSolution = { frames, shownStepNumber: 1 };
+const wholeSolution: DisplayedSolution = { frames, currentStepNumber: 2 };
+const upToStep1: DisplayedSolution = { frames, currentStepNumber: 1 };
 
 /** None when the solution does not mark the candidate. */
-function getCandidateMarks(shownSolution: ShownSolution, candidate: CellDigit): CandidateMarks {
-  const markedCandidates = getMarkedCandidates(question, shownSolution);
+function getCandidateMarks(
+  displayedSolution: DisplayedSolution,
+  candidate: CellDigit,
+): CandidateMarks {
+  const markedCandidates = getMarkedCandidates(question, displayedSolution);
   return markedCandidates.get(getCandidateKey(candidate))?.marks ?? {};
 }
 

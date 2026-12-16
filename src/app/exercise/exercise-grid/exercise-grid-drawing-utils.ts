@@ -8,17 +8,17 @@ import {
 } from '../../grid/grid-model';
 import { getCandidateKey } from '../../grid/grid-cells/grid-cells-utils';
 import { getCellCandidates, getCellDigit } from '../exercise-cells/exercise-cells-utils';
-import { ShownSolution } from '../exercise-solution/exercise-solution-model';
+import { DisplayedSolution } from '../exercise-solution/exercise-solution-model';
 import { Question, RedZone } from '../exercise-model';
 import { MarkedCandidate } from './exercise-grid-solution-drawing-model';
 import { getSolutionArrows, getMarkedCandidates } from './exercise-grid-solution-drawing-utils';
 
-/** `shownSolution`: null before the user answers. */
+/** `displayedSolution`: null before the user answers. */
 export function getGridDrawing(
   question: Question,
-  shownSolution: ShownSolution | null,
+  displayedSolution: DisplayedSolution | null,
 ): Required<GridDrawing> {
-  const markedCandidates = getMarkedCandidates(question, shownSolution);
+  const markedCandidates = getMarkedCandidates(question, displayedSolution);
   return {
     digits: getDrawnDigits(question),
     candidates: [
@@ -26,7 +26,7 @@ export function getGridDrawing(
       ...question.eliminated.map(toEliminatedCandidate),
     ],
     zones: getDrawnZones(question),
-    arrows: getSolutionArrows(shownSolution),
+    arrows: getSolutionArrows(displayedSolution),
   };
 }
 

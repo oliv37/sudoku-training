@@ -31,6 +31,6 @@ export class ExerciseSolutionSteps {
     if (this.animating()) {
       return '';
     }
-    return `Step ${this.nav().shownStepNumber} of ${this.nav().stepCount}`;
+    return `Step ${this.nav().currentStepNumber} of ${this.nav().stepCount}`;
   });
 }
