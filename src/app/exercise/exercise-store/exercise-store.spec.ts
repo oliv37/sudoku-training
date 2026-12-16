@@ -8,6 +8,10 @@ import { ExerciseStore } from './exercise-store';
 const DATE = '2026-12-12';
 const EXERCISE_FILE_URL = '/data/puzzle/2026-12-12/v1_0/exercises-2026-12-12-1.json';
 const QUESTION_COUNT = exerciseFile.exercises.length;
+// Question 1: R1C6 holds 4, 5 and 8; only 8 leads to a contradiction.
+const WRONG_DIGIT = 4;
+const OTHER_WRONG_DIGIT = 5;
+const CORRECT_DIGIT = 8;
 
 describe('ExerciseStore', () => {
   let store: InstanceType<typeof ExerciseStore>;
@@ -164,6 +168,133 @@ describe('ExerciseStore', () => {
 
       expect(store.question()).toBeNull();
       expect(store.isQuestionNotFound()).toBe(true);
+    });
+  });
+
+  describe('answer', () => {
+    function getCandidateStates(): string[] {
+      return store.candidatesWithState().map(({ digit, state }) => `${digit} ${state}`);
+    }
+
+    it('offers the candidates of the start cell, none selected', async () => {
+      await loadExercise();
+
+      expect(getCandidateStates()).toEqual(['4 idle', '5 idle', '8 idle']);
+      expect(store.lastSelectedCandidate()).toBeNull();
+      expect(store.isCorrectAnswerFound()).toBe(false);
+    });
+
+    it('marks a wrong candidate and lets the user keep looking', async () => {
+      await loadExercise();
+
+      store.selectAnswer(WRONG_DIGIT);
+
+      expect(getCandidateStates()).toEqual(['4 wrong', '5 idle', '8 idle']);
+      expect(store.lastSelectedCandidate()).toEqual({ digit: WRONG_DIGIT, correct: false });
+      expect(store.isCorrectAnswerFound()).toBe(false);
+    });
+
+    it('ignores a candidate already selected', async () => {
+      await loadExercise();
+
+      store.selectAnswer(WRONG_DIGIT);
+      store.selectAnswer(OTHER_WRONG_DIGIT);
+      store.selectAnswer(WRONG_DIGIT);
+
+      expect(store.selectedCandidates().map(({ digit }) => digit)).toEqual([
+        WRONG_DIGIT,
+        OTHER_WRONG_DIGIT,
+      ]);
+      expect(store.lastSelectedCandidate()?.digit).toBe(OTHER_WRONG_DIGIT);
+    });
+
+    it('ignores a digit that is not a candidate', async () => {
+      await loadExercise();
+
+      store.selectAnswer(1);
+
+      expect(store.selectedCandidates()).toEqual([]);
+    });
+
+    it('finds the correct answer', async () => {
+      await loadExercise();
+
+      store.selectAnswer(WRONG_DIGIT);
+      store.selectAnswer(CORRECT_DIGIT);
+
+      expect(getCandidateStates()).toEqual(['4 wrong', '5 inactive', '8 correct']);
+      expect(store.isCorrectAnswerFound()).toBe(true);
+      expect(store.selectedCorrectCandidate()?.digit).toBe(CORRECT_DIGIT);
+      expect(store.lastSelectedCandidate()).toEqual({ digit: CORRECT_DIGIT, correct: true });
+    });
+
+    it('accepts nothing once the correct answer is found', async () => {
+      await loadExercise();
+
+      store.selectAnswer(CORRECT_DIGIT);
+      store.selectAnswer(WRONG_DIGIT);
+
+      expect(getCandidateStates()).toEqual(['4 inactive', '5 inactive', '8 correct']);
+      expect(store.lastSelectedCandidate()?.digit).toBe(CORRECT_DIGIT);
+    });
+
+    it('resets the answer', async () => {
+      await loadExercise();
+      store.selectAnswer(WRONG_DIGIT);
+      store.selectAnswer(CORRECT_DIGIT);
+
+      store.resetAnswer();
+
+      expect(getCandidateStates()).toEqual(['4 idle', '5 idle', '8 idle']);
+      expect(store.lastSelectedCandidate()).toBeNull();
+      expect(store.isCorrectAnswerFound()).toBe(false);
+    });
+
+    it('starts unanswered on every new question', async () => {
+      await loadExercise();
+      store.selectAnswer(CORRECT_DIGIT);
+
+      store.showNextQuestion();
+
+      expect(store.selectedCandidates()).toEqual([]);
+      expect(store.candidatesWithState().every(({ state }) => state === 'idle')).toBe(true);
+    });
+  });
+
+  describe('solution', () => {
+    function getExplanationText(): string | undefined {
+      return store
+        .solutionExplanation()
+        ?.map(({ text }) => text)
+        .join('');
+    }
+
+    it('has none before the correct answer', async () => {
+      await loadExercise();
+
+      store.selectAnswer(WRONG_DIGIT);
+
+      expect(store.solution()).toBeNull();
+      expect(store.solutionExplanation()).toBeNull();
+    });
+
+    it('is the chain of the correct answer, with its explanation', async () => {
+      await loadExercise();
+
+      store.selectAnswer(CORRECT_DIGIT);
+
+      expect(store.solution()).toBe(store.question()?.solution);
+      expect(getExplanationText()).toBe('If R1C6 is 8, there is no 6 left in column 5.');
+    });
+
+    it('has none once the answer is reset', async () => {
+      await loadExercise();
+      store.selectAnswer(CORRECT_DIGIT);
+
+      store.resetAnswer();
+
+      expect(store.solution()).toBeNull();
+      expect(store.solutionExplanation()).toBeNull();
     });
   });
 });
