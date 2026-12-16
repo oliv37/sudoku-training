@@ -1,0 +1,46 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "timezone": "Europe/Paris",
+  "schedule": ["* 0-8 * * 1"],
+  "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-8 * * 1"]
+  },
+  "packageRules": [
+    {
+      "groupName": "angular",
+      "matchPackageNames": [
+        "@angular/**",
+        "@angular-eslint/**",
+        "angular-eslint",
+        "@ngrx/**",
+        "rxjs",
+        "tslib",
+        "typescript"
+      ]
+    },
+    {
+      "groupName": "lint and format",
+      "matchPackageNames": ["eslint", "@eslint/**", "typescript-eslint", "prettier"]
+    },
+    {
+      "groupName": "tests",
+      "matchPackageNames": ["vitest", "@vitest/**", "jsdom"]
+    },
+    {
+      "groupName": "styles",
+      "matchPackageNames": ["tailwindcss", "@tailwindcss/**", "postcss"]
+    },
+    {
+      "groupName": "node and pnpm",
+      "matchPackageNames": ["node", "@types/node", "pnpm"]
+    },
+    {
+      "groupName": "github actions",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"]
+    }
+  ]
+}
