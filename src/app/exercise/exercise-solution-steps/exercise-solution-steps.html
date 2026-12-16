@@ -4,7 +4,7 @@
     type="button"
     [class]="buttonClasses"
     aria-label="Previous step"
-    [disabled]="animating() || !solutionSteps().hasPreviousStep"
+    [disabled]="!solutionSteps().hasPreviousStep"
     (click)="previous.emit()"
   >
     <svg
@@ -39,7 +39,7 @@
     type="button"
     [class]="buttonClasses"
     aria-label="Next step"
-    [disabled]="animating() || !solutionSteps().hasNextStep"
+    [disabled]="!solutionSteps().hasNextStep"
     (click)="next.emit()"
   >
     <svg
@@ -59,7 +59,7 @@
     type="button"
     [class]="buttonClasses"
     aria-label="Replay the steps"
-    [disabled]="animating() || !solutionSteps().canReplaySteps"
+    [disabled]="!solutionSteps().canReplaySteps"
     (click)="replay.emit()"
   >
     <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="currentColor">

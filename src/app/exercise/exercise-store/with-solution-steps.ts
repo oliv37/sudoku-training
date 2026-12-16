@@ -6,15 +6,20 @@ import {
   withComputed,
   withLinkedState,
   withMethods,
+  withState,
 } from '@ngrx/signals';
 import { DisplayedSolution, Frame } from '../exercise-solution/exercise-solution-model';
 import { getLastStepNumber, getStepColor } from '../exercise-solution/exercise-solution-utils';
-import { SolutionSteps } from './with-solution-steps-model';
+import { SolutionSteps, SolutionStepsState } from './with-solution-steps-model';
 
-/** The user goes back and forth one step at a time. */
+const initialState: SolutionStepsState = { animating: false };
+
+/** The user goes back and forth one step at a time, once the animation is over. */
 export function withSolutionSteps() {
   return signalStoreFeature(
     { props: type<{ solution: Signal<Frame[] | null> }>() },
+
+    withState(initialState),
 
     withLinkedState((store) => ({
       /** Last step drawn on the grid (0 = hypothesis only); null = nothing drawn, back to it for every new solution. */
@@ -46,19 +51,20 @@ export function withSolutionSteps() {
         if (stepCount === 0) {
           return null;
         }
+        const animating = store.animating();
         return {
           currentStepNumber,
           currentStepColor: getStepColor(solution, currentStepNumber),
           stepCount,
-          hasPreviousStep: currentStepNumber > 1,
-          hasNextStep: currentStepNumber < stepCount,
-          canReplaySteps: stepCount > 1,
+          hasPreviousStep: !animating && currentStepNumber > 1,
+          hasNextStep: !animating && currentStepNumber < stepCount,
+          canReplaySteps: !animating && stepCount > 1,
         };
       }),
     })),
 
     withMethods((store) => ({
-      /** Ignored on the first step. */
+      /** Ignored while the animation runs and on the first step. */
       showPreviousStep(): void {
         const solutionSteps = store.solutionSteps();
         if (solutionSteps === null || !solutionSteps.hasPreviousStep) {
@@ -67,7 +73,7 @@ export function withSolutionSteps() {
         patchState(store, { currentStepNumber: solutionSteps.currentStepNumber - 1 });
       },
 
-      /** Ignored on the last step. */
+      /** Ignored while the animation runs and on the last step. */
       showNextStep(): void {
         const solutionSteps = store.solutionSteps();
         if (solutionSteps === null || !solutionSteps.hasNextStep) {
