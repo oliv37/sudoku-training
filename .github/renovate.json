@@ -23,7 +23,13 @@
     },
     {
       "groupName": "lint and format",
-      "matchPackageNames": ["eslint", "@eslint/**", "typescript-eslint", "prettier"]
+      "matchPackageNames": [
+        "eslint",
+        "@eslint/**",
+        "typescript-eslint",
+        "prettier",
+        "@commitlint/**"
+      ]
     },
     {
       "groupName": "tests",
