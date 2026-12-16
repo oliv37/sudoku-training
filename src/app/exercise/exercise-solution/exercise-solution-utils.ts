@@ -1,5 +1,6 @@
 import { Tone } from '../../grid/grid-model';
 import { TONE_COLORS } from '../../grid/grid-theme';
+import { Question } from '../exercise-model';
 import { Frame } from './exercise-solution-model';
 
 /** The number of the last forced placement; 0 if there is none. */
@@ -42,4 +43,16 @@ export function getBranchTone(branch: number): Tone {
 export function getStepColor(frames: Frame[], stepNumber: number): string {
   const branch = getBranches(frames)[stepNumber];
   return TONE_COLORS[getBranchTone(branch)];
+}
+
+/** The expected answer or one of the other accepted answers. */
+export function findSolution(question: Question, digit: number): Frame[] | null {
+  if (digit === question.expectedDigit) {
+    return question.solution;
+  }
+  const otherAnswer = question.otherAnswers.find((other) => other.digit === digit);
+  if (otherAnswer === undefined) {
+    return null;
+  }
+  return otherAnswer.solution;
 }

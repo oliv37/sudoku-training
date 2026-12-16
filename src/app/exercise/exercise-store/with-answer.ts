@@ -7,11 +7,9 @@ import {
   withLinkedState,
   withMethods,
 } from '@ngrx/signals';
-import { getExplanationParts } from '../exercise-explanation/exercise-explanation-utils';
 import { getCellCandidates } from '../exercise-cells/exercise-cells-utils';
-import { Frame } from '../exercise-solution/exercise-solution-model';
+import { findSolution } from '../exercise-solution/exercise-solution-utils';
 import { Question } from '../exercise-model';
-import { ExplanationPart } from '../exercise-explanation/exercise-explanation-model';
 import { Candidate, CandidateState, CandidateWithState } from './with-answer-model';
 
 /** A wrong digit only marks its button: the user keeps looking until an accepted one. */
@@ -38,15 +36,6 @@ export function withAnswer() {
 
       const isCorrectAnswerFound = computed(() => selectedCorrectCandidate() !== null);
 
-      const solutionFrames = computed((): Frame[] | null => {
-        const question = store.question();
-        const candidate = selectedCorrectCandidate();
-        if (question === null || candidate === null) {
-          return null;
-        }
-        return findSolution(question, candidate.digit);
-      });
-
       const candidatesWithState = computed((): CandidateWithState[] =>
         store.candidates().map((candidate) => ({
           digit: candidate.digit,
@@ -62,22 +51,11 @@ export function withAnswer() {
         return store.lastSelectedDigit();
       });
 
-      /** Why the candidate must be eliminated: "If RxCy is d, there is no d' left in <unit> (e.g. column 5)." */
-      const solutionExplanation = computed((): ExplanationPart[] | null => {
-        const question = store.question();
-        const candidate = selectedCorrectCandidate();
-        if (question === null || candidate === null) {
-          return null;
-        }
-        return getExplanationParts(question, candidate.digit);
-      });
-
       return {
+        selectedCorrectCandidate,
         isCorrectAnswerFound,
-        solutionFrames,
         candidatesWithState,
         lastWrongDigit,
-        solutionExplanation,
       };
     }),
 
@@ -135,18 +113,6 @@ function selectCandidate(candidates: Candidate[], digit: number): Candidate[] {
 
 function unselectCandidates(candidates: Candidate[]): Candidate[] {
   return candidates.map((candidate) => ({ ...candidate, selected: false }));
-}
-
-/** The expected answer or one of the other accepted answers. */
-function findSolution(question: Question, digit: number): Frame[] | null {
-  if (digit === question.expectedDigit) {
-    return question.solution;
-  }
-  const otherAnswer = question.otherAnswers.find((other) => other.digit === digit);
-  if (otherAnswer === undefined) {
-    return null;
-  }
-  return otherAnswer.solution;
 }
 
 function getCandidateState(candidate: Candidate, isCorrectAnswerFound: boolean): CandidateState {

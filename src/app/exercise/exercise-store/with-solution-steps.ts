@@ -22,36 +22,36 @@ const initialState: SolutionStepsState = {
 /** An animation draws the solution step by step; then the user goes back and forth one step at a time. */
 export function withSolutionSteps() {
   return signalStoreFeature(
-    { props: type<{ solutionFrames: Signal<Frame[] | null> }>() },
+    { props: type<{ solution: Signal<Frame[] | null> }>() },
 
     withState(initialState),
 
     withComputed((store) => ({
       /** Null = nothing drawn. */
       shownSolution: computed((): ShownSolution | null => {
-        const frames = store.solutionFrames();
+        const solution = store.solution();
         const shownStepNumber = store.shownStepNumber();
-        if (frames === null || shownStepNumber === null) {
+        if (solution === null || shownStepNumber === null) {
           return null;
         }
-        return { frames, shownStepNumber };
+        return { frames: solution, shownStepNumber };
       }),
 
       /** Null without a solution or without any forced step. */
       solutionStepNav: computed((): SolutionStepNav | null => {
-        const frames = store.solutionFrames();
+        const solution = store.solution();
         const shownStepNumber = store.shownStepNumber();
-        if (frames === null || shownStepNumber === null) {
+        if (solution === null || shownStepNumber === null) {
           return null;
         }
-        const stepCount = getLastStepNumber(frames);
+        const stepCount = getLastStepNumber(solution);
         if (stepCount === 0) {
           return null;
         }
         const animating = store.animating();
         return {
           shownStepNumber,
-          color: getStepColor(frames, shownStepNumber),
+          color: getStepColor(solution, shownStepNumber),
           stepCount,
           hasPrevious: !animating && shownStepNumber > 1,
           hasNext: !animating && shownStepNumber < stepCount,
@@ -106,11 +106,11 @@ export function withSolutionSteps() {
 
         /** From step 1 again; ignored while the animation runs. */
         replaySteps(): void {
-          const frames = store.solutionFrames();
-          if (frames === null || !store.solutionStepNav()?.canReplay) {
+          const solution = store.solution();
+          if (solution === null || !store.solutionStepNav()?.canReplay) {
             return;
           }
-          startAnimation(frames);
+          startAnimation(solution);
         },
 
         // Only the hooks below call them.
@@ -131,20 +131,20 @@ export function withSolutionSteps() {
       onInit(): void {
         // Restarts or stops whenever the solution changes (answer, reset, other question).
         effect(() => {
-          const frames = store.solutionFrames();
+          const solution = store.solution();
           untracked(() => {
             // Answer reset or other question before the end: stop the steps still to come.
             store._stopAnimation();
-            if (frames === null) {
+            if (solution === null) {
               store._hideSolution();
               return;
             }
             // Nothing to animate with one step or none: the animation starts at step 1.
-            if (getLastStepNumber(frames) <= 1 || prefersReducedMotion()) {
-              store._showWholeSolution(frames);
+            if (getLastStepNumber(solution) <= 1 || prefersReducedMotion()) {
+              store._showWholeSolution(solution);
               return;
             }
-            store._startAnimation(frames);
+            store._startAnimation(solution);
           });
         });
       },

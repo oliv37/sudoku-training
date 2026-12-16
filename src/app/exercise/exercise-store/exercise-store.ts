@@ -3,6 +3,7 @@ import { signalStore, withMethods } from '@ngrx/signals';
 import { withAnswer } from './with-answer';
 import { withExerciseFile } from './with-exercise-file';
 import { withQuestion } from './with-question';
+import { withSolution } from './with-solution';
 import { withSolutionSteps } from './with-solution-steps';
 import { ExerciseInputs } from './exercise-store-model';
 
@@ -11,6 +12,7 @@ export const ExerciseStore = signalStore(
   withExerciseFile(),
   withQuestion(),
   withAnswer(),
+  withSolution(),
   withSolutionSteps(),
 
   withMethods((store) => ({
