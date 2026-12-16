@@ -1,6 +1,6 @@
-# Checks every push, on any branch: format, lint, unit tests (snapshots included), and the
+# Checks every push, on any branch: format, lint, Knip, unit tests (snapshots included), and the
 # production build with prerendering. Format, lint and tests are the same commands as the pre-push
-# hook (see CLAUDE.md).
+# hook (see CLAUDE.md); Knip runs in CI only.
 # No `pull_request` trigger: a pull request shows the result of its last pushed commit, and both
 # triggers would run the same checks twice.
 name: CI
@@ -39,6 +39,9 @@ jobs:
 
       - name: Lint
         run: pnpm lint
+
+      - name: Unused files, exports and dependencies
+        run: pnpm knip
 
       # GitHub sets CI=true: Vitest then fails on a missing snapshot instead of writing it.
       - name: Unit tests

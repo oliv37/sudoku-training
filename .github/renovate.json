@@ -28,7 +28,8 @@
         "@eslint/**",
         "typescript-eslint",
         "prettier",
-        "@commitlint/**"
+        "@commitlint/**",
+        "knip"
       ]
     },
     {

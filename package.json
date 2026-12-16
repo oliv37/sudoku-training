@@ -10,6 +10,7 @@
     "lint": "ng lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "knip": "knip",
     "generate-puzzle-list": "node scripts/generate-puzzle-list.mts",
     "prepare": "git config core.hooksPath .githooks"
   },
@@ -40,6 +41,7 @@
     "angular-eslint": "22.8.0",
     "eslint": "^10.17.0",
     "jsdom": "^31.3.0",
+    "knip": "^6.56.0",
     "postcss": "^8.5.35",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
