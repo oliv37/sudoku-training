@@ -17,45 +17,42 @@ export function withAnswer() {
   return signalStoreFeature(
     { props: type<{ question: Signal<Question | null> }>() },
 
-    // Both back to unanswered for every new question.
+    withComputed((store) => ({
+      candidates: computed(() => toCandidates(store.question())),
+    })),
+
     withLinkedState((store) => ({
-      candidates: linkedSignal<Question | null, Candidate[]>({
+      /** In the order they were clicked; back to none for every new question. */
+      selectedCandidates: linkedSignal<Question | null, Candidate[]>({
         source: store.question,
-        computation: (question) => toCandidates(question),
-      }),
-      lastSelectedDigit: linkedSignal<Question | null, number | null>({
-        source: store.question,
-        computation: () => null,
+        computation: () => [],
       }),
     })),
 
     withComputed((store) => {
       const selectedCorrectCandidate = computed(
-        (): Candidate | null => store.candidates().find(isSelectedAndCorrect) ?? null,
+        (): Candidate | null => store.selectedCandidates().find(isCorrect) ?? null,
       );
 
       const isCorrectAnswerFound = computed(() => selectedCorrectCandidate() !== null);
 
+      /** Announced to screen readers when wrong. */
+      const lastSelectedCandidate = computed(
+        (): Candidate | null => store.selectedCandidates().at(-1) ?? null,
+      );
+
       const candidatesWithState = computed((): CandidateWithState[] =>
         store.candidates().map((candidate) => ({
           digit: candidate.digit,
-          state: getCandidateState(candidate, isCorrectAnswerFound()),
+          state: getCandidateState(candidate, store.selectedCandidates(), isCorrectAnswerFound()),
         })),
       );
-
-      /** Announced to screen readers: the button itself loses the focus. */
-      const lastWrongDigit = computed((): number | null => {
-        if (isCorrectAnswerFound()) {
-          return null;
-        }
-        return store.lastSelectedDigit();
-      });
 
       return {
         selectedCorrectCandidate,
         isCorrectAnswerFound,
+        lastSelectedCandidate,
         candidatesWithState,
-        lastWrongDigit,
       };
     }),
 
@@ -63,20 +60,20 @@ export function withAnswer() {
       /** Ignored once found, and for a digit already chosen. */
       selectAnswer(digit: number): void {
         const candidate = findCandidate(store.candidates(), digit);
-        if (candidate === undefined || candidate.selected || store.isCorrectAnswerFound()) {
+        if (
+          candidate === undefined ||
+          isSelected(store.selectedCandidates(), digit) ||
+          store.isCorrectAnswerFound()
+        ) {
           return;
         }
         patchState(store, (state) => ({
-          candidates: selectCandidate(state.candidates, digit),
-          lastSelectedDigit: digit,
+          selectedCandidates: [...state.selectedCandidates, candidate],
         }));
       },
 
       resetAnswer(): void {
-        patchState(store, (state) => ({
-          candidates: unselectCandidates(state.candidates),
-          lastSelectedDigit: null,
-        }));
+        patchState(store, { selectedCandidates: [] });
       },
     })),
   );
@@ -89,7 +86,6 @@ function toCandidates(question: Question | null): Candidate[] {
   const digits = getCellCandidates(question, question.startCell);
   return digits.map((digit) => ({
     digit,
-    selected: false,
     correct: findSolution(question, digit) !== null,
   }));
 }
@@ -98,31 +94,27 @@ function findCandidate(candidates: Candidate[], digit: number): Candidate | unde
   return candidates.find((candidate) => candidate.digit === digit);
 }
 
-function isSelectedAndCorrect(candidate: Candidate): boolean {
-  return candidate.selected && candidate.correct;
+function isSelected(selectedCandidates: Candidate[], digit: number): boolean {
+  return findCandidate(selectedCandidates, digit) !== undefined;
 }
 
-function selectCandidate(candidates: Candidate[], digit: number): Candidate[] {
-  return candidates.map((candidate) => {
-    if (candidate.digit !== digit) {
-      return candidate;
-    }
-    return { ...candidate, selected: true };
-  });
+function isCorrect(candidate: Candidate): boolean {
+  return candidate.correct;
 }
 
-function unselectCandidates(candidates: Candidate[]): Candidate[] {
-  return candidates.map((candidate) => ({ ...candidate, selected: false }));
-}
-
-function getCandidateState(candidate: Candidate, isCorrectAnswerFound: boolean): CandidateState {
-  if (candidate.selected && candidate.correct) {
+function getCandidateState(
+  candidate: Candidate,
+  selectedCandidates: Candidate[],
+  isCorrectAnswerFound: boolean,
+): CandidateState {
+  const selected = isSelected(selectedCandidates, candidate.digit);
+  if (selected && candidate.correct) {
     return 'correct';
   }
-  if (candidate.selected && !candidate.correct) {
+  if (selected && !candidate.correct) {
     return 'wrong';
   }
-  if (!candidate.selected && isCorrectAnswerFound) {
+  if (!selected && isCorrectAnswerFound) {
     return 'inactive';
   }
   return 'idle';

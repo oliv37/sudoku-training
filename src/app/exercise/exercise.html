@@ -46,9 +46,11 @@
     <div aria-live="polite" class="block">
       @if (store.solutionExplanation(); as solutionExplanation) {
         <app-exercise-explanation [parts]="solutionExplanation" />
-      } @else if (store.lastWrongDigit(); as wrongDigit) {
-        <!-- The red button says it on screen; its focus moves to the next candidate -->
-        <p class="sr-only">{{ wrongDigit }} is wrong, keep looking.</p>
+      } @else if (store.lastSelectedCandidate(); as lastSelectedCandidate) {
+        @if (!lastSelectedCandidate.correct) {
+          <!-- The red button says it on screen; its focus moves to the next candidate -->
+          <p class="sr-only">{{ lastSelectedCandidate.digit }} is wrong, keep looking.</p>
+        }
       }
     </div>
 

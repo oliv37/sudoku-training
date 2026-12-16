@@ -10,11 +10,9 @@ export interface CandidateWithState {
   state: CandidateState;
 }
 
-/** A candidate of the start cell, as the user answered it. */
+/** A candidate of the start cell. */
 export interface Candidate {
   digit: number;
-  /** Clicked by the user. */
-  selected: boolean;
   /** The expected answer or one of the other accepted answers. */
   correct: boolean;
 }
