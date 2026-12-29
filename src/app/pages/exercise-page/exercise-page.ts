@@ -38,10 +38,11 @@ export class ExercisePage {
 
   private readonly router = inject(Router);
 
-  /** The question is already shown: only the URL (and the history) follow. */
+  /** The question is already shown: only the URL follows. */
   protected showQuestionUrl(questionNumber: number): void {
     void this.router.navigateByUrl(
       getQuestionPath(this.date(), this.seriesNumber(), questionNumber),
+      { replaceUrl: true },
     );
   }
 
