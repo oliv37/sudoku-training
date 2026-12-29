@@ -11,7 +11,7 @@ Dependencies and GitHub Actions were updated by hand, when someone thought of it
 Renovate (GitHub app, config in `.github/renovate.json`) opens the update pull requests.
 
 - One pull request per ecosystem (Angular and what follows its major version, lint and format, tests, styles, Node and pnpm, GitHub Actions); a major update stays in its own pull request, opened only once approved in the dependency dashboard (e.g. TypeScript 7 while Angular accepts only 6.0).
-- Opened on Monday morning, only for versions published at least 3 days ago; a security fix bypasses both. The lockfile is refreshed on the same schedule, for transitive dependencies.
+- Opened on Friday morning, only for versions published at least 3 days ago; a security fix bypasses both. The lockfile is refreshed on the same schedule, for transitive dependencies.
 - No automerge: every update is reviewed like the rest of the code, and CI runs on the Renovate branch.
 - GitHub Actions are pinned by SHA, kept current by Renovate.
 - Rejected: Dependabot, whose groups and schedules are less configurable.
