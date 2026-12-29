@@ -25,7 +25,7 @@ import { getFirstSeriesNumber, getLatestPuzzle, getQuestionPath } from '../../pu
       />
     </section>
 
-    <app-puzzle-links [currentPuzzleDate]="latestPuzzle.date" class="px-4 py-8" />
+    <app-puzzle-links class="px-4 py-8" />
   `,
 })
 export class HomePage {

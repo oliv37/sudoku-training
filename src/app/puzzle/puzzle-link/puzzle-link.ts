@@ -23,7 +23,7 @@ export class PuzzleLink {
   protected readonly path = computed(() =>
     getQuestionPath(this.puzzle().date, getFirstSeriesNumber(this.puzzle()), 1),
   );
-  // "true", not "page": on the home page, the link does not lead to the current URL.
+  // "true", not "page": the link leads to question 1, not always to the current URL.
   protected readonly ariaCurrent = computed(() => (this.current() ? 'true' : null));
   protected readonly linkClasses = computed(() => getLinkClasses(this.current()));
   protected readonly thumbnail = computed(() => getInitDrawing(this.puzzle()));

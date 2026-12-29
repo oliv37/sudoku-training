@@ -19,7 +19,7 @@ import { PUZZLES } from '../puzzle-utils';
   `,
 })
 export class PuzzleLinks {
-  readonly currentPuzzleDate = input.required<string>();
+  readonly currentPuzzleDate = input<string>();
 
   protected readonly puzzles = PUZZLES;
 }

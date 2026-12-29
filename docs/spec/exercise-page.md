@@ -5,4 +5,4 @@
 - Changing question (‹ ›, ← →, "Next question", "First question") updates the URL without adding a history entry, and without reloading the page: the question is already shown. Changing series adds one: the browser's back button goes to the previous series or page, never through the questions seen.
 - An unknown date, series or question shows the "Page not found" page. `/puzzle/YYYY-MM-DD` alone too, until the play page exists (roadmap).
 - Each link leads to question 1 of the first series of its puzzle: the starting grid with its digits only and the date ("December 12, 2026").
-- The link of the puzzle shown is outlined, on the home page too (`aria-current="true"`).
+- The link of the puzzle shown is outlined (`aria-current="true"`).
