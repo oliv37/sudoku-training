@@ -1,71 +1,73 @@
-<!-- Two side panels of equal width keep "Step x of N" centered: ‹ on its left, › and ▶ on its right -->
-<div class="flex flex-1 justify-end">
+@if (canAnimateSteps()) {
   <button
     type="button"
     [class]="buttonClasses"
-    aria-label="Previous step"
-    [disabled]="!solutionSteps().hasPreviousStep"
-    (click)="previous.emit()"
+    aria-label="Replay the steps"
+    [disabled]="!solutionSteps().canReplaySteps"
+    (click)="replay.emit()"
   >
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      class="size-5"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <path d="M15 6l-6 6 6 6" />
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5" fill="currentColor">
+      <path d="M7 5v14l12-7z" />
     </svg>
   </button>
-</div>
+}
 
-<p aria-hidden="true" class="flex items-center gap-2 px-2 text-base md:landscape:text-lg">
-  Step
-  <!-- Like the badge on the arrow of this step in the grid; fixed size: 9 → 10 does not shift the arrows -->
+<button
+  type="button"
+  [class]="buttonClasses"
+  aria-label="Previous step"
+  [disabled]="!solutionSteps().hasPreviousStep"
+  (click)="previous.emit()"
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    class="size-4.5"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M15 6l-6 6 6 6" />
+  </svg>
+</button>
+
+<div class="mx-1.5 flex w-40 items-center gap-2 tabular-nums" aria-hidden="true">
+  <!-- Like the badge on the arrow of this step in the grid -->
   <span
-    class="flex size-8 items-center justify-center rounded-full font-bold text-white tabular-nums"
+    class="flex size-6 flex-none items-center justify-center rounded-full text-xs font-bold text-white"
     [style.background-color]="solutionSteps().currentStepColor"
     >{{ solutionSteps().currentStepNumber }}</span
   >
-  of {{ solutionSteps().stepCount }}
-</p>
+  <div class="flex h-1 flex-1 overflow-hidden rounded-full bg-line">
+    @for (segment of barSegments(); track $index) {
+      <div class="h-full flex-1" [style.background-color]="segment.color"></div>
+    }
+  </div>
+  <span class="inline-block" [style.width.ch]="stepNumberWidth()">{{
+    solutionSteps().stepCount
+  }}</span>
+</div>
 <p class="sr-only" aria-live="polite">{{ announcement() }}</p>
 
-<div class="flex flex-1 items-center gap-2">
-  <button
-    type="button"
-    [class]="buttonClasses"
-    aria-label="Next step"
-    [disabled]="!solutionSteps().hasNextStep"
-    (click)="next.emit()"
+<button
+  type="button"
+  [class]="buttonClasses"
+  aria-label="Next step"
+  [disabled]="!solutionSteps().hasNextStep"
+  (click)="next.emit()"
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    class="size-4.5"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
   >
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      class="size-5"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <path d="M9 6l6 6-6 6" />
-    </svg>
-  </button>
-  @if (canAnimateSteps()) {
-    <button
-      type="button"
-      [class]="buttonClasses"
-      aria-label="Replay the steps"
-      [disabled]="!solutionSteps().canReplaySteps"
-      (click)="replay.emit()"
-    >
-      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="currentColor">
-        <path d="M7 5v14l12-7z" />
-      </svg>
-    </button>
-  }
-</div>
+    <path d="M9 6l6 6-6 6" />
+  </svg>
+</button>

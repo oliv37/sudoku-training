@@ -9,7 +9,7 @@ import {
   withState,
 } from '@ngrx/signals';
 import { DisplayedSolution, Frame } from '../exercise-solution/exercise-solution-model';
-import { getLastStepNumber, getStepColor } from '../exercise-solution/exercise-solution-utils';
+import { getLastStepNumber, getStepColors } from '../exercise-solution/exercise-solution-utils';
 import { SolutionSteps, SolutionStepsState } from './with-solution-steps-model';
 
 const initialState: SolutionStepsState = { animating: false };
@@ -52,9 +52,11 @@ export function withSolutionSteps() {
           return null;
         }
         const animating = store.animating();
+        const stepColors = getStepColors(solution);
         return {
           currentStepNumber,
-          currentStepColor: getStepColor(solution, currentStepNumber),
+          currentStepColor: stepColors[currentStepNumber - 1],
+          stepColors,
           stepCount,
           hasPreviousStep: !animating && currentStepNumber > 1,
           hasNextStep: !animating && currentStepNumber < stepCount,

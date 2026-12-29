@@ -11,6 +11,7 @@ import {
   getBranches,
   getLastStepNumber,
   getStepColor,
+  getStepColors,
 } from './exercise-solution-utils';
 import { Frame } from './exercise-solution-model';
 
@@ -64,8 +65,8 @@ describe('exercise solution', () => {
     });
 
     it('colors each step like its branch', () => {
-      const colors = [1, 2, 3, 4, 5].map((stepNumber) => getStepColor(frames, stepNumber));
-      expect(colors).toEqual([
+      expect(getStepColor(frames, 3)).toBe(TONE_COLORS.violet);
+      expect(getStepColors(frames)).toEqual([
         TONE_COLORS.blue,
         TONE_COLORS.blue,
         TONE_COLORS.violet,

@@ -45,6 +45,15 @@ export function getStepColor(frames: Frame[], stepNumber: number): string {
   return TONE_COLORS[getBranchTone(branch)];
 }
 
+/** Steps 1 to the last one, at index 0 to N - 1. */
+export function getStepColors(frames: Frame[]): string[] {
+  const stepColors: string[] = [];
+  for (let stepNumber = 1; stepNumber <= getLastStepNumber(frames); stepNumber++) {
+    stepColors.push(getStepColor(frames, stepNumber));
+  }
+  return stepColors;
+}
+
 /** The expected answer or one of the other accepted answers. */
 export function findSolution(question: Question, digit: number): Frame[] | null {
   if (digit === question.expectedDigit) {

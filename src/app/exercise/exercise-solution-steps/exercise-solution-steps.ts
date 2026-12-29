@@ -2,17 +2,19 @@ import { Component, computed, input, output } from '@angular/core';
 import { SolutionSteps } from '../exercise-store/with-solution-steps-model';
 
 const BUTTON_CLASSES =
-  'flex size-8 cursor-pointer items-center justify-center rounded-lg text-navy transition-colors ' +
-  'hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-chain ' +
+  'flex size-7 cursor-pointer items-center justify-center rounded-full text-navy transition-colors ' +
+  'hover:bg-line/60 focus-visible:outline-2 focus-visible:outline-chain ' +
   'disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
 
-/** "‹ Step x of N › ▶": the buttons wait for the end of the animation. */
+/** "▶ ‹ (x) ━━━─── N ›": the buttons wait for the end of the animation. */
 @Component({
   selector: 'app-exercise-solution-steps',
   host: {
     role: 'group',
     'aria-label': 'Solution steps',
-    class: 'flex items-center font-mono text-sm text-muted',
+    class:
+      'mx-auto flex w-fit items-center gap-0.5 rounded-full border-[1.5px] border-line bg-line/25 ' +
+      'px-1 py-0.5 font-mono text-xs text-muted',
   },
   templateUrl: './exercise-solution-steps.html',
 })
@@ -29,6 +31,17 @@ export class ExerciseSolutionSteps {
 
   protected readonly buttonClasses = BUTTON_CLASSES;
 
+  /** Width reserved for the step count, so 9 → 10 does not shift the bar. */
+  protected readonly stepNumberWidth = computed(
+    () => String(this.solutionSteps().stepCount).length,
+  );
+  protected readonly barSegments = computed(() => {
+    const solutionSteps = this.solutionSteps();
+    return solutionSteps.stepColors.map((stepColor, index) =>
+      toBarSegment(stepColor, index + 1, solutionSteps.currentStepNumber),
+    );
+  });
+
   protected readonly announcement = computed(() => {
     if (this.animating()) {
       return '';
@@ -36,4 +49,11 @@ export class ExerciseSolutionSteps {
     const solutionSteps = this.solutionSteps();
     return `Step ${solutionSteps.currentStepNumber} of ${solutionSteps.stepCount}`;
   });
+}
+
+function toBarSegment(stepColor: string, stepNumber: number, currentStepNumber: number) {
+  if (stepNumber <= currentStepNumber) {
+    return { color: stepColor };
+  }
+  return { color: 'transparent' };
 }
