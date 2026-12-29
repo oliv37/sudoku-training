@@ -45,6 +45,10 @@
       "matchPackageNames": ["node", "@types/node", "pnpm"]
     },
     {
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
       "groupName": "github actions",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["action"]
