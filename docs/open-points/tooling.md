@@ -16,7 +16,3 @@ In place: see the Commands section of `CLAUDE.md`. Each item below is a small ta
 - Visual tests: see the point in the [README](README.md).
 - Test coverage report (`@vitest/coverage-v8`) to see the untested code.
 - Lighthouse CI: performance and accessibility scores on every push.
-
-## Smaller items
-
-- A `.node-version` file read by the CI and the local tools, instead of the Node version written in `ci.yml`.

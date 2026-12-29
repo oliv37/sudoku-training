@@ -32,6 +32,7 @@ Angular web app to train at sudoku with exercises taken from real puzzles alread
 
 ## Commands
 
+- Node version: `.tool-versions`, read by mise (on the user's machine), the CI and Renovate.
 - `pnpm start` (dev server), `pnpm build` (prerendered static output in `dist/sudoku-training/browser`), `pnpm test` (Vitest), `pnpm lint` (ESLint, config in `eslint.config.js`), `pnpm format` / `pnpm format:check` (Prettier, whole project).
 - Git hooks (`.githooks/`, enabled by `pnpm install`): `commit-msg` checks the message with commitlint (Conventional Commits, `commitlint.config.js`); `pre-push` runs format check, lint, then tests.
 - Claude Code hook (`.claude/settings.json`): Prettier formats every file after an Edit / Write (`.prettierignore` excludes the exercise data).
