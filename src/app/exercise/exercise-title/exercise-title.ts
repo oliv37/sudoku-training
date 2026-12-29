@@ -13,7 +13,7 @@ const SERIES_BUTTON_BASE_CLASSES =
 const CURRENT_SERIES_CLASSES = 'border-chain bg-chain/8';
 const OTHER_SERIES_CLASSES = 'border-line bg-white hover:border-navy';
 
-/** "Month D, YYYY · Series [1] [2]": the date of the puzzle and, if several, a button per series. */
+/** "Month D, YYYY [1] [2]": the date of the puzzle and, if several, a button per series. */
 @Component({
   selector: 'app-exercise-title',
   host: { class: 'flex flex-wrap items-center justify-center gap-x-3 gap-y-2' },
@@ -22,7 +22,6 @@ const OTHER_SERIES_CLASSES = 'border-line bg-white hover:border-navy';
     <!-- A single series offers no choice -->
     @if (seriesCount() > 1) {
       <div role="group" aria-label="Series" class="flex items-center gap-2">
-        <span aria-hidden="true" class="text-muted">· Series</span>
         @for (button of seriesButtons(); track button.seriesNumber) {
           <button
             type="button"
