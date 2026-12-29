@@ -19,9 +19,9 @@
 
 ## Navigation between questions
 
-- Under the series: "‹ Question k / N ›".
+- Under the series: "‹ k ━━━─── N ›", a progress bar filled to k/N between the question number and the count (it slides, except with reduced motion); screen readers hear "Question k of N".
 - The ‹ / › buttons and the ← / → keys go to the previous / next question **at any time**, without answering (‹ disabled on the first question, › on the last).
-- The question number has a fixed width (no shift from 9 to 10).
+- The two numbers have a fixed width (no shift from 9 to 10).
 - Changing question shows the new question unanswered, at once; then the screen tells its page the new question number. The exercise page puts it in the URL ([exercise-page.md](exercise-page.md)); the home page keeps its URL.
 
 ## Answer

@@ -18,8 +18,11 @@ export class ExerciseNav {
   readonly previous = output();
   readonly next = output();
 
-  /** Width reserved for the question number, so "9 / 20" → "10 / 20" does not shift the line. */
+  /** Width reserved for each number around the bar, so 9 → 10 does not shift it. */
   protected readonly questionNumberWidth = computed(() => String(this.questionCount()).length);
+  protected readonly progressPercent = computed(
+    () => (this.questionNumber() / this.questionCount()) * 100,
+  );
 
   protected onKeydown(event: KeyboardEvent): void {
     if (this.shouldIgnoreKey(event)) {
