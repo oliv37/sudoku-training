@@ -4,7 +4,6 @@ In place: see the Commands section of `CLAUDE.md`. Each item below is a small ta
 
 ## Security
 
-- pnpm supply-chain settings in `pnpm-workspace.yaml` (`minimumReleaseAge`): a manual `pnpm add` / `pnpm update` then follows the same 3-day delay as Renovate (today passed by hand with `--config.minimum-release-age`).
 - Check the GitHub workflows with `zizmor` (or OpenSSF Scorecard).
 - CodeQL: low priority, static site with no backend.
 - Security headers (CSP…): depend on the static host, not chosen yet.

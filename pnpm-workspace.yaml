@@ -1,6 +1,8 @@
 packages:
   - '.'
 
+minimumReleaseAge: 4320
+
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false
