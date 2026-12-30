@@ -3,7 +3,7 @@
 - Given a date, a series and a question number, it loads the exercise file of that series and starts from that question.
 - While loading: at once, a skeleton placed like the exercise (the empty grid, pulsing grey bars for the title, the navigation and the instruction, a grey "Show solution" button; "Loading the exercise…" for screen readers), so that the exercise fills it in without an empty flash, also when the date or the series changes.
 - If the file cannot be loaded (e.g. offline): the empty grid, "Could not load the exercise", "Check your connection, then try again." and a "Try again" button (a spinner while the file is requested again, the message staying). The file is also requested again on its own when the connection comes back.
-- If the file has no such question: the empty grid, "Question not found", "This exercise has no question N." and a "First question" button that shows question 1.
+- If the file has no such question: the empty grid, "Move not found", "This exercise has no move N." and a "First move" button that shows question 1.
 
 - 9×9 grid with the candidates of the file, only the useful ones (small digits, ADR 0008), underlined digits, placed digits in black.
 - The candidates eliminated earlier in the solve (`eliminated`): small and grey, with a thin red strike, before and after the solution is shown. The arrows of the solution do not avoid them.
@@ -18,7 +18,7 @@
 
 ## Navigation between questions
 
-- Under the series: "‹ k ━━━─── N ›", a progress bar filled to k/N between the question number and the count (it slides, except with reduced motion); screen readers hear "Question k of N".
+- Under the series: "‹ k ━━━─── N ›", a progress bar filled to k/N between the question number and the count (it slides, except with reduced motion); screen readers hear "Move k of N".
 - The ‹ / › buttons and the ← / → keys go to the previous / next question **at any time**, without showing the solution (‹ disabled on the first question, › on the last).
 - The two numbers have a fixed width of 2 digits, the most a series has (no shift from 9 to 10, nor from one series to another).
 - Changing question shows the new question with its solution hidden, at once; then the screen tells its page the new question number. The exercise page puts it in the URL ([exercise-page.md](exercise-page.md)); the home page keeps its URL.
