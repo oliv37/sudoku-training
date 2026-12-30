@@ -17,7 +17,7 @@ const SECONDARY_BUTTON_CLASSES =
         class="cursor-pointer rounded-lg border-2 border-navy bg-navy px-4 py-1 text-sm font-semibold text-white transition-colors hover:border-chain hover:bg-chain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain md:landscape:px-5 md:landscape:py-1.5 md:landscape:text-base"
         (click)="showNextQuestion.emit()"
       >
-        Next question <span aria-hidden="true">→</span>
+        Next move <span aria-hidden="true">→</span>
       </button>
     } @else {
       <button
@@ -26,7 +26,7 @@ const SECONDARY_BUTTON_CLASSES =
         [class]="secondaryButtonClasses"
         (click)="showFirstQuestion.emit()"
       >
-        <span aria-hidden="true">⏮</span> First question
+        <span aria-hidden="true">⏮</span> First move
       </button>
     }
   `,

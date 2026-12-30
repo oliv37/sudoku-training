@@ -8,7 +8,7 @@ export function getExplanationParts(question: Question, eliminated: number): Exp
     part('If ', 'plain'),
     part(getCellName(question.startCell), 'start-cell'),
     part(' is ', 'plain'),
-    part(String(eliminated), 'strong'),
+    part(String(eliminated), 'eliminated-digit'),
     part(', ', 'plain'),
     ...getContradictionParts(question),
     part('.', 'plain'),
@@ -21,7 +21,7 @@ function getContradictionParts({ redZone }: Question): ExplanationPart[] {
   }
   return [
     part('there is no ', 'plain'),
-    part(String(redZone.digit), 'strong'),
+    part(String(redZone.digit), 'contradiction-digit'),
     part(' left in ', 'plain'),
     part(redZone.name, 'red-unit'),
   ];

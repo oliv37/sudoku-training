@@ -14,7 +14,7 @@ describe('exercise explanation', () => {
       redZone: { kind: 'unit', name: 'column 5', digit: 6, cells: [] },
     });
     expect(toMarkedText(getExplanationParts(question, 8))).toBe(
-      'If [start-cell:R1C6] is [strong:8], there is no [strong:6] left in [red-unit:column 5].',
+      'If [start-cell:R1C6] is [eliminated-digit:8], there is no [contradiction-digit:6] left in [red-unit:column 5].',
     );
   });
 
@@ -24,7 +24,7 @@ describe('exercise explanation', () => {
       redZone: { kind: 'cell', name: 'R5C9', digit: null, cells: [[4, 8]] },
     });
     expect(toMarkedText(getExplanationParts(question, 8))).toBe(
-      'If [start-cell:R1C6] is [strong:8], [red-cell:R5C9] has no candidate left.',
+      'If [start-cell:R1C6] is [eliminated-digit:8], [red-cell:R5C9] has no candidate left.',
     );
   });
 });

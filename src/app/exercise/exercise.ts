@@ -50,7 +50,7 @@ export class Exercise implements OnInit {
   readonly seriesPaths = input.required<string[]>();
   /** The question to show first (1 = first); the user then changes question without the parent. */
   readonly questionNumber = input.required<number>();
-  /** The question now shown, after ‹ ›, "Next question" or "First question": the parent may update the URL. */
+  /** The question now shown, after ‹ ›, "Next move" or "First move": the parent may update the URL. */
   readonly questionNumberChange = output<number>();
 
   protected readonly store = inject(ExerciseStore);
@@ -115,7 +115,7 @@ export class Exercise implements OnInit {
     afterNextRender(() => this.focusNextAction(), { injector: this.injector });
   }
 
-  /** "Next question" if there is one, else "First question". */
+  /** "Next move" if there is one, else "First move". */
   private focusNextAction(): void {
     if (this.store.hasNextQuestion()) {
       this.actions()?.focusNextQuestionButton();
