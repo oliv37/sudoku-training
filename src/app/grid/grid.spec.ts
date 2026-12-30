@@ -22,6 +22,7 @@ const fullDrawing: GridDrawing = {
     { candidate: [1, 2, 9], circle: { tone: 'violet', hidden: true } },
     { candidate: [3, 8, 1], strike: { tone: 'red' }, frame: { tone: 'red' } },
     { candidate: [3, 8, 2], frame: { tone: 'green', hidden: true } },
+    { candidate: [3, 8, 3], frame: { tone: 'grey' } },
   ],
   zones: [
     { cells: getRowCells(3), fill: 'red-hatched', outline: 'dashed' },

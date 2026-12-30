@@ -23,10 +23,12 @@ export const TONE_COLORS: Record<Tone, string> = {
   violet: '#9b3fd4',
   orange: '#e07800',
   teal: '#0f9aa0',
+  grey: '#6b7d93',
 };
 
 /** Under a framed candidate, for instance. */
 export const TONE_BACKGROUND_COLORS: Record<BackgroundTone, string> = {
   green: '#d2f2df',
   red: '#fbd8d3',
+  grey: '#e6ebf1',
 };

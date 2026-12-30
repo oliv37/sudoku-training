@@ -4,10 +4,10 @@ export type Cell = [number, number];
 export type CellDigit = [number, number, number];
 
 /** Colors in `TONE_COLORS` (grid-theme.ts). */
-export type Tone = 'green' | 'red' | 'blue' | 'violet' | 'orange' | 'teal';
+export type Tone = 'green' | 'red' | 'blue' | 'violet' | 'orange' | 'teal' | 'grey';
 
 /** Tones that also have a light color in `TONE_BACKGROUND_COLORS`. */
-export type BackgroundTone = 'green' | 'red';
+export type BackgroundTone = 'green' | 'red' | 'grey';
 
 export interface GridDrawing {
   digits?: DrawnDigit[];

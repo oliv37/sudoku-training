@@ -97,6 +97,8 @@ exports[`grid > renders every kind of element as before 1`] = `
     line stroke-linecap="round" stroke-width="3" stroke="#e0342a" x1="779" x2="797" y1="318" y2="300"
     rect display="none" fill="#d2f2df" height="28" rx="5" stroke-width="1.5" stroke="#15924f" width="28" x="802" y="295"
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="816" y="317" | 2
+    rect fill="#e6ebf1" height="28" rx="5" stroke-width="1.5" stroke="#6b7d93" width="28" x="830" y="295"
+    text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="844" y="317" | 3
   g appGridArrows=""
     path d="M133 171 Q125 181.08 117 171" fill="none" stroke-width="3.2" stroke="#1f6fd6"
     path d="M110.1617635447959 162.38382206644283 L122.09137786982924 166.95922391283395 L111.90862213017076 175.04077608716605 Z" fill="#1f6fd6"
