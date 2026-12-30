@@ -18,8 +18,6 @@ export class ExerciseNav {
   readonly previous = output();
   readonly next = output();
 
-  /** Width reserved for each number around the bar, so 9 → 10 does not shift it. */
-  protected readonly questionNumberWidth = computed(() => String(this.questionCount()).length);
   protected readonly progressPercent = computed(
     () => (this.questionNumber() / this.questionCount()) * 100,
   );

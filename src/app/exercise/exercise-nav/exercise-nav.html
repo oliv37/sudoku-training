@@ -24,18 +24,16 @@
   </button>
 
   <div class="flex w-48 items-center gap-2.5 tabular-nums" aria-hidden="true">
-    <span
-      class="inline-block text-right font-semibold text-navy"
-      [style.width.ch]="questionNumberWidth()"
-      >{{ questionNumber() }}</span
-    >
+    <span class="inline-block w-[2ch] text-right font-semibold text-navy">{{
+      questionNumber()
+    }}</span>
     <div class="h-1 flex-1 overflow-hidden rounded-full bg-line">
       <div
         class="h-full rounded-full bg-navy motion-safe:transition-[width] motion-safe:duration-200"
         [style.width.%]="progressPercent()"
       ></div>
     </div>
-    <span class="inline-block" [style.width.ch]="questionNumberWidth()">{{ questionCount() }}</span>
+    <span class="inline-block w-[2ch]">{{ questionCount() }}</span>
   </div>
   <p class="sr-only" aria-live="polite">Question {{ questionNumber() }} of {{ questionCount() }}</p>
 
