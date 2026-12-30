@@ -1,15 +1,9 @@
 import { Cell, CellDigit } from '../../grid/grid-model';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { Puzzle } from '../../puzzle/puzzle-model';
-import { ExerciseContent, Move, OtherAnswer, RedZone } from '../exercise-model';
+import { ExerciseContent, Move, RedZone } from '../exercise-model';
 import { Frame } from '../exercise-solution/exercise-solution-model';
-import {
-  AnswerFile,
-  ExerciseFile,
-  MoveFile,
-  TargetFile,
-  UnitTargetFile,
-} from './exercise-file-model';
+import { ExerciseFile, MoveFile, TargetFile, UnitTargetFile } from './exercise-file-model';
 
 /** "/data/puzzle/YYYY-MM-DD/vX_Y/exercises-YYYY-MM-DD-S.json". */
 export function getExerciseFileUrl(puzzle: Puzzle, seriesNumber: number): string {
@@ -39,7 +33,6 @@ function toMove(move: MoveFile): Move {
     startCell: move.hypothesis.cell,
     redZone,
     eliminatedDigit: move.hypothesis.digit,
-    otherAnswers: move.otherAnswers.map((answer) => toOtherAnswer(answer, redZone)),
     solution: toSolution(move, redZone),
     stepCount: move.steps.length,
   };
@@ -100,17 +93,9 @@ function getBoxIndex([r, c]: Cell): number {
   return Math.floor(r / 3) * 3 + Math.floor(c / 3);
 }
 
-function toOtherAnswer(answer: AnswerFile, redZone: RedZone): OtherAnswer {
-  return {
-    digit: answer.hypothesis.digit,
-    solution: toSolution(answer, redZone),
-    stepCount: answer.steps.length,
-  };
-}
-
 /** The hypothesis, the steps, then the red zone left empty. */
-function toSolution(answer: AnswerFile, redZone: RedZone): Frame[] {
-  const { hypothesis, steps } = answer;
+function toSolution(move: MoveFile, redZone: RedZone): Frame[] {
+  const { hypothesis, steps } = move;
   const frames: Frame[] = [
     {
       kind: 'hypothesis',

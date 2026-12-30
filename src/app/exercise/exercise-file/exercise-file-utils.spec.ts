@@ -14,7 +14,6 @@ function moveFileWith(fields: Partial<MoveFile>): MoveFile {
     target: { type: 'cell', cell: [8, 8] },
     hypothesis: { cell: [0, 0], digit: 1, strikes: [] },
     steps: [],
-    otherAnswers: [],
     hint: null,
     ...fields,
   };
@@ -132,31 +131,6 @@ describe('exercise file', () => {
       { kind: 'hypothesis', placement: [0, 0, 5], eliminations: [[0, 1, 5]] },
       { kind: 'forced', placement: [0, 1, 3], eliminations: [[0, 8, 3]], causeStepNumber: 0 },
       { kind: 'contradiction', cells: [[0, 8]] },
-    ]);
-  });
-
-  it('reads the other accepted answers with their own solution', () => {
-    const move = parsedMove(
-      moveFileWith({
-        target: { type: 'cell', cell: [0, 8] },
-        otherAnswers: [
-          {
-            hypothesis: { cell: [0, 0], digit: 8, strikes: [] },
-            steps: [{ cell: [0, 1], digit: 3, strikes: [], cause: 0 }],
-          },
-        ],
-      }),
-    );
-    expect(move.otherAnswers).toEqual([
-      {
-        digit: 8,
-        solution: [
-          { kind: 'hypothesis', placement: [0, 0, 8], eliminations: [] },
-          { kind: 'forced', placement: [0, 1, 3], eliminations: [], causeStepNumber: 0 },
-          { kind: 'contradiction', cells: [[0, 8]] },
-        ],
-        stepCount: 1,
-      },
     ]);
   });
 

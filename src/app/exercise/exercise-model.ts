@@ -21,17 +21,9 @@ export interface Move {
   redZone: RedZone;
   /** The candidate of the start cell to eliminate. */
   eliminatedDigit: number;
-  /** Other candidates also accepted, each with its own solution. */
-  otherAnswers: OtherAnswer[];
   /** The chain of deductions of the eliminated digit. */
   solution: Frame[];
   /** Number of steps of the chain, shown with the move. */
-  stepCount: number;
-}
-
-export interface OtherAnswer {
-  digit: number;
-  solution: Frame[];
   stepCount: number;
 }
 

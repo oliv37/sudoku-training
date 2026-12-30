@@ -43,7 +43,6 @@ export function moveWith({
     startCell,
     redZone,
     eliminatedDigit,
-    otherAnswers: [],
     solution: [],
     stepCount: 0,
   };

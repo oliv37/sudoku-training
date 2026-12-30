@@ -21,11 +21,9 @@ export interface MoveFile {
   /** Candidates eliminated earlier in the solve. */
   eliminated: CellDigit[];
   target: TargetFile;
-  /** The start cell and the right answer. */
+  /** The start cell and the eliminated digit. */
   hypothesis: HypothesisFile;
   steps: StepFile[];
-  /** Each one empties the same red zone (`target`). */
-  otherAnswers: AnswerFile[];
   /** Not shown by the app. */
   hint: string | null;
 }
@@ -43,11 +41,6 @@ export interface UnitTargetFile {
 interface CellTargetFile {
   type: 'cell';
   cell: Cell;
-}
-
-export interface AnswerFile {
-  hypothesis: HypothesisFile;
-  steps: StepFile[];
 }
 
 interface HypothesisFile {

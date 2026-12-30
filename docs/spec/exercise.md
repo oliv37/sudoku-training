@@ -25,7 +25,7 @@
 
 ## Solution
 
-- The user looks for the deduction, then clicks "Show solution": the button disappears, the statement and "N-STEP CHAIN" stay. Nothing is answered or scored; the solution is always the one of `hypothesis` (`otherAnswers` is not shown).
+- The user looks for the deduction, then clicks "Show solution": the button disappears, the statement and "N-STEP CHAIN" stay. Nothing is answered or scored; the solution is always the one of `hypothesis`, even when another candidate also leads to a contradiction (`otherAnswers`): the statement says "a candidate".
 - Then shows the explanation sentence, built from `target`: "If R1C6 is 8, there is no 6 left in column 5." or "If R8C1 is 9, R8C3 has no candidate left." The start cell and the red zone in the badges of the statement (green; red, dashed for a unit); the eliminated digit in a round green badge, like its circle in the grid; the digit of the contradiction in a red badge. `hint` is not shown.
 - A "Next move →" button (it gets the focus) goes to the next move; on the last move, a secondary "⏮ First move" button replaces it, gets the focus and goes back to move 1. After either one, the focus moves to "Show solution" of the new move. On their left, a secondary "Hide solution" button hides it again (the focus moves to "Show solution").
 - On a phone, everything must fit without scrolling.
