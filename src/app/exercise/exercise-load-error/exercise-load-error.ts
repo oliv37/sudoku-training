@@ -13,7 +13,7 @@ const MINIMUM_SPINNER_DURATION_MS = 500;
   templateUrl: './exercise-load-error.html',
 })
 export class ExerciseLoadError {
-  readonly isLoading = input(false);
+  readonly loading = input(false);
 
   readonly retryLoad = output();
 
@@ -21,7 +21,7 @@ export class ExerciseLoadError {
 
   private readonly wasJustClicked = signal(false);
 
-  protected readonly isSpinnerShown = computed(() => this.isLoading() || this.wasJustClicked());
+  protected readonly isSpinnerShown = computed(() => this.loading() || this.wasJustClicked());
 
   protected retryLoadWithSpinner(): void {
     this.wasJustClicked.set(true);

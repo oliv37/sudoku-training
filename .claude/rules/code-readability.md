@@ -21,7 +21,7 @@ The code must be easy to understand for a human reading it. Prefer more lines of
   - `get…` returns a piece of information or a computed value that always exists (`getCellCenter`);
   - `find…` searches and may find nothing (`findPuzzle`); a result that may be `null` is not enough;
   - `to…` gives the same thing in another form, typically in a `map` (`toSeriesLink`);
-  - `is…` / `has…` return a boolean (`hasNextMove`);
+  - `is…` / `has…` return a boolean (`hasNextMove`); a boolean input is named like an HTML attribute, without `is` (`loading`, `solutionVisible`, as `disabled`), `has…` / `can…` stay (`hasNext`);
   - another action verb when it is more precise (`readPuzzle`, `placeArrow`, `chooseControlPoint`).
   - Not `xxxOf` (`puzzleOf`, `gridDrawingOf`).
 - Naming consistency: a number that identifies something is `xxxNumber` (`seriesNumber`, `moveNumber`, `currentStepNumber`), a total is `xxxCount`; a method or flag names what it acts on (`showSolution`, `showNextMove`, `hasNextMove`). When renaming, rename all the siblings the same way, or none.

@@ -1,5 +1,5 @@
 @if (store.hasLoadError()) {
-  <app-exercise-load-error [isLoading]="store.isLoading()" (retryLoad)="store.retryLoad()" />
+  <app-exercise-load-error [loading]="store.isLoading()" (retryLoad)="store.retryLoad()" />
 } @else if (store.move(); as move) {
   <!-- Above the sudoku grid on phones, top of the right column on wide landscape screens -->
   <div class="flex flex-none flex-col gap-4 md:landscape:col-start-2 md:landscape:row-start-1">
