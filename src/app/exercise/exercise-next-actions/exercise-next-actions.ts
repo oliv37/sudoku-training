@@ -1,29 +1,24 @@
 import { Component, ElementRef, input, output, viewChild } from '@angular/core';
-
-const SECONDARY_BUTTON_CLASSES =
-  'cursor-pointer rounded-lg border-2 border-line bg-white px-4 py-1 text-sm font-semibold text-navy transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain md:landscape:px-5 md:landscape:py-1.5 md:landscape:text-base';
+import { Button } from '../../shared/button/button';
 
 @Component({
   selector: 'app-exercise-next-actions',
+  imports: [Button],
   host: { class: 'flex flex-wrap items-center justify-center gap-3' },
   template: `
-    <button type="button" [class]="secondaryButtonClasses" (click)="hideSolution.emit()">
+    <button type="button" appButton variant="secondary" (click)="hideSolution.emit()">
       Hide solution
     </button>
     @if (hasNext()) {
-      <button
-        #nextMoveButton
-        type="button"
-        class="cursor-pointer rounded-lg border-2 border-navy bg-navy px-4 py-1 text-sm font-semibold text-white transition-colors hover:border-chain hover:bg-chain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain md:landscape:px-5 md:landscape:py-1.5 md:landscape:text-base"
-        (click)="showNextMove.emit()"
-      >
+      <button #nextMoveButton type="button" appButton (click)="showNextMove.emit()">
         Next move <span aria-hidden="true">→</span>
       </button>
     } @else {
       <button
         #firstMoveButton
         type="button"
-        [class]="secondaryButtonClasses"
+        appButton
+        variant="secondary"
         (click)="showFirstMove.emit()"
       >
         <span aria-hidden="true">⏮</span> First move
@@ -37,8 +32,6 @@ export class ExerciseNextActions {
   readonly hideSolution = output();
   readonly showNextMove = output();
   readonly showFirstMove = output();
-
-  protected readonly secondaryButtonClasses = SECONDARY_BUTTON_CLASSES;
 
   private readonly nextMoveButton = viewChild<ElementRef<HTMLButtonElement>>('nextMoveButton');
 

@@ -1,10 +1,12 @@
 import { Component, ElementRef, computed, input, output, viewChild } from '@angular/core';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
+import { Button } from '../../shared/button/button';
 import { Move } from '../exercise-model';
 
 /** The statement of the move, and the button that shows the solution drawn by other components. */
 @Component({
   selector: 'app-exercise-statement',
+  imports: [Button],
   host: {
     class: 'flex flex-col items-center gap-2 md:landscape:gap-3',
   },
@@ -38,7 +40,8 @@ import { Move } from '../exercise-model';
       <button
         #showSolutionButton
         type="button"
-        class="mt-2 cursor-pointer rounded-lg border-2 border-navy bg-navy px-4 py-1 text-sm font-semibold text-white transition-colors hover:border-chain hover:bg-chain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain md:landscape:px-5 md:landscape:py-1.5 md:landscape:text-base"
+        appButton
+        class="mt-2"
         (click)="showSolution.emit()"
       >
         Show solution
