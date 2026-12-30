@@ -168,7 +168,7 @@ describe('exercise file', () => {
   it('reads every question of a real exercise file into a chain from a hypothesis to a contradiction', () => {
     const exercise = parseExerciseFile(realExerciseFile);
     expect(exercise.date).toBe('2026-12-12');
-    expect(exercise.questions.length).toBe(6);
+    expect(exercise.questions.length).toBe(15);
     for (const question of exercise.questions) {
       expect(question.solution.at(0)?.kind).toBe('hypothesis');
       expect(question.solution.at(-1)?.kind).toBe('contradiction');

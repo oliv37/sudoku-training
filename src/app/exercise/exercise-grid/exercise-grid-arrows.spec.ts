@@ -58,15 +58,15 @@ describe('grid solution arrows', () => {
     );
 
     // If this test fails, the routing changed.
-    it('places the two arrows of question 1 exactly', () => {
-      const scene = getArrowsScene(questions[0]);
+    it('places the two arrows of question 2 exactly', () => {
+      const scene = getArrowsScene(questions[1]);
 
       expect(
         scene.arrows.map(({ curvePath, headPath }) => ({ path: curvePath, head: headPath })),
       ).toEqual([
         {
-          path: 'M516.0157775111423 87.05729701622874 Q469.3247713202523 173.63373617169742 383.03376512936217 220.8501753271661',
-          head: 'M373.3839089856298 226.13035301406933 L379.9136601325557 215.1479876058697 L386.1538701261686 226.55236304846252 Z',
+          path: 'M511.38921175119896 71.38313481679332 Q467.6455259555297 77.44378387741372 430.38184015986053 53.744432938034144',
+          head: 'M421.09999549634347 47.8412677156861 L433.8700741548844 48.259706545955865 L426.8936061648367 59.229159330112424 Z',
         },
         {
           path: 'M525.205217215809 91.76869670514645 Q457.7819949365268 354.2280303808393 436.43877265724467 624.3673640565321',
@@ -74,7 +74,7 @@ describe('grid solution arrows', () => {
         },
       ]);
       expect(scene.badges.map(({ x, y }) => [x, y])).toEqual([
-        [459.42477132025226, 163.79373617169742],
+        [465.2231472213575, 88.56878250842666],
         [469.3019949365268, 356.14803038083926],
       ]);
     });

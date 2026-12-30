@@ -8,12 +8,12 @@ import { ExerciseStore } from './exercise-store';
 const DATE = '2026-12-12';
 const EXERCISE_FILE_URL = '/data/puzzle/2026-12-12/v1_0/exercises-2026-12-12-1.json';
 const QUESTION_COUNT = exerciseFile.exercises.length;
-// Question 1: R1C6 holds 4, 5 and 8; only 8 leads to a contradiction.
+// Question 1: R3C3 holds 4, 6 and 8; only 6 leads to a contradiction.
 const WRONG_DIGIT = 4;
-const OTHER_WRONG_DIGIT = 5;
-const CORRECT_DIGIT = 8;
-// Question 2: 6 steps, the animation lasts long enough to act in the middle of it.
-const ANIMATED_QUESTION_NUMBER = 2;
+const OTHER_WRONG_DIGIT = 8;
+const CORRECT_DIGIT = 6;
+// Question 8: 6 steps, the animation lasts long enough to act in the middle of it.
+const ANIMATED_QUESTION_NUMBER = 8;
 const ANIMATED_STEP_COUNT = 6;
 const STEP_DELAY_MS = 600;
 
@@ -186,7 +186,7 @@ describe('ExerciseStore', () => {
     it('offers the candidates of the start cell, none selected', async () => {
       await loadExercise();
 
-      expect(getCandidateStates()).toEqual(['4 idle', '5 idle', '8 idle']);
+      expect(getCandidateStates()).toEqual(['4 idle', '6 idle', '8 idle']);
       expect(store.lastSelectedCandidate()).toBeNull();
       expect(store.isCorrectAnswerFound()).toBe(false);
     });
@@ -196,7 +196,7 @@ describe('ExerciseStore', () => {
 
       store.selectAnswer(WRONG_DIGIT);
 
-      expect(getCandidateStates()).toEqual(['4 wrong', '5 idle', '8 idle']);
+      expect(getCandidateStates()).toEqual(['4 wrong', '6 idle', '8 idle']);
       expect(store.lastSelectedCandidate()).toEqual({ digit: WRONG_DIGIT, correct: false });
       expect(store.isCorrectAnswerFound()).toBe(false);
     });
@@ -229,7 +229,7 @@ describe('ExerciseStore', () => {
       store.selectAnswer(WRONG_DIGIT);
       store.selectAnswer(CORRECT_DIGIT);
 
-      expect(getCandidateStates()).toEqual(['4 wrong', '5 inactive', '8 correct']);
+      expect(getCandidateStates()).toEqual(['4 wrong', '6 correct', '8 inactive']);
       expect(store.isCorrectAnswerFound()).toBe(true);
       expect(store.selectedCorrectCandidate()?.digit).toBe(CORRECT_DIGIT);
       expect(store.lastSelectedCandidate()).toEqual({ digit: CORRECT_DIGIT, correct: true });
@@ -241,7 +241,7 @@ describe('ExerciseStore', () => {
       store.selectAnswer(CORRECT_DIGIT);
       store.selectAnswer(WRONG_DIGIT);
 
-      expect(getCandidateStates()).toEqual(['4 inactive', '5 inactive', '8 correct']);
+      expect(getCandidateStates()).toEqual(['4 inactive', '6 correct', '8 inactive']);
       expect(store.lastSelectedCandidate()?.digit).toBe(CORRECT_DIGIT);
     });
 
@@ -252,7 +252,7 @@ describe('ExerciseStore', () => {
 
       store.resetAnswer();
 
-      expect(getCandidateStates()).toEqual(['4 idle', '5 idle', '8 idle']);
+      expect(getCandidateStates()).toEqual(['4 idle', '6 idle', '8 idle']);
       expect(store.lastSelectedCandidate()).toBeNull();
       expect(store.isCorrectAnswerFound()).toBe(false);
     });
@@ -291,7 +291,7 @@ describe('ExerciseStore', () => {
       store.selectAnswer(CORRECT_DIGIT);
 
       expect(store.solution()).toBe(store.question()?.solution);
-      expect(getExplanationText()).toBe('If R1C6 is 8, there is no 6 left in column 5.');
+      expect(getExplanationText()).toBe('If R3C3 is 6, there is no 6 left in column 4.');
     });
 
     it('has none once the answer is reset', async () => {
