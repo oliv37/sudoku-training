@@ -12,7 +12,6 @@ Undecided questions and known gaps. One short entry each; a point that needs mor
 ## Not verified
 
 - Not-found page on the static host: an unknown URL has no prerendered file; the host must serve `index.csr.html` (or a 404 page) for it, depending on where the site is deployed.
-- `otherAnswers`: handled in the code and unit tested on a made-up case, but no exercise file has one yet.
-- No AXE audit run yet, no test with a real screen reader (VoiceOver, NVDA), especially the announcements of the `aria-live` region (wrong answer, explanation).
+- No AXE audit run yet, no test with a real screen reader (VoiceOver, NVDA), especially the announcements of the `aria-live` region (explanation).
 - To test on a real phone (text and grid readability), and in Safari and Firefox.
-- Only `grid.spec.ts` renders a component; nothing tests the exercise store (wrong answers, solution steps, question and series navigation) or the URL updates of the pages: checked in the browser only.
+- Only `grid.spec.ts` renders a component; nothing tests the exercise store (solution steps, move and series navigation) or the URL updates of the pages: checked in the browser only.

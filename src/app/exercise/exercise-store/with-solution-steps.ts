@@ -10,9 +10,12 @@ import {
 } from '@ngrx/signals';
 import { DisplayedSolution, Frame } from '../exercise-solution/exercise-solution-model';
 import { getLastStepNumber, getStepColors } from '../exercise-solution/exercise-solution-utils';
-import { SolutionSteps, SolutionStepsState } from './with-solution-steps-model';
+import { SolutionSteps } from './with-solution-steps-model';
 
-const initialState: SolutionStepsState = { animating: false };
+const initialState = {
+  // Set by the animation: the step buttons wait while the steps appear one after the other.
+  animating: false,
+};
 
 /** The user goes back and forth one step at a time, once the animation is over. */
 export function withSolutionSteps() {

@@ -1,5 +1,5 @@
 import { Cell, CellDigit } from '../../grid/grid-model';
-import { Question, RedZone } from '../exercise-model';
+import { Move, RedZone } from '../exercise-model';
 import {
   ContradictionFrame,
   ForcedFrame,
@@ -7,13 +7,14 @@ import {
 } from '../exercise-solution/exercise-solution-model';
 
 /** Digits and candidates keyed "r,c"; the fields not given are left empty. */
-export function questionWith({
+export function moveWith({
   digits = {},
   candidates = {},
   underlined = [],
   eliminated = [],
   startCell = [0, 0],
   redZone = { kind: 'cell', name: 'R9C9', digit: null, cells: [[8, 8]] },
+  eliminatedDigit = 0,
 }: {
   digits?: Record<string, number>;
   candidates?: Record<string, number[]>;
@@ -21,7 +22,8 @@ export function questionWith({
   eliminated?: CellDigit[];
   startCell?: Cell;
   redZone?: RedZone;
-}): Question {
+  eliminatedDigit?: number;
+}): Move {
   const digitsByCell = new Array<number>(81).fill(0);
   const candidatesByCell: number[][] = [];
   for (let index = 0; index < 81; index++) {
@@ -40,8 +42,7 @@ export function questionWith({
     eliminated,
     startCell,
     redZone,
-    expectedDigit: 0,
-    otherAnswers: [],
+    eliminatedDigit,
     solution: [],
     stepCount: 0,
   };

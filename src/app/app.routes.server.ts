@@ -3,12 +3,12 @@ import { PUZZLES } from './puzzle/puzzle-utils';
 
 export const serverRoutes: ServerRoute[] = [
   {
-    path: 'puzzle/:date/exercise/:seriesNumber/:questionNumber',
+    path: 'puzzle/:date/exercise/:seriesNumber/:moveNumber',
     renderMode: RenderMode.Prerender,
-    getPrerenderParams: async () => getQuestionRouteParams(),
+    getPrerenderParams: async () => getMoveRouteParams(),
   },
   {
-    // The redirection to question 1.
+    // The redirection to move 1.
     path: 'puzzle/:date/exercise/:seriesNumber',
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () => getSeriesRouteParams(),
@@ -29,15 +29,15 @@ function getSeriesRouteParams(): Record<string, string>[] {
   return params;
 }
 
-function getQuestionRouteParams(): Record<string, string>[] {
+function getMoveRouteParams(): Record<string, string>[] {
   const params: Record<string, string>[] = [];
   for (const puzzle of PUZZLES) {
     for (const series of puzzle.series) {
-      for (let questionNumber = 1; questionNumber <= series.questionCount; questionNumber++) {
+      for (let moveNumber = 1; moveNumber <= series.moveCount; moveNumber++) {
         params.push({
           date: puzzle.date,
           seriesNumber: String(series.number),
-          questionNumber: String(questionNumber),
+          moveNumber: String(moveNumber),
         });
       }
     }

@@ -1,15 +1,9 @@
 import { Cell, CellDigit } from '../../grid/grid-model';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { Puzzle } from '../../puzzle/puzzle-model';
-import { ExerciseContent, Question, OtherAnswer, RedZone } from '../exercise-model';
+import { ExerciseContent, Move, RedZone } from '../exercise-model';
 import { Frame } from '../exercise-solution/exercise-solution-model';
-import {
-  AnswerFile,
-  ExerciseFile,
-  QuestionFile,
-  TargetFile,
-  UnitTargetFile,
-} from './exercise-file-model';
+import { ExerciseFile, MoveFile, TargetFile, UnitTargetFile } from './exercise-file-model';
 
 /** "/data/puzzle/YYYY-MM-DD/vX_Y/exercises-YYYY-MM-DD-S.json". */
 export function getExerciseFileUrl(puzzle: Puzzle, seriesNumber: number): string {
@@ -25,23 +19,22 @@ export function parseExerciseFile(file: unknown): ExerciseContent {
 function toExercise(file: ExerciseFile): ExerciseContent {
   return {
     date: file.date,
-    questions: file.exercises.map(toQuestion),
+    moves: file.exercises.map(toMove),
   };
 }
 
-function toQuestion(question: QuestionFile): Question {
-  const redZone = toRedZone(question.target);
+function toMove(move: MoveFile): Move {
+  const redZone = toRedZone(move.target);
   return {
-    digits: toDigits(question.values),
-    candidates: toCandidatesByCell(question.candidates),
-    underlined: question.underlined,
-    eliminated: question.eliminated,
-    startCell: question.hypothesis.cell,
+    digits: toDigits(move.values),
+    candidates: toCandidatesByCell(move.candidates),
+    underlined: move.underlined,
+    eliminated: move.eliminated,
+    startCell: move.hypothesis.cell,
     redZone,
-    expectedDigit: question.hypothesis.digit,
-    otherAnswers: question.otherAnswers.map((answer) => toOtherAnswer(answer, redZone)),
-    solution: toSolution(question, redZone),
-    stepCount: question.steps.length,
+    eliminatedDigit: move.hypothesis.digit,
+    solution: toSolution(move, redZone),
+    stepCount: move.steps.length,
   };
 }
 
@@ -100,17 +93,9 @@ function getBoxIndex([r, c]: Cell): number {
   return Math.floor(r / 3) * 3 + Math.floor(c / 3);
 }
 
-function toOtherAnswer(answer: AnswerFile, redZone: RedZone): OtherAnswer {
-  return {
-    digit: answer.hypothesis.digit,
-    solution: toSolution(answer, redZone),
-    stepCount: answer.steps.length,
-  };
-}
-
 /** The hypothesis, the steps, then the red zone left empty. */
-function toSolution(answer: AnswerFile, redZone: RedZone): Frame[] {
-  const { hypothesis, steps } = answer;
+function toSolution(move: MoveFile, redZone: RedZone): Frame[] {
+  const { hypothesis, steps } = move;
   const frames: Frame[] = [
     {
       kind: 'hypothesis',

@@ -4,7 +4,7 @@ Status: accepted.
 
 ## Context
 
-The exercise screen has state with rules (current question, answer, shown step, animation). Kept in the component, it mixes these rules with bindings, DOM events and focus.
+The exercise screen has state with rules (current move, solution visible or not, shown step, animation). Kept in the component, it mixes these rules with bindings, DOM events and focus.
 
 ## Decision
 

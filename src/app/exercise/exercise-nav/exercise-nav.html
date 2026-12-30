@@ -1,11 +1,11 @@
 <nav
-  aria-label="Questions"
+  aria-label="Moves"
   class="flex items-center justify-center gap-3 font-mono text-xs tracking-wider text-muted uppercase md:landscape:text-sm"
 >
   <button
     type="button"
     class="flex size-8 cursor-pointer items-center justify-center rounded-lg text-navy transition-colors hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-chain disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
-    aria-label="Previous question"
+    aria-label="Previous move"
     [disabled]="!hasPrevious()"
     (click)="previous.emit()"
   >
@@ -24,23 +24,21 @@
   </button>
 
   <div class="flex w-48 items-center gap-2.5 tabular-nums" aria-hidden="true">
-    <span class="inline-block w-[2ch] text-right font-semibold text-navy">{{
-      questionNumber()
-    }}</span>
+    <span class="inline-block w-[2ch] text-right font-semibold text-navy">{{ moveNumber() }}</span>
     <div class="h-1 flex-1 overflow-hidden rounded-full bg-line">
       <div
         class="h-full rounded-full bg-navy motion-safe:transition-[width] motion-safe:duration-200"
         [style.width.%]="progressPercent()"
       ></div>
     </div>
-    <span class="inline-block w-[2ch]">{{ questionCount() }}</span>
+    <span class="inline-block w-[2ch]">{{ moveCount() }}</span>
   </div>
-  <p class="sr-only" aria-live="polite">Question {{ questionNumber() }} of {{ questionCount() }}</p>
+  <p class="sr-only" aria-live="polite">Move {{ moveNumber() }} of {{ moveCount() }}</p>
 
   <button
     type="button"
     class="flex size-8 cursor-pointer items-center justify-center rounded-lg text-navy transition-colors hover:bg-line/40 focus-visible:outline-2 focus-visible:outline-chain disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
-    aria-label="Next question"
+    aria-label="Next move"
     [disabled]="!hasNext()"
     (click)="next.emit()"
   >

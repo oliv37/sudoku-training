@@ -42,7 +42,7 @@ export class ExerciseTitle {
   /** "YYYY-MM-DD". */
   readonly date = input.required<string>();
   readonly seriesNumber = input.required<number>();
-  /** The first question of each series: series 1 first. */
+  /** The first move of each series: series 1 first. */
   readonly seriesPaths = input.required<string[]>();
 
   protected readonly dateTitle = computed(() => getDateTitle(this.date()));
@@ -64,7 +64,7 @@ function toSeriesLink(path: string, seriesNumber: number, currentSeriesNumber: n
     path,
     classes: `${SERIES_LINK_BASE_CLASSES} ${stateClasses}`,
     label: `Series ${seriesNumber}`,
-    // "true", not "page": the link leads to question 1, not always to the current URL.
+    // "true", not "page": the link leads to move 1, not always to the current URL.
     ariaCurrent: current ? 'true' : null,
   };
 }

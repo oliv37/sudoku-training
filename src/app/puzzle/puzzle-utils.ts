@@ -24,16 +24,12 @@ export function findPuzzle(date: string): Puzzle | undefined {
   return PUZZLES.find((puzzle) => puzzle.date === date);
 }
 
-/** "/puzzle/YYYY-MM-DD/exercise/S/Q". */
-export function getQuestionPath(
-  date: string,
-  seriesNumber: number,
-  questionNumber: number,
-): string {
-  return `/puzzle/${date}/exercise/${seriesNumber}/${questionNumber}`;
+/** "/puzzle/YYYY-MM-DD/exercise/S/M". */
+export function getMovePath(date: string, seriesNumber: number, moveNumber: number): string {
+  return `/puzzle/${date}/exercise/${seriesNumber}/${moveNumber}`;
 }
 
-/** The first question of each series, in series order. */
+/** The first move of each series, in series order. */
 export function getSeriesPaths(puzzle: Puzzle): string[] {
-  return puzzle.series.map((series) => getQuestionPath(puzzle.date, series.number, 1));
+  return puzzle.series.map((series) => getMovePath(puzzle.date, series.number, 1));
 }

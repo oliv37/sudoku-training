@@ -2,7 +2,7 @@ import { Component, computed, inject, input, numberAttribute } from '@angular/co
 import { Router } from '@angular/router';
 import { Exercise } from '../../exercise/exercise';
 import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
-import { findPuzzle, getQuestionPath, getSeriesPaths } from '../../puzzle/puzzle-utils';
+import { findPuzzle, getMovePath, getSeriesPaths } from '../../puzzle/puzzle-utils';
 
 @Component({
   selector: 'app-exercise-page',
@@ -18,8 +18,8 @@ import { findPuzzle, getQuestionPath, getSeriesPaths } from '../../puzzle/puzzle
         [date]="date()"
         [seriesNumber]="seriesNumber()"
         [seriesPaths]="seriesPaths()"
-        [questionNumber]="questionNumber()"
-        (questionNumberChange)="showQuestionUrl($event)"
+        [moveNumber]="moveNumber()"
+        (moveNumberChange)="showMoveUrl($event)"
         class="min-h-0 shrink"
       />
     </section>
@@ -30,18 +30,17 @@ import { findPuzzle, getQuestionPath, getSeriesPaths } from '../../puzzle/puzzle
 export class ExercisePage {
   readonly date = input.required<string>();
   readonly seriesNumber = input.required({ transform: numberAttribute });
-  readonly questionNumber = input.required({ transform: numberAttribute });
+  readonly moveNumber = input.required({ transform: numberAttribute });
 
   protected readonly seriesPaths = computed(() => getPuzzleSeriesPaths(this.date()));
 
   private readonly router = inject(Router);
 
-  /** The question is already shown: only the URL follows. */
-  protected showQuestionUrl(questionNumber: number): void {
-    void this.router.navigateByUrl(
-      getQuestionPath(this.date(), this.seriesNumber(), questionNumber),
-      { replaceUrl: true },
-    );
+  /** The move is already shown: only the URL follows. */
+  protected showMoveUrl(moveNumber: number): void {
+    void this.router.navigateByUrl(getMovePath(this.date(), this.seriesNumber(), moveNumber), {
+      replaceUrl: true,
+    });
   }
 }
 

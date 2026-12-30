@@ -7,13 +7,9 @@ import { ExerciseStore } from './exercise-store';
 
 const DATE = '2026-12-12';
 const EXERCISE_FILE_URL = '/data/puzzle/2026-12-12/v1_0/exercises-2026-12-12-1.json';
-const QUESTION_COUNT = exerciseFile.exercises.length;
-// Question 1: R3C3 holds 4, 6 and 8; only 6 leads to a contradiction.
-const WRONG_DIGIT = 4;
-const OTHER_WRONG_DIGIT = 8;
-const CORRECT_DIGIT = 6;
-// Question 8: 6 steps, the animation lasts long enough to act in the middle of it.
-const ANIMATED_QUESTION_NUMBER = 8;
+const MOVE_COUNT = exerciseFile.exercises.length;
+// Move 8: 6 steps, the animation lasts long enough to act in the middle of it.
+const ANIMATED_MOVE_NUMBER = 8;
 const ANIMATED_STEP_COUNT = 6;
 const STEP_DELAY_MS = 600;
 
@@ -21,7 +17,7 @@ describe('ExerciseStore', () => {
   let store: InstanceType<typeof ExerciseStore>;
   let httpTesting: HttpTestingController;
   let date: WritableSignal<string>;
-  let questionNumber: WritableSignal<number>;
+  let moveNumber: WritableSignal<number>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -29,7 +25,7 @@ describe('ExerciseStore', () => {
     });
     httpTesting = TestBed.inject(HttpTestingController);
     date = signal(DATE);
-    questionNumber = signal(1);
+    moveNumber = signal(1);
   });
 
   afterEach(() => {
@@ -41,7 +37,7 @@ describe('ExerciseStore', () => {
   /** Created here, not in `beforeEach`: it reads the reduced motion setting once, at creation. */
   function initExercise(): void {
     store = TestBed.inject(ExerciseStore);
-    store.initExercise({ date, seriesNumber: signal(1), questionNumber }, TestBed.inject(Injector));
+    store.initExercise({ date, seriesNumber: signal(1), moveNumber }, TestBed.inject(Injector));
     TestBed.tick();
   }
 
@@ -74,7 +70,7 @@ describe('ExerciseStore', () => {
       await loadExercise();
 
       expect(store.exercise()?.date).toBe(DATE);
-      expect(store.questionCount()).toBe(QUESTION_COUNT);
+      expect(store.moveCount()).toBe(MOVE_COUNT);
       expect(store.isLoading()).toBe(false);
       expect(store.hasLoadError()).toBe(false);
     });
@@ -105,166 +101,76 @@ describe('ExerciseStore', () => {
       await serveExerciseFileRequest();
 
       expect(store.hasLoadError()).toBe(false);
-      expect(store.questionCount()).toBe(QUESTION_COUNT);
+      expect(store.moveCount()).toBe(MOVE_COUNT);
     });
   });
 
-  describe('questions', () => {
-    it('starts at the question given', async () => {
-      questionNumber.set(3);
+  describe('moves', () => {
+    it('starts at the move given', async () => {
+      moveNumber.set(3);
       await loadExercise();
 
-      expect(store.questionNumber()).toBe(3);
-      expect(store.question()).toBe(store.exercise()?.questions[2]);
+      expect(store.moveNumber()).toBe(3);
+      expect(store.move()).toBe(store.exercise()?.moves[2]);
     });
 
-    it('follows the question given', async () => {
+    it('follows the move given', async () => {
       await loadExercise();
 
-      questionNumber.set(2);
+      moveNumber.set(2);
       TestBed.tick();
 
-      expect(store.questionNumber()).toBe(2);
+      expect(store.moveNumber()).toBe(2);
     });
 
-    it('shows the next and the previous question', async () => {
+    it('shows the next and the previous move', async () => {
       await loadExercise();
 
-      store.showNextQuestion();
-      expect(store.questionNumber()).toBe(2);
-      expect(store.hasPreviousQuestion()).toBe(true);
+      store.showNextMove();
+      expect(store.moveNumber()).toBe(2);
+      expect(store.hasPreviousMove()).toBe(true);
 
-      store.showPreviousQuestion();
-      expect(store.questionNumber()).toBe(1);
+      store.showPreviousMove();
+      expect(store.moveNumber()).toBe(1);
     });
 
-    it('stays on the first question', async () => {
+    it('stays on the first move', async () => {
       await loadExercise();
 
-      store.showPreviousQuestion();
+      store.showPreviousMove();
 
-      expect(store.hasPreviousQuestion()).toBe(false);
-      expect(store.questionNumber()).toBe(1);
+      expect(store.hasPreviousMove()).toBe(false);
+      expect(store.moveNumber()).toBe(1);
     });
 
-    it('stays on the last question', async () => {
-      questionNumber.set(QUESTION_COUNT);
+    it('stays on the last move', async () => {
+      moveNumber.set(MOVE_COUNT);
       await loadExercise();
 
-      store.showNextQuestion();
+      store.showNextMove();
 
-      expect(store.hasNextQuestion()).toBe(false);
-      expect(store.questionNumber()).toBe(QUESTION_COUNT);
+      expect(store.hasNextMove()).toBe(false);
+      expect(store.moveNumber()).toBe(MOVE_COUNT);
     });
 
-    it('shows the first question', async () => {
-      questionNumber.set(3);
+    it('shows the first move', async () => {
+      moveNumber.set(3);
       await loadExercise();
 
-      store.showFirstQuestion();
+      store.showFirstMove();
 
-      expect(store.questionNumber()).toBe(1);
+      expect(store.moveNumber()).toBe(1);
     });
 
-    it('reports a question that is not in the exercise, once the file is loaded', async () => {
-      questionNumber.set(QUESTION_COUNT + 1);
+    it('reports a move that is not in the exercise, once the file is loaded', async () => {
+      moveNumber.set(MOVE_COUNT + 1);
       initExercise();
-      expect(store.isQuestionNotFound()).toBe(false);
+      expect(store.isMoveNotFound()).toBe(false);
 
       await serveExerciseFileRequest();
 
-      expect(store.question()).toBeNull();
-      expect(store.isQuestionNotFound()).toBe(true);
-    });
-  });
-
-  describe('answer', () => {
-    function getCandidateStates(): string[] {
-      return store.candidatesWithState().map(({ digit, state }) => `${digit} ${state}`);
-    }
-
-    it('offers the candidates of the start cell, none selected', async () => {
-      await loadExercise();
-
-      expect(getCandidateStates()).toEqual(['4 idle', '6 idle', '8 idle']);
-      expect(store.lastSelectedCandidate()).toBeNull();
-      expect(store.isCorrectAnswerFound()).toBe(false);
-    });
-
-    it('marks a wrong candidate and lets the user keep looking', async () => {
-      await loadExercise();
-
-      store.selectAnswer(WRONG_DIGIT);
-
-      expect(getCandidateStates()).toEqual(['4 wrong', '6 idle', '8 idle']);
-      expect(store.lastSelectedCandidate()).toEqual({ digit: WRONG_DIGIT, correct: false });
-      expect(store.isCorrectAnswerFound()).toBe(false);
-    });
-
-    it('ignores a candidate already selected', async () => {
-      await loadExercise();
-
-      store.selectAnswer(WRONG_DIGIT);
-      store.selectAnswer(OTHER_WRONG_DIGIT);
-      store.selectAnswer(WRONG_DIGIT);
-
-      expect(store.selectedCandidates().map(({ digit }) => digit)).toEqual([
-        WRONG_DIGIT,
-        OTHER_WRONG_DIGIT,
-      ]);
-      expect(store.lastSelectedCandidate()?.digit).toBe(OTHER_WRONG_DIGIT);
-    });
-
-    it('ignores a digit that is not a candidate', async () => {
-      await loadExercise();
-
-      store.selectAnswer(1);
-
-      expect(store.selectedCandidates()).toEqual([]);
-    });
-
-    it('finds the correct answer', async () => {
-      await loadExercise();
-
-      store.selectAnswer(WRONG_DIGIT);
-      store.selectAnswer(CORRECT_DIGIT);
-
-      expect(getCandidateStates()).toEqual(['4 wrong', '6 correct', '8 inactive']);
-      expect(store.isCorrectAnswerFound()).toBe(true);
-      expect(store.selectedCorrectCandidate()?.digit).toBe(CORRECT_DIGIT);
-      expect(store.lastSelectedCandidate()).toEqual({ digit: CORRECT_DIGIT, correct: true });
-    });
-
-    it('accepts nothing once the correct answer is found', async () => {
-      await loadExercise();
-
-      store.selectAnswer(CORRECT_DIGIT);
-      store.selectAnswer(WRONG_DIGIT);
-
-      expect(getCandidateStates()).toEqual(['4 inactive', '6 correct', '8 inactive']);
-      expect(store.lastSelectedCandidate()?.digit).toBe(CORRECT_DIGIT);
-    });
-
-    it('resets the answer', async () => {
-      await loadExercise();
-      store.selectAnswer(WRONG_DIGIT);
-      store.selectAnswer(CORRECT_DIGIT);
-
-      store.resetAnswer();
-
-      expect(getCandidateStates()).toEqual(['4 idle', '6 idle', '8 idle']);
-      expect(store.lastSelectedCandidate()).toBeNull();
-      expect(store.isCorrectAnswerFound()).toBe(false);
-    });
-
-    it('starts unanswered on every new question', async () => {
-      await loadExercise();
-      store.selectAnswer(CORRECT_DIGIT);
-
-      store.showNextQuestion();
-
-      expect(store.selectedCandidates()).toEqual([]);
-      expect(store.candidatesWithState().every(({ state }) => state === 'idle')).toBe(true);
+      expect(store.move()).toBeNull();
+      expect(store.isMoveNotFound()).toBe(true);
     });
   });
 
@@ -276,29 +182,39 @@ describe('ExerciseStore', () => {
         .join('');
     }
 
-    it('has none before the correct answer', async () => {
+    it('is hidden at first', async () => {
       await loadExercise();
 
-      store.selectAnswer(WRONG_DIGIT);
-
+      expect(store.isSolutionVisible()).toBe(false);
       expect(store.solution()).toBeNull();
       expect(store.solutionExplanation()).toBeNull();
     });
 
-    it('is the chain of the correct answer, with its explanation', async () => {
+    it('is the chain of the eliminated digit once shown, with its explanation', async () => {
       await loadExercise();
 
-      store.selectAnswer(CORRECT_DIGIT);
+      store.showSolution();
 
-      expect(store.solution()).toBe(store.question()?.solution);
+      expect(store.isSolutionVisible()).toBe(true);
+      expect(store.solution()).toBe(store.move()?.solution);
       expect(getExplanationText()).toBe('If R3C3 is 6, there is no 6 left in column 4.');
     });
 
-    it('has none once the answer is reset', async () => {
+    it('is hidden again on every new move', async () => {
       await loadExercise();
-      store.selectAnswer(CORRECT_DIGIT);
+      store.showSolution();
 
-      store.resetAnswer();
+      store.showNextMove();
+
+      expect(store.isSolutionVisible()).toBe(false);
+      expect(store.solution()).toBeNull();
+    });
+
+    it('has none once hidden again', async () => {
+      await loadExercise();
+      store.showSolution();
+
+      store.hideSolution();
 
       expect(store.solution()).toBeNull();
       expect(store.solutionExplanation()).toBeNull();
@@ -306,19 +222,15 @@ describe('ExerciseStore', () => {
   });
 
   describe('solution steps', () => {
-    async function loadAnimatedQuestion(): Promise<void> {
-      questionNumber.set(ANIMATED_QUESTION_NUMBER);
+    async function loadAnimatedMove(): Promise<void> {
+      moveNumber.set(ANIMATED_MOVE_NUMBER);
       await loadExercise();
       vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
     }
 
     /** The effect of the animation runs on the tick. */
-    function selectCorrectAnswer(): void {
-      const question = store.question();
-      if (question === null) {
-        throw new Error('No question shown');
-      }
-      store.selectAnswer(question.expectedDigit);
+    function showSolution(): void {
+      store.showSolution();
       TestBed.tick();
     }
 
@@ -330,17 +242,17 @@ describe('ExerciseStore', () => {
       waitForSteps(ANIMATED_STEP_COUNT);
     }
 
-    it('draws nothing before the answer', async () => {
-      await loadAnimatedQuestion();
+    it('draws nothing before the solution is shown', async () => {
+      await loadAnimatedMove();
 
       expect(store.displayedSolution()).toBeNull();
       expect(store.solutionSteps()).toBeNull();
     });
 
     it('draws step 1 at once, then one step every 0.6 s, with the step buttons blocked', async () => {
-      await loadAnimatedQuestion();
+      await loadAnimatedMove();
 
-      selectCorrectAnswer();
+      showSolution();
 
       expect(store.animating()).toBe(true);
       expect(store.displayedSolution()?.currentStepNumber).toBe(1);
@@ -357,8 +269,8 @@ describe('ExerciseStore', () => {
     });
 
     it('stops on the last step and frees the step buttons', async () => {
-      await loadAnimatedQuestion();
-      selectCorrectAnswer();
+      await loadAnimatedMove();
+      showSolution();
 
       finishAnimation();
 
@@ -372,8 +284,8 @@ describe('ExerciseStore', () => {
     });
 
     it('ignores the previous and next steps while animating', async () => {
-      await loadAnimatedQuestion();
-      selectCorrectAnswer();
+      await loadAnimatedMove();
+      showSolution();
       waitForSteps(1);
 
       store.showPreviousStep();
@@ -383,8 +295,8 @@ describe('ExerciseStore', () => {
     });
 
     it('goes back and forth one step at a time, between step 1 and the last', async () => {
-      await loadAnimatedQuestion();
-      selectCorrectAnswer();
+      await loadAnimatedMove();
+      showSolution();
       finishAnimation();
 
       store.showNextStep();
@@ -403,8 +315,8 @@ describe('ExerciseStore', () => {
     });
 
     it('replays the steps from step 1', async () => {
-      await loadAnimatedQuestion();
-      selectCorrectAnswer();
+      await loadAnimatedMove();
+      showSolution();
       finishAnimation();
 
       store.replaySteps();
@@ -416,11 +328,11 @@ describe('ExerciseStore', () => {
       expect(store.solutionSteps()?.currentStepNumber).toBe(ANIMATED_STEP_COUNT);
     });
 
-    it('stops the animation when the answer is reset', async () => {
-      await loadAnimatedQuestion();
-      selectCorrectAnswer();
+    it('stops the animation when the solution is hidden again', async () => {
+      await loadAnimatedMove();
+      showSolution();
 
-      store.resetAnswer();
+      store.hideSolution();
       TestBed.tick();
       finishAnimation();
 
@@ -428,11 +340,11 @@ describe('ExerciseStore', () => {
       expect(store.displayedSolution()).toBeNull();
     });
 
-    it('stops the animation on another question', async () => {
-      await loadAnimatedQuestion();
-      selectCorrectAnswer();
+    it('stops the animation on another move', async () => {
+      await loadAnimatedMove();
+      showSolution();
 
-      store.showNextQuestion();
+      store.showNextMove();
       TestBed.tick();
       finishAnimation();
 
@@ -447,9 +359,9 @@ describe('ExerciseStore', () => {
       });
 
       it('draws every step at once', async () => {
-        await loadAnimatedQuestion();
+        await loadAnimatedMove();
 
-        selectCorrectAnswer();
+        showSolution();
 
         expect(store.canAnimateSteps).toBe(false);
         expect(store.animating()).toBe(false);
@@ -457,8 +369,8 @@ describe('ExerciseStore', () => {
       });
 
       it('ignores the replay', async () => {
-        await loadAnimatedQuestion();
-        selectCorrectAnswer();
+        await loadAnimatedMove();
+        showSolution();
 
         store.replaySteps();
 

@@ -9,11 +9,11 @@ export interface ExerciseFile {
   /** The starting grid: 81 digits, row by row, "0" = empty cell. */
   grid: string;
   /** In solving order. */
-  exercises: QuestionFile[];
+  exercises: MoveFile[];
 }
 
-export interface QuestionFile {
-  /** The grid at this question, same format as `grid`. */
+export interface MoveFile {
+  /** The grid at this move, same format as `grid`. */
   values: string;
   /** The only candidates to draw. */
   candidates: CellDigit[];
@@ -21,11 +21,9 @@ export interface QuestionFile {
   /** Candidates eliminated earlier in the solve. */
   eliminated: CellDigit[];
   target: TargetFile;
-  /** The start cell and the right answer. */
+  /** The start cell and the eliminated digit. */
   hypothesis: HypothesisFile;
   steps: StepFile[];
-  /** Each one empties the same red zone (`target`). */
-  otherAnswers: AnswerFile[];
   /** Not shown by the app. */
   hint: string | null;
 }
@@ -43,11 +41,6 @@ export interface UnitTargetFile {
 interface CellTargetFile {
   type: 'cell';
   cell: Cell;
-}
-
-export interface AnswerFile {
-  hypothesis: HypothesisFile;
-  steps: StepFile[];
 }
 
 interface HypothesisFile {

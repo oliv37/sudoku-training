@@ -5,10 +5,10 @@ export interface ExerciseContent {
   /** "YYYY-MM-DD". */
   date: string;
   /** In solving order. */
-  questions: Question[];
+  moves: Move[];
 }
 
-export interface Question {
+export interface Move {
   /** 81 placed digits, row by row (index r × 9 + c), 0 = empty cell. */
   digits: number[];
   /** Candidates of the 81 cells, row by row (index r × 9 + c); none for a filled cell. */
@@ -20,18 +20,10 @@ export interface Question {
   startCell: Cell;
   redZone: RedZone;
   /** The candidate of the start cell to eliminate. */
-  expectedDigit: number;
-  /** Other candidates also accepted, each with its own solution. */
-  otherAnswers: OtherAnswer[];
-  /** The chain of deductions of the expected digit. */
+  eliminatedDigit: number;
+  /** The chain of deductions of the eliminated digit. */
   solution: Frame[];
-  /** Number of steps of the chain, shown with the question. */
-  stepCount: number;
-}
-
-export interface OtherAnswer {
-  digit: number;
-  solution: Frame[];
+  /** Number of steps of the chain, shown with the move. */
   stepCount: number;
 }
 

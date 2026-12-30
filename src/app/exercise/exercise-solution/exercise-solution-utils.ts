@@ -1,6 +1,5 @@
 import { Tone } from '../../grid/grid-model';
 import { TONE_COLORS } from '../../grid/grid-theme';
-import { Question } from '../exercise-model';
 import { Frame } from './exercise-solution-model';
 
 /** The number of the last forced placement; 0 if there is none. */
@@ -52,16 +51,4 @@ export function getStepColors(frames: Frame[]): string[] {
     stepColors.push(getStepColor(frames, stepNumber));
   }
   return stepColors;
-}
-
-/** The expected answer or one of the other accepted answers. */
-export function findSolution(question: Question, digit: number): Frame[] | null {
-  if (digit === question.expectedDigit) {
-    return question.solution;
-  }
-  const otherAnswer = question.otherAnswers.find((other) => other.digit === digit);
-  if (otherAnswer === undefined) {
-    return null;
-  }
-  return otherAnswer.solution;
 }

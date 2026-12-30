@@ -4,7 +4,7 @@ Status: accepted.
 
 ## Context
 
-The content (puzzles, questions, solutions) only changes when an exercise file is added; nothing is computed per user on a server.
+The content (puzzles, moves, solutions) only changes when an exercise file is added; nothing is computed per user on a server.
 
 ## Decision
 

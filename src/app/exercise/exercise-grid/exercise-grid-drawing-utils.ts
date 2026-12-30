@@ -9,32 +9,32 @@ import {
 import { getCandidateKey } from '../../grid/grid-cells/grid-cells-utils';
 import { getCellCandidates, getCellDigit } from '../exercise-cells/exercise-cells-utils';
 import { DisplayedSolution } from '../exercise-solution/exercise-solution-model';
-import { Question, RedZone } from '../exercise-model';
+import { Move, RedZone } from '../exercise-model';
 import { MarkedCandidate } from './exercise-grid-solution-drawing-model';
 import { getSolutionArrows, getMarkedCandidates } from './exercise-grid-solution-drawing-utils';
 
-/** `displayedSolution`: null before the user answers. */
+/** `displayedSolution`: null while the solution is hidden. */
 export function getGridDrawing(
-  question: Question,
+  move: Move,
   displayedSolution: DisplayedSolution | null,
 ): Required<GridDrawing> {
-  const markedCandidates = getMarkedCandidates(question, displayedSolution);
+  const markedCandidates = getMarkedCandidates(move, displayedSolution);
   return {
-    digits: getDrawnDigits(question),
+    digits: getDrawnDigits(move),
     candidates: [
-      ...getDrawnCandidates(question, markedCandidates),
-      ...question.eliminated.map(toEliminatedCandidate),
+      ...getDrawnCandidates(move, markedCandidates),
+      ...move.eliminated.map(toEliminatedCandidate),
     ],
-    zones: getDrawnZones(question),
+    zones: getDrawnZones(move),
     arrows: getSolutionArrows(displayedSolution),
   };
 }
 
-function getDrawnDigits(question: Question): DrawnDigit[] {
+function getDrawnDigits(move: Move): DrawnDigit[] {
   const digits: DrawnDigit[] = [];
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
-      const digit = getCellDigit(question, [r, c]);
+      const digit = getCellDigit(move, [r, c]);
       if (digit !== 0) {
         digits.push({ cell: [r, c], digit });
       }
@@ -45,17 +45,17 @@ function getDrawnDigits(question: Question): DrawnDigit[] {
 
 /** Row by row: also the order in which the arrows avoid the marks. */
 function getDrawnCandidates(
-  question: Question,
+  move: Move,
   markedCandidates: Map<string, MarkedCandidate>,
 ): DrawnCandidate[] {
-  const underlinedKeys = new Set(question.underlined.map(getCandidateKey));
+  const underlinedKeys = new Set(move.underlined.map(getCandidateKey));
   const candidates: DrawnCandidate[] = [];
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
-      if (getCellDigit(question, [r, c]) !== 0) {
+      if (getCellDigit(move, [r, c]) !== 0) {
         continue;
       }
-      for (const digit of getCellCandidates(question, [r, c])) {
+      for (const digit of getCellCandidates(move, [r, c])) {
         const key = getCandidateKey([r, c, digit]);
         const underlined = underlinedKeys.has(key);
         const marks = markedCandidates.get(key)?.marks ?? {};
@@ -71,14 +71,14 @@ function toEliminatedCandidate(candidate: CellDigit): DrawnCandidate {
 }
 
 /** The red zone, then the green start cell on top of it. */
-function getDrawnZones(question: Question): DrawnZone[] {
+function getDrawnZones(move: Move): DrawnZone[] {
   const drawnRedZone: DrawnZone = {
-    cells: question.redZone.cells,
+    cells: move.redZone.cells,
     fill: 'red-hatched',
-    outline: getRedZoneOutline(question.redZone),
+    outline: getRedZoneOutline(move.redZone),
   };
   const drawnStartCell: DrawnZone = {
-    cells: [question.startCell],
+    cells: [move.startCell],
     fill: 'green',
     outline: 'solid',
   };

@@ -17,23 +17,23 @@ A published file is never changed (why: ADR 0010):
 ```
 
 - `grid`: the starting grid (digits of the magazine), 81 digits row by row, `0` = empty cell.
-- `exercises`: the questions, in solving order.
+- `exercises`: the moves, in solving order.
 
 Internal coordinates 0..8: a cell is `[row, col]`, a candidate `[row, col, digit]`; displayed as `RxCy` (1..9). Boxes are numbered 0..8, left to right then top to bottom.
 
-## A question (`exercises[i]`)
+## A move (`exercises[i]`)
 
-| Field          | Content                                                                                                          |
-| -------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `values`       | the grid at this question, same format as `grid` (the digits not in `grid` were placed since)                    |
-| `candidates`   | the only candidates to draw: the useful ones, plus every candidate of the start cell (ADR 0008)                  |
-| `underlined`   | underlined candidates (only 2 places in a row, column or box)                                                    |
-| `eliminated`   | candidates eliminated earlier in the solve, drawn small and grey, struck in red                                  |
-| `target`       | red zone: `{"type": "row" \| "column" \| "box", "index": 0-8, "digit": d}` or `{"type": "cell", "cell": [r, c]}` |
-| `hypothesis`   | `{"cell": [r, c], "digit": d, "strikes": [[r, c, d], …]}`: the start cell (green) and the right answer           |
-| `steps`        | the forced placements, see [solution-frames.md](solution-frames.md)                                              |
-| `otherAnswers` | other accepted candidates of the start cell: `[{"hypothesis": {…}, "steps": […]}]`; often empty                  |
-| `hint`         | what should have caught the eye, or `null`; not shown by the app                                                 |
+| Field          | Content                                                                                                                                       |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `values`       | the grid at this move, same format as `grid` (the digits not in `grid` were placed since)                                                     |
+| `candidates`   | the only candidates to draw: the useful ones, plus every candidate of the start cell (ADR 0008)                                               |
+| `underlined`   | underlined candidates (only 2 places in a row, column or box)                                                                                 |
+| `eliminated`   | candidates eliminated earlier in the solve, drawn small and grey, struck in red                                                               |
+| `target`       | red zone: `{"type": "row" \| "column" \| "box", "index": 0-8, "digit": d}` or `{"type": "cell", "cell": [r, c]}`                              |
+| `hypothesis`   | `{"cell": [r, c], "digit": d, "strikes": [[r, c, d], …]}`: the start cell (green) and the eliminated digit                                    |
+| `steps`        | the forced placements, see [solution-frames.md](solution-frames.md)                                                                           |
+| `otherAnswers` | other candidates of the start cell that also lead to a contradiction: `[{"hypothesis": {…}, "steps": […]}]`; often empty; not read by the app |
+| `hint`         | what should have caught the eye, or `null`; not shown by the app                                                                              |
 
 - A unit `target`: `digit` has no place left in that row, column or box. A cell `target`: that cell has no candidate left.
 - Every other answer empties the same red zone (`target`); its `hypothesis.cell` is the start cell.

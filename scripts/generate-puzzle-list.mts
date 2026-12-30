@@ -19,7 +19,7 @@ interface ExerciseFile {
 
 interface PuzzleSeries {
   number: number;
-  questionCount: number;
+  moveCount: number;
 }
 
 interface Puzzle {
@@ -98,7 +98,7 @@ function readPuzzle(date: string): Puzzle {
     version: versionFolder.name,
     series: seriesNumbers.map((seriesNumber, index) => ({
       number: seriesNumber,
-      questionCount: files[index].exercises.length,
+      moveCount: files[index].exercises.length,
     })),
     initDigits: files[0].grid,
   };

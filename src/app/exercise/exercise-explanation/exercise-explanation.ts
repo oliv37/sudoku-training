@@ -3,10 +3,13 @@ import { ExplanationPart, ExplanationStyle } from './exercise-explanation-model'
 
 const BADGE_CLASSES = 'whitespace-nowrap rounded-md border-2 px-1.5 font-semibold';
 
-/** The same badges as in the question. */
+const DIGIT_BADGE_CLASSES = 'whitespace-nowrap border-2 px-1.5 font-bold text-navy';
+
+/** The same badges as in the statement; the digits like their marks in the grid. */
 const STYLE_CLASSES: Record<ExplanationStyle, string> = {
   plain: '',
-  strong: 'font-bold text-navy',
+  'eliminated-digit': `${DIGIT_BADGE_CLASSES} rounded-full border-hyp bg-hyp-bg`,
+  'contradiction-digit': `${DIGIT_BADGE_CLASSES} rounded-md border-bad bg-bad-bg`,
   'start-cell': `${BADGE_CLASSES} border-hyp bg-hyp-bg`,
   'red-unit': `${BADGE_CLASSES} border-dashed border-bad bg-bad-bg`,
   'red-cell': `${BADGE_CLASSES} border-bad bg-bad-bg`,

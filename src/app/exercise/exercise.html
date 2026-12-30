@@ -1,6 +1,6 @@
 @if (store.hasLoadError()) {
-  <app-exercise-load-error [isLoading]="store.isLoading()" (retryLoad)="store.retryLoad()" />
-} @else if (store.question(); as question) {
+  <app-exercise-load-error [loading]="store.isLoading()" (retryLoad)="store.retryLoad()" />
+} @else if (store.move(); as move) {
   <!-- Above the sudoku grid on phones, top of the right column on wide landscape screens -->
   <div class="flex flex-none flex-col gap-4 md:landscape:col-start-2 md:landscape:row-start-1">
     <app-exercise-title
@@ -9,20 +9,20 @@
       [seriesPaths]="seriesPaths()"
     />
     <app-exercise-nav
-      [questionNumber]="store.questionNumber()"
-      [questionCount]="store.questionCount()"
-      [hasPrevious]="store.hasPreviousQuestion()"
-      [hasNext]="store.hasNextQuestion()"
-      (previous)="showPreviousQuestion()"
-      (next)="showNextQuestion()"
+      [moveNumber]="store.moveNumber()"
+      [moveCount]="store.moveCount()"
+      [hasPrevious]="store.hasPreviousMove()"
+      [hasNext]="store.hasNextMove()"
+      (previous)="showPreviousMove()"
+      (next)="showNextMove()"
     />
   </div>
 
   <!-- Left column on wide landscape screens: as wide as the height allows -->
   <app-exercise-grid
     class="flex min-h-0 shrink flex-col md:landscape:col-start-1 md:landscape:row-span-full md:landscape:row-start-1 md:landscape:h-full md:landscape:w-[min(100cqh,calc(100cqw-20rem-2.5rem))] md:landscape:justify-center"
-    [question]="question"
-    [questionNumber]="store.questionNumber()"
+    [move]="move"
+    [moveNumber]="store.moveNumber()"
     [displayedSolution]="store.displayedSolution()"
   />
 
@@ -30,30 +30,19 @@
   <div
     class="flex flex-none flex-col gap-4 md:landscape:col-start-2 md:landscape:row-start-2 md:landscape:gap-6"
   >
-    <!-- Kept for screen readers once found: it names the candidates group -->
-    <app-exercise-question
-      [id]="questionId"
-      [class.sr-only]="store.isCorrectAnswerFound()"
-      [question]="question"
-    />
-    <app-exercise-candidates
-      [labelledBy]="questionId"
-      [candidates]="store.candidatesWithState()"
-      (selectAnswer)="selectAnswer($event)"
+    <app-exercise-statement
+      [move]="move"
+      [solutionVisible]="store.isSolutionVisible()"
+      (showSolution)="showSolution()"
     />
     <!-- Exists before the explanation so screen readers announce it; never `display: contents` -->
     <div aria-live="polite" class="block">
       @if (store.solutionExplanation(); as solutionExplanation) {
         <app-exercise-explanation [parts]="solutionExplanation" />
-      } @else if (store.lastSelectedCandidate(); as lastSelectedCandidate) {
-        @if (!lastSelectedCandidate.correct) {
-          <!-- The red button says it on screen; its focus moves to the next candidate -->
-          <p class="sr-only">{{ lastSelectedCandidate.digit }} is wrong, keep looking.</p>
-        }
       }
     </div>
 
-    @if (store.isCorrectAnswerFound()) {
+    @if (store.isSolutionVisible()) {
       <!-- Not for a chain without any forced step -->
       @if (store.solutionSteps(); as solutionSteps) {
         <app-exercise-solution-steps
@@ -66,17 +55,17 @@
         />
       }
       <app-exercise-next-actions
-        [hasNext]="store.hasNextQuestion()"
-        (resetAnswer)="resetAnswer()"
-        (showNextQuestion)="showNextQuestionAndFocusFirstCandidate()"
-        (showFirstQuestion)="showFirstQuestionAndFocusFirstCandidate()"
+        [hasNext]="store.hasNextMove()"
+        (hideSolution)="hideSolution()"
+        (showNextMove)="showNextMoveAndFocusShowSolution()"
+        (showFirstMove)="showFirstMoveAndFocusShowSolution()"
       />
     }
   </div>
-} @else if (store.isQuestionNotFound()) {
-  <app-exercise-question-not-found
-    [questionNumber]="store.questionNumber()"
-    (showFirstQuestion)="showFirstQuestionAndFocusFirstCandidate()"
+} @else if (store.isMoveNotFound()) {
+  <app-exercise-move-not-found
+    [moveNumber]="store.moveNumber()"
+    (showFirstMove)="showFirstMoveAndFocusShowSolution()"
   />
 } @else {
   <app-exercise-skeleton />

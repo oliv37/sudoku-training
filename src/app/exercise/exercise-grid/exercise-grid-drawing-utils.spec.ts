@@ -11,32 +11,32 @@ import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { getRowCells } from '../../grid/grid-testing/grid-fixtures';
 import { getLastStepNumber } from '../exercise-solution/exercise-solution-utils';
 import { DisplayedSolution } from '../exercise-solution/exercise-solution-model';
-import { hypothesis, questionWith } from '../exercise-testing/exercise-fixtures';
-import { Question } from '../exercise-model';
+import { hypothesis, moveWith } from '../exercise-testing/exercise-fixtures';
+import { Move } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
 
-const questions = parseExerciseFile(exerciseFile).questions;
+const moves = parseExerciseFile(exerciseFile).moves;
 
 /** A column with two branches, a single cell, a row with a long chain in two branches. */
-const RECORDED_QUESTION_NUMBERS = [1, 2, 4];
+const RECORDED_MOVE_NUMBERS = [1, 2, 4];
 
-function getQuestion(questionNumber: number): Question {
-  // Questions are numbered from 1, in the order of the file.
-  const question = questions.at(questionNumber - 1);
-  if (question === undefined) {
-    throw new Error(`No question ${questionNumber} in the exercise file`);
+function getMove(moveNumber: number): Move {
+  // Moves are numbered from 1, in the order of the file.
+  const move = moves.at(moveNumber - 1);
+  if (move === undefined) {
+    throw new Error(`No move ${moveNumber} in the exercise file`);
   }
-  return question;
+  return move;
 }
 
-function getRecordedSolutions(question: Question): [string, DisplayedSolution | null][] {
+function getRecordedSolutions(move: Move): [string, DisplayedSolution | null][] {
   return [
-    ['before the answer', null],
-    ['at step 1', { frames: question.solution, currentStepNumber: 1 }],
+    ['with the solution hidden', null],
+    ['at step 1', { frames: move.solution, currentStepNumber: 1 }],
     [
       'with the whole solution',
-      { frames: question.solution, currentStepNumber: getLastStepNumber(question.solution) },
+      { frames: move.solution, currentStepNumber: getLastStepNumber(move.solution) },
     ],
   ];
 }
@@ -111,8 +111,8 @@ function toArrowLine({ from, to, tone, label, hidden }: DrawnArrow): string {
 describe('exercise grid drawing', () => {
   describe('digits', () => {
     it('are the placed digits, row by row', () => {
-      const question = questionWith({ digits: { '4,7': 3, '0,0': 5 } });
-      expect(getGridDrawing(question, null).digits).toEqual([
+      const move = moveWith({ digits: { '4,7': 3, '0,0': 5 } });
+      expect(getGridDrawing(move, null).digits).toEqual([
         { cell: [0, 0], digit: 5 },
         { cell: [4, 7], digit: 3 },
       ]);
@@ -121,11 +121,11 @@ describe('exercise grid drawing', () => {
 
   describe('candidates', () => {
     it('are those of the empty cells, row by row', () => {
-      const question = questionWith({
+      const move = moveWith({
         digits: { '0,1': 7 },
         candidates: { '8,8': [2], '0,0': [1, 9], '0,1': [4] },
       });
-      const candidates = getGridDrawing(question, null).candidates;
+      const candidates = getGridDrawing(move, null).candidates;
       expect(candidates.map(({ candidate }) => candidate)).toEqual([
         [0, 0, 1],
         [0, 0, 9],
@@ -134,58 +134,58 @@ describe('exercise grid drawing', () => {
     });
 
     it('are underlined when listed in `underlined`', () => {
-      const question = questionWith({ candidates: { '0,0': [1, 2] }, underlined: [[0, 0, 2]] });
-      const [one, two] = getGridDrawing(question, null).candidates;
+      const move = moveWith({ candidates: { '0,0': [1, 2] }, underlined: [[0, 0, 2]] });
+      const [one, two] = getGridDrawing(move, null).candidates;
       expect(one.underlined).toBe(false);
       expect(two.underlined).toBe(true);
     });
 
-    it('end with the eliminated ones, grey and struck, before and after the answer', () => {
-      const question = questionWith({ candidates: { '0,0': [1] }, eliminated: [[0, 0, 4]] });
+    it('end with the eliminated ones, grey and struck, with the solution hidden or shown', () => {
+      const move = moveWith({ candidates: { '0,0': [1] }, eliminated: [[0, 0, 4]] });
       const eliminated: DrawnCandidate = {
         candidate: [0, 0, 4],
         greyed: true,
         strike: { tone: 'red' },
       };
       const displayedSolution = { frames: [hypothesis([0, 0, 1])], currentStepNumber: 0 };
-      expect(getGridDrawing(question, null).candidates.at(-1)).toEqual(eliminated);
-      expect(getGridDrawing(question, displayedSolution).candidates.at(-1)).toEqual(eliminated);
+      expect(getGridDrawing(move, null).candidates.at(-1)).toEqual(eliminated);
+      expect(getGridDrawing(move, displayedSolution).candidates.at(-1)).toEqual(eliminated);
     });
   });
 
   describe('zones', () => {
     it('are the red zone, then the green start cell on top of it', () => {
-      const question = questionWith({ startCell: [1, 2] });
-      const zones = getGridDrawing(question, null).zones;
+      const move = moveWith({ startCell: [1, 2] });
+      const zones = getGridDrawing(move, null).zones;
       expect(zones.map(({ fill }) => fill)).toEqual(['red-hatched', 'green']);
       expect(zones[1]).toEqual({ cells: [[1, 2]], fill: 'green', outline: 'solid' });
     });
 
     it('outline a whole unit with dashes', () => {
       const row = getRowCells(3);
-      const question = questionWith({
+      const move = moveWith({
         redZone: { kind: 'unit', name: 'row 4', digit: 6, cells: row },
       });
-      const [redZone] = getGridDrawing(question, null).zones;
+      const [redZone] = getGridDrawing(move, null).zones;
       expect(redZone).toEqual({ cells: row, fill: 'red-hatched', outline: 'dashed' });
     });
 
     it('outline a single cell with a solid line', () => {
-      const question = questionWith({
+      const move = moveWith({
         redZone: { kind: 'cell', name: 'R5C9', digit: null, cells: [[4, 8]] },
       });
-      const [redZone] = getGridDrawing(question, null).zones;
+      const [redZone] = getGridDrawing(move, null).zones;
       expect(redZone).toEqual({ cells: [[4, 8]], fill: 'red-hatched', outline: 'solid' });
     });
   });
 
   // Update this snapshot only for an intended change, after reading the diff.
-  describe('of questions of the exercise file', () => {
-    for (const questionNumber of RECORDED_QUESTION_NUMBERS) {
-      const question = getQuestion(questionNumber);
-      for (const [moment, displayedSolution] of getRecordedSolutions(question)) {
-        it(`draws question ${questionNumber} ${moment} as before`, () => {
-          expect(toDrawingLines(getGridDrawing(question, displayedSolution))).toMatchSnapshot();
+  describe('of moves of the exercise file', () => {
+    for (const moveNumber of RECORDED_MOVE_NUMBERS) {
+      const move = getMove(moveNumber);
+      for (const [moment, displayedSolution] of getRecordedSolutions(move)) {
+        it(`draws move ${moveNumber} ${moment} as before`, () => {
+          expect(toDrawingLines(getGridDrawing(move, displayedSolution))).toMatchSnapshot();
         });
       }
     }

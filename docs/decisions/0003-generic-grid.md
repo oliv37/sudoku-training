@@ -4,7 +4,7 @@ Status: accepted.
 
 ## Context
 
-Today the grid draws the questions and solutions of the exercise; other uses may come later (other exercise types, example grids, a playable grid), not decided yet. A grid that knows about questions and solutions would have to change for each of them.
+Today the grid draws the moves and solutions of the exercise; other uses may come later (other exercise types, example grids, a playable grid), not decided yet. A grid that knows about moves and solutions would have to change for each of them.
 
 ## Decision
 

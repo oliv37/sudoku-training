@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { Grid } from '../../grid/grid';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { DisplayedSolution } from '../exercise-solution/exercise-solution-model';
-import { Question } from '../exercise-model';
+import { Move } from '../exercise-model';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
 
 /** The parent places and sizes the host (a column of the `Exercise` grid). */
@@ -21,22 +21,22 @@ import { getGridDrawing } from './exercise-grid-drawing-utils';
   `,
 })
 export class ExerciseGrid {
-  readonly question = input.required<Question>();
-  /** 1 = first question. */
-  readonly questionNumber = input.required<number>();
-  /** Null before the user answers. */
+  readonly move = input.required<Move>();
+  /** 1 = first move. */
+  readonly moveNumber = input.required<number>();
+  /** Null until the solution is shown. */
   readonly displayedSolution = input<DisplayedSolution | null>(null);
 
   /** Rebuilt at each animation step: only the hidden flags change, so nothing moves. */
   protected readonly drawing = computed(() =>
-    getGridDrawing(this.question(), this.displayedSolution()),
+    getGridDrawing(this.move(), this.displayedSolution()),
   );
 
   /** For screen readers. */
   protected readonly label = computed(() => {
-    const question = this.question();
-    const startCellName = getCellName(question.startCell);
-    const label = `Sudoku grid, question ${this.questionNumber()}. Green start cell ${startCellName}, red zone ${question.redZone.name}.`;
+    const move = this.move();
+    const startCellName = getCellName(move.startCell);
+    const label = `Sudoku grid, move ${this.moveNumber()}. Green start cell ${startCellName}, red zone ${move.redZone.name}.`;
     if (this.displayedSolution() === null) {
       return label;
     }

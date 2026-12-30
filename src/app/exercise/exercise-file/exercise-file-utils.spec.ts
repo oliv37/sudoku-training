@@ -1,11 +1,11 @@
 import realExerciseFile from '../../../../public/data/puzzle/2026-12-12/v1_0/exercises-2026-12-12-1.json';
 import { getExerciseFileUrl, parseExerciseFile } from './exercise-file-utils';
-import { ExerciseFile, QuestionFile } from './exercise-file-model';
+import { ExerciseFile, MoveFile } from './exercise-file-model';
 
 const EMPTY_GRID = '0'.repeat(81);
 
-/** A question of the file with only what a test needs; the other fields are left empty. */
-function questionFileWith(fields: Partial<QuestionFile>): QuestionFile {
+/** A move of the file with only what a test needs; the other fields are left empty. */
+function moveFileWith(fields: Partial<MoveFile>): MoveFile {
   return {
     values: EMPTY_GRID,
     candidates: [],
@@ -14,19 +14,18 @@ function questionFileWith(fields: Partial<QuestionFile>): QuestionFile {
     target: { type: 'cell', cell: [8, 8] },
     hypothesis: { cell: [0, 0], digit: 1, strikes: [] },
     steps: [],
-    otherAnswers: [],
     hint: null,
     ...fields,
   };
 }
 
-function exerciseFileWith(exercises: QuestionFile[]): ExerciseFile {
+function exerciseFileWith(exercises: MoveFile[]): ExerciseFile {
   return { date: '2026-01-01', series: 1, grid: EMPTY_GRID, exercises };
 }
 
-/** The one question of a file made of `question` alone. */
-function parsedQuestion(question: QuestionFile) {
-  return parseExerciseFile(exerciseFileWith([question])).questions[0];
+/** The one move of a file made of `move` alone. */
+function parsedMove(move: MoveFile) {
+  return parseExerciseFile(exerciseFileWith([move])).moves[0];
 }
 
 describe('exercise file', () => {
@@ -38,17 +37,15 @@ describe('exercise file', () => {
     );
   });
 
-  it('reads the date and the questions of the exercise', () => {
-    const exercise = parseExerciseFile(
-      exerciseFileWith([questionFileWith({}), questionFileWith({})]),
-    );
+  it('reads the date and the moves of the exercise', () => {
+    const exercise = parseExerciseFile(exerciseFileWith([moveFileWith({}), moveFileWith({})]));
     expect(exercise.date).toBe('2026-01-01');
-    expect(exercise.questions.length).toBe(2);
+    expect(exercise.moves.length).toBe(2);
   });
 
-  it('reads the start cell, the expected answer and the marks of a question', () => {
-    const question = parsedQuestion(
-      questionFileWith({
+  it('reads the start cell, the eliminated digit and the marks of a move', () => {
+    const move = parsedMove(
+      moveFileWith({
         underlined: [[0, 1, 4]],
         eliminated: [[2, 3, 7]],
         hypothesis: { cell: [1, 5], digit: 6, strikes: [] },
@@ -58,17 +55,17 @@ describe('exercise file', () => {
         ],
       }),
     );
-    expect(question.underlined).toEqual([[0, 1, 4]]);
-    expect(question.eliminated).toEqual([[2, 3, 7]]);
-    expect(question.startCell).toEqual([1, 5]);
-    expect(question.expectedDigit).toBe(6);
-    expect(question.stepCount).toBe(2);
+    expect(move.underlined).toEqual([[0, 1, 4]]);
+    expect(move.eliminated).toEqual([[2, 3, 7]]);
+    expect(move.startCell).toEqual([1, 5]);
+    expect(move.eliminatedDigit).toBe(6);
+    expect(move.stepCount).toBe(2);
   });
 
   it('reads the placed digits and the candidates of the 81 cells, row by row', () => {
     const values = EMPTY_GRID.slice(0, 14) + '6' + EMPTY_GRID.slice(15);
-    const question = parsedQuestion(
-      questionFileWith({
+    const move = parsedMove(
+      moveFileWith({
         values,
         candidates: [
           [8, 8, 2],
@@ -76,27 +73,24 @@ describe('exercise file', () => {
         ],
       }),
     );
-    expect(question.digits[14]).toBe(6);
-    expect(question.candidates.length).toBe(81);
-    expect(question.candidates[80]).toEqual([2, 7]);
+    expect(move.digits[14]).toBe(6);
+    expect(move.candidates.length).toBe(81);
+    expect(move.candidates[80]).toEqual([2, 7]);
     // A cell absent from `candidates` has none.
-    expect(question.candidates[14]).toEqual([]);
+    expect(move.candidates[14]).toEqual([]);
   });
 
   describe('red zone', () => {
     it('is a row, a column or a box, numbered from 1 in its name', () => {
       const names = (['row', 'column', 'box'] as const).map(
-        (type) =>
-          parsedQuestion(questionFileWith({ target: { type, index: 2, digit: 6 } })).redZone.name,
+        (type) => parsedMove(moveFileWith({ target: { type, index: 2, digit: 6 } })).redZone.name,
       );
       expect(names).toEqual(['row 3', 'column 3', 'box 3']);
     });
 
     it('holds the cells of its unit, boxes numbered left to right then top to bottom', () => {
-      const question = parsedQuestion(
-        questionFileWith({ target: { type: 'box', index: 5, digit: 6 } }),
-      );
-      expect(question.redZone).toEqual({
+      const move = parsedMove(moveFileWith({ target: { type: 'box', index: 5, digit: 6 } }));
+      expect(move.redZone).toEqual({
         kind: 'unit',
         name: 'box 6',
         digit: 6,
@@ -115,8 +109,8 @@ describe('exercise file', () => {
     });
 
     it('is a single cell left without candidates', () => {
-      const question = parsedQuestion(questionFileWith({ target: { type: 'cell', cell: [4, 8] } }));
-      expect(question.redZone).toEqual({
+      const move = parsedMove(moveFileWith({ target: { type: 'cell', cell: [4, 8] } }));
+      expect(move.redZone).toEqual({
         kind: 'cell',
         name: 'R5C9',
         digit: null,
@@ -126,52 +120,27 @@ describe('exercise file', () => {
   });
 
   it('reads the solution: the hypothesis, the forced placements, then the red zone left empty', () => {
-    const question = parsedQuestion(
-      questionFileWith({
+    const move = parsedMove(
+      moveFileWith({
         target: { type: 'cell', cell: [0, 8] },
         hypothesis: { cell: [0, 0], digit: 5, strikes: [[0, 1, 5]] },
         steps: [{ cell: [0, 1], digit: 3, strikes: [[0, 8, 3]], cause: 0 }],
       }),
     );
-    expect(question.solution).toEqual([
+    expect(move.solution).toEqual([
       { kind: 'hypothesis', placement: [0, 0, 5], eliminations: [[0, 1, 5]] },
       { kind: 'forced', placement: [0, 1, 3], eliminations: [[0, 8, 3]], causeStepNumber: 0 },
       { kind: 'contradiction', cells: [[0, 8]] },
     ]);
   });
 
-  it('reads the other accepted answers with their own solution', () => {
-    const question = parsedQuestion(
-      questionFileWith({
-        target: { type: 'cell', cell: [0, 8] },
-        otherAnswers: [
-          {
-            hypothesis: { cell: [0, 0], digit: 8, strikes: [] },
-            steps: [{ cell: [0, 1], digit: 3, strikes: [], cause: 0 }],
-          },
-        ],
-      }),
-    );
-    expect(question.otherAnswers).toEqual([
-      {
-        digit: 8,
-        solution: [
-          { kind: 'hypothesis', placement: [0, 0, 8], eliminations: [] },
-          { kind: 'forced', placement: [0, 1, 3], eliminations: [], causeStepNumber: 0 },
-          { kind: 'contradiction', cells: [[0, 8]] },
-        ],
-        stepCount: 1,
-      },
-    ]);
-  });
-
-  it('reads every question of a real exercise file into a chain from a hypothesis to a contradiction', () => {
+  it('reads every move of a real exercise file into a chain from a hypothesis to a contradiction', () => {
     const exercise = parseExerciseFile(realExerciseFile);
     expect(exercise.date).toBe('2026-12-12');
-    expect(exercise.questions.length).toBe(15);
-    for (const question of exercise.questions) {
-      expect(question.solution.at(0)?.kind).toBe('hypothesis');
-      expect(question.solution.at(-1)?.kind).toBe('contradiction');
+    expect(exercise.moves.length).toBe(15);
+    for (const move of exercise.moves) {
+      expect(move.solution.at(0)?.kind).toBe('hypothesis');
+      expect(move.solution.at(-1)?.kind).toBe('contradiction');
     }
   });
 });
