@@ -129,7 +129,7 @@ export class Exercise implements OnInit {
     this.focusShowSolutionButton();
   }
 
-  /** After the next render: the button of a new move or of a reset one. */
+  /** After the next render: the button of a new move or of a solution hidden again. */
   private focusShowSolutionButton(): void {
     afterNextRender(() => this.statement()?.focusShowSolutionButton(), {
       injector: this.injector,

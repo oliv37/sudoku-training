@@ -7,8 +7,8 @@ const SECONDARY_BUTTON_CLASSES =
   selector: 'app-exercise-next-actions',
   host: { class: 'flex flex-wrap items-center justify-center gap-3' },
   template: `
-    <button type="button" [class]="secondaryButtonClasses" (click)="resetAnswer.emit()">
-      ↺ Reset
+    <button type="button" [class]="secondaryButtonClasses" (click)="hideSolution.emit()">
+      Hide solution
     </button>
     @if (hasNext()) {
       <button
@@ -34,8 +34,7 @@ const SECONDARY_BUTTON_CLASSES =
 export class ExerciseNextActions {
   readonly hasNext = input(false);
 
-  /** Named `resetAnswer`, not `reset`, which is a native DOM event. */
-  readonly resetAnswer = output();
+  readonly hideSolution = output();
   readonly showNextMove = output();
   readonly showFirstMove = output();
 

@@ -56,7 +56,7 @@
       }
       <app-exercise-next-actions
         [hasNext]="store.hasNextMove()"
-        (resetAnswer)="hideSolution()"
+        (hideSolution)="hideSolution()"
         (showNextMove)="showNextMoveAndFocusShowSolution()"
         (showFirstMove)="showFirstMoveAndFocusShowSolution()"
       />
