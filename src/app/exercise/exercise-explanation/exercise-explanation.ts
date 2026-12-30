@@ -5,7 +5,7 @@ const BADGE_CLASSES = 'whitespace-nowrap rounded-md border-2 px-1.5 font-semibol
 
 const DIGIT_BADGE_CLASSES = 'whitespace-nowrap border-2 px-1.5 font-bold text-navy';
 
-/** The same badges as in the question; the digits like their marks in the grid. */
+/** The same badges as in the statement; the digits like their marks in the grid. */
 const STYLE_CLASSES: Record<ExplanationStyle, string> = {
   plain: '',
   'eliminated-digit': `${DIGIT_BADGE_CLASSES} rounded-full border-hyp bg-hyp-bg`,

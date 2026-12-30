@@ -2,9 +2,9 @@ import { Component, ElementRef, computed, input, output, viewChild } from '@angu
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { Move } from '../exercise-model';
 
-/** The instruction, and the button that shows the solution drawn by other components. */
+/** The statement of the move, and the button that shows the solution drawn by other components. */
 @Component({
-  selector: 'app-exercise-question',
+  selector: 'app-exercise-statement',
   host: {
     class: 'flex flex-col items-center gap-2 md:landscape:gap-3',
   },
@@ -46,7 +46,7 @@ import { Move } from '../exercise-model';
     }
   `,
 })
-export class ExerciseQuestion {
+export class ExerciseStatement {
   readonly move = input.required<Move>();
   readonly solutionVisible = input(false);
   readonly showSolution = output();

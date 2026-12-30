@@ -15,8 +15,8 @@ import { ExerciseTitle } from './exercise-title/exercise-title';
 import { ExerciseNextActions } from './exercise-next-actions/exercise-next-actions';
 import { ExerciseSkeleton } from './exercise-skeleton/exercise-skeleton';
 import { ExerciseLoadError } from './exercise-load-error/exercise-load-error';
-import { ExerciseQuestionNotFound } from './exercise-question-not-found/exercise-question-not-found';
-import { ExerciseQuestion } from './exercise-question/exercise-question';
+import { ExerciseMoveNotFound } from './exercise-move-not-found/exercise-move-not-found';
+import { ExerciseStatement } from './exercise-statement/exercise-statement';
 import { ExerciseSolutionSteps } from './exercise-solution-steps/exercise-solution-steps';
 import { ExerciseExplanation } from './exercise-explanation/exercise-explanation';
 
@@ -26,13 +26,13 @@ import { ExerciseExplanation } from './exercise-explanation/exercise-explanation
     ExerciseTitle,
     ExerciseNav,
     ExerciseGrid,
-    ExerciseQuestion,
+    ExerciseStatement,
     ExerciseExplanation,
     ExerciseSolutionSteps,
     ExerciseNextActions,
     ExerciseSkeleton,
     ExerciseLoadError,
-    ExerciseQuestionNotFound,
+    ExerciseMoveNotFound,
   ],
   providers: [ExerciseStore],
   // Stacked; a CSS grid on wide landscape screens (layout in this domain's CLAUDE.md).
@@ -57,7 +57,7 @@ export class Exercise implements OnInit {
 
   private readonly injector = inject(Injector);
   // Absent while loading or when the move is not found.
-  private readonly statement = viewChild(ExerciseQuestion);
+  private readonly statement = viewChild(ExerciseStatement);
   // Present only once the solution is shown.
   private readonly actions = viewChild(ExerciseNextActions);
 

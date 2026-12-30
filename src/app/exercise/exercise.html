@@ -30,7 +30,7 @@
   <div
     class="flex flex-none flex-col gap-4 md:landscape:col-start-2 md:landscape:row-start-2 md:landscape:gap-6"
   >
-    <app-exercise-question
+    <app-exercise-statement
       [move]="move"
       [solutionVisible]="store.isSolutionVisible()"
       (showSolution)="showSolution()"
@@ -63,7 +63,7 @@
     }
   </div>
 } @else if (store.isMoveNotFound()) {
-  <app-exercise-question-not-found
+  <app-exercise-move-not-found
     [moveNumber]="store.moveNumber()"
     (showFirstMove)="showFirstMoveAndFocusShowSolution()"
   />
