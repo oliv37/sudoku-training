@@ -190,7 +190,7 @@ describe('ExerciseStore', () => {
       expect(store.solutionExplanation()).toBeNull();
     });
 
-    it('is the chain of the expected digit once shown, with its explanation', async () => {
+    it('is the chain of the eliminated digit once shown, with its explanation', async () => {
       await loadExercise();
 
       store.showSolution();

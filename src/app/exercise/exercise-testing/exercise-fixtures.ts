@@ -14,6 +14,7 @@ export function moveWith({
   eliminated = [],
   startCell = [0, 0],
   redZone = { kind: 'cell', name: 'R9C9', digit: null, cells: [[8, 8]] },
+  eliminatedDigit = 0,
 }: {
   digits?: Record<string, number>;
   candidates?: Record<string, number[]>;
@@ -21,6 +22,7 @@ export function moveWith({
   eliminated?: CellDigit[];
   startCell?: Cell;
   redZone?: RedZone;
+  eliminatedDigit?: number;
 }): Move {
   const digitsByCell = new Array<number>(81).fill(0);
   const candidatesByCell: number[][] = [];
@@ -40,7 +42,7 @@ export function moveWith({
     eliminated,
     startCell,
     redZone,
-    expectedDigit: 0,
+    eliminatedDigit,
     otherAnswers: [],
     solution: [],
     stepCount: 0,

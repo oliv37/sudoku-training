@@ -38,7 +38,7 @@ function toMove(move: MoveFile): Move {
     eliminated: move.eliminated,
     startCell: move.hypothesis.cell,
     redZone,
-    expectedDigit: move.hypothesis.digit,
+    eliminatedDigit: move.hypothesis.digit,
     otherAnswers: move.otherAnswers.map((answer) => toOtherAnswer(answer, redZone)),
     solution: toSolution(move, redZone),
     stepCount: move.steps.length,

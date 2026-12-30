@@ -44,7 +44,7 @@ describe('exercise file', () => {
     expect(exercise.moves.length).toBe(2);
   });
 
-  it('reads the start cell, the expected answer and the marks of a move', () => {
+  it('reads the start cell, the eliminated digit and the marks of a move', () => {
     const move = parsedMove(
       moveFileWith({
         underlined: [[0, 1, 4]],
@@ -59,7 +59,7 @@ describe('exercise file', () => {
     expect(move.underlined).toEqual([[0, 1, 4]]);
     expect(move.eliminated).toEqual([[2, 3, 7]]);
     expect(move.startCell).toEqual([1, 5]);
-    expect(move.expectedDigit).toBe(6);
+    expect(move.eliminatedDigit).toBe(6);
     expect(move.stepCount).toBe(2);
   });
 

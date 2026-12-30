@@ -9,6 +9,7 @@ import {
   withState,
 } from '@ngrx/signals';
 import { ExerciseContent, Move } from '../exercise-model';
+
 const initialState = {
   // 1 = first move; it may not exist in the exercise.
   moveNumber: 1,

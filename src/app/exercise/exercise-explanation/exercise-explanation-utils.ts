@@ -3,12 +3,12 @@ import { Move } from '../exercise-model';
 import { ExplanationPart, ExplanationStyle } from './exercise-explanation-model';
 
 /** "If RxCy is d, there is no d' left in <unit> (e.g. column 5)." or "If RxCy is d, RxCy has no candidate left." */
-export function getExplanationParts(move: Move, eliminated: number): ExplanationPart[] {
+export function getExplanationParts(move: Move): ExplanationPart[] {
   return [
     part('If ', 'plain'),
     part(getCellName(move.startCell), 'start-cell'),
     part(' is ', 'plain'),
-    part(String(eliminated), 'eliminated-digit'),
+    part(String(move.eliminatedDigit), 'eliminated-digit'),
     part(', ', 'plain'),
     ...getContradictionParts(move),
     part('.', 'plain'),

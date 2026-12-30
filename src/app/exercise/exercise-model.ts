@@ -20,10 +20,10 @@ export interface Move {
   startCell: Cell;
   redZone: RedZone;
   /** The candidate of the start cell to eliminate. */
-  expectedDigit: number;
+  eliminatedDigit: number;
   /** Other candidates also accepted, each with its own solution. */
   otherAnswers: OtherAnswer[];
-  /** The chain of deductions of the expected digit. */
+  /** The chain of deductions of the eliminated digit. */
   solution: Frame[];
   /** Number of steps of the chain, shown with the move. */
   stepCount: number;

@@ -10,7 +10,7 @@ paths:
 - Interface texts in English.
 - Light theme only, white background. Theme colors and fonts are Tailwind tokens in `src/styles.css`.
 - Tailwind utility classes in templates; no per-component CSS files. Use the theme tokens instead of hard-coded values (the SVG grid has its own, see `src/app/grid/CLAUDE.md`).
-- Usable on a phone: full-width grid, candidate buttons large enough.
+- Usable on a phone: full-width grid, buttons large enough to tap.
 
 ## Accessibility
 
