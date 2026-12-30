@@ -6,8 +6,7 @@
     <app-exercise-title
       [date]="date()"
       [seriesNumber]="seriesNumber()"
-      [seriesCount]="seriesCount()"
-      (seriesNumberChange)="seriesNumberChange.emit($event)"
+      [seriesPaths]="seriesPaths()"
     />
     <app-exercise-nav
       [questionNumber]="store.questionNumber()"

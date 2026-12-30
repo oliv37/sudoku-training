@@ -6,6 +6,7 @@ import {
   getLatestPuzzles,
   getPuzzleFileUrls,
   getQuestionPath,
+  getSeriesPaths,
 } from './puzzle-utils';
 
 describe('puzzle list', () => {
@@ -48,6 +49,24 @@ describe('puzzle list', () => {
 
   it('builds the URL of a question of a series', () => {
     expect(getQuestionPath('2026-12-12', 2, 4)).toBe('/puzzle/2026-12-12/exercise/2/4');
+  });
+
+  it('builds the URL of the first question of every series of a puzzle', () => {
+    const puzzle = {
+      date: '2026-12-12',
+      title: '',
+      version: 'v1_0',
+      series: [
+        { number: 1, questionCount: 3 },
+        { number: 2, questionCount: 5 },
+      ],
+      initDigits: '',
+    };
+
+    expect(getSeriesPaths(puzzle)).toEqual([
+      '/puzzle/2026-12-12/exercise/1/1',
+      '/puzzle/2026-12-12/exercise/2/1',
+    ]);
   });
 
   it('finds a puzzle by its date, or nothing', () => {

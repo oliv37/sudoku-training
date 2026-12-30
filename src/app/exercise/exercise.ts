@@ -50,10 +50,8 @@ let nextId = 0;
 export class Exercise implements OnInit {
   readonly date = input.required<string>();
   readonly seriesNumber = input.required<number>();
-  /** The series of the puzzle are numbered 1 to `seriesCount`: one button each. */
-  readonly seriesCount = input.required<number>();
-  /** A series button was clicked: the parent shows that series. */
-  readonly seriesNumberChange = output<number>();
+  /** The first question of each series of the puzzle, series 1 first: the page decides where they lead. */
+  readonly seriesPaths = input.required<string[]>();
   /** The question to show first (1 = first); the user then changes question without the parent. */
   readonly questionNumber = input.required<number>();
   /** The question now shown, after ‹ ›, "Next question" or "First question": the parent may update the URL. */

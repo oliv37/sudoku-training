@@ -13,8 +13,8 @@
 
 ## Series
 
-- Above the grid: "December 12, 2026 [1] [2]", one button per series of the puzzle (numbered 1 to N; screen readers hear "Series 1"…). A puzzle with a single series shows only the date. The button of the series shown is outlined (`aria-current="true"`).
-- Another series button: the screen tells its page, which shows that series from its first question (the exercise page by changing its URL, the home page by going to the exercise page).
+- Above the grid: "December 12, 2026 [1] [2]", one link per series of the puzzle (numbered 1 to N; screen readers hear "Series 1"…). A puzzle with a single series shows only the date. The link of the series shown is outlined (`aria-current="true"`).
+- Each link leads to the first question of its series on the exercise page, the series shown included; its page gives the URLs. Like any link, it opens in a new tab with a middle click and works before the JavaScript is loaded.
 - Fits one line on a phone (wraps under the date if not).
 
 ## Navigation between questions

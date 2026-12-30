@@ -32,3 +32,8 @@ export function getQuestionPath(
 ): string {
   return `/puzzle/${date}/exercise/${seriesNumber}/${questionNumber}`;
 }
+
+/** The first question of each series, in series order. */
+export function getSeriesPaths(puzzle: Puzzle): string[] {
+  return puzzle.series.map((series) => getQuestionPath(puzzle.date, series.number, 1));
+}

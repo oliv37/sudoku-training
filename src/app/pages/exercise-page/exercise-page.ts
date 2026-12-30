@@ -2,7 +2,7 @@ import { Component, computed, inject, input, numberAttribute } from '@angular/co
 import { Router } from '@angular/router';
 import { Exercise } from '../../exercise/exercise';
 import { PuzzleLinks } from '../../puzzle/puzzle-links/puzzle-links';
-import { findPuzzle, getQuestionPath } from '../../puzzle/puzzle-utils';
+import { findPuzzle, getQuestionPath, getSeriesPaths } from '../../puzzle/puzzle-utils';
 
 @Component({
   selector: 'app-exercise-page',
@@ -17,9 +17,8 @@ import { findPuzzle, getQuestionPath } from '../../puzzle/puzzle-utils';
       <app-exercise
         [date]="date()"
         [seriesNumber]="seriesNumber()"
-        [seriesCount]="seriesCount()"
+        [seriesPaths]="seriesPaths()"
         [questionNumber]="questionNumber()"
-        (seriesNumberChange)="showSeries($event)"
         (questionNumberChange)="showQuestionUrl($event)"
         class="min-h-0 shrink"
       />
@@ -33,8 +32,7 @@ export class ExercisePage {
   readonly seriesNumber = input.required({ transform: numberAttribute });
   readonly questionNumber = input.required({ transform: numberAttribute });
 
-  /** The route guard checked that the puzzle exists. */
-  protected readonly seriesCount = computed(() => findPuzzle(this.date())?.series.length ?? 1);
+  protected readonly seriesPaths = computed(() => getPuzzleSeriesPaths(this.date()));
 
   private readonly router = inject(Router);
 
@@ -45,9 +43,13 @@ export class ExercisePage {
       { replaceUrl: true },
     );
   }
+}
 
-  /** From its first question; same route, so the exercise is not rebuilt. */
-  protected showSeries(seriesNumber: number): void {
-    void this.router.navigateByUrl(getQuestionPath(this.date(), seriesNumber, 1));
+function getPuzzleSeriesPaths(date: string): string[] {
+  const puzzle = findPuzzle(date);
+  // The route guard checked that the puzzle exists.
+  if (puzzle === undefined) {
+    return [];
   }
+  return getSeriesPaths(puzzle);
 }
