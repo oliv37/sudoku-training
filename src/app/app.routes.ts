@@ -14,7 +14,7 @@ export const routes: Routes = [
     redirectTo: 'puzzle/:date/exercise/:seriesNumber/1',
   },
   {
-    path: 'puzzle/:date/exercise/:seriesNumber/:questionNumber',
+    path: 'puzzle/:date/exercise/:seriesNumber/:moveNumber',
     canMatch: [canMatchExercise],
     title: resolveExercisePageTitle,
     loadComponent: () => import('./pages/exercise-page/exercise-page').then((m) => m.ExercisePage),

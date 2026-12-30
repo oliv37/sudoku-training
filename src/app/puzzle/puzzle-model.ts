@@ -11,5 +11,5 @@ export interface Puzzle {
 interface PuzzleSeries {
   /** 1, 2…: the `S` of `exercises-YYYY-MM-DD-S.json`. */
   number: number;
-  questionCount: number;
+  moveCount: number;
 }

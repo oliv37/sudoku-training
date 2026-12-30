@@ -5,7 +5,7 @@ import {
   getLatestPuzzle,
   getLatestPuzzles,
   getPuzzleFileUrls,
-  getQuestionPath,
+  getMovePath,
   getSeriesPaths,
 } from './puzzle-utils';
 
@@ -22,8 +22,8 @@ describe('puzzle list', () => {
       title: '',
       version: 'v1_1',
       series: [
-        { number: 1, questionCount: 3 },
-        { number: 2, questionCount: 5 },
+        { number: 1, moveCount: 3 },
+        { number: 2, moveCount: 5 },
       ],
       initDigits: '',
     };
@@ -47,18 +47,18 @@ describe('puzzle list', () => {
     }
   });
 
-  it('builds the URL of a question of a series', () => {
-    expect(getQuestionPath('2026-12-12', 2, 4)).toBe('/puzzle/2026-12-12/exercise/2/4');
+  it('builds the URL of a move of a series', () => {
+    expect(getMovePath('2026-12-12', 2, 4)).toBe('/puzzle/2026-12-12/exercise/2/4');
   });
 
-  it('builds the URL of the first question of every series of a puzzle', () => {
+  it('builds the URL of the first move of every series of a puzzle', () => {
     const puzzle = {
       date: '2026-12-12',
       title: '',
       version: 'v1_0',
       series: [
-        { number: 1, questionCount: 3 },
-        { number: 2, questionCount: 5 },
+        { number: 1, moveCount: 3 },
+        { number: 2, moveCount: 5 },
       ],
       initDigits: '',
     };

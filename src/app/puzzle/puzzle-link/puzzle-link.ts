@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Grid } from '../../grid/grid';
 import { GridDrawing, DrawnDigit } from '../../grid/grid-model';
 import { Puzzle } from '../puzzle-model';
-import { getFirstSeriesNumber, getQuestionPath } from '../puzzle-utils';
+import { getFirstSeriesNumber, getMovePath } from '../puzzle-utils';
 
 @Component({
   selector: 'app-puzzle-link',
@@ -21,9 +21,9 @@ export class PuzzleLink {
   readonly current = input.required<boolean>();
 
   protected readonly path = computed(() =>
-    getQuestionPath(this.puzzle().date, getFirstSeriesNumber(this.puzzle()), 1),
+    getMovePath(this.puzzle().date, getFirstSeriesNumber(this.puzzle()), 1),
   );
-  // "true", not "page": the link leads to question 1, not always to the current URL.
+  // "true", not "page": the link leads to move 1, not always to the current URL.
   protected readonly ariaCurrent = computed(() => (this.current() ? 'true' : null));
   protected readonly linkClasses = computed(() => getLinkClasses(this.current()));
   protected readonly thumbnail = computed(() => getInitDrawing(this.puzzle()));
