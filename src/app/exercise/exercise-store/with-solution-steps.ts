@@ -55,15 +55,13 @@ export function withSolutionSteps() {
           return null;
         }
         const animating = store.animating();
-        const stepColors = getStepColors(solution);
         return {
           currentStepNumber,
-          currentStepColor: stepColors[currentStepNumber - 1],
-          stepColors,
+          stepColors: getStepColors(solution),
           stepCount,
-          hasPreviousStep: !animating && currentStepNumber > 1,
+          hasPreviousStep: !animating && currentStepNumber > 0,
           hasNextStep: !animating && currentStepNumber < stepCount,
-          canReplaySteps: !animating && stepCount > 1,
+          canReplaySteps: !animating,
         };
       }),
     })),

@@ -42,11 +42,11 @@ export function withSolutionStepsAnimation() {
         patchState(store, { animating: false });
       }
 
-      /** Starts with step 1, not the hypothesis alone; stops by itself after the last step. */
+      /** Starts with the hypothesis alone; stops by itself after the last step. */
       function startAnimation(frames: Frame[]): void {
         stopAnimation();
         const lastStepNumber = getLastStepNumber(frames);
-        let stepNumber = 1;
+        let stepNumber = 0;
         patchState(store, { currentStepNumber: stepNumber, animating: true });
         animationTimer = setInterval(() => {
           stepNumber++;
@@ -58,7 +58,7 @@ export function withSolutionStepsAnimation() {
       }
 
       return {
-        /** From step 1 again; ignored while the animation runs and without animation. */
+        /** From the hypothesis alone again; ignored while the animation runs and without animation. */
         replaySteps(): void {
           const solution = store.solution();
           if (
@@ -91,8 +91,7 @@ export function withSolutionStepsAnimation() {
             if (solution === null) {
               return;
             }
-            // Nothing to animate with one step or none: the animation starts at step 1.
-            if (getLastStepNumber(solution) <= 1 || !store.canAnimateSteps) {
+            if (getLastStepNumber(solution) === 0 || !store.canAnimateSteps) {
               store._showWholeSolution(solution);
               return;
             }

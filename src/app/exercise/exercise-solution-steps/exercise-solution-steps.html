@@ -36,9 +36,10 @@
 <div class="mx-1.5 flex w-40 items-center gap-2 tabular-nums" aria-hidden="true">
   <!-- Like the badge on the arrow of this step in the grid -->
   <span
-    class="flex size-6 flex-none items-center justify-center rounded-full text-xs font-bold text-white"
-    [style.background-color]="solutionSteps().currentStepColor"
-    >{{ solutionSteps().currentStepNumber }}</span
+    class="flex size-6 flex-none items-center justify-center rounded-full border-2 text-xs font-bold text-white"
+    [style.background-color]="stepBadge().backgroundColor"
+    [style.border-color]="stepBadge().borderColor"
+    >{{ stepBadge().text }}</span
   >
   <div class="flex h-1 flex-1 overflow-hidden rounded-full bg-line">
     @for (segment of barSegments(); track $index) {

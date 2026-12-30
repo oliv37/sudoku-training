@@ -1,4 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
+import { TONE_BACKGROUND_COLORS, TONE_COLORS } from '../../grid/grid-theme';
 import { SolutionSteps } from '../exercise-store/with-solution-steps-model';
 
 const BUTTON_CLASSES =
@@ -42,11 +43,28 @@ export class ExerciseSolutionSteps {
     );
   });
 
+  /** Step 0 (the hypothesis alone): a green ring on light green without a number, like the grid. */
+  protected readonly stepBadge = computed(() => {
+    const { currentStepNumber, stepColors } = this.solutionSteps();
+    if (currentStepNumber === 0) {
+      return {
+        text: '',
+        backgroundColor: TONE_BACKGROUND_COLORS.green,
+        borderColor: TONE_COLORS.green,
+      };
+    }
+    const stepColor = stepColors[currentStepNumber - 1];
+    return { text: String(currentStepNumber), backgroundColor: stepColor, borderColor: stepColor };
+  });
+
   protected readonly announcement = computed(() => {
     if (this.animating()) {
       return '';
     }
     const solutionSteps = this.solutionSteps();
+    if (solutionSteps.currentStepNumber === 0) {
+      return 'Hypothesis only';
+    }
     return `Step ${solutionSteps.currentStepNumber} of ${solutionSteps.stepCount}`;
   });
 }

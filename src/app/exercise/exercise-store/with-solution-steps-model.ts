@@ -1,8 +1,6 @@
 /** Where the user is in the steps of the displayed solution. */
 export interface SolutionSteps {
   currentStepNumber: number;
-  /** The color of its branch, like its badge on the grid. */
-  currentStepColor: string;
   /** Step 1 at index 0: the color of each step's branch. */
   stepColors: string[];
   stepCount: number;

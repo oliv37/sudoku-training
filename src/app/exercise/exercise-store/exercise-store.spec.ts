@@ -11,6 +11,7 @@ const MOVE_COUNT = exerciseFile.exercises.length;
 // Move 8: 6 steps, the animation lasts long enough to act in the middle of it.
 const ANIMATED_MOVE_NUMBER = 8;
 const ANIMATED_STEP_COUNT = 6;
+const ONE_STEP_MOVE_NUMBER = 1;
 const STEP_DELAY_MS = 600;
 
 describe('ExerciseStore', () => {
@@ -249,15 +250,15 @@ describe('ExerciseStore', () => {
       expect(store.solutionSteps()).toBeNull();
     });
 
-    it('draws step 1 at once, then one step every 0.6 s, with the step buttons blocked', async () => {
+    it('draws the hypothesis alone at once, then one step every 0.6 s, with the step buttons blocked', async () => {
       await loadAnimatedMove();
 
       showSolution();
 
       expect(store.animating()).toBe(true);
-      expect(store.displayedSolution()?.currentStepNumber).toBe(1);
+      expect(store.displayedSolution()?.currentStepNumber).toBe(0);
       expect(store.solutionSteps()).toMatchObject({
-        currentStepNumber: 1,
+        currentStepNumber: 0,
         stepCount: ANIMATED_STEP_COUNT,
         hasPreviousStep: false,
         hasNextStep: false,
@@ -265,7 +266,20 @@ describe('ExerciseStore', () => {
       });
 
       waitForSteps(1);
-      expect(store.solutionSteps()?.currentStepNumber).toBe(2);
+      expect(store.solutionSteps()?.currentStepNumber).toBe(1);
+    });
+
+    it('animates a chain of a single step too, from the hypothesis alone', async () => {
+      moveNumber.set(ONE_STEP_MOVE_NUMBER);
+      await loadExercise();
+      vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+
+      showSolution();
+      expect(store.solutionSteps()?.currentStepNumber).toBe(0);
+
+      waitForSteps(1);
+      expect(store.animating()).toBe(false);
+      expect(store.solutionSteps()?.currentStepNumber).toBe(1);
     });
 
     it('stops on the last step and frees the step buttons', async () => {
@@ -291,10 +305,10 @@ describe('ExerciseStore', () => {
       store.showPreviousStep();
       store.showNextStep();
 
-      expect(store.solutionSteps()?.currentStepNumber).toBe(2);
+      expect(store.solutionSteps()?.currentStepNumber).toBe(1);
     });
 
-    it('goes back and forth one step at a time, between step 1 and the last', async () => {
+    it('goes back and forth one step at a time, between the hypothesis alone and the last step', async () => {
       await loadAnimatedMove();
       showSolution();
       finishAnimation();
@@ -302,19 +316,19 @@ describe('ExerciseStore', () => {
       store.showNextStep();
       expect(store.solutionSteps()?.currentStepNumber).toBe(ANIMATED_STEP_COUNT);
 
-      for (let stepCount = 1; stepCount < ANIMATED_STEP_COUNT; stepCount++) {
+      for (let stepCount = 0; stepCount < ANIMATED_STEP_COUNT; stepCount++) {
         store.showPreviousStep();
       }
-      expect(store.solutionSteps()?.currentStepNumber).toBe(1);
+      expect(store.solutionSteps()?.currentStepNumber).toBe(0);
 
       store.showPreviousStep();
-      expect(store.solutionSteps()?.currentStepNumber).toBe(1);
+      expect(store.solutionSteps()?.currentStepNumber).toBe(0);
 
       store.showNextStep();
-      expect(store.solutionSteps()?.currentStepNumber).toBe(2);
+      expect(store.solutionSteps()?.currentStepNumber).toBe(1);
     });
 
-    it('replays the steps from step 1', async () => {
+    it('replays the steps from the hypothesis alone', async () => {
       await loadAnimatedMove();
       showSolution();
       finishAnimation();
@@ -322,7 +336,7 @@ describe('ExerciseStore', () => {
       store.replaySteps();
 
       expect(store.animating()).toBe(true);
-      expect(store.solutionSteps()?.currentStepNumber).toBe(1);
+      expect(store.solutionSteps()?.currentStepNumber).toBe(0);
 
       finishAnimation();
       expect(store.solutionSteps()?.currentStepNumber).toBe(ANIMATED_STEP_COUNT);
