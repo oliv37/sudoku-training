@@ -413,9 +413,9 @@ candidate R9C9 5 greyed strike(red)
 zone red-hatched dashed R1C4 R2C4 R3C4 R4C4 R5C4 R6C4 R7C4 R8C4 R9C4
 zone green solid R6C7
 arrow R6C7 7 -> R3C2 7 blue label 1
-arrow R6C7 7 -> R9C9 7 violet label 2 hidden
-arrow R9C9 7 -> R8C4 7 violet label 3 hidden
-arrow R3C2 7 -> R3C1 6 blue label 4 hidden"
+arrow R3C2 7 -> R3C1 6 blue label 2 hidden
+arrow R6C7 7 -> R9C9 7 violet label 3 hidden
+arrow R9C9 7 -> R8C4 7 violet label 4 hidden"
 `;
 
 exports[`exercise grid drawing > of moves of the exercise file > draws move 4 with the solution hidden as before 1`] = `
@@ -555,7 +555,7 @@ candidate R9C9 5 greyed strike(red)
 zone red-hatched dashed R1C4 R2C4 R3C4 R4C4 R5C4 R6C4 R7C4 R8C4 R9C4
 zone green solid R6C7
 arrow R6C7 7 -> R3C2 7 blue label 1
-arrow R6C7 7 -> R9C9 7 violet label 2
-arrow R9C9 7 -> R8C4 7 violet label 3
-arrow R3C2 7 -> R3C1 6 blue label 4"
+arrow R3C2 7 -> R3C1 6 blue label 2
+arrow R6C7 7 -> R9C9 7 violet label 3
+arrow R9C9 7 -> R8C4 7 violet label 4"
 `;
