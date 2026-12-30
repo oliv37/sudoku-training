@@ -10,7 +10,6 @@ import {
 } from '@angular/core';
 import { ExerciseStore } from './exercise-store/exercise-store';
 import { ExerciseGrid } from './exercise-grid/exercise-grid';
-import { ExerciseCandidates } from './exercise-candidates/exercise-candidates';
 import { ExerciseNav } from './exercise-nav/exercise-nav';
 import { ExerciseTitle } from './exercise-title/exercise-title';
 import { ExerciseNextActions } from './exercise-next-actions/exercise-next-actions';
@@ -21,8 +20,6 @@ import { ExerciseQuestion } from './exercise-question/exercise-question';
 import { ExerciseSolutionSteps } from './exercise-solution-steps/exercise-solution-steps';
 import { ExerciseExplanation } from './exercise-explanation/exercise-explanation';
 
-let nextId = 0;
-
 @Component({
   selector: 'app-exercise',
   imports: [
@@ -30,7 +27,6 @@ let nextId = 0;
     ExerciseNav,
     ExerciseGrid,
     ExerciseQuestion,
-    ExerciseCandidates,
     ExerciseExplanation,
     ExerciseSolutionSteps,
     ExerciseNextActions,
@@ -59,12 +55,10 @@ export class Exercise implements OnInit {
 
   protected readonly store = inject(ExerciseStore);
 
-  /** Unique even if several exercises are shown. */
-  protected readonly questionId = `exercise-question-${nextId++}`;
-
   private readonly injector = inject(Injector);
-  private readonly candidates = viewChild.required(ExerciseCandidates);
-  // Present only once found.
+  // Absent while loading or when the question is not found.
+  private readonly questionStatement = viewChild(ExerciseQuestion);
+  // Present only once the solution is shown.
   private readonly actions = viewChild(ExerciseNextActions);
 
   ngOnInit(): void {
@@ -98,16 +92,16 @@ export class Exercise implements OnInit {
     this.questionNumberChange.emit(this.store.questionNumber());
   }
 
-  /** The button disappears with the answer: move the focus instead of losing it. */
-  protected showNextQuestionAndFocusFirstCandidate(): void {
+  /** The button disappears with the solution: move the focus instead of losing it. */
+  protected showNextQuestionAndFocusShowSolution(): void {
     this.showNextQuestion();
-    this.focusFirstCandidate();
+    this.focusShowSolutionButton();
   }
 
-  /** The button disappears with the answer: move the focus instead of losing it. */
-  protected showFirstQuestionAndFocusFirstCandidate(): void {
+  /** The button disappears with the solution: move the focus instead of losing it. */
+  protected showFirstQuestionAndFocusShowSolution(): void {
     this.showFirstQuestion();
-    this.focusFirstCandidate();
+    this.focusShowSolutionButton();
   }
 
   private showFirstQuestion(): void {
@@ -115,18 +109,14 @@ export class Exercise implements OnInit {
     this.questionNumberChange.emit(this.store.questionNumber());
   }
 
-  /** The clicked button becomes disabled: move the focus instead of losing it. */
-  protected selectAnswer(digit: number): void {
-    this.store.selectAnswer(digit);
-    afterNextRender(() => this.focusAfterAnswer(digit), { injector: this.injector });
+  /** The clicked button disappears: move the focus instead of losing it. */
+  protected showSolution(): void {
+    this.store.showSolution();
+    afterNextRender(() => this.focusNextAction(), { injector: this.injector });
   }
 
-  /** Wrong: the next candidate. Found: "Next question" if there is one, else "First question". */
-  private focusAfterAnswer(digit: number): void {
-    if (!this.store.isCorrectAnswerFound()) {
-      this.candidates().focusEnabledCandidateAfter(digit);
-      return;
-    }
+  /** "Next question" if there is one, else "First question". */
+  private focusNextAction(): void {
     if (this.store.hasNextQuestion()) {
       this.actions()?.focusNextQuestionButton();
       return;
@@ -134,13 +124,15 @@ export class Exercise implements OnInit {
     this.actions()?.focusFirstQuestionButton();
   }
 
-  protected resetAnswer(): void {
-    this.store.resetAnswer();
-    this.focusFirstCandidate();
+  protected hideSolution(): void {
+    this.store.hideSolution();
+    this.focusShowSolutionButton();
   }
 
-  /** After the next render: the candidates of a new question or of a reset one. */
-  private focusFirstCandidate(): void {
-    afterNextRender(() => this.candidates().focusFirstCandidate(), { injector: this.injector });
+  /** After the next render: the button of a new question or of a reset one. */
+  private focusShowSolutionButton(): void {
+    afterNextRender(() => this.questionStatement()?.focusShowSolutionButton(), {
+      injector: this.injector,
+    });
   }
 }

@@ -30,30 +30,19 @@
   <div
     class="flex flex-none flex-col gap-4 md:landscape:col-start-2 md:landscape:row-start-2 md:landscape:gap-6"
   >
-    <!-- Kept for screen readers once found: it names the candidates group -->
     <app-exercise-question
-      [id]="questionId"
-      [class.sr-only]="store.isCorrectAnswerFound()"
       [question]="question"
-    />
-    <app-exercise-candidates
-      [labelledBy]="questionId"
-      [candidates]="store.candidatesWithState()"
-      (selectAnswer)="selectAnswer($event)"
+      [solutionVisible]="store.isSolutionVisible()"
+      (showSolution)="showSolution()"
     />
     <!-- Exists before the explanation so screen readers announce it; never `display: contents` -->
     <div aria-live="polite" class="block">
       @if (store.solutionExplanation(); as solutionExplanation) {
         <app-exercise-explanation [parts]="solutionExplanation" />
-      } @else if (store.lastSelectedCandidate(); as lastSelectedCandidate) {
-        @if (!lastSelectedCandidate.correct) {
-          <!-- The red button says it on screen; its focus moves to the next candidate -->
-          <p class="sr-only">{{ lastSelectedCandidate.digit }} is wrong, keep looking.</p>
-        }
       }
     </div>
 
-    @if (store.isCorrectAnswerFound()) {
+    @if (store.isSolutionVisible()) {
       <!-- Not for a chain without any forced step -->
       @if (store.solutionSteps(); as solutionSteps) {
         <app-exercise-solution-steps
@@ -67,16 +56,16 @@
       }
       <app-exercise-next-actions
         [hasNext]="store.hasNextQuestion()"
-        (resetAnswer)="resetAnswer()"
-        (showNextQuestion)="showNextQuestionAndFocusFirstCandidate()"
-        (showFirstQuestion)="showFirstQuestionAndFocusFirstCandidate()"
+        (resetAnswer)="hideSolution()"
+        (showNextQuestion)="showNextQuestionAndFocusShowSolution()"
+        (showFirstQuestion)="showFirstQuestionAndFocusShowSolution()"
       />
     }
   </div>
 } @else if (store.isQuestionNotFound()) {
   <app-exercise-question-not-found
     [questionNumber]="store.questionNumber()"
-    (showFirstQuestion)="showFirstQuestionAndFocusFirstCandidate()"
+    (showFirstQuestion)="showFirstQuestionAndFocusShowSolution()"
   />
 } @else {
   <app-exercise-skeleton />

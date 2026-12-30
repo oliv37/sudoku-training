@@ -10,6 +10,4 @@ import { GridDrawing } from '../../grid/grid-model';
 })
 export class ExerciseSkeleton {
   protected readonly emptyDrawing: GridDrawing = {};
-
-  protected readonly candidateNumbers = [1, 2, 3];
 }
