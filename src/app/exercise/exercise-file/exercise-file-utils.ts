@@ -1,6 +1,7 @@
 import { Cell, CellDigit } from '../../grid/grid-model';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { Puzzle } from '../../puzzle/puzzle-model';
+import { getAllCandidatesDrawnByCell } from '../exercise-cells/exercise-cells-utils';
 import { ExerciseContent, Move, RedZone } from '../exercise-model';
 import { Frame } from '../exercise-solution/exercise-solution-model';
 import { ExerciseFile, MoveFile, TargetFile, UnitTargetFile } from './exercise-file-model';
@@ -25,11 +26,15 @@ function toExercise(file: ExerciseFile): ExerciseContent {
 
 function toMove(move: MoveFile): Move {
   const redZone = toRedZone(move.target);
+  const digits = toDigits(move.values);
+  const candidates = toCandidatesByCell(move.candidates);
+  const eliminated = move.eliminated;
   return {
-    digits: toDigits(move.values),
-    candidates: toCandidatesByCell(move.candidates),
+    digits,
+    candidates,
     underlined: move.underlined,
-    eliminated: move.eliminated,
+    eliminated,
+    allCandidatesDrawn: getAllCandidatesDrawnByCell({ digits, candidates, eliminated }),
     startCell: move.hypothesis.cell,
     redZone,
     eliminatedDigit: move.hypothesis.digit,

@@ -80,6 +80,23 @@ describe('exercise file', () => {
     expect(move.candidates[14]).toEqual([]);
   });
 
+  it('finds the cells with all their candidates drawn, row by row', () => {
+    const values = '01234567' + EMPTY_GRID.slice(8);
+    const move = parsedMove(
+      moveFileWith({
+        values,
+        candidates: [
+          [0, 8, 8],
+          [0, 8, 9],
+          [8, 8, 1],
+        ],
+      }),
+    );
+    expect(move.allCandidatesDrawn.length).toBe(81);
+    expect(move.allCandidatesDrawn[8]).toBe(true);
+    expect(move.allCandidatesDrawn[80]).toBe(false);
+  });
+
   describe('red zone', () => {
     it('is a row, a column or a box, numbered from 1 in its name', () => {
       const names = (['row', 'column', 'box'] as const).map(

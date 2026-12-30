@@ -1,4 +1,5 @@
 import { Cell, CellDigit } from '../../grid/grid-model';
+import { getAllCandidatesDrawnByCell } from '../exercise-cells/exercise-cells-utils';
 import { Move, RedZone } from '../exercise-model';
 import {
   ContradictionFrame,
@@ -40,6 +41,11 @@ export function moveWith({
     candidates: candidatesByCell,
     underlined,
     eliminated,
+    allCandidatesDrawn: getAllCandidatesDrawnByCell({
+      digits: digitsByCell,
+      candidates: candidatesByCell,
+      eliminated,
+    }),
     startCell,
     redZone,
     eliminatedDigit,

@@ -34,9 +34,9 @@ candidate R1C1 6 strike(red)
 candidate R1C5 6 underlined
 candidate R3C1 6 strike(red)
 candidate R3C2 4 underlined
-candidate R3C3 4 underlined strike(red)
-candidate R3C3 6 circle(green bold)
-candidate R3C3 8 strike(red)
+candidate R3C3 4 underlined strike(red) frame(grey)
+candidate R3C3 6 circle(green bold) frame(grey)
+candidate R3C3 8 strike(red) frame(grey)
 candidate R3C4 6 underlined strike(red) frame(red)
 candidate R7C5 6 underlined
 candidate R8C1 6 circle(blue)
@@ -90,9 +90,9 @@ candidate R1C1 6
 candidate R1C5 6 underlined
 candidate R3C1 6
 candidate R3C2 4 underlined
-candidate R3C3 4 underlined
-candidate R3C3 6
-candidate R3C3 8
+candidate R3C3 4 underlined frame(grey)
+candidate R3C3 6 frame(grey)
+candidate R3C3 8 frame(grey)
 candidate R3C4 6 underlined
 candidate R7C5 6 underlined
 candidate R8C1 6
@@ -145,9 +145,9 @@ candidate R1C1 6 strike(red)
 candidate R1C5 6 underlined
 candidate R3C1 6 strike(red)
 candidate R3C2 4 underlined
-candidate R3C3 4 underlined strike(red)
-candidate R3C3 6 circle(green bold)
-candidate R3C3 8 strike(red)
+candidate R3C3 4 underlined strike(red) frame(grey)
+candidate R3C3 6 circle(green bold) frame(grey)
+candidate R3C3 8 strike(red) frame(grey)
 candidate R3C4 6 underlined strike(red) frame(red)
 candidate R7C5 6 underlined
 candidate R8C1 6 circle(blue)
@@ -200,9 +200,9 @@ digit R9C7 6
 candidate R1C1 5 underlined
 candidate R1C5 4 underlined circle(blue)
 candidate R1C5 6 underlined strike(red) frame(red hidden)
-candidate R1C6 4 underlined strike(red)
-candidate R1C6 5 underlined strike(red)
-candidate R1C6 8 underlined circle(green bold)
+candidate R1C6 4 underlined strike(red) frame(grey)
+candidate R1C6 5 underlined strike(red) frame(grey)
+candidate R1C6 8 underlined circle(green bold) frame(grey)
 candidate R2C4 5 underlined
 candidate R3C4 6 underlined
 candidate R7C2 6 underlined
@@ -260,9 +260,9 @@ digit R9C7 6
 candidate R1C1 5 underlined
 candidate R1C5 4 underlined
 candidate R1C5 6 underlined
-candidate R1C6 4 underlined
-candidate R1C6 5 underlined
-candidate R1C6 8 underlined
+candidate R1C6 4 underlined frame(grey)
+candidate R1C6 5 underlined frame(grey)
+candidate R1C6 8 underlined frame(grey)
 candidate R2C4 5 underlined
 candidate R3C4 6 underlined
 candidate R7C2 6 underlined
@@ -318,9 +318,9 @@ digit R9C7 6
 candidate R1C1 5 underlined
 candidate R1C5 4 underlined circle(blue)
 candidate R1C5 6 underlined strike(red) frame(red)
-candidate R1C6 4 underlined strike(red)
-candidate R1C6 5 underlined strike(red)
-candidate R1C6 8 underlined circle(green bold)
+candidate R1C6 4 underlined strike(red) frame(grey)
+candidate R1C6 5 underlined strike(red) frame(grey)
+candidate R1C6 8 underlined circle(green bold) frame(grey)
 candidate R2C4 5 underlined
 candidate R3C4 6 underlined
 candidate R7C2 6 underlined
@@ -377,16 +377,16 @@ digit R9C1 8
 digit R9C6 9
 digit R9C7 6
 candidate R1C5 6 underlined
-candidate R3C1 6 circle(blue hidden)
-candidate R3C1 7 underlined strike(red)
+candidate R3C1 6 circle(blue hidden) frame(grey)
+candidate R3C1 7 underlined strike(red) frame(grey)
 candidate R3C2 7 underlined circle(blue)
 candidate R3C4 6 underlined strike(red hidden) frame(red hidden)
 candidate R4C9 7 strike(red)
 candidate R6C2 7 underlined strike(red)
-candidate R6C7 1 strike(red)
-candidate R6C7 7 circle(green bold)
-candidate R6C7 8 strike(red)
-candidate R6C7 9 strike(red)
+candidate R6C7 1 strike(red) frame(grey)
+candidate R6C7 7 circle(green bold) frame(grey)
+candidate R6C7 8 strike(red) frame(grey)
+candidate R6C7 9 strike(red) frame(grey)
 candidate R6C9 7 strike(red)
 candidate R7C5 6 underlined
 candidate R8C4 6 underlined strike(red hidden) frame(red hidden)
@@ -450,16 +450,16 @@ digit R9C1 8
 digit R9C6 9
 digit R9C7 6
 candidate R1C5 6 underlined
-candidate R3C1 6
-candidate R3C1 7 underlined
+candidate R3C1 6 frame(grey)
+candidate R3C1 7 underlined frame(grey)
 candidate R3C2 7 underlined
 candidate R3C4 6 underlined
 candidate R4C9 7
 candidate R6C2 7 underlined
-candidate R6C7 1
-candidate R6C7 7
-candidate R6C7 8
-candidate R6C7 9
+candidate R6C7 1 frame(grey)
+candidate R6C7 7 frame(grey)
+candidate R6C7 8 frame(grey)
+candidate R6C7 9 frame(grey)
 candidate R6C9 7
 candidate R7C5 6 underlined
 candidate R8C4 6 underlined
@@ -519,16 +519,16 @@ digit R9C1 8
 digit R9C6 9
 digit R9C7 6
 candidate R1C5 6 underlined
-candidate R3C1 6 circle(blue)
-candidate R3C1 7 underlined strike(red)
+candidate R3C1 6 circle(blue) frame(grey)
+candidate R3C1 7 underlined strike(red) frame(grey)
 candidate R3C2 7 underlined circle(blue)
 candidate R3C4 6 underlined strike(red) frame(red)
 candidate R4C9 7 strike(red)
 candidate R6C2 7 underlined strike(red)
-candidate R6C7 1 strike(red)
-candidate R6C7 7 circle(green bold)
-candidate R6C7 8 strike(red)
-candidate R6C7 9 strike(red)
+candidate R6C7 1 strike(red) frame(grey)
+candidate R6C7 7 circle(green bold) frame(grey)
+candidate R6C7 8 strike(red) frame(grey)
+candidate R6C7 9 strike(red) frame(grey)
 candidate R6C9 7 strike(red)
 candidate R7C5 6 underlined
 candidate R8C4 6 underlined strike(red) frame(red)

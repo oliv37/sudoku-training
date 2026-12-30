@@ -11,8 +11,8 @@ import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { getRowCells } from '../../grid/grid-testing/grid-fixtures';
 import { getLastStepNumber } from '../exercise-solution/exercise-solution-utils';
 import { DisplayedSolution } from '../exercise-solution/exercise-solution-model';
-import { hypothesis, moveWith } from '../exercise-testing/exercise-fixtures';
-import { Move } from '../exercise-model';
+import { contradiction, forced, hypothesis, moveWith } from '../exercise-testing/exercise-fixtures';
+import { Move, RedZone } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
 
@@ -150,6 +150,40 @@ describe('exercise grid drawing', () => {
       const displayedSolution = { frames: [hypothesis([0, 0, 1])], currentStepNumber: 0 };
       expect(getGridDrawing(move, null).candidates.at(-1)).toEqual(eliminated);
       expect(getGridDrawing(move, displayedSolution).candidates.at(-1)).toEqual(eliminated);
+    });
+
+    describe('of a cell with all its candidates drawn', () => {
+      // R1C1 sees 1 to 7 in its row: 8 and 9 are left.
+      const digits = { '0,1': 1, '0,2': 2, '0,3': 3, '0,4': 4, '0,5': 5, '0,6': 6, '0,7': 7 };
+      const redZone: RedZone = { kind: 'cell', name: 'R1C1', digit: null, cells: [[0, 0]] };
+      const move = moveWith({ digits, candidates: { '0,0': [8, 9] }, redZone });
+      const frames = [hypothesis([0, 8, 8], [[0, 0, 8]]), forced([0, 0, 9], 0), contradiction()];
+
+      function getCandidateLines(displayedSolution: DisplayedSolution | null): string[] {
+        return getGridDrawing(move, displayedSolution).candidates.map(toCandidateLine);
+      }
+
+      it('are on a grey square', () => {
+        expect(getCandidateLines(null)).toEqual([
+          'candidate R1C1 8 frame(grey)',
+          'candidate R1C1 9 frame(grey)',
+        ]);
+      });
+
+      it('keep the grey square under a red square still hidden', () => {
+        const atStep1 = { frames, currentStepNumber: 0 };
+        expect(getCandidateLines(atStep1)[0]).toContain('frame(grey)');
+      });
+
+      it('lose the grey square under a red square shown', () => {
+        const wholeSolution = { frames, currentStepNumber: getLastStepNumber(frames) };
+        expect(getCandidateLines(wholeSolution)[0]).toContain('frame(red)');
+      });
+    });
+
+    it('of a cell with a candidate left out are on no square', () => {
+      const move = moveWith({ candidates: { '0,0': [8, 9] } });
+      expect(getGridDrawing(move, null).candidates[0].frame).toBeUndefined();
     });
   });
 

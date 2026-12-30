@@ -17,6 +17,8 @@ export interface Move {
   underlined: CellDigit[];
   /** Candidates eliminated earlier in the solve: drawn small and grey, struck in red. */
   eliminated: CellDigit[];
+  /** Row by row (index r × 9 + c): true when no digit other than the drawn candidates is possible. */
+  allCandidatesDrawn: boolean[];
   startCell: Cell;
   redZone: RedZone;
   /** The candidate of the start cell to eliminate. */

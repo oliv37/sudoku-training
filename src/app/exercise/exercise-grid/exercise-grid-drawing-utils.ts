@@ -1,4 +1,5 @@
 import {
+  CandidateFrame,
   CellDigit,
   GridDrawing,
   DrawnCandidate,
@@ -7,10 +8,14 @@ import {
   ZoneOutline,
 } from '../../grid/grid-model';
 import { getCandidateKey } from '../../grid/grid-cells/grid-cells-utils';
-import { getCellCandidates, getCellDigit } from '../exercise-cells/exercise-cells-utils';
+import {
+  getCellCandidates,
+  getCellDigit,
+  hasAllCandidatesDrawn,
+} from '../exercise-cells/exercise-cells-utils';
 import { DisplayedSolution } from '../exercise-solution/exercise-solution-model';
 import { Move, RedZone } from '../exercise-model';
-import { MarkedCandidate } from './exercise-grid-solution-drawing-model';
+import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawing-model';
 import { getSolutionArrows, getMarkedCandidates } from './exercise-grid-solution-drawing-utils';
 
 /** `displayedSolution`: null while the solution is hidden. */
@@ -55,15 +60,29 @@ function getDrawnCandidates(
       if (getCellDigit(move, [r, c]) !== 0) {
         continue;
       }
+      const allCandidatesDrawn = hasAllCandidatesDrawn(move, [r, c]);
       for (const digit of getCellCandidates(move, [r, c])) {
         const key = getCandidateKey([r, c, digit]);
         const underlined = underlinedKeys.has(key);
         const marks = markedCandidates.get(key)?.marks ?? {};
-        candidates.push({ candidate: [r, c, digit], underlined, ...marks });
+        const frame = getCandidateFrame(marks, allCandidatesDrawn);
+        candidates.push({ candidate: [r, c, digit], underlined, ...marks, frame });
       }
     }
   }
   return candidates;
+}
+
+/** The grey square of a cell with all its candidates drawn, under a red square still hidden. */
+function getCandidateFrame(
+  marks: CandidateMarks,
+  allCandidatesDrawn: boolean,
+): CandidateFrame | undefined {
+  const redFrameShown = marks.frame !== undefined && marks.frame.hidden !== true;
+  if (redFrameShown || !allCandidatesDrawn) {
+    return marks.frame;
+  }
+  return { tone: 'grey' };
 }
 
 function toEliminatedCandidate(candidate: CellDigit): DrawnCandidate {
