@@ -8,7 +8,7 @@ const DATE_TITLE_FORMAT = new Intl.DateTimeFormat('en-US', {
 });
 
 const SERIES_BUTTON_BASE_CLASSES =
-  'size-7 cursor-pointer rounded-full border-2 text-xs font-bold text-navy tabular-nums transition-colors ' +
+  'size-7 cursor-pointer rounded-md border-2 text-xs font-bold text-navy tabular-nums transition-colors ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain';
 const CURRENT_SERIES_CLASSES = 'border-chain bg-chain/8';
 const OTHER_SERIES_CLASSES = 'border-line bg-white hover:border-navy';
