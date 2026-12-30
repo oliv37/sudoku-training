@@ -11,6 +11,7 @@ paths:
 - Light theme only, white background. Theme colors and fonts are Tailwind tokens in `src/styles.css`.
 - Tailwind utility classes in templates; no per-component CSS files. Use the theme tokens instead of hard-coded values (the SVG grid has its own, see `src/app/grid/CLAUDE.md`).
 - Usable on a phone: full-width grid, buttons large enough to tap.
+- An icon is an inline SVG in `currentColor`, never a text symbol the font lacks (`⏮`, `→`…): the browser takes it from a fallback font, off-centre and different on each device. Barlow, from Google Fonts, has only the Latin characters.
 
 ## Accessibility
 
