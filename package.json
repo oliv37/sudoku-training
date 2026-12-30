@@ -16,7 +16,7 @@
     "prepare": "git config core.hooksPath .githooks"
   },
   "private": true,
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.31.0",
   "dependencies": {
     "@angular/common": "^22.3.3",
     "@angular/compiler": "^22.3.3",
