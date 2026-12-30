@@ -30,7 +30,7 @@ Angular web app to train at sudoku with exercises taken from real puzzles alread
 - A snapshot that changes: read its `git diff`; a run must write and remove no snapshot unless intended (a renamed test name leaves a "written" + "obsolete" pair).
 - Never read the large files whole: a snapshot (`__snapshots__/`), read its `git diff`; an exercise file (`public/data/`), query it with `jq`.
 
-## Commands
+## Tooling
 
 - Node version: `.tool-versions`, read by mise (on the user's machine), the CI and Renovate.
 - `pnpm start` (dev server), `pnpm build` (prerendered static output in `dist/sudoku-training/browser`), `pnpm test` (Vitest), `pnpm lint` (ESLint, config in `eslint.config.js`), `pnpm format` / `pnpm format:check` (Prettier, whole project).
@@ -38,6 +38,7 @@ Angular web app to train at sudoku with exercises taken from real puzzles alread
 - Claude Code hook (`.claude/settings.json`): Prettier formats every file after an Edit / Write (`.prettierignore` excludes the exercise data).
 - CI (`.github/workflows/ci.yml`): format check, lint, Knip (`pnpm knip`: unused files, exports and dependencies), test and build on every push, on any branch. Knip does not run on the user's machine (its native parser needs a CPU with AVX2): read its report in CI.
 - Renovate (`.github/renovate.json`): weekly dependency update pull requests ([ADR 0012](docs/decisions/0012-renovate.md)).
+- CodeQL (GitHub default setup, no workflow file): scans the code and the workflows on every push to `main`, every pull request and weekly; results in the Security tab.
 
 ## Vocabulary
 

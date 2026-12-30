@@ -1,11 +1,10 @@
 # Project tooling still to set up
 
-In place: see the Commands section of `CLAUDE.md`. Each item below is a small task of its own (one commit), most useful first.
+In place: see the Tooling section of `CLAUDE.md`. Each item below is a small task of its own (one commit), most useful first.
 
 ## Security
 
-- Check the GitHub workflows with `zizmor` (or OpenSSF Scorecard).
-- CodeQL: low priority, static site with no backend.
+- Check the GitHub workflows with `zizmor` (or OpenSSF Scorecard), together with the deployment workflow: the CI today has no secret and a read-only token.
 - Security headers (CSP…): depend on the static host, not chosen yet.
 
 ## Non-regression
