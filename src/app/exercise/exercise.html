@@ -1,6 +1,6 @@
 @if (store.hasLoadError()) {
   <app-exercise-load-error [isLoading]="store.isLoading()" (retryLoad)="store.retryLoad()" />
-} @else if (store.question(); as question) {
+} @else if (store.move(); as move) {
   <!-- Above the sudoku grid on phones, top of the right column on wide landscape screens -->
   <div class="flex flex-none flex-col gap-4 md:landscape:col-start-2 md:landscape:row-start-1">
     <app-exercise-title
@@ -9,20 +9,20 @@
       [seriesPaths]="seriesPaths()"
     />
     <app-exercise-nav
-      [questionNumber]="store.questionNumber()"
-      [questionCount]="store.questionCount()"
-      [hasPrevious]="store.hasPreviousQuestion()"
-      [hasNext]="store.hasNextQuestion()"
-      (previous)="showPreviousQuestion()"
-      (next)="showNextQuestion()"
+      [moveNumber]="store.moveNumber()"
+      [moveCount]="store.moveCount()"
+      [hasPrevious]="store.hasPreviousMove()"
+      [hasNext]="store.hasNextMove()"
+      (previous)="showPreviousMove()"
+      (next)="showNextMove()"
     />
   </div>
 
   <!-- Left column on wide landscape screens: as wide as the height allows -->
   <app-exercise-grid
     class="flex min-h-0 shrink flex-col md:landscape:col-start-1 md:landscape:row-span-full md:landscape:row-start-1 md:landscape:h-full md:landscape:w-[min(100cqh,calc(100cqw-20rem-2.5rem))] md:landscape:justify-center"
-    [question]="question"
-    [questionNumber]="store.questionNumber()"
+    [move]="move"
+    [moveNumber]="store.moveNumber()"
     [displayedSolution]="store.displayedSolution()"
   />
 
@@ -31,7 +31,7 @@
     class="flex flex-none flex-col gap-4 md:landscape:col-start-2 md:landscape:row-start-2 md:landscape:gap-6"
   >
     <app-exercise-question
-      [question]="question"
+      [move]="move"
       [solutionVisible]="store.isSolutionVisible()"
       (showSolution)="showSolution()"
     />
@@ -55,17 +55,17 @@
         />
       }
       <app-exercise-next-actions
-        [hasNext]="store.hasNextQuestion()"
+        [hasNext]="store.hasNextMove()"
         (resetAnswer)="hideSolution()"
-        (showNextQuestion)="showNextQuestionAndFocusShowSolution()"
-        (showFirstQuestion)="showFirstQuestionAndFocusShowSolution()"
+        (showNextMove)="showNextMoveAndFocusShowSolution()"
+        (showFirstMove)="showFirstMoveAndFocusShowSolution()"
       />
     }
   </div>
-} @else if (store.isQuestionNotFound()) {
+} @else if (store.isMoveNotFound()) {
   <app-exercise-question-not-found
-    [questionNumber]="store.questionNumber()"
-    (showFirstQuestion)="showFirstQuestionAndFocusShowSolution()"
+    [moveNumber]="store.moveNumber()"
+    (showFirstMove)="showFirstMoveAndFocusShowSolution()"
   />
 } @else {
   <app-exercise-skeleton />

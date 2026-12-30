@@ -7,9 +7,9 @@ import { ExerciseStore } from './exercise-store';
 
 const DATE = '2026-12-12';
 const EXERCISE_FILE_URL = '/data/puzzle/2026-12-12/v1_0/exercises-2026-12-12-1.json';
-const QUESTION_COUNT = exerciseFile.exercises.length;
-// Question 8: 6 steps, the animation lasts long enough to act in the middle of it.
-const ANIMATED_QUESTION_NUMBER = 8;
+const MOVE_COUNT = exerciseFile.exercises.length;
+// Move 8: 6 steps, the animation lasts long enough to act in the middle of it.
+const ANIMATED_MOVE_NUMBER = 8;
 const ANIMATED_STEP_COUNT = 6;
 const STEP_DELAY_MS = 600;
 
@@ -17,7 +17,7 @@ describe('ExerciseStore', () => {
   let store: InstanceType<typeof ExerciseStore>;
   let httpTesting: HttpTestingController;
   let date: WritableSignal<string>;
-  let questionNumber: WritableSignal<number>;
+  let moveNumber: WritableSignal<number>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -25,7 +25,7 @@ describe('ExerciseStore', () => {
     });
     httpTesting = TestBed.inject(HttpTestingController);
     date = signal(DATE);
-    questionNumber = signal(1);
+    moveNumber = signal(1);
   });
 
   afterEach(() => {
@@ -37,7 +37,7 @@ describe('ExerciseStore', () => {
   /** Created here, not in `beforeEach`: it reads the reduced motion setting once, at creation. */
   function initExercise(): void {
     store = TestBed.inject(ExerciseStore);
-    store.initExercise({ date, seriesNumber: signal(1), questionNumber }, TestBed.inject(Injector));
+    store.initExercise({ date, seriesNumber: signal(1), moveNumber }, TestBed.inject(Injector));
     TestBed.tick();
   }
 
@@ -70,7 +70,7 @@ describe('ExerciseStore', () => {
       await loadExercise();
 
       expect(store.exercise()?.date).toBe(DATE);
-      expect(store.questionCount()).toBe(QUESTION_COUNT);
+      expect(store.moveCount()).toBe(MOVE_COUNT);
       expect(store.isLoading()).toBe(false);
       expect(store.hasLoadError()).toBe(false);
     });
@@ -101,76 +101,76 @@ describe('ExerciseStore', () => {
       await serveExerciseFileRequest();
 
       expect(store.hasLoadError()).toBe(false);
-      expect(store.questionCount()).toBe(QUESTION_COUNT);
+      expect(store.moveCount()).toBe(MOVE_COUNT);
     });
   });
 
-  describe('questions', () => {
-    it('starts at the question given', async () => {
-      questionNumber.set(3);
+  describe('moves', () => {
+    it('starts at the move given', async () => {
+      moveNumber.set(3);
       await loadExercise();
 
-      expect(store.questionNumber()).toBe(3);
-      expect(store.question()).toBe(store.exercise()?.moves[2]);
+      expect(store.moveNumber()).toBe(3);
+      expect(store.move()).toBe(store.exercise()?.moves[2]);
     });
 
-    it('follows the question given', async () => {
+    it('follows the move given', async () => {
       await loadExercise();
 
-      questionNumber.set(2);
+      moveNumber.set(2);
       TestBed.tick();
 
-      expect(store.questionNumber()).toBe(2);
+      expect(store.moveNumber()).toBe(2);
     });
 
-    it('shows the next and the previous question', async () => {
+    it('shows the next and the previous move', async () => {
       await loadExercise();
 
-      store.showNextQuestion();
-      expect(store.questionNumber()).toBe(2);
-      expect(store.hasPreviousQuestion()).toBe(true);
+      store.showNextMove();
+      expect(store.moveNumber()).toBe(2);
+      expect(store.hasPreviousMove()).toBe(true);
 
-      store.showPreviousQuestion();
-      expect(store.questionNumber()).toBe(1);
+      store.showPreviousMove();
+      expect(store.moveNumber()).toBe(1);
     });
 
-    it('stays on the first question', async () => {
+    it('stays on the first move', async () => {
       await loadExercise();
 
-      store.showPreviousQuestion();
+      store.showPreviousMove();
 
-      expect(store.hasPreviousQuestion()).toBe(false);
-      expect(store.questionNumber()).toBe(1);
+      expect(store.hasPreviousMove()).toBe(false);
+      expect(store.moveNumber()).toBe(1);
     });
 
-    it('stays on the last question', async () => {
-      questionNumber.set(QUESTION_COUNT);
+    it('stays on the last move', async () => {
+      moveNumber.set(MOVE_COUNT);
       await loadExercise();
 
-      store.showNextQuestion();
+      store.showNextMove();
 
-      expect(store.hasNextQuestion()).toBe(false);
-      expect(store.questionNumber()).toBe(QUESTION_COUNT);
+      expect(store.hasNextMove()).toBe(false);
+      expect(store.moveNumber()).toBe(MOVE_COUNT);
     });
 
-    it('shows the first question', async () => {
-      questionNumber.set(3);
+    it('shows the first move', async () => {
+      moveNumber.set(3);
       await loadExercise();
 
-      store.showFirstQuestion();
+      store.showFirstMove();
 
-      expect(store.questionNumber()).toBe(1);
+      expect(store.moveNumber()).toBe(1);
     });
 
-    it('reports a question that is not in the exercise, once the file is loaded', async () => {
-      questionNumber.set(QUESTION_COUNT + 1);
+    it('reports a move that is not in the exercise, once the file is loaded', async () => {
+      moveNumber.set(MOVE_COUNT + 1);
       initExercise();
-      expect(store.isQuestionNotFound()).toBe(false);
+      expect(store.isMoveNotFound()).toBe(false);
 
       await serveExerciseFileRequest();
 
-      expect(store.question()).toBeNull();
-      expect(store.isQuestionNotFound()).toBe(true);
+      expect(store.move()).toBeNull();
+      expect(store.isMoveNotFound()).toBe(true);
     });
   });
 
@@ -196,15 +196,15 @@ describe('ExerciseStore', () => {
       store.showSolution();
 
       expect(store.isSolutionVisible()).toBe(true);
-      expect(store.solution()).toBe(store.question()?.solution);
+      expect(store.solution()).toBe(store.move()?.solution);
       expect(getExplanationText()).toBe('If R3C3 is 6, there is no 6 left in column 4.');
     });
 
-    it('is hidden again on every new question', async () => {
+    it('is hidden again on every new move', async () => {
       await loadExercise();
       store.showSolution();
 
-      store.showNextQuestion();
+      store.showNextMove();
 
       expect(store.isSolutionVisible()).toBe(false);
       expect(store.solution()).toBeNull();
@@ -222,8 +222,8 @@ describe('ExerciseStore', () => {
   });
 
   describe('solution steps', () => {
-    async function loadAnimatedQuestion(): Promise<void> {
-      questionNumber.set(ANIMATED_QUESTION_NUMBER);
+    async function loadAnimatedMove(): Promise<void> {
+      moveNumber.set(ANIMATED_MOVE_NUMBER);
       await loadExercise();
       vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
     }
@@ -243,14 +243,14 @@ describe('ExerciseStore', () => {
     }
 
     it('draws nothing before the solution is shown', async () => {
-      await loadAnimatedQuestion();
+      await loadAnimatedMove();
 
       expect(store.displayedSolution()).toBeNull();
       expect(store.solutionSteps()).toBeNull();
     });
 
     it('draws step 1 at once, then one step every 0.6 s, with the step buttons blocked', async () => {
-      await loadAnimatedQuestion();
+      await loadAnimatedMove();
 
       showSolution();
 
@@ -269,7 +269,7 @@ describe('ExerciseStore', () => {
     });
 
     it('stops on the last step and frees the step buttons', async () => {
-      await loadAnimatedQuestion();
+      await loadAnimatedMove();
       showSolution();
 
       finishAnimation();
@@ -284,7 +284,7 @@ describe('ExerciseStore', () => {
     });
 
     it('ignores the previous and next steps while animating', async () => {
-      await loadAnimatedQuestion();
+      await loadAnimatedMove();
       showSolution();
       waitForSteps(1);
 
@@ -295,7 +295,7 @@ describe('ExerciseStore', () => {
     });
 
     it('goes back and forth one step at a time, between step 1 and the last', async () => {
-      await loadAnimatedQuestion();
+      await loadAnimatedMove();
       showSolution();
       finishAnimation();
 
@@ -315,7 +315,7 @@ describe('ExerciseStore', () => {
     });
 
     it('replays the steps from step 1', async () => {
-      await loadAnimatedQuestion();
+      await loadAnimatedMove();
       showSolution();
       finishAnimation();
 
@@ -329,7 +329,7 @@ describe('ExerciseStore', () => {
     });
 
     it('stops the animation when the solution is hidden again', async () => {
-      await loadAnimatedQuestion();
+      await loadAnimatedMove();
       showSolution();
 
       store.hideSolution();
@@ -340,11 +340,11 @@ describe('ExerciseStore', () => {
       expect(store.displayedSolution()).toBeNull();
     });
 
-    it('stops the animation on another question', async () => {
-      await loadAnimatedQuestion();
+    it('stops the animation on another move', async () => {
+      await loadAnimatedMove();
       showSolution();
 
-      store.showNextQuestion();
+      store.showNextMove();
       TestBed.tick();
       finishAnimation();
 
@@ -359,7 +359,7 @@ describe('ExerciseStore', () => {
       });
 
       it('draws every step at once', async () => {
-        await loadAnimatedQuestion();
+        await loadAnimatedMove();
 
         showSolution();
 
@@ -369,7 +369,7 @@ describe('ExerciseStore', () => {
       });
 
       it('ignores the replay', async () => {
-        await loadAnimatedQuestion();
+        await loadAnimatedMove();
         showSolution();
 
         store.replaySteps();

@@ -46,24 +46,24 @@ import { ExerciseExplanation } from './exercise-explanation/exercise-explanation
 export class Exercise implements OnInit {
   readonly date = input.required<string>();
   readonly seriesNumber = input.required<number>();
-  /** The first question of each series of the puzzle, series 1 first: the page decides where they lead. */
+  /** The first move of each series of the puzzle, series 1 first: the page decides where they lead. */
   readonly seriesPaths = input.required<string[]>();
-  /** The question to show first (1 = first); the user then changes question without the parent. */
-  readonly questionNumber = input.required<number>();
-  /** The question now shown, after ‹ ›, "Next move" or "First move": the parent may update the URL. */
-  readonly questionNumberChange = output<number>();
+  /** The move to show first (1 = first); the user then changes move without the parent. */
+  readonly moveNumber = input.required<number>();
+  /** The move now shown, after ‹ ›, "Next move" or "First move": the parent may update the URL. */
+  readonly moveNumberChange = output<number>();
 
   protected readonly store = inject(ExerciseStore);
 
   private readonly injector = inject(Injector);
-  // Absent while loading or when the question is not found.
-  private readonly questionStatement = viewChild(ExerciseQuestion);
+  // Absent while loading or when the move is not found.
+  private readonly statement = viewChild(ExerciseQuestion);
   // Present only once the solution is shown.
   private readonly actions = viewChild(ExerciseNextActions);
 
   ngOnInit(): void {
     this.store.initExercise(
-      { date: this.date, seriesNumber: this.seriesNumber, questionNumber: this.questionNumber },
+      { date: this.date, seriesNumber: this.seriesNumber, moveNumber: this.moveNumber },
       this.injector,
     );
   }
@@ -74,39 +74,39 @@ export class Exercise implements OnInit {
     }
   }
 
-  /** Ignored on the first question (← key). */
-  protected showPreviousQuestion(): void {
-    if (!this.store.hasPreviousQuestion()) {
+  /** Ignored on the first move (← key). */
+  protected showPreviousMove(): void {
+    if (!this.store.hasPreviousMove()) {
       return;
     }
-    this.store.showPreviousQuestion();
-    this.questionNumberChange.emit(this.store.questionNumber());
+    this.store.showPreviousMove();
+    this.moveNumberChange.emit(this.store.moveNumber());
   }
 
-  /** Ignored on the last question (→ key). */
-  protected showNextQuestion(): void {
-    if (!this.store.hasNextQuestion()) {
+  /** Ignored on the last move (→ key). */
+  protected showNextMove(): void {
+    if (!this.store.hasNextMove()) {
       return;
     }
-    this.store.showNextQuestion();
-    this.questionNumberChange.emit(this.store.questionNumber());
+    this.store.showNextMove();
+    this.moveNumberChange.emit(this.store.moveNumber());
   }
 
   /** The button disappears with the solution: move the focus instead of losing it. */
-  protected showNextQuestionAndFocusShowSolution(): void {
-    this.showNextQuestion();
+  protected showNextMoveAndFocusShowSolution(): void {
+    this.showNextMove();
     this.focusShowSolutionButton();
   }
 
   /** The button disappears with the solution: move the focus instead of losing it. */
-  protected showFirstQuestionAndFocusShowSolution(): void {
-    this.showFirstQuestion();
+  protected showFirstMoveAndFocusShowSolution(): void {
+    this.showFirstMove();
     this.focusShowSolutionButton();
   }
 
-  private showFirstQuestion(): void {
-    this.store.showFirstQuestion();
-    this.questionNumberChange.emit(this.store.questionNumber());
+  private showFirstMove(): void {
+    this.store.showFirstMove();
+    this.moveNumberChange.emit(this.store.moveNumber());
   }
 
   /** The clicked button disappears: move the focus instead of losing it. */
@@ -117,11 +117,11 @@ export class Exercise implements OnInit {
 
   /** "Next move" if there is one, else "First move". */
   private focusNextAction(): void {
-    if (this.store.hasNextQuestion()) {
-      this.actions()?.focusNextQuestionButton();
+    if (this.store.hasNextMove()) {
+      this.actions()?.focusNextMoveButton();
       return;
     }
-    this.actions()?.focusFirstQuestionButton();
+    this.actions()?.focusFirstMoveButton();
   }
 
   protected hideSolution(): void {
@@ -129,9 +129,9 @@ export class Exercise implements OnInit {
     this.focusShowSolutionButton();
   }
 
-  /** After the next render: the button of a new question or of a reset one. */
+  /** After the next render: the button of a new move or of a reset one. */
   private focusShowSolutionButton(): void {
-    afterNextRender(() => this.questionStatement()?.focusShowSolutionButton(), {
+    afterNextRender(() => this.statement()?.focusShowSolutionButton(), {
       injector: this.injector,
     });
   }

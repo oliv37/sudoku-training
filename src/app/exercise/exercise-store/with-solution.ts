@@ -15,32 +15,32 @@ import { ExplanationPart } from '../exercise-explanation/exercise-explanation-mo
 /** The solution of the expected digit, null until it is made visible. */
 export function withSolution() {
   return signalStoreFeature(
-    { props: type<{ question: Signal<Move | null> }>() },
+    { props: type<{ move: Signal<Move | null> }>() },
 
     withLinkedState((store) => ({
-      /** Hidden again for every new question. */
+      /** Hidden again for every new move. */
       isSolutionVisible: linkedSignal<Move | null, boolean>({
-        source: store.question,
+        source: store.move,
         computation: () => false,
       }),
     })),
 
     withComputed((store) => ({
       solution: computed((): Frame[] | null => {
-        const question = store.question();
-        if (question === null || !store.isSolutionVisible()) {
+        const move = store.move();
+        if (move === null || !store.isSolutionVisible()) {
           return null;
         }
-        return question.solution;
+        return move.solution;
       }),
 
       /** Why the candidate must be eliminated: "If RxCy is d, there is no d' left in <unit> (e.g. column 5)." */
       solutionExplanation: computed((): ExplanationPart[] | null => {
-        const question = store.question();
-        if (question === null || !store.isSolutionVisible()) {
+        const move = store.move();
+        if (move === null || !store.isSolutionVisible()) {
           return null;
         }
-        return getExplanationParts(question, question.expectedDigit);
+        return getExplanationParts(move, move.expectedDigit);
       }),
     })),
 

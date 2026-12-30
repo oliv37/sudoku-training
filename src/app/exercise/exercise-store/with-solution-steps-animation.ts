@@ -13,7 +13,7 @@ import { SolutionSteps } from './with-solution-steps-model';
 
 const STEP_DELAY_MS = 600;
 
-/** Draws the solution step by step whenever it changes (answer, reset, other question). */
+/** Draws the solution step by step whenever it changes (shown, hidden again, other move). */
 export function withSolutionStepsAnimation() {
   return signalStoreFeature(
     {
@@ -86,7 +86,7 @@ export function withSolutionStepsAnimation() {
         effect(() => {
           const solution = store.solution();
           untracked(() => {
-            // Answer reset or other question before the end: stop the steps still to come.
+            // Solution hidden again or other move before the end: stop the steps still to come.
             store._stopAnimation();
             if (solution === null) {
               return;

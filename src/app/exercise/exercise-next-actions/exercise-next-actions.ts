@@ -12,19 +12,19 @@ const SECONDARY_BUTTON_CLASSES =
     </button>
     @if (hasNext()) {
       <button
-        #nextQuestionButton
+        #nextMoveButton
         type="button"
         class="cursor-pointer rounded-lg border-2 border-navy bg-navy px-4 py-1 text-sm font-semibold text-white transition-colors hover:border-chain hover:bg-chain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chain md:landscape:px-5 md:landscape:py-1.5 md:landscape:text-base"
-        (click)="showNextQuestion.emit()"
+        (click)="showNextMove.emit()"
       >
         Next move <span aria-hidden="true">→</span>
       </button>
     } @else {
       <button
-        #firstQuestionButton
+        #firstMoveButton
         type="button"
         [class]="secondaryButtonClasses"
-        (click)="showFirstQuestion.emit()"
+        (click)="showFirstMove.emit()"
       >
         <span aria-hidden="true">⏮</span> First move
       </button>
@@ -36,24 +36,22 @@ export class ExerciseNextActions {
 
   /** Named `resetAnswer`, not `reset`, which is a native DOM event. */
   readonly resetAnswer = output();
-  readonly showNextQuestion = output();
-  readonly showFirstQuestion = output();
+  readonly showNextMove = output();
+  readonly showFirstMove = output();
 
   protected readonly secondaryButtonClasses = SECONDARY_BUTTON_CLASSES;
 
-  private readonly nextQuestionButton =
-    viewChild<ElementRef<HTMLButtonElement>>('nextQuestionButton');
+  private readonly nextMoveButton = viewChild<ElementRef<HTMLButtonElement>>('nextMoveButton');
 
-  private readonly firstQuestionButton =
-    viewChild<ElementRef<HTMLButtonElement>>('firstQuestionButton');
+  private readonly firstMoveButton = viewChild<ElementRef<HTMLButtonElement>>('firstMoveButton');
 
-  /** Called by the parent once answered, when a next question exists. */
-  focusNextQuestionButton(): void {
-    this.nextQuestionButton()?.nativeElement.focus();
+  /** Called by the parent once the solution is shown, when a next move exists. */
+  focusNextMoveButton(): void {
+    this.nextMoveButton()?.nativeElement.focus();
   }
 
-  /** Called by the parent once answered, on the last question. */
-  focusFirstQuestionButton(): void {
-    this.firstQuestionButton()?.nativeElement.focus();
+  /** Called by the parent once the solution is shown, on the last move. */
+  focusFirstMoveButton(): void {
+    this.firstMoveButton()?.nativeElement.focus();
   }
 }

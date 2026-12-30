@@ -9,9 +9,9 @@ import { GridDrawing } from '../../grid/grid-model';
   templateUrl: './exercise-question-not-found.html',
 })
 export class ExerciseQuestionNotFound {
-  readonly questionNumber = input.required<number>();
+  readonly moveNumber = input.required<number>();
 
-  readonly showFirstQuestion = output();
+  readonly showFirstMove = output();
 
   protected readonly emptyDrawing: GridDrawing = {};
 }

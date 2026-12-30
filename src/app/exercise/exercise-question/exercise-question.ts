@@ -17,9 +17,9 @@ import { Move } from '../exercise-model';
         startCellName()
       }}</span>
       leads to a contradiction in
-      @if (question().redZone.kind === 'cell') {
+      @if (move().redZone.kind === 'cell') {
         <span class="whitespace-nowrap rounded-md border-2 border-bad bg-bad-bg px-1.5">{{
-          question().redZone.name
+          move().redZone.name
         }}</span>.
       } @else {
         the
@@ -32,7 +32,7 @@ import { Move } from '../exercise-model';
     <p
       class="text-center font-mono text-xs tracking-wider text-muted uppercase md:landscape:text-sm"
     >
-      {{ question().stepCount }}-step chain
+      {{ move().stepCount }}-step chain
     </p>
     @if (!solutionVisible()) {
       <button
@@ -47,16 +47,16 @@ import { Move } from '../exercise-model';
   `,
 })
 export class ExerciseQuestion {
-  readonly question = input.required<Move>();
+  readonly move = input.required<Move>();
   readonly solutionVisible = input(false);
   readonly showSolution = output();
 
-  protected readonly startCellName = computed(() => getCellName(this.question().startCell));
+  protected readonly startCellName = computed(() => getCellName(this.move().startCell));
 
   private readonly showSolutionButton =
     viewChild<ElementRef<HTMLButtonElement>>('showSolutionButton');
 
-  /** Called by the parent on a new question or once the solution is hidden again. */
+  /** Called by the parent on a new move or once the solution is hidden again. */
   focusShowSolutionButton(): void {
     this.showSolutionButton()?.nativeElement.focus();
   }

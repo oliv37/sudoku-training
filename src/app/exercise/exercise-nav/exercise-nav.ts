@@ -1,6 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 
-/** ‹ › buttons and ← → keys; the parent changes the question through the outputs. */
+/** ‹ › buttons and ← → keys; the parent changes the move through the outputs. */
 @Component({
   selector: 'app-exercise-nav',
   host: {
@@ -9,18 +9,16 @@ import { Component, computed, input, output } from '@angular/core';
   templateUrl: './exercise-nav.html',
 })
 export class ExerciseNav {
-  /** 1 = first question. */
-  readonly questionNumber = input.required<number>();
-  readonly questionCount = input.required<number>();
+  /** 1 = first move. */
+  readonly moveNumber = input.required<number>();
+  readonly moveCount = input.required<number>();
   readonly hasPrevious = input.required<boolean>();
   readonly hasNext = input.required<boolean>();
 
   readonly previous = output();
   readonly next = output();
 
-  protected readonly progressPercent = computed(
-    () => (this.questionNumber() / this.questionCount()) * 100,
-  );
+  protected readonly progressPercent = computed(() => (this.moveNumber() / this.moveCount()) * 100);
 
   protected onKeydown(event: KeyboardEvent): void {
     if (this.shouldIgnoreKey(event)) {
@@ -39,7 +37,7 @@ export class ExerciseNav {
     }
   }
 
-  /** Keys that belong to someone else and must not change the question. */
+  /** Keys that belong to someone else and must not change the move. */
   private shouldIgnoreKey(event: KeyboardEvent): boolean {
     // Already handled by another element of the page.
     if (event.defaultPrevented) {

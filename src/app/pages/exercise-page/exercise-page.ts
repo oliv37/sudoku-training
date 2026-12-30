@@ -18,8 +18,8 @@ import { findPuzzle, getQuestionPath, getSeriesPaths } from '../../puzzle/puzzle
         [date]="date()"
         [seriesNumber]="seriesNumber()"
         [seriesPaths]="seriesPaths()"
-        [questionNumber]="questionNumber()"
-        (questionNumberChange)="showQuestionUrl($event)"
+        [moveNumber]="questionNumber()"
+        (moveNumberChange)="showQuestionUrl($event)"
         class="min-h-0 shrink"
       />
     </section>
