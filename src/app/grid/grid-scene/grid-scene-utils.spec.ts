@@ -52,10 +52,10 @@ describe('grid scene', () => {
       expect(nine).toMatchObject({ key: '0,0,9', x: 76, y: 75, digit: 9 });
     });
 
-    it('put the text baseline 8 below the centre, and the underline 13 below it, 16 wide', () => {
+    it('put the text baseline 8 below the centre, and the underline 12 below it, 16 wide', () => {
       const [one] = toCandidateShapes([{ candidate: [0, 0, 1] }]);
       expect(one.textY).toBe(29);
-      expect(one.underline).toEqual({ x1: 12, y1: 34, x2: 28, y2: 34 });
+      expect(one.underline).toEqual({ x1: 12, y1: 33, x2: 28, y2: 33 });
     });
 
     it('are neither greyed nor underlined unless the drawing says so', () => {
@@ -113,13 +113,13 @@ describe('grid scene', () => {
       expect(circled.circle).not.toBeNull();
     });
 
-    it('frame a candidate with a 28-unit square centred on it, over a light background', () => {
+    it('frame a candidate and its underline with a 24-unit square, over a light background', () => {
       const [framed] = toCandidateShapes([{ candidate: [0, 8, 5], frame: { tone: 'red' } }]);
       expect(framed.frame).toEqual({
         hidden: false,
-        x: 802,
-        y: 34,
-        size: 28,
+        x: 804,
+        y: 37.5,
+        size: 24,
         color: TONE_COLORS.red,
         backgroundColor: TONE_BACKGROUND_COLORS.red,
       });

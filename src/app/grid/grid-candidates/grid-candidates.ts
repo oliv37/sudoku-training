@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { CandidateShape } from '../grid-scene/grid-scene-model';
 import { THEME } from '../grid-theme';
 
-/** Marks in this order: frame (under the digit), underline, strike, then circle. */
+/** Every frame first, then for each candidate: digit, underline, strike, circle. */
 @Component({
   selector: 'g[appGridCandidates]',
   templateUrl: './grid-candidates.html',

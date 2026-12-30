@@ -1,6 +1,6 @@
 <!-- `svg:` prefix: no <svg> ancestor here, so Angular would create HTML elements, not drawn -->
+<!-- Every frame before every digit: a frame ends a fraction away from the circle of the candidate beside it. -->
 @for (candidate of candidates(); track candidate.key) {
-  <!-- Drawn before its digit, so the digit stays readable over the frame's background. -->
   @if (candidate.frame; as frame) {
     <svg:rect
       [attr.x]="frame.x"
@@ -14,6 +14,8 @@
       [attr.display]="frame.hidden ? 'none' : null"
     />
   }
+}
+@for (candidate of candidates(); track candidate.key) {
   <svg:text
     [attr.x]="candidate.x"
     [attr.y]="candidate.textY"

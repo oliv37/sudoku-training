@@ -34,11 +34,13 @@ const DIGIT_BASELINE_OFFSET = 20;
 /** Same for a candidate (smaller text). */
 const CANDIDATE_BASELINE_OFFSET = 8;
 /** The underline of a candidate: this far below its centre, this wide on each side. */
-const UNDERLINE_OFFSET_Y = 13;
+const UNDERLINE_OFFSET_Y = 12;
 const UNDERLINE_HALF_WIDTH = 8;
 /** The strike line is a diagonal across the candidate, this far from its centre on each side. */
 const STRIKE_HALF_LENGTH = 9;
-const FRAME_SQUARE_SIZE = 28;
+const FRAME_SQUARE_SIZE = 24;
+/** The square starts this far above the centre of its candidate and goes down past its underline. */
+const FRAME_TOP_OFFSET = 10.5;
 
 /** Solid outline of a zone (a single cell, as a rule). */
 const SOLID_OUTLINE: ZoneOutlineStyle = { inset: 4, width: 5, dashes: null };
@@ -166,11 +168,10 @@ function toCandidateFrameShape(
   if (frame === undefined) {
     return null;
   }
-  const halfSize = FRAME_SQUARE_SIZE / 2;
   return {
     hidden: frame.hidden ?? false,
-    x: x - halfSize,
-    y: y - halfSize,
+    x: x - FRAME_SQUARE_SIZE / 2,
+    y: y - FRAME_TOP_OFFSET,
     size: FRAME_SQUARE_SIZE,
     color: TONE_COLORS[frame.tone],
     backgroundColor: TONE_BACKGROUND_COLORS[frame.tone],

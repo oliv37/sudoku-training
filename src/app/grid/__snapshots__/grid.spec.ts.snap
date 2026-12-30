@@ -75,11 +75,14 @@ exports[`grid > renders every kind of element as before 1`] = `
     text fill="#0f2a4a" font-family="Barlow" font-size="58" font-weight="700" text-anchor="middle" x="48" y="68" | 5
     text fill="#0f2a4a" font-family="Barlow" font-size="58" font-weight="700" text-anchor="middle" x="432" y="452" | 9
   g appGridCandidates=""
+    rect fill="#fbd8d3" height="24" rx="5" stroke-width="1.5" stroke="#e0342a" width="24" x="776" y="298.5"
+    rect display="none" fill="#d2f2df" height="24" rx="5" stroke-width="1.5" stroke="#15924f" width="24" x="804" y="298.5"
+    rect fill="#e6ebf1" height="24" rx="5" stroke-width="1.5" stroke="#6b7d93" width="24" x="832" y="298.5"
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="116" y="29" | 1
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="144" y="29" | 2
-    line stroke-linecap="round" stroke-width="2.4" stroke="#111111" x1="136" x2="152" y1="34" y2="34"
+    line stroke-linecap="round" stroke-width="2.4" stroke="#111111" x1="136" x2="152" y1="33" y2="33"
     text fill="#5a7290" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="268" y="29" | 3
-    line stroke-linecap="round" stroke-width="2.4" stroke="#5a7290" x1="260" x2="276" y1="34" y2="34"
+    line stroke-linecap="round" stroke-width="2.4" stroke="#5a7290" x1="260" x2="276" y1="33" y2="33"
     text fill="#5a7290" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="212" y="56" | 4
     line stroke-linecap="round" stroke-width="2" stroke="#e0342a" x1="203" x2="221" y1="57" y2="39"
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="48" y="152" | 5
@@ -92,12 +95,9 @@ exports[`grid > renders every kind of element as before 1`] = `
     circle cx="144" cy="171" fill="none" r="14" stroke-width="3" stroke="#1f6fd6"
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="268" y="179" | 9
     circle cx="268" cy="171" display="none" fill="none" r="14" stroke-width="3" stroke="#9b3fd4"
-    rect fill="#fbd8d3" height="28" rx="5" stroke-width="1.5" stroke="#e0342a" width="28" x="774" y="295"
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="788" y="317" | 1
     line stroke-linecap="round" stroke-width="3" stroke="#e0342a" x1="779" x2="797" y1="318" y2="300"
-    rect display="none" fill="#d2f2df" height="28" rx="5" stroke-width="1.5" stroke="#15924f" width="28" x="802" y="295"
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="816" y="317" | 2
-    rect fill="#e6ebf1" height="28" rx="5" stroke-width="1.5" stroke="#6b7d93" width="28" x="830" y="295"
     text fill="#1d3557" font-family="Barlow" font-size="23" font-weight="600" text-anchor="middle" x="844" y="317" | 3
   g appGridArrows=""
     path d="M133 171 Q125 181.08 117 171" fill="none" stroke-width="3.2" stroke="#1f6fd6"
