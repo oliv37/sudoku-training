@@ -1,6 +1,6 @@
 import { Component, ElementRef, computed, input, output, viewChild } from '@angular/core';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
-import { Question } from '../exercise-model';
+import { Move } from '../exercise-model';
 
 /** The instruction, and the button that shows the solution drawn by other components. */
 @Component({
@@ -47,7 +47,7 @@ import { Question } from '../exercise-model';
   `,
 })
 export class ExerciseQuestion {
-  readonly question = input.required<Question>();
+  readonly question = input.required<Move>();
   readonly solutionVisible = input(false);
   readonly showSolution = output();
 

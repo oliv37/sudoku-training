@@ -1,12 +1,12 @@
 import { Cell, CellDigit } from '../../grid/grid-model';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { Puzzle } from '../../puzzle/puzzle-model';
-import { ExerciseContent, Question, OtherAnswer, RedZone } from '../exercise-model';
+import { ExerciseContent, Move, OtherAnswer, RedZone } from '../exercise-model';
 import { Frame } from '../exercise-solution/exercise-solution-model';
 import {
   AnswerFile,
   ExerciseFile,
-  QuestionFile,
+  MoveFile,
   TargetFile,
   UnitTargetFile,
 } from './exercise-file-model';
@@ -25,23 +25,23 @@ export function parseExerciseFile(file: unknown): ExerciseContent {
 function toExercise(file: ExerciseFile): ExerciseContent {
   return {
     date: file.date,
-    questions: file.exercises.map(toQuestion),
+    moves: file.exercises.map(toMove),
   };
 }
 
-function toQuestion(question: QuestionFile): Question {
-  const redZone = toRedZone(question.target);
+function toMove(move: MoveFile): Move {
+  const redZone = toRedZone(move.target);
   return {
-    digits: toDigits(question.values),
-    candidates: toCandidatesByCell(question.candidates),
-    underlined: question.underlined,
-    eliminated: question.eliminated,
-    startCell: question.hypothesis.cell,
+    digits: toDigits(move.values),
+    candidates: toCandidatesByCell(move.candidates),
+    underlined: move.underlined,
+    eliminated: move.eliminated,
+    startCell: move.hypothesis.cell,
     redZone,
-    expectedDigit: question.hypothesis.digit,
-    otherAnswers: question.otherAnswers.map((answer) => toOtherAnswer(answer, redZone)),
-    solution: toSolution(question, redZone),
-    stepCount: question.steps.length,
+    expectedDigit: move.hypothesis.digit,
+    otherAnswers: move.otherAnswers.map((answer) => toOtherAnswer(answer, redZone)),
+    solution: toSolution(move, redZone),
+    stepCount: move.steps.length,
   };
 }
 

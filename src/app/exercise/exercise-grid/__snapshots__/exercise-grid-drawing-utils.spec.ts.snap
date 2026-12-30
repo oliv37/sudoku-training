@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 1 at step 1 as before 1`] = `
+exports[`exercise grid drawing > of moves of the exercise file > draws move 1 at step 1 as before 1`] = `
 "digit R1C3 1
 digit R1C4 2
 digit R1C9 9
@@ -56,7 +56,7 @@ zone green solid R3C3
 arrow R3C3 6 -> R8C1 6 blue label 1"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 1 before the answer as before 1`] = `
+exports[`exercise grid drawing > of moves of the exercise file > draws move 1 before the answer as before 1`] = `
 "digit R1C3 1
 digit R1C4 2
 digit R1C9 9
@@ -111,7 +111,7 @@ zone red-hatched dashed R1C4 R2C4 R3C4 R4C4 R5C4 R6C4 R7C4 R8C4 R9C4
 zone green solid R3C3"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 1 with the whole solution as before 1`] = `
+exports[`exercise grid drawing > of moves of the exercise file > draws move 1 with the whole solution as before 1`] = `
 "digit R1C3 1
 digit R1C4 2
 digit R1C9 9
@@ -167,7 +167,7 @@ zone green solid R3C3
 arrow R3C3 6 -> R8C1 6 blue label 1"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 2 at step 1 as before 1`] = `
+exports[`exercise grid drawing > of moves of the exercise file > draws move 2 at step 1 as before 1`] = `
 "digit R1C3 1
 digit R1C4 2
 digit R1C9 9
@@ -227,7 +227,7 @@ arrow R1C6 8 -> R1C5 4 blue label 1
 arrow R1C6 8 -> R7C5 8 violet label 2 hidden"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 2 before the answer as before 1`] = `
+exports[`exercise grid drawing > of moves of the exercise file > draws move 2 before the answer as before 1`] = `
 "digit R1C3 1
 digit R1C4 2
 digit R1C9 9
@@ -285,7 +285,7 @@ zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
 zone green solid R1C6"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 2 with the whole solution as before 1`] = `
+exports[`exercise grid drawing > of moves of the exercise file > draws move 2 with the whole solution as before 1`] = `
 "digit R1C3 1
 digit R1C4 2
 digit R1C9 9
@@ -345,7 +345,7 @@ arrow R1C6 8 -> R1C5 4 blue label 1
 arrow R1C6 8 -> R7C5 8 violet label 2"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 4 at step 1 as before 1`] = `
+exports[`exercise grid drawing > of moves of the exercise file > draws move 4 at step 1 as before 1`] = `
 "digit R1C3 1
 digit R1C4 2
 digit R1C9 9
@@ -418,7 +418,7 @@ arrow R9C9 7 -> R8C4 7 violet label 3 hidden
 arrow R3C2 7 -> R3C1 6 blue label 4 hidden"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 4 before the answer as before 1`] = `
+exports[`exercise grid drawing > of moves of the exercise file > draws move 4 before the answer as before 1`] = `
 "digit R1C3 1
 digit R1C4 2
 digit R1C9 9
@@ -487,7 +487,7 @@ zone red-hatched dashed R1C4 R2C4 R3C4 R4C4 R5C4 R6C4 R7C4 R8C4 R9C4
 zone green solid R6C7"
 `;
 
-exports[`exercise grid drawing > of questions of the exercise file > draws question 4 with the whole solution as before 1`] = `
+exports[`exercise grid drawing > of moves of the exercise file > draws move 4 with the whole solution as before 1`] = `
 "digit R1C3 1
 digit R1C4 2
 digit R1C9 9

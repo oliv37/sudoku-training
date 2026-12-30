@@ -1,28 +1,28 @@
-/** Proves that the arrows, from a question to the grid scene, do not change. */
+/** Proves that the arrows, from a move to the grid scene, do not change. */
 import exerciseFile from '../../../../public/data/puzzle/2026-12-12/v1_0/exercises-2026-12-12-1.json';
 import { toArrowsScene } from '../../grid/grid-arrows/grid-arrows-scene-utils';
 import { GridDrawing } from '../../grid/grid-model';
 import { getLastStepNumber } from '../exercise-solution/exercise-solution-utils';
-import { Question } from '../exercise-model';
+import { Move } from '../exercise-model';
 import { parseExerciseFile } from '../exercise-file/exercise-file-utils';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
 
-const questions = parseExerciseFile(exerciseFile).questions;
+const moves = parseExerciseFile(exerciseFile).moves;
 
-function getWholeSolutionDrawing(question: Question): Required<GridDrawing> {
-  return getGridDrawing(question, {
-    frames: question.solution,
-    currentStepNumber: getLastStepNumber(question.solution),
+function getWholeSolutionDrawing(move: Move): Required<GridDrawing> {
+  return getGridDrawing(move, {
+    frames: move.solution,
+    currentStepNumber: getLastStepNumber(move.solution),
   });
 }
 
-function getArrowsScene(question: Question) {
-  return toArrowsScene(getWholeSolutionDrawing(question));
+function getArrowsScene(move: Move) {
+  return toArrowsScene(getWholeSolutionDrawing(move));
 }
 
 /** The shape the snapshot was taken with, before the grid was made generic. */
-function toSnapshotShape(question: Question) {
-  const drawing = getWholeSolutionDrawing(question);
+function toSnapshotShape(move: Move) {
+  const drawing = getWholeSolutionDrawing(move);
   const scene = toArrowsScene(drawing);
   const getArrowStep = (index: number) => Number(drawing.arrows[index].label);
   const arrows = scene.arrows.map(({ curvePath, headPath, color }, index) => ({
@@ -50,16 +50,16 @@ describe('grid solution arrows', () => {
   describe('same arrows as before', () => {
     // Taken with the routing checked against `renderCard`: if it differs, the routing changed.
     // Regenerate it only when the test data changes, in a commit that does not change the drawing.
-    it.each(questions.map((question, index) => [index + 1, question] as const))(
-      'places the arrows of question %i as before',
-      (_questionNumber, question) => {
-        expect(toSnapshotShape(question)).toMatchSnapshot();
+    it.each(moves.map((move, index) => [index + 1, move] as const))(
+      'places the arrows of move %i as before',
+      (_moveNumber, move) => {
+        expect(toSnapshotShape(move)).toMatchSnapshot();
       },
     );
 
     // If this test fails, the routing changed.
-    it('places the two arrows of question 2 exactly', () => {
-      const scene = getArrowsScene(questions[1]);
+    it('places the two arrows of move 2 exactly', () => {
+      const scene = getArrowsScene(moves[1]);
 
       expect(
         scene.arrows.map(({ curvePath, headPath }) => ({ path: curvePath, head: headPath })),

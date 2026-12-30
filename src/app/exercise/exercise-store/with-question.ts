@@ -8,7 +8,7 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
-import { ExerciseContent, Question } from '../exercise-model';
+import { ExerciseContent, Move } from '../exercise-model';
 import { QuestionState } from './with-question-model';
 
 const initialState: QuestionState = { questionNumber: 1 };
@@ -25,7 +25,7 @@ export function withQuestion() {
         if (exercise === null) {
           return 0;
         }
-        return exercise.questions.length;
+        return exercise.moves.length;
       });
 
       const question = computed(() => findQuestion(store.exercise(), store.questionNumber()));
@@ -70,9 +70,9 @@ export function withQuestion() {
   );
 }
 
-function findQuestion(exercise: ExerciseContent | null, questionNumber: number): Question | null {
-  if (exercise === null || questionNumber < 1 || questionNumber > exercise.questions.length) {
+function findQuestion(exercise: ExerciseContent | null, questionNumber: number): Move | null {
+  if (exercise === null || questionNumber < 1 || questionNumber > exercise.moves.length) {
     return null;
   }
-  return exercise.questions[questionNumber - 1];
+  return exercise.moves[questionNumber - 1];
 }

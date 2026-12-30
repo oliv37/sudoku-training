@@ -5,10 +5,10 @@ export interface ExerciseContent {
   /** "YYYY-MM-DD". */
   date: string;
   /** In solving order. */
-  questions: Question[];
+  moves: Move[];
 }
 
-export interface Question {
+export interface Move {
   /** 81 placed digits, row by row (index r × 9 + c), 0 = empty cell. */
   digits: number[];
   /** Candidates of the 81 cells, row by row (index r × 9 + c); none for a filled cell. */
@@ -25,7 +25,7 @@ export interface Question {
   otherAnswers: OtherAnswer[];
   /** The chain of deductions of the expected digit. */
   solution: Frame[];
-  /** Number of steps of the chain, shown with the question. */
+  /** Number of steps of the chain, shown with the move. */
   stepCount: number;
 }
 

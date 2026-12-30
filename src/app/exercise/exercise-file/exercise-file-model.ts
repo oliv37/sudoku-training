@@ -9,11 +9,11 @@ export interface ExerciseFile {
   /** The starting grid: 81 digits, row by row, "0" = empty cell. */
   grid: string;
   /** In solving order. */
-  exercises: QuestionFile[];
+  exercises: MoveFile[];
 }
 
-export interface QuestionFile {
-  /** The grid at this question, same format as `grid`. */
+export interface MoveFile {
+  /** The grid at this move, same format as `grid`. */
   values: string;
   /** The only candidates to draw. */
   candidates: CellDigit[];

@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { Grid } from '../../grid/grid';
 import { getCellName } from '../../grid/grid-cells/grid-cells-utils';
 import { DisplayedSolution } from '../exercise-solution/exercise-solution-model';
-import { Question } from '../exercise-model';
+import { Move } from '../exercise-model';
 import { getGridDrawing } from './exercise-grid-drawing-utils';
 
 /** The parent places and sizes the host (a column of the `Exercise` grid). */
@@ -21,7 +21,7 @@ import { getGridDrawing } from './exercise-grid-drawing-utils';
   `,
 })
 export class ExerciseGrid {
-  readonly question = input.required<Question>();
+  readonly question = input.required<Move>();
   /** 1 = first question. */
   readonly questionNumber = input.required<number>();
   /** Null before the user answers. */

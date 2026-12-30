@@ -9,17 +9,17 @@ import {
 } from '@ngrx/signals';
 import { getExplanationParts } from '../exercise-explanation/exercise-explanation-utils';
 import { Frame } from '../exercise-solution/exercise-solution-model';
-import { Question } from '../exercise-model';
+import { Move } from '../exercise-model';
 import { ExplanationPart } from '../exercise-explanation/exercise-explanation-model';
 
 /** The solution of the expected digit, null until it is made visible. */
 export function withSolution() {
   return signalStoreFeature(
-    { props: type<{ question: Signal<Question | null> }>() },
+    { props: type<{ question: Signal<Move | null> }>() },
 
     withLinkedState((store) => ({
       /** Hidden again for every new question. */
-      isSolutionVisible: linkedSignal<Question | null, boolean>({
+      isSolutionVisible: linkedSignal<Move | null, boolean>({
         source: store.question,
         computation: () => false,
       }),

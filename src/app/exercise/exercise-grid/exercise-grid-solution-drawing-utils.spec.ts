@@ -2,12 +2,7 @@ import { CellDigit } from '../../grid/grid-model';
 import { getCandidateKey } from '../../grid/grid-cells/grid-cells-utils';
 import { getRowCells } from '../../grid/grid-testing/grid-fixtures';
 import { Frame, DisplayedSolution } from '../exercise-solution/exercise-solution-model';
-import {
-  contradiction,
-  forced,
-  hypothesis,
-  questionWith,
-} from '../exercise-testing/exercise-fixtures';
+import { contradiction, forced, hypothesis, moveWith } from '../exercise-testing/exercise-fixtures';
 import { RedZone } from '../exercise-model';
 import { CandidateMarks } from './exercise-grid-solution-drawing-model';
 import { getSolutionArrows, getMarkedCandidates } from './exercise-grid-solution-drawing-utils';
@@ -48,7 +43,7 @@ const candidates = {
   '4,4': [5],
 };
 const lastCell: RedZone = { kind: 'cell', name: 'R1C9', digit: null, cells: [[0, 8]] };
-const question = questionWith({ candidates, redZone: lastCell });
+const move = moveWith({ candidates, redZone: lastCell });
 const wholeSolution: DisplayedSolution = { frames, currentStepNumber: 2 };
 const upToStep1: DisplayedSolution = { frames, currentStepNumber: 1 };
 
@@ -57,14 +52,14 @@ function getCandidateMarks(
   displayedSolution: DisplayedSolution,
   candidate: CellDigit,
 ): CandidateMarks {
-  const markedCandidates = getMarkedCandidates(question, displayedSolution);
+  const markedCandidates = getMarkedCandidates(move, displayedSolution);
   return markedCandidates.get(getCandidateKey(candidate))?.marks ?? {};
 }
 
 describe('exercise grid solution drawing', () => {
   describe('marks', () => {
     it('are none before the user answers', () => {
-      expect(getMarkedCandidates(question, null).size).toBe(0);
+      expect(getMarkedCandidates(move, null).size).toBe(0);
     });
 
     it('circle the hypothesis in bold green and each forced placement in the tone of its branch', () => {
@@ -122,12 +117,9 @@ describe('exercise grid solution drawing', () => {
         digit: 3,
         cells: getRowCells(0),
       };
-      const unitQuestion = questionWith({ candidates, redZone: firstRowWithout3 });
+      const unitMove = moveWith({ candidates, redZone: firstRowWithout3 });
       const framed: CellDigit[] = [];
-      for (const { candidate, marks } of getMarkedCandidates(
-        unitQuestion,
-        wholeSolution,
-      ).values()) {
+      for (const { candidate, marks } of getMarkedCandidates(unitMove, wholeSolution).values()) {
         if (marks.frame !== undefined) {
           framed.push(candidate);
         }

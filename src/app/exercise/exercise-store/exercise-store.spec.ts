@@ -111,7 +111,7 @@ describe('ExerciseStore', () => {
       await loadExercise();
 
       expect(store.questionNumber()).toBe(3);
-      expect(store.question()).toBe(store.exercise()?.questions[2]);
+      expect(store.question()).toBe(store.exercise()?.moves[2]);
     });
 
     it('follows the question given', async () => {

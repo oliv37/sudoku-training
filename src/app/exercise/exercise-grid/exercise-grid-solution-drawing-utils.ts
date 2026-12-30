@@ -7,7 +7,7 @@ import {
   getBranches,
   getLastStepNumber,
 } from '../exercise-solution/exercise-solution-utils';
-import { Question, RedZone } from '../exercise-model';
+import { Move, RedZone } from '../exercise-model';
 import { CandidateMarks, MarkedCandidate } from './exercise-grid-solution-drawing-model';
 
 function isAfterCurrentStep(stepNumber: number, { currentStepNumber }: DisplayedSolution): boolean {
@@ -16,7 +16,7 @@ function isAfterCurrentStep(stepNumber: number, { currentStepNumber }: Displayed
 
 /** Keyed by `getCandidateKey`; struck then circled keeps both marks (arrow obstacle). */
 export function getMarkedCandidates(
-  question: Question,
+  move: Move,
   displayedSolution: DisplayedSolution | null,
 ): Map<string, MarkedCandidate> {
   const markedCandidates = new Map<string, MarkedCandidate>();
@@ -25,7 +25,7 @@ export function getMarkedCandidates(
   }
   addCircles(markedCandidates, displayedSolution);
   addStrikes(markedCandidates, displayedSolution);
-  addLastCandidateFrames(markedCandidates, question.redZone, displayedSolution);
+  addLastCandidateFrames(markedCandidates, move.redZone, displayedSolution);
   return markedCandidates;
 }
 
