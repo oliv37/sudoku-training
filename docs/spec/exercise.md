@@ -8,7 +8,7 @@
 - 9×9 grid with the candidates of the file, only the useful ones (small digits, ADR 0008), underlined digits, placed digits in black.
 - The candidates eliminated earlier in the solve (`eliminated`): small and grey, with a thin red strike, before and after the solution is shown. The arrows of the solution do not avoid them.
 - **Start cell in green**, **end zone in red**.
-- Instruction, not a question (the user does not answer it): "Find the candidate in RxCy that leads to a contradiction in the red zone." (when `target.type == "cell"`, the cell instead of "the red zone": "…in RxCy."). The number of steps ("2-STEP CHAIN") is shown under it, then a "Show solution" button.
+- Statement, not a question (the user does not answer it): "A candidate in RxCy leads to a contradiction in the red zone." (when `target.type == "cell"`, the cell instead of "the red zone": "…in RxCy."). The number of steps ("2-STEP CHAIN") is shown under it, then a "Show solution" button.
 
 ## Series
 

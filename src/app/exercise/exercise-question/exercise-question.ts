@@ -12,11 +12,11 @@ import { Question } from '../exercise-model';
     <h2
       class="text-center text-base leading-relaxed font-semibold md:landscape:text-2xl md:landscape:leading-relaxed"
     >
-      Find the candidate in
+      A candidate in
       <span class="whitespace-nowrap rounded-md border-2 border-hyp bg-hyp-bg px-1.5">{{
         startCellName()
       }}</span>
-      that leads to a contradiction in
+      leads to a contradiction in
       @if (question().redZone.kind === 'cell') {
         <span class="whitespace-nowrap rounded-md border-2 border-bad bg-bad-bg px-1.5">{{
           question().redZone.name
