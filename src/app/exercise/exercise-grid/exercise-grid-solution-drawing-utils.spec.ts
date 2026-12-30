@@ -58,7 +58,7 @@ function getCandidateMarks(
 
 describe('exercise grid solution drawing', () => {
   describe('marks', () => {
-    it('are none before the user answers', () => {
+    it('are none while the solution is hidden', () => {
       expect(getMarkedCandidates(move, null).size).toBe(0);
     });
 
@@ -141,7 +141,7 @@ describe('exercise grid solution drawing', () => {
   });
 
   describe('arrows', () => {
-    it('are none before the user answers', () => {
+    it('are none while the solution is hidden', () => {
       expect(getSolutionArrows(null)).toEqual([]);
     });
 

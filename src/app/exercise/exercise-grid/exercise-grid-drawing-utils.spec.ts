@@ -32,7 +32,7 @@ function getMove(moveNumber: number): Move {
 
 function getRecordedSolutions(move: Move): [string, DisplayedSolution | null][] {
   return [
-    ['before the answer', null],
+    ['with the solution hidden', null],
     ['at step 1', { frames: move.solution, currentStepNumber: 1 }],
     [
       'with the whole solution',
@@ -140,7 +140,7 @@ describe('exercise grid drawing', () => {
       expect(two.underlined).toBe(true);
     });
 
-    it('end with the eliminated ones, grey and struck, before and after the answer', () => {
+    it('end with the eliminated ones, grey and struck, with the solution hidden or shown', () => {
       const move = moveWith({ candidates: { '0,0': [1] }, eliminated: [[0, 0, 4]] });
       const eliminated: DrawnCandidate = {
         candidate: [0, 0, 4],

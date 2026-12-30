@@ -15,4 +15,4 @@ Undecided questions and known gaps. One short entry each; a point that needs mor
 - `otherAnswers`: read from the file but not shown since "Show solution" replaced the candidate buttons; no exercise file has one yet. Show them, or drop them from the format?
 - No AXE audit run yet, no test with a real screen reader (VoiceOver, NVDA), especially the announcements of the `aria-live` region (explanation).
 - To test on a real phone (text and grid readability), and in Safari and Firefox.
-- Only `grid.spec.ts` renders a component; nothing tests the exercise store (solution steps, question and series navigation) or the URL updates of the pages: checked in the browser only.
+- Only `grid.spec.ts` renders a component; nothing tests the exercise store (solution steps, move and series navigation) or the URL updates of the pages: checked in the browser only.

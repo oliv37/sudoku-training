@@ -1,4 +1,4 @@
-# 0008 — A question shows only the useful candidates
+# 0008 — A move shows only the useful candidates
 
 Status: accepted.
 

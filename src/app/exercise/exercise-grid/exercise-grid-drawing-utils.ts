@@ -13,7 +13,7 @@ import { Move, RedZone } from '../exercise-model';
 import { MarkedCandidate } from './exercise-grid-solution-drawing-model';
 import { getSolutionArrows, getMarkedCandidates } from './exercise-grid-solution-drawing-utils';
 
-/** `displayedSolution`: null before the user answers. */
+/** `displayedSolution`: null while the solution is hidden. */
 export function getGridDrawing(
   move: Move,
   displayedSolution: DisplayedSolution | null,
