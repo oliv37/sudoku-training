@@ -9,7 +9,7 @@ In place: see the Tooling section of `CLAUDE.md`. Each item below is a small tas
 
 ## Non-regression
 
-- Playwright end-to-end tests on the built site: navigation, preload, no empty flash nor layout shift (product principle). Check first that its browsers run on the user's machine (CPU without AVX2, as for Knip).
+- Playwright end-to-end tests on the built site: navigation, preload, no empty flash nor layout shift (product principle). See [playwright.md](playwright.md).
 - AXE checks in those tests (`@axe-core/playwright`): see "No AXE audit" in the [README](README.md).
 - Visual tests: see the point in the [README](README.md).
 - Test coverage report (`@vitest/coverage-v8`) to see the untested code.
