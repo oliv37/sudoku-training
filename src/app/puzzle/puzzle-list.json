@@ -1,5 +1,5 @@
 [
-  {"date":"2027-01-01","title":"January 1, 2027","version":"v1_0","series":[{"number":1,"moveCount":8},{"number":2,"moveCount":6}],"initDigits":"090300000300061000160500203053000900000413000014000370001009037030670009000130080"},
+  {"date":"2027-01-01","title":"January 1, 2027","version":"v1_0","series":[{"number":1,"moveCount":8},{"number":2,"moveCount":6}],"initDigits":"090000000300061000160500200050000900000413000004000070001009037000670009000000080"},
   {"date":"2026-12-31","title":"December 31, 2026","version":"v1_0","series":[{"number":1,"moveCount":7},{"number":2,"moveCount":6}],"initDigits":"460020008500003000009000300000500040800090001010007000004000700000600002200080063"},
   {"date":"2026-12-22","title":"December 22, 2026","version":"v1_0","series":[{"number":1,"moveCount":7},{"number":2,"moveCount":4}],"initDigits":"000207000070040000004001280900000830020000010048000009093800100000030050000504000"},
   {"date":"2026-12-19","title":"December 19, 2026","version":"v1_0","series":[{"number":1,"moveCount":22},{"number":2,"moveCount":11}],"initDigits":"500020400001008007040030000000200030908000502060005000000070040400900800007010003"},
