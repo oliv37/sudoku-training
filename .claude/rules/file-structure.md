@@ -16,6 +16,5 @@ paths:
 - `src/app/pages/<name>-page/`: components loaded by a route (`HomePage`, `ExercisePage`, `NotFoundPage`), each lazy-loaded with `loadComponent`; named after the domain they show, not their URL (later `PlayPage`, `ReplayPage`), with no `Puzzle` prefix, as for the domains. A page chooses what to show and what to do with the events of its components (e.g. put the move number in the URL). `HomePage` and `ExercisePage` duplicate their code on purpose: the home page will change.
 - `src/app/puzzle/`: what is known about the puzzles without loading their files (`puzzle-list.json`) and the links to them.
 - `src/app/exercise/`: the sequence of moves of one puzzle, its layout, its store and the translation of a move into a `GridDrawing`.
-- `src/app/data/`: what concerns every data file of `public/data/` whatever its domain: the HTTP cache that keeps them for the whole visit (ADR 0009), and their preload (ADR 0011).
 - `src/app/grid/`: generic SVG grid that draws a `GridDrawing`, a port of `renderCard`.
 - `src/app/shared/`: not a domain, only the small interface pieces with no domain logic used by several domains (e.g. the `button[appButton]` directive); never a place for what has no clear domain. One folder per subject (`shared/button/`), its files named after the subject, without a `shared` prefix.

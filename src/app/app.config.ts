@@ -15,7 +15,7 @@ import {
 } from '@angular/platform-browser';
 import { routes } from './app.routes';
 import { reloadOnChunkLoadError } from './app-chunk-reload';
-import { dataFileCacheInterceptor } from './data/data-file-cache';
+import { dataFileCacheInterceptor } from './app-data-file-cache';
 
 export const appConfig: ApplicationConfig = {
   providers: [

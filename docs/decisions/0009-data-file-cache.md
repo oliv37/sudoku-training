@@ -8,7 +8,7 @@ Each page creates its own `Exercise`, its own store and its own `httpResource`. 
 
 ## Decision
 
-`dataFileCacheInterceptor` (`src/app/data/data-file-cache.ts`) keeps the response of every `GET /data/…` request in `DataFileCache`, a root service, for the whole visit: a later request for the same file is answered from memory, a request still in flight is shared, a failed one is forgotten.
+`dataFileCacheInterceptor` (`src/app/app-data-file-cache.ts`) keeps the response of every `GET /data/…` request in `DataFileCache`, a root service, for the whole visit: a later request for the same file is answered from memory, a request still in flight is shared, a failed one is forgotten.
 
 - The raw response is kept, not the parsed object: each domain keeps its own `httpResource` and its own parser, and two domains may read the same file differently.
 - Rejected: a cache of `httpResource`s per file type (one per domain, keyed by file and parser); importing the files in the code (bundle growing with each puzzle, or an `import()` per file to wait for before the page, with no data in the prerendered page).

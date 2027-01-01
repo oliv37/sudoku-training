@@ -8,7 +8,7 @@ import {
 } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { firstValueFrom } from 'rxjs';
-import { DataFileCache, dataFileCacheInterceptor } from './data-file-cache';
+import { DataFileCache, dataFileCacheInterceptor } from './app-data-file-cache';
 
 const DATA_FILE_URL = '/data/exercises-2026-01-01-1.json';
 const DATA_FILE_CONTENT = { date: '2026-01-01' };

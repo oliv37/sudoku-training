@@ -1,7 +1,7 @@
 import { Component, afterNextRender, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { DataFileCache } from './data/data-file-cache';
+import { DataFileCache } from './app-data-file-cache';
 import { getLatestPuzzles, getPuzzleFileUrls } from './puzzle/puzzle-utils';
 
 const PRELOADED_PUZZLE_COUNT = 5;
