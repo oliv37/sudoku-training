@@ -3,6 +3,8 @@ packages:
 
 minimumReleaseAge: 4320
 
+savePrefix: ''
+
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false
