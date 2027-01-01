@@ -10,5 +10,4 @@ An exercise is the sequence of moves of one puzzle. Vocabulary: a "move" is one 
 
 ## Grid
 
-- `exercise-grid-arrows.spec.ts` snapshots the arrows from a move to the grid scene: it was taken with the placement checked against `renderCard` and proves it does not change. Never regenerate it to make a test pass: only when the test data changes, in a commit that does not change the drawing.
 - `exercise-grid-drawing-utils.spec.ts` snapshots the drawing of real moves. Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.
