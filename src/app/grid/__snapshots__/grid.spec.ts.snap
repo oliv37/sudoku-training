@@ -73,7 +73,7 @@ exports[`grid > renders every kind of element as before 1`] = `
     rect fill="none" height="88" stroke-width="5" stroke="#15924f" width="88" x="100" y="100"
   g appGridDigits=""
     text fill="#0f2a4a" font-family="Barlow" font-size="58" font-weight="700" text-anchor="middle" x="48" y="68" | 5
-    text fill="#0f2a4a" font-family="Barlow" font-size="58" font-weight="700" text-anchor="middle" x="432" y="452" | 9
+    text fill="#2563c4" font-family="Barlow" font-size="58" font-weight="700" text-anchor="middle" x="432" y="452" | 9
   g appGridCandidates=""
     rect fill="#fbd8d3" height="24" rx="5" stroke-width="1.5" stroke="#e0342a" width="24" x="776" y="298.5"
     rect display="none" fill="#d2f2df" height="24" rx="5" stroke-width="1.5" stroke="#15924f" width="24" x="804" y="298.5"

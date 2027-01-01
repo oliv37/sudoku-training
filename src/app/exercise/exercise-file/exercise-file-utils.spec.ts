@@ -62,7 +62,7 @@ describe('exercise file', () => {
     expect(move.stepCount).toBe(2);
   });
 
-  it('reads the placed digits and the candidates of the 81 cells, row by row', () => {
+  it('reads the digits and the candidates of the 81 cells, row by row', () => {
     const values = EMPTY_GRID.slice(0, 14) + '6' + EMPTY_GRID.slice(15);
     const move = parsedMove(
       moveFileWith({
@@ -78,6 +78,18 @@ describe('exercise file', () => {
     expect(move.candidates[80]).toEqual([2, 7]);
     // A cell absent from `candidates` has none.
     expect(move.candidates[14]).toEqual([]);
+  });
+
+  it('finds the digits placed since the starting grid, row by row', () => {
+    const grid = '4' + EMPTY_GRID.slice(1);
+    const values = '47' + EMPTY_GRID.slice(2);
+    const file = { ...exerciseFileWith([moveFileWith({ values })]), grid };
+    const move = parseExerciseFile(file).moves[0];
+
+    expect(move.placed.length).toBe(81);
+    expect(move.placed[0]).toBe(false);
+    expect(move.placed[1]).toBe(true);
+    expect(move.placed[2]).toBe(false);
   });
 
   it('finds the cells with all their candidates drawn, row by row', () => {

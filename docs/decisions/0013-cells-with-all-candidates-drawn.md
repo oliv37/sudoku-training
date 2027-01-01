@@ -9,7 +9,7 @@ A move draws only the useful candidates (ADR 0008): the user cannot tell whether
 ## Decision
 
 - The app computes it, the exercise files do not carry it: the tool that writes them records the moves, not deductions, and a list written beside the candidates could contradict them.
-- A cell has all its candidates drawn when every digit not placed in its row, column or box, and not in `eliminated` for this cell, is drawn.
+- A cell has all its candidates drawn when every digit absent from its row, column and box, and not in `eliminated` for this cell, is drawn.
 - Its candidates are drawn on a grey square, the same square as the red one of the conclusion (one mark, one more tone).
 
 ## Consequences

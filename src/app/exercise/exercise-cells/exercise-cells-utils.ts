@@ -41,30 +41,30 @@ function isEveryPossibleDigitDrawn(move: MoveCells, cell: Cell): boolean {
   return true;
 }
 
-/** The digits not placed in the row, column or box of the cell, and not eliminated from it. */
+/** The digits absent from the row, column and box of the cell, and not eliminated from it. */
 function getPossibleDigits(move: MoveCells, cell: Cell): number[] {
-  const placedDigits = getPlacedDigitsAround(move, cell);
+  const digitsAround = getDigitsAround(move, cell);
   const eliminatedDigits = getEliminatedDigits(move, cell);
   const possibleDigits: number[] = [];
   for (let digit = 1; digit <= 9; digit++) {
-    if (!placedDigits.has(digit) && !eliminatedDigits.has(digit)) {
+    if (!digitsAround.has(digit) && !eliminatedDigits.has(digit)) {
       possibleDigits.push(digit);
     }
   }
   return possibleDigits;
 }
 
-function getPlacedDigitsAround(move: MoveCells, [r, c]: Cell): Set<number> {
+function getDigitsAround(move: MoveCells, [r, c]: Cell): Set<number> {
   const firstRowOfBox = Math.floor(r / 3) * 3;
   const firstColumnOfBox = Math.floor(c / 3) * 3;
-  const placedDigits = new Set<number>();
+  const digitsAround = new Set<number>();
   for (let index = 0; index < 9; index++) {
-    placedDigits.add(getCellDigit(move, [r, index]));
-    placedDigits.add(getCellDigit(move, [index, c]));
+    digitsAround.add(getCellDigit(move, [r, index]));
+    digitsAround.add(getCellDigit(move, [index, c]));
     const boxCell: Cell = [firstRowOfBox + Math.floor(index / 3), firstColumnOfBox + (index % 3)];
-    placedDigits.add(getCellDigit(move, boxCell));
+    digitsAround.add(getCellDigit(move, boxCell));
   }
-  return placedDigits;
+  return digitsAround;
 }
 
 function getEliminatedDigits(move: MoveCells, [r, c]: Cell): Set<number> {

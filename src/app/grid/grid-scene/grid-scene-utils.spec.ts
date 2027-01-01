@@ -1,6 +1,7 @@
 import { DrawnZone } from '../grid-model';
 import { TONE_BACKGROUND_COLORS, TONE_COLORS } from '../../shared/tone/tone-colors';
 import { getRowCells } from '../grid-testing/grid-fixtures';
+import { THEME } from '../grid-theme';
 import { toCandidateShapes, getLineShapes, toDigitShapes, toZoneShapes } from './grid-scene-utils';
 
 describe('grid scene', () => {
@@ -39,9 +40,14 @@ describe('grid scene', () => {
         { cell: [4, 7], digit: 3 },
       ]);
       expect(shapes).toEqual([
-        { key: '0,0', x: 48, y: 68, digit: 5 },
-        { key: '4,7', x: 720, y: 452, digit: 3 },
+        { key: '0,0', x: 48, y: 68, digit: 5, fill: THEME.digit },
+        { key: '4,7', x: 720, y: 452, digit: 3, fill: THEME.digit },
       ]);
+    });
+
+    it('are drawn in a brighter blue when placed', () => {
+      const [shape] = toDigitShapes([{ cell: [0, 0], digit: 5, placed: true }]);
+      expect(shape.fill).toBe(THEME.placedDigit);
     });
   });
 

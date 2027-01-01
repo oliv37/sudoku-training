@@ -41,7 +41,7 @@ function getDrawnDigits(move: Move): DrawnDigit[] {
     for (let c = 0; c < 9; c++) {
       const digit = getCellDigit(move, [r, c]);
       if (digit !== 0) {
-        digits.push({ cell: [r, c], digit });
+        digits.push({ cell: [r, c], digit, placed: move.placed[r * 9 + c] });
       }
     }
   }

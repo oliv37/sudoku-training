@@ -5,7 +5,7 @@
 - If the file cannot be loaded (e.g. offline): the empty grid, "Could not load the exercise", "Check your connection, then try again." and a "Try again" button (a spinner while the file is requested again, the message staying). The file is also requested again on its own when the connection comes back.
 - If the file has no such move: the empty grid, "Move not found", "This exercise has no move N." and a "First move" button that shows move 1.
 
-- 9×9 grid with the candidates of the file, only the useful ones (small digits, ADR 0008), underlined digits, placed digits in black.
+- 9×9 grid with the candidates of the file, only the useful ones (small digits, ADR 0008), underlined digits. The digits of the starting grid in dark blue, those placed since in bright blue; the candidates in dark blue (ADR 0014).
 - The candidates eliminated earlier in the solve (`eliminated`): small and grey, with a thin red strike, before and after the solution is shown. The arrows of the solution do not avoid them.
 - A cell whose candidates are all drawn (no other digit possible, ADR 0013), the start cell included: each of its candidates on a light grey square, before and after the solution is shown; a red square of the conclusion replaces it once shown.
 - **Start cell in green**, **end zone in red**.

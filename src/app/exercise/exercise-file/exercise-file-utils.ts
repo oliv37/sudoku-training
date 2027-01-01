@@ -18,19 +18,21 @@ export function parseExerciseFile(file: unknown): ExerciseContent {
 }
 
 function toExercise(file: ExerciseFile): ExerciseContent {
+  const startingDigits = toDigits(file.grid);
   return {
     date: file.date,
-    moves: file.exercises.map(toMove),
+    moves: file.exercises.map((move) => toMove(move, startingDigits)),
   };
 }
 
-function toMove(move: MoveFile): Move {
+function toMove(move: MoveFile, startingDigits: number[]): Move {
   const redZone = toRedZone(move.target);
   const digits = toDigits(move.values);
   const candidates = toCandidatesByCell(move.candidates);
   const eliminated = move.eliminated;
   return {
     digits,
+    placed: getPlacedByCell(digits, startingDigits),
     candidates,
     underlined: move.underlined,
     eliminated,
@@ -45,6 +47,16 @@ function toMove(move: MoveFile): Move {
 
 function toDigits(values: string): number[] {
   return [...values].map(Number);
+}
+
+function getPlacedByCell(digits: number[], startingDigits: number[]): boolean[] {
+  const placedByCell: boolean[] = [];
+  for (let index = 0; index < 81; index++) {
+    const filled = digits[index] !== 0;
+    const emptyAtStart = startingDigits[index] === 0;
+    placedByCell.push(filled && emptyAtStart);
+  }
+  return placedByCell;
 }
 
 /** Row by row (index r × 9 + c); none for a cell absent from the file. */

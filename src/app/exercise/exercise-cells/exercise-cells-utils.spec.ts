@@ -12,7 +12,7 @@ describe('exercise cells', () => {
     // Values are stored row by row: R2C6 is at index 1 × 9 + 5 = 14.
     const move = moveWith({ digits: { '1,5': 6, '8,8': 9 } });
 
-    it('reads the digit placed in a cell, row by row', () => {
+    it('reads the digit of a cell, row by row', () => {
       expect(move.digits[14]).toBe(6);
       expect(getCellDigit(move, [1, 5])).toBe(6);
       expect(getCellDigit(move, [8, 8])).toBe(9);

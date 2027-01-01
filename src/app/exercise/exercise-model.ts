@@ -9,8 +9,10 @@ export interface ExerciseContent {
 }
 
 export interface Move {
-  /** 81 placed digits, row by row (index r × 9 + c), 0 = empty cell. */
+  /** 81 digits of the grid, row by row (index r × 9 + c), 0 = empty cell. */
   digits: number[];
+  /** Row by row (index r × 9 + c): true for a digit placed since the starting grid. */
+  placed: boolean[];
   /** Candidates of the 81 cells, row by row (index r × 9 + c); none for a filled cell. */
   candidates: number[][];
   /** Candidates with only 2 places left in a row, column or box. */

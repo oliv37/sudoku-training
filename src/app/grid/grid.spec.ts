@@ -8,7 +8,7 @@ import { getRowCells } from './grid-testing/grid-fixtures';
 const fullDrawing: GridDrawing = {
   digits: [
     { cell: [0, 0], digit: 5 },
-    { cell: [4, 4], digit: 9 },
+    { cell: [4, 4], digit: 9, placed: true },
   ],
   candidates: [
     { candidate: [0, 1, 1] },

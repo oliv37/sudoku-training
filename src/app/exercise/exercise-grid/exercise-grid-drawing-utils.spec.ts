@@ -110,12 +110,19 @@ function toArrowLine({ from, to, tone, label, hidden }: DrawnArrow): string {
 
 describe('exercise grid drawing', () => {
   describe('digits', () => {
-    it('are the placed digits, row by row', () => {
-      const move = moveWith({ digits: { '4,7': 3, '0,0': 5 } });
-      expect(getGridDrawing(move, null).digits).toEqual([
-        { cell: [0, 0], digit: 5 },
-        { cell: [4, 7], digit: 3 },
-      ]);
+    it('are the digits of the grid, row by row', () => {
+      const move = moveWith({ digits: { '0,0': 5 }, placed: { '4,7': 3 } });
+      expect(getGridDrawing(move, null).digits.map(({ cell, digit }) => ({ cell, digit }))).toEqual(
+        [
+          { cell: [0, 0], digit: 5 },
+          { cell: [4, 7], digit: 3 },
+        ],
+      );
+    });
+
+    it('are marked placed when they are not in the starting grid', () => {
+      const move = moveWith({ digits: { '0,0': 5 }, placed: { '4,7': 3 } });
+      expect(getGridDrawing(move, null).digits.map(({ placed }) => placed)).toEqual([false, true]);
     });
   });
 

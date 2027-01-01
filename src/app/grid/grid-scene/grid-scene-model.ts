@@ -15,6 +15,7 @@ export interface DigitShape {
   x: number;
   y: number;
   digit: number;
+  fill: string;
 }
 
 /** Each mark is null when the candidate does not have it. */

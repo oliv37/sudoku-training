@@ -17,6 +17,8 @@ export interface GridDrawing {
 export interface DrawnDigit {
   cell: Cell;
   digit: number;
+  /** Placed since the starting grid: drawn in a brighter blue. */
+  placed?: boolean;
 }
 
 export interface DrawnCandidate {

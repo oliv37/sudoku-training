@@ -10,6 +10,7 @@ import {
 /** Digits and candidates keyed "r,c"; the fields not given are left empty. */
 export function moveWith({
   digits = {},
+  placed = {},
   candidates = {},
   underlined = [],
   eliminated = [],
@@ -18,6 +19,8 @@ export function moveWith({
   eliminatedDigit = 0,
 }: {
   digits?: Record<string, number>;
+  /** Digits placed since the starting grid; `digits` are those of the starting grid. */
+  placed?: Record<string, number>;
   candidates?: Record<string, number[]>;
   underlined?: CellDigit[];
   eliminated?: CellDigit[];
@@ -33,11 +36,17 @@ export function moveWith({
   for (const [key, digit] of Object.entries(digits)) {
     digitsByCell[getCellIndex(key)] = digit;
   }
+  const placedByCell = new Array<boolean>(81).fill(false);
+  for (const [key, digit] of Object.entries(placed)) {
+    digitsByCell[getCellIndex(key)] = digit;
+    placedByCell[getCellIndex(key)] = true;
+  }
   for (const [key, cellCandidates] of Object.entries(candidates)) {
     candidatesByCell[getCellIndex(key)] = cellCandidates;
   }
   return {
     digits: digitsByCell,
+    placed: placedByCell,
     candidates: candidatesByCell,
     underlined,
     eliminated,

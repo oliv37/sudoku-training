@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
 import { DigitShape } from '../grid-scene/grid-scene-model';
-import { THEME } from '../grid-theme';
 
 @Component({
   selector: 'g[appGridDigits]',
@@ -11,7 +10,7 @@ import { THEME } from '../grid-theme';
         [attr.x]="digit.x"
         [attr.y]="digit.y"
         text-anchor="middle"
-        [attr.fill]="theme.digit"
+        [attr.fill]="digit.fill"
         font-family="Barlow"
         font-weight="700"
         font-size="58"
@@ -23,6 +22,4 @@ import { THEME } from '../grid-theme';
 })
 export class GridDigits {
   readonly digits = input.required<DigitShape[]>();
-
-  protected readonly theme = THEME;
 }

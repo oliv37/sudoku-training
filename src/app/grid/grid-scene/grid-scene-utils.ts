@@ -8,6 +8,7 @@ import {
 } from '../grid-model';
 import { getCandidateKey, getCellKey } from '../grid-cells/grid-cells-utils';
 import { TONE_BACKGROUND_COLORS, TONE_COLORS } from '../../shared/tone/tone-colors';
+import { THEME } from '../grid-theme';
 import {
   GridScene,
   CandidateCircleShape,
@@ -122,11 +123,16 @@ function getZoneOutlineStyle(outline: ZoneOutline): ZoneOutlineStyle {
 
 export function toDigitShapes(digits: DrawnDigit[]): DigitShape[] {
   const shapes: DigitShape[] = [];
-  for (const { cell, digit } of digits) {
+  for (const { cell, digit, placed } of digits) {
     const [x, centerY] = getCellCenter(cell);
-    shapes.push({ key: getCellKey(cell), x, y: centerY + DIGIT_BASELINE_OFFSET, digit });
+    const y = centerY + DIGIT_BASELINE_OFFSET;
+    shapes.push({ key: getCellKey(cell), x, y, digit, fill: getDigitFill(placed ?? false) });
   }
   return shapes;
+}
+
+function getDigitFill(placed: boolean): string {
+  return placed ? THEME.placedDigit : THEME.digit;
 }
 
 export function toCandidateShapes(candidates: DrawnCandidate[]): CandidateShape[] {
