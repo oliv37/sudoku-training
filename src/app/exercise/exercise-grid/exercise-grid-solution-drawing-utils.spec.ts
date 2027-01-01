@@ -69,12 +69,12 @@ describe('exercise grid solution drawing', () => {
         hidden: false,
       });
       expect(getCandidateMarks(wholeSolution, [0, 1, 3]).circle).toEqual({
-        tone: 'blue',
+        tone: 'fuchsia',
         bold: false,
         hidden: false,
       });
       expect(getCandidateMarks(wholeSolution, [1, 0, 7]).circle).toEqual({
-        tone: 'violet',
+        tone: 'orange',
         bold: false,
         hidden: false,
       });
@@ -147,8 +147,8 @@ describe('exercise grid solution drawing', () => {
 
     it('go to each forced placement from its cause, numbered by its step, in the tone of its branch', () => {
       expect(getSolutionArrows(wholeSolution)).toEqual([
-        { from: [0, 0, 5], to: [0, 1, 3], tone: 'blue', label: '1', hidden: false },
-        { from: [0, 0, 5], to: [1, 0, 7], tone: 'violet', label: '2', hidden: false },
+        { from: [0, 0, 5], to: [0, 1, 3], tone: 'fuchsia', label: '1', hidden: false },
+        { from: [0, 0, 5], to: [1, 0, 7], tone: 'orange', label: '2', hidden: false },
       ]);
     });
 

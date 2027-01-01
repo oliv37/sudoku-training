@@ -1,6 +1,6 @@
 import { BackgroundTone, Tone } from './tone-model';
 
-/** The green and red of `renderCard`, then its branch colors (THEMES.sky.branches). */
+/** The green and red of `renderCard`, its branch colors (THEMES.sky.branches), then fuchsia and lime. */
 export const TONE_COLORS: Record<Tone, string> = {
   green: '#15924f',
   red: '#e0342a',
@@ -9,6 +9,8 @@ export const TONE_COLORS: Record<Tone, string> = {
   orange: '#e07800',
   teal: '#0f9aa0',
   grey: '#6b7d93',
+  fuchsia: '#c026d3',
+  lime: '#65a30d',
 };
 
 /** Under a framed candidate, for instance. */

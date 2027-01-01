@@ -31,8 +31,8 @@ export function getBranches(frames: Frame[]): number[] {
   return branches;
 }
 
-/** The branch colors of the reference renderer, used in turn. */
-const BRANCH_TONES: Tone[] = ['blue', 'violet', 'orange', 'teal'];
+/** Used in turn; no blue, no green, no red: ADR 0014. */
+const BRANCH_TONES: Tone[] = ['fuchsia', 'orange', 'lime'];
 
 export function getBranchTone(branch: number): Tone {
   return BRANCH_TONES[branch % BRANCH_TONES.length];

@@ -58,13 +58,13 @@ describe('exercise solution', () => {
     });
 
     it('colors each step like its branch', () => {
-      expect(getStepColor(frames, 3)).toBe(TONE_COLORS.violet);
+      expect(getStepColor(frames, 3)).toBe(TONE_COLORS.orange);
       expect(getStepColors(frames)).toEqual([
-        TONE_COLORS.blue,
-        TONE_COLORS.blue,
-        TONE_COLORS.violet,
-        TONE_COLORS.violet,
-        TONE_COLORS.blue,
+        TONE_COLORS.fuchsia,
+        TONE_COLORS.fuchsia,
+        TONE_COLORS.orange,
+        TONE_COLORS.orange,
+        TONE_COLORS.fuchsia,
       ]);
     });
   });

@@ -39,7 +39,7 @@ candidate R3C3 6 circle(green bold) frame(grey)
 candidate R3C3 8 strike(red) frame(grey)
 candidate R3C4 6 underlined strike(red) frame(red)
 candidate R7C5 6 underlined
-candidate R8C1 6 circle(blue)
+candidate R8C1 6 circle(fuchsia)
 candidate R8C4 6 underlined strike(red) frame(red)
 candidate R1C1 7 greyed strike(red)
 candidate R1C2 4 greyed strike(red)
@@ -53,7 +53,7 @@ candidate R7C5 5 greyed strike(red)
 candidate R9C5 5 greyed strike(red)
 zone red-hatched dashed R1C4 R2C4 R3C4 R4C4 R5C4 R6C4 R7C4 R8C4 R9C4
 zone green solid R3C3
-arrow R3C3 6 -> R8C1 6 blue label 1"
+arrow R3C3 6 -> R8C1 6 fuchsia label 1"
 `;
 
 exports[`exercise grid drawing > of moves of the exercise file > draws move 1 with the solution hidden as before 1`] = `
@@ -150,7 +150,7 @@ candidate R3C3 6 circle(green bold) frame(grey)
 candidate R3C3 8 strike(red) frame(grey)
 candidate R3C4 6 underlined strike(red) frame(red)
 candidate R7C5 6 underlined
-candidate R8C1 6 circle(blue)
+candidate R8C1 6 circle(fuchsia)
 candidate R8C4 6 underlined strike(red) frame(red)
 candidate R1C1 7 greyed strike(red)
 candidate R1C2 4 greyed strike(red)
@@ -164,7 +164,7 @@ candidate R7C5 5 greyed strike(red)
 candidate R9C5 5 greyed strike(red)
 zone red-hatched dashed R1C4 R2C4 R3C4 R4C4 R5C4 R6C4 R7C4 R8C4 R9C4
 zone green solid R3C3
-arrow R3C3 6 -> R8C1 6 blue label 1"
+arrow R3C3 6 -> R8C1 6 fuchsia label 1"
 `;
 
 exports[`exercise grid drawing > of moves of the exercise file > draws move 2 at step 1 as before 1`] = `
@@ -198,7 +198,7 @@ digit R9C1 8
 digit R9C6 9
 digit R9C7 6
 candidate R1C1 5 underlined
-candidate R1C5 4 underlined circle(blue)
+candidate R1C5 4 underlined circle(fuchsia)
 candidate R1C5 6 underlined strike(red) frame(red hidden)
 candidate R1C6 4 underlined strike(red) frame(grey)
 candidate R1C6 5 underlined strike(red) frame(grey)
@@ -207,7 +207,7 @@ candidate R2C4 5 underlined
 candidate R3C4 6 underlined
 candidate R7C2 6 underlined
 candidate R7C5 6 underlined strike(red hidden) frame(red hidden)
-candidate R7C5 8 underlined circle(violet hidden)
+candidate R7C5 8 underlined circle(orange hidden)
 candidate R7C6 8 underlined strike(red)
 candidate R8C4 6 underlined
 candidate R1C1 7 greyed strike(red)
@@ -223,8 +223,8 @@ candidate R7C5 5 greyed strike(red)
 candidate R9C5 5 greyed strike(red)
 zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
 zone green solid R1C6
-arrow R1C6 8 -> R1C5 4 blue label 1
-arrow R1C6 8 -> R7C5 8 violet label 2 hidden"
+arrow R1C6 8 -> R1C5 4 fuchsia label 1
+arrow R1C6 8 -> R7C5 8 orange label 2 hidden"
 `;
 
 exports[`exercise grid drawing > of moves of the exercise file > draws move 2 with the solution hidden as before 1`] = `
@@ -316,7 +316,7 @@ digit R9C1 8
 digit R9C6 9
 digit R9C7 6
 candidate R1C1 5 underlined
-candidate R1C5 4 underlined circle(blue)
+candidate R1C5 4 underlined circle(fuchsia)
 candidate R1C5 6 underlined strike(red) frame(red)
 candidate R1C6 4 underlined strike(red) frame(grey)
 candidate R1C6 5 underlined strike(red) frame(grey)
@@ -325,7 +325,7 @@ candidate R2C4 5 underlined
 candidate R3C4 6 underlined
 candidate R7C2 6 underlined
 candidate R7C5 6 underlined strike(red) frame(red)
-candidate R7C5 8 underlined circle(violet)
+candidate R7C5 8 underlined circle(orange)
 candidate R7C6 8 underlined strike(red)
 candidate R8C4 6 underlined
 candidate R1C1 7 greyed strike(red)
@@ -341,8 +341,8 @@ candidate R7C5 5 greyed strike(red)
 candidate R9C5 5 greyed strike(red)
 zone red-hatched dashed R1C5 R2C5 R3C5 R4C5 R5C5 R6C5 R7C5 R8C5 R9C5
 zone green solid R1C6
-arrow R1C6 8 -> R1C5 4 blue label 1
-arrow R1C6 8 -> R7C5 8 violet label 2"
+arrow R1C6 8 -> R1C5 4 fuchsia label 1
+arrow R1C6 8 -> R7C5 8 orange label 2"
 `;
 
 exports[`exercise grid drawing > of moves of the exercise file > draws move 4 at step 1 as before 1`] = `
@@ -377,9 +377,9 @@ digit R9C1 8
 digit R9C6 9
 digit R9C7 6
 candidate R1C5 6 underlined
-candidate R3C1 6 circle(blue hidden) frame(grey)
+candidate R3C1 6 circle(fuchsia hidden) frame(grey)
 candidate R3C1 7 underlined strike(red) frame(grey)
-candidate R3C2 7 underlined circle(blue)
+candidate R3C2 7 underlined circle(fuchsia)
 candidate R3C4 6 underlined strike(red hidden) frame(red hidden)
 candidate R4C9 7 strike(red)
 candidate R6C2 7 underlined strike(red)
@@ -390,11 +390,11 @@ candidate R6C7 9 strike(red) frame(grey)
 candidate R6C9 7 strike(red)
 candidate R7C5 6 underlined
 candidate R8C4 6 underlined strike(red hidden) frame(red hidden)
-candidate R8C4 7 underlined circle(violet hidden)
+candidate R8C4 7 underlined circle(orange hidden)
 candidate R8C7 7 strike(red)
 candidate R8C8 7 strike(red hidden)
 candidate R9C4 7 underlined strike(red hidden)
-candidate R9C9 7 circle(violet hidden)
+candidate R9C9 7 circle(orange hidden)
 candidate R1C1 7 greyed strike(red)
 candidate R1C2 4 greyed strike(red)
 candidate R1C2 7 greyed strike(red)
@@ -412,10 +412,10 @@ candidate R9C8 5 greyed strike(red)
 candidate R9C9 5 greyed strike(red)
 zone red-hatched dashed R1C4 R2C4 R3C4 R4C4 R5C4 R6C4 R7C4 R8C4 R9C4
 zone green solid R6C7
-arrow R6C7 7 -> R3C2 7 blue label 1
-arrow R3C2 7 -> R3C1 6 blue label 2 hidden
-arrow R6C7 7 -> R9C9 7 violet label 3 hidden
-arrow R9C9 7 -> R8C4 7 violet label 4 hidden"
+arrow R6C7 7 -> R3C2 7 fuchsia label 1
+arrow R3C2 7 -> R3C1 6 fuchsia label 2 hidden
+arrow R6C7 7 -> R9C9 7 orange label 3 hidden
+arrow R9C9 7 -> R8C4 7 orange label 4 hidden"
 `;
 
 exports[`exercise grid drawing > of moves of the exercise file > draws move 4 with the solution hidden as before 1`] = `
@@ -519,9 +519,9 @@ digit R9C1 8
 digit R9C6 9
 digit R9C7 6
 candidate R1C5 6 underlined
-candidate R3C1 6 circle(blue) frame(grey)
+candidate R3C1 6 circle(fuchsia) frame(grey)
 candidate R3C1 7 underlined strike(red) frame(grey)
-candidate R3C2 7 underlined circle(blue)
+candidate R3C2 7 underlined circle(fuchsia)
 candidate R3C4 6 underlined strike(red) frame(red)
 candidate R4C9 7 strike(red)
 candidate R6C2 7 underlined strike(red)
@@ -532,11 +532,11 @@ candidate R6C7 9 strike(red) frame(grey)
 candidate R6C9 7 strike(red)
 candidate R7C5 6 underlined
 candidate R8C4 6 underlined strike(red) frame(red)
-candidate R8C4 7 underlined circle(violet)
+candidate R8C4 7 underlined circle(orange)
 candidate R8C7 7 strike(red)
 candidate R8C8 7 strike(red)
 candidate R9C4 7 underlined strike(red)
-candidate R9C9 7 circle(violet)
+candidate R9C9 7 circle(orange)
 candidate R1C1 7 greyed strike(red)
 candidate R1C2 4 greyed strike(red)
 candidate R1C2 7 greyed strike(red)
@@ -554,8 +554,8 @@ candidate R9C8 5 greyed strike(red)
 candidate R9C9 5 greyed strike(red)
 zone red-hatched dashed R1C4 R2C4 R3C4 R4C4 R5C4 R6C4 R7C4 R8C4 R9C4
 zone green solid R6C7
-arrow R6C7 7 -> R3C2 7 blue label 1
-arrow R3C2 7 -> R3C1 6 blue label 2
-arrow R6C7 7 -> R9C9 7 violet label 3
-arrow R9C9 7 -> R8C4 7 violet label 4"
+arrow R6C7 7 -> R3C2 7 fuchsia label 1
+arrow R3C2 7 -> R3C1 6 fuchsia label 2
+arrow R6C7 7 -> R9C9 7 orange label 3
+arrow R9C9 7 -> R8C4 7 orange label 4"
 `;
