@@ -1,4 +1,10 @@
 [
+  {"date":"2027-01-01","title":"January 1, 2027","version":"v1_0","series":[{"number":1,"moveCount":8},{"number":2,"moveCount":6}],"initDigits":"090300000300061000160500203053000900000413000014000370001009037030670009000130080"},
+  {"date":"2026-12-31","title":"December 31, 2026","version":"v1_0","series":[{"number":1,"moveCount":7},{"number":2,"moveCount":6}],"initDigits":"460020008500003000009000300000500040800090001010007000004000700000600002200080063"},
+  {"date":"2026-12-22","title":"December 22, 2026","version":"v1_0","series":[{"number":1,"moveCount":7},{"number":2,"moveCount":4}],"initDigits":"000207000070040000004001280900000830020000010048000009093800100000030050000504000"},
+  {"date":"2026-12-19","title":"December 19, 2026","version":"v1_0","series":[{"number":1,"moveCount":22},{"number":2,"moveCount":11}],"initDigits":"500020400001008007040030000000200030908000502060005000000070040400900800007010003"},
+  {"date":"2026-12-18","title":"December 18, 2026","version":"v1_0","series":[{"number":1,"moveCount":6},{"number":2,"moveCount":4}],"initDigits":"500600000001030080040007300900008200010000060006300007008500010050090600000002009"},
+  {"date":"2026-12-17","title":"December 17, 2026","version":"v1_0","series":[{"number":1,"moveCount":3},{"number":2,"moveCount":2}],"initDigits":"076000000450910000008060000009200050800000003060005800000040200000073096000000730"},
   {"date":"2026-12-12","title":"December 12, 2026","version":"v1_0","series":[{"number":1,"moveCount":15},{"number":2,"moveCount":6}],"initDigits":"001200009200070000000003501050006000400907003000400060307100000000020008800009600"},
   {"date":"2026-12-07","title":"December 7, 2026","version":"v1_0","series":[{"number":1,"moveCount":15},{"number":2,"moveCount":7}],"initDigits":"000003004000008520000710060009000073001000200560000100020087000045900000300500000"},
   {"date":"2026-11-29","title":"November 29, 2026","version":"v1_0","series":[{"number":1,"moveCount":17},{"number":2,"moveCount":5}],"initDigits":"000000540000050008006700009007015000080402030000960400200001600700080000041000000"}
