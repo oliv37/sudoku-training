@@ -13,6 +13,7 @@ Renovate (GitHub app, config in `.github/renovate.json`) opens the update pull r
 - One pull request per ecosystem (Angular and what follows its major version, lint and format, tests, styles, Node and pnpm, GitHub Actions); a major update stays in its own pull request, opened only once approved in the dependency dashboard (e.g. TypeScript 7 while Angular accepts only 6.0).
 - Opened on Friday morning, only for versions published at least 3 days ago; a security fix bypasses both. The lockfile is refreshed on the same schedule, for transitive dependencies.
 - A manual `pnpm add` / `pnpm update` follows the same 3-day delay (`minimumReleaseAge` in `pnpm-workspace.yaml`, in minutes).
+- The lockfile refresh gets its 3-day delay from pnpm only: Renovate sees no release date for it and would keep its `renovate/stability-days` check pending forever, so its own delay is off for `lockFileMaintenance`.
 - No automerge: every update is reviewed like the rest of the code, and CI runs on the Renovate branch.
 - GitHub Actions are pinned by SHA, kept current by Renovate.
 - Rejected: Dependabot, whose groups and schedules are less configurable.

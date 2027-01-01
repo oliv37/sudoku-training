@@ -45,6 +45,10 @@
       "matchPackageNames": ["node", "@types/node", "pnpm"]
     },
     {
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "minimumReleaseAge": null
+    },
+    {
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
     },
