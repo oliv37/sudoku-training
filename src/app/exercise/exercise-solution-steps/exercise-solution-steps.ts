@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { TONE_BACKGROUND_COLORS, TONE_COLORS } from '../../grid/grid-theme';
+import { TONE_BACKGROUND_COLORS, TONE_COLORS } from '../../shared/tone/tone-colors';
 import { SolutionSteps } from '../exercise-store/with-solution-steps-model';
 
 const BUTTON_CLASSES =

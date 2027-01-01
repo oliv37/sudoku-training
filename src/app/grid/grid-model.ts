@@ -1,13 +1,9 @@
+import { BackgroundTone, Tone } from '../shared/tone/tone-model';
+
 /** Cell coordinates, 0..8: [row, column]. */
 export type Cell = [number, number];
 /** A digit in a cell: [row, column, digit]. */
 export type CellDigit = [number, number, number];
-
-/** Colors in `TONE_COLORS` (grid-theme.ts). */
-export type Tone = 'green' | 'red' | 'blue' | 'violet' | 'orange' | 'teal' | 'grey';
-
-/** Tones that also have a light color in `TONE_BACKGROUND_COLORS`. */
-export type BackgroundTone = 'green' | 'red' | 'grey';
 
 export interface GridDrawing {
   digits?: DrawnDigit[];

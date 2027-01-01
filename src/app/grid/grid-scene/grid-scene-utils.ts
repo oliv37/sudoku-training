@@ -7,7 +7,7 @@ import {
   ZoneOutline,
 } from '../grid-model';
 import { getCandidateKey, getCellKey } from '../grid-cells/grid-cells-utils';
-import { TONE_BACKGROUND_COLORS, TONE_COLORS } from '../grid-theme';
+import { TONE_BACKGROUND_COLORS, TONE_COLORS } from '../../shared/tone/tone-colors';
 import {
   GridScene,
   CandidateCircleShape,

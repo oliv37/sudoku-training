@@ -19,6 +19,6 @@ Generic SVG grid: it draws a `GridDrawing` and knows nothing about exercises, so
 
 ## Colors and tests
 
-- Colors: `THEME` and the named tones `TONE_COLORS` / `TONE_BACKGROUND_COLORS` in `grid-theme.ts`, not the Tailwind tokens.
+- Colors: `THEME` in `grid-theme.ts` and the named tones `TONE_COLORS` / `TONE_BACKGROUND_COLORS` in `shared/tone/tone-colors.ts` (shared with the exercise, whose step badges match the grid), not the Tailwind tokens.
 - `grid.spec.ts` snapshots the SVG of a drawing that uses every kind of element (DOM order, so painting order too). Update it only for an intended visual change, after reading the diff: a change in a refactor is a regression.
 - `grid-arrows-routing-snapshot.spec.ts` snapshots the arrows scene of `grid-arrows-fixtures.json` (drawings of real solutions, extracted once): it was taken with the placement checked against `renderCard` and proves it does not change. Never regenerate it to make a test pass: only when the fixtures change, in a commit that does not change the drawing.

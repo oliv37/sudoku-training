@@ -1,6 +1,6 @@
 /** Hidden marks and arrows are routed and avoided like the others: nothing moves when shown. */
 import { GridDrawing, Cell, CellDigit, DrawnCandidate, DrawnDigit } from '../grid-model';
-import { TONE_COLORS } from '../grid-theme';
+import { TONE_COLORS } from '../../shared/tone/tone-colors';
 import { getObstacles, placeArrow } from './grid-arrows-routing-utils';
 import { ArrowShape, ArrowsScene, BadgeShape } from './grid-arrows-scene-model';
 

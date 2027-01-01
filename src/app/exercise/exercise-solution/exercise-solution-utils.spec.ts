@@ -1,4 +1,4 @@
-import { TONE_COLORS } from '../../grid/grid-theme';
+import { TONE_COLORS } from '../../shared/tone/tone-colors';
 import { contradiction, forced, hypothesis } from '../exercise-testing/exercise-fixtures';
 import {
   getBranches,

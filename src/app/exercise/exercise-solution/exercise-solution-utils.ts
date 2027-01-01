@@ -1,5 +1,5 @@
-import { Tone } from '../../grid/grid-model';
-import { TONE_COLORS } from '../../grid/grid-theme';
+import { Tone } from '../../shared/tone/tone-model';
+import { TONE_COLORS } from '../../shared/tone/tone-colors';
 import { Frame } from './exercise-solution-model';
 
 /** The number of the last forced placement; 0 if there is none. */
